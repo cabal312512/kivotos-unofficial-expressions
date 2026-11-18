@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261118-3" />
+  <link rel="stylesheet" href="css/style.css?v=20261118-4" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -438,6 +438,9 @@
       <div class="toast-sub" id="toast-sub">Sprites by 人名or朽神RM (Bilibili) · via MoeTalk</div>
     </div>
     <div class="toast-actions">
+      <button type="button" class="icon-pill-btn toast-save-btn hidden" id="toast-save-sheet-btn">
+        <span data-i18n="toastSavePhoto">Save to Photos</span>
+      </button>
       <button type="button" class="cta-btn btn-sm" id="toast-copy-credit-btn">
         <span data-i18n="copyCreditToast">Copy Credit</span>
       </button>
@@ -469,7 +472,42 @@
     </div>
   </div>
 
+  <!-- Mobile / In-App Browser Save-to-Album Sheet -->
+  <div class="modal-overlay hidden" id="save-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="save-sheet-title">
+    <div class="modal-card save-sheet-card glass-panel hud-frame">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow" id="save-sheet-eyebrow">SAVE TO PHOTOS / ALBUM</span>
+          <h2 id="save-sheet-title" data-i18n="saveModalTitle">Save Image to Device</h2>
+        </div>
+        <button type="button" class="close-modal-btn" id="close-save-sheet-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="save-inapp-banner hidden" id="save-inapp-banner">
+        <p id="save-inapp-text" data-i18n="saveInAppTip"></p>
+        <button type="button" class="icon-pill-btn save-copy-link-btn" id="save-copy-url-btn">
+          <span data-i18n="saveCopyLinkBtn">Copy Page Link</span>
+        </button>
+      </div>
+
+      <div class="save-sheet-stage" id="save-sheet-stage">
+        <img id="save-sheet-img" class="save-sheet-img" alt="Expression Sprite Preview" />
+      </div>
+
+      <p class="save-longpress-tip hidden" id="save-longpress-tip" data-i18n="saveLongPressTip"></p>
+
+      <div class="save-sheet-actions">
+        <button type="button" class="cta-btn shine-fx hidden" id="save-share-btn">
+          <span data-i18n="saveShareBtn">Share / Save to Photos</span>
+        </button>
+        <button type="button" class="icon-pill-btn hidden" id="save-try-download-btn">
+          <span data-i18n="saveTryDownloadBtn">Try Browser Download</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261118-3"></script>
+  <script src="js/app.js?v=20261118-4"></script>
 </body>
 </html>

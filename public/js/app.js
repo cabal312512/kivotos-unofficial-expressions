@@ -72,6 +72,16 @@
       groupSetPrefix: "Set ",
       clipboardFail: "Clipboard blocked by browser; use Download PNG.",
       creatorFilterPrefix: "Creator: ",
+      toastSavePhoto: "Save to Photos",
+      saveModalTitle: "Save Image to Device",
+      saveInAppTip:
+        "In-app browsers (X / Twitter, WeChat, etc.) block direct file downloads. Long-press the image below to Save to Photos, or tap ··· → Open in Browser.",
+      saveLongPressTip: "👆 Long-press the image above → Save to Photos (transparent PNG)",
+      saveShareBtn: "Share / Save to Photos",
+      saveCopyLinkBtn: "Copy Page Link",
+      saveTryDownloadBtn: "Try Browser Download",
+      zipInAppNotice:
+        "ZIP & batch downloads are blocked inside most in-app browsers (X, WeChat, etc.). Please copy the link and open this page in Safari or Chrome.",
     },
     jp: {
       brandTag: "表情差分アーカイブ",
@@ -142,6 +152,16 @@
       groupSetPrefix: "セット ",
       clipboardFail: "クリップボード権限がありません。PNG保存をご利用ください。",
       creatorFilterPrefix: "制作者: ",
+      toastSavePhoto: "写真に保存",
+      saveModalTitle: "画像を端末に保存",
+      saveInAppTip:
+        "X（Twitter）等のアプリ内ブラウザでは直接保存がブロックされます。下の画像を長押しして「写真に保存」するか、メニューから外部ブラウザで開いてください。",
+      saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（透過PNG）",
+      saveShareBtn: "共有 / 写真に保存",
+      saveCopyLinkBtn: "URLをコピー",
+      saveTryDownloadBtn: "通常ダウンロードを試す",
+      zipInAppNotice:
+        "ZIP・一括保存はXなどのアプリ内ブラウザでは制限されます。URLをコピーしてSafariやChromeで開いてください。",
     },
     kr: {
       brandTag: "표정 아카이브",
@@ -211,6 +231,16 @@
       groupSetPrefix: "세트 ",
       clipboardFail: "클립보드 복사가 차단되었습니다. PNG 저장을 이용해 주세요.",
       creatorFilterPrefix: "제작자: ",
+      toastSavePhoto: "앨범에 저장",
+      saveModalTitle: "이미지를 기기에 저장",
+      saveInAppTip:
+        "X(트위터) 등 인앱 브라우저에서는 파일 다운로드가 차단됩니다. 아래 이미지를 길게 눌러 '사진 저장'하거나 외부 브라우저에서 열어주세요.",
+      saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (투명 PNG 유지)",
+      saveShareBtn: "공유 / 앨범에 저장",
+      saveCopyLinkBtn: "링크 복사",
+      saveTryDownloadBtn: "직접 다운로드 시도",
+      zipInAppNotice:
+        "ZIP·일괄 다운로드는 인앱 브라우저에서 차단됩니다. 링크를 복사해 Chrome·Safari 등 기본 브라우저에서 열어주세요.",
     },
     zh_cn: {
       brandTag: "拓展差分档案馆",
@@ -280,6 +310,16 @@
       groupSetPrefix: "组 ",
       clipboardFail: "浏览器限制了剪贴板写入图片，请使用下载 PNG。",
       creatorFilterPrefix: "作者筛选: ",
+      toastSavePhoto: "存入相册",
+      saveModalTitle: "保存图片到手机相册",
+      saveInAppTip:
+        "当前处于应用内浏览器（如 X / 推特、微信等），系统会拦截网页直接下载。请直接长按下方图片「保存到相册」，或点右上角 ⋯「在浏览器中打开」。",
+      saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（保留透明背景）",
+      saveShareBtn: "系统分享 / 存入相册",
+      saveCopyLinkBtn: "复制链接用浏览器打开",
+      saveTryDownloadBtn: "仍尝试直接下载",
+      zipInAppNotice:
+        "应用内浏览器（如 X / 推特、微信等）通常会拦截 ZIP 和批量下载。请复制页面链接，使用 Safari / Chrome 等系统浏览器打开！",
     },
     zh_tw: {
       brandTag: "擴展差分檔案館",
@@ -349,6 +389,16 @@
       groupSetPrefix: "組 ",
       clipboardFail: "瀏覽器限制寫入剪貼簿圖片，請使用下載 PNG。",
       creatorFilterPrefix: "作者篩選: ",
+      toastSavePhoto: "存入相簿",
+      saveModalTitle: "儲存圖片到手機相簿",
+      saveInAppTip:
+        "目前處於 App 內建瀏覽器（如 X / Twitter、LINE 等），系統會攔截直接下載。請長按下方圖片「儲存至相簿」，或點選右上角 ⋯「在瀏覽器中開啟」。",
+      saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（保留透明背景）",
+      saveShareBtn: "系統分享 / 存入相簿",
+      saveCopyLinkBtn: "複製連結用瀏覽器開啟",
+      saveTryDownloadBtn: "仍嘗試直接下載",
+      zipInAppNotice:
+        "App 內建瀏覽器（如 X / Twitter、LINE 等）不支援直接下載 ZIP 壓縮檔，請複製連結後改用 Safari / Chrome 開啟！",
     },
   };
 
@@ -421,6 +471,7 @@
     setsAttentionShown: false,
     setsBubbleDismissed: false,
     lastToastCredit: "",
+    lastSavedEntry: null,
     modalTab: "en",
   };
 
@@ -2167,6 +2218,58 @@
     return await blobToPngBlob(rawBlob);
   }
 
+  function isInAppWebView() {
+    const ua = navigator.userAgent || "";
+    if (/Twitter|MicroMessenger|WeChat|QQ\/|Weibo|FBAN|FBAV|Instagram|Line\/|TikTok|BytedanceWebview|\bwv\b/i.test(ua)) {
+      return true;
+    }
+    if (/(iPhone|iPad|iPod).*AppleWebKit(?!.*Safari)/i.test(ua)) {
+      return true;
+    }
+    return false;
+  }
+
+  function isTouchMobile() {
+    return window.innerWidth <= 1024 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+  }
+
+  async function copyTextSafely(text) {
+    if (!text) return false;
+    try {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fallback below for restricted mobile WebViews
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch {
+      ok = false;
+    }
+    ta.remove();
+    return ok;
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.onerror = () => reject(new Error("FileReader failed"));
+      reader.readAsDataURL(blob);
+    });
+  }
+
   function triggerDownload(blob, filename) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -2176,6 +2279,57 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  let activeSaveModalEntry = null;
+
+  function closeSaveSheetModal() {
+    if (els.saveSheetModal) els.saveSheetModal.classList.add("hidden");
+  }
+
+  async function openSaveSheetModal(entry, opts = {}) {
+    if (!els.saveSheetModal) return;
+    const { isInApp = false, zipWarning = false } = opts;
+    activeSaveModalEntry = entry || null;
+
+    if (zipWarning) {
+      els.saveSheetEyebrow.textContent = "IN-APP BROWSER NOTICE";
+      els.saveInappText.textContent = t("zipInAppNotice");
+      els.saveInappBanner.classList.remove("hidden");
+      els.saveSheetStage.classList.add("hidden");
+      els.saveLongpressTip.classList.add("hidden");
+      els.saveShareBtn.classList.add("hidden");
+      els.saveTryDownloadBtn.classList.add("hidden");
+      els.saveSheetModal.classList.remove("hidden");
+      return;
+    }
+
+    if (!entry) return;
+    if (!entry.dataUrl) {
+      entry.dataUrl = await blobToDataUrl(entry.blob);
+    }
+
+    els.saveSheetEyebrow.textContent = entry.filename;
+    els.saveSheetImg.src = entry.dataUrl;
+    els.saveSheetImg.alt = entry.filename;
+    els.saveSheetStage.classList.remove("hidden");
+    els.saveLongpressTip.classList.remove("hidden");
+
+    els.saveInappText.textContent = t("saveInAppTip");
+    els.saveInappBanner.classList.toggle("hidden", !isInApp);
+    els.saveTryDownloadBtn.classList.toggle("hidden", !isInApp);
+
+    let canShareFile = false;
+    try {
+      if (navigator.share && typeof File !== "undefined") {
+        const testFile = new File([entry.blob], entry.filename, { type: entry.mime });
+        canShareFile = !navigator.canShare || navigator.canShare({ files: [testFile] });
+      }
+    } catch {
+      canShareFile = false;
+    }
+    els.saveShareBtn.classList.toggle("hidden", !canShareFile);
+    els.saveSheetModal.classList.remove("hidden");
   }
 
   function buildExportFilename(ch, set, idx, ext) {
@@ -2188,12 +2342,15 @@
     return `${cname}_${aname}_${grp}_${padIndex(idx)}${tag}.${ext}`;
   }
 
-  function showCreditToast(titleText, ch, creator) {
+  function showCreditToast(titleText, ch, creator, showSavePhoto = false) {
     els.toastTitle.textContent = titleText;
     els.toastSub.textContent = creator
       ? `Sprites by ${creator.name} (${PLAT_LABELS[creator.platform] || creator.platform}) · via MoeTalk`
       : "Curated via ggg555ttt/MoeTalk";
     state.lastToastCredit = buildCreditSnippet(ch, creator);
+    if (els.toastSaveSheetBtn) {
+      els.toastSaveSheetBtn.classList.toggle("hidden", !(showSavePhoto && state.lastSavedEntry));
+    }
     els.creditToast.classList.remove("hidden");
   }
 
@@ -2203,14 +2360,28 @@
     const set = getActiveSet();
     const idx = state.activeSpriteIdx;
     const ext = state.exportFormat;
+    const mime = ext === "png" ? "image/png" : "image/webp";
+    const creator = state.creatorById.get(set.cfid);
     const filename = buildExportFilename(ch, set, idx, ext);
 
     els.downloadSingleBtn.disabled = true;
     try {
       const blob = await getSpriteExportBlob(set.cfid, set.folder, idx, ext);
+      const entry = { blob, filename, mime, dataUrl: null, ch, creator };
+      state.lastSavedEntry = entry;
+
+      if (isInAppWebView()) {
+        // In-app WebViews (X/Twitter, WeChat, etc.) silently drop <a download="blob:...">
+        await openSaveSheetModal(entry, { isInApp: true });
+        return;
+      }
+
+      if (isTouchMobile()) {
+        entry.dataUrl = await blobToDataUrl(blob);
+      }
       triggerDownload(blob, filename);
       celebrateDownload();
-      showCreditToast(`Saved ${filename}`, ch, state.creatorById.get(set.cfid));
+      showCreditToast(`Saved ${filename}`, ch, creator, isTouchMobile());
     } catch (err) {
       alert(`Download failed: ${err.message}`);
     } finally {
@@ -2300,6 +2471,10 @@
 
   async function downloadActiveSetZip() {
     unlockAudio();
+    if (isInAppWebView()) {
+      openSaveSheetModal(null, { isInApp: true, zipWarning: true });
+      return;
+    }
     const ch = getActiveChar();
     const set = getActiveSet();
     const cr = state.creatorById.get(set.cfid);
@@ -2329,6 +2504,10 @@
 
   async function downloadBasketZip() {
     unlockAudio();
+    if (isInAppWebView()) {
+      openSaveSheetModal(null, { isInApp: true, zipWarning: true });
+      return;
+    }
     const items = Array.from(state.basket.values());
     if (!items.length) return;
     const first = items[0];
@@ -2358,6 +2537,10 @@
 
   async function downloadBasketDirect() {
     unlockAudio();
+    if (isInAppWebView()) {
+      openSaveSheetModal(null, { isInApp: true, zipWarning: true });
+      return;
+    }
     const items = Array.from(state.basket.values());
     if (!items.length) return;
     const format = state.exportFormat;
@@ -3138,7 +3321,7 @@
     els.copyStudentCreditBtn.addEventListener("click", async () => {
       const ch = getActiveChar();
       const cr = state.creatorById.get(state.activeCreatorTab);
-      await navigator.clipboard.writeText(buildCreditSnippet(ch, cr));
+      await copyTextSafely(buildCreditSnippet(ch, cr));
       const span = els.copyStudentCreditBtn.querySelector("span");
       span.textContent = t("copied");
       setTimeout(() => (span.textContent = t("copyCreditShort")), 1400);
@@ -3146,12 +3329,57 @@
 
     els.toastCopyCreditBtn.addEventListener("click", async () => {
       if (!state.lastToastCredit) return;
-      await navigator.clipboard.writeText(state.lastToastCredit);
+      await copyTextSafely(state.lastToastCredit);
       const span = els.toastCopyCreditBtn.querySelector("span");
       span.textContent = t("copied");
       setTimeout(() => (span.textContent = t("copyCreditToast")), 1400);
     });
+    if (els.toastSaveSheetBtn) {
+      els.toastSaveSheetBtn.addEventListener("click", () => {
+        if (!state.lastSavedEntry) return;
+        openSaveSheetModal(state.lastSavedEntry, { isInApp: isInAppWebView() });
+      });
+    }
     els.toastCloseBtn.addEventListener("click", () => els.creditToast.classList.add("hidden"));
+
+    if (els.closeSaveSheetBtn) {
+      els.closeSaveSheetBtn.addEventListener("click", closeSaveSheetModal);
+    }
+    if (els.saveSheetModal) {
+      els.saveSheetModal.addEventListener("click", (e) => {
+        if (e.target === els.saveSheetModal) closeSaveSheetModal();
+      });
+    }
+    if (els.saveCopyUrlBtn) {
+      els.saveCopyUrlBtn.addEventListener("click", async () => {
+        await copyTextSafely(window.location.href);
+        const span = els.saveCopyUrlBtn.querySelector("span");
+        span.textContent = t("copied");
+        setTimeout(() => (span.textContent = t("saveCopyLinkBtn")), 1400);
+      });
+    }
+    if (els.saveShareBtn) {
+      els.saveShareBtn.addEventListener("click", async () => {
+        const entry = activeSaveModalEntry;
+        if (!entry || !navigator.share) return;
+        try {
+          const file = new File([entry.blob], entry.filename, { type: entry.mime });
+          await navigator.share({ files: [file], title: entry.filename });
+          closeSaveSheetModal();
+          celebrateDownload();
+          showCreditToast(`Saved ${entry.filename}`, entry.ch, entry.creator, true);
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      });
+    }
+    if (els.saveTryDownloadBtn) {
+      els.saveTryDownloadBtn.addEventListener("click", () => {
+        const entry = activeSaveModalEntry;
+        if (!entry) return;
+        triggerDownload(entry.blob, entry.filename);
+      });
+    }
 
     els.closeSheetBtn.addEventListener("click", closeMobileSheet);
     els.inspectorBackdrop.addEventListener("click", closeMobileSheet);
@@ -3310,8 +3538,20 @@
       creditToast: $("credit-toast"),
       toastTitle: $("toast-title"),
       toastSub: $("toast-sub"),
+      toastSaveSheetBtn: $("toast-save-sheet-btn"),
       toastCopyCreditBtn: $("toast-copy-credit-btn"),
       toastCloseBtn: $("toast-close-btn"),
+      saveSheetModal: $("save-sheet-modal"),
+      closeSaveSheetBtn: $("close-save-sheet-btn"),
+      saveSheetEyebrow: $("save-sheet-eyebrow"),
+      saveInappBanner: $("save-inapp-banner"),
+      saveInappText: $("save-inapp-text"),
+      saveCopyUrlBtn: $("save-copy-url-btn"),
+      saveSheetStage: $("save-sheet-stage"),
+      saveSheetImg: $("save-sheet-img"),
+      saveLongpressTip: $("save-longpress-tip"),
+      saveShareBtn: $("save-share-btn"),
+      saveTryDownloadBtn: $("save-try-download-btn"),
       creditsModal: $("credits-modal"),
       closeModalBtn: $("close-modal-btn"),
       modalBody: $("modal-body"),
