@@ -1701,7 +1701,7 @@
   }
 
   function runInspectorGuideSequence(startDelayMs = 260) {
-    if (state.inspectorGuideRuns >= 2) return;
+    if (state.inspectorGuideRuns >= 3) return;
     clearInspectorGuideTimers();
     state.inspectorGuideRuns += 1;
 
