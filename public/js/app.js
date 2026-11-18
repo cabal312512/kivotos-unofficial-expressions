@@ -89,8 +89,13 @@
       saveShareBtn: "Share / Save to Photos",
       saveCopyLinkBtn: "Copy Page Link",
       saveTryDownloadBtn: "Try Browser Download",
+      tryZipDownloadBtn: "Try Direct ZIP Download",
+      tryZipShareBtn: "Share / Save ZIP",
+      packingZipBtn: "Packing ZIP…",
       inappTryingBtn: "Trying download…",
       inappBlockedBtn: "Blocked by App WebView ✕",
+      inappZipFailedTip:
+        "❌ No ZIP download appeared: this in-app browser (X / Twitter, etc.) blocks client-side ZIP & blob downloads at the app level. Please tap Copy Page Link above (or ⋯ → Open in Browser) and open in Chrome / Safari to download the full ZIP in one tap!",
       inappFallbackFailedTip:
         "❌ No download prompt appeared: this in-app browser (X / Twitter, etc.) silently blocks file saving at the app level and cannot be bypassed from a webpage. Don't worry — tap Copy Page Link above (or ⋯ → Open in Browser) and open in Chrome / Safari to batch-download everything effortlessly!",
       saveShareFailedTip:
@@ -185,8 +190,13 @@
       saveShareBtn: "共有 / 写真に保存",
       saveCopyLinkBtn: "URLをコピー",
       saveTryDownloadBtn: "通常ダウンロードを試す",
+      tryZipDownloadBtn: "ZIP直接保存を試す",
+      tryZipShareBtn: "共有 / ZIPを保存",
+      packingZipBtn: "ZIP作成中…",
       inappTryingBtn: "保存を要求中…",
       inappBlockedBtn: "アプリ側でブロックされました ✕",
+      inappZipFailedTip:
+        "❌ ZIPダウンロードが開きませんでした：X（Twitter）等のアプリ内ブラウザがZIP・blob保存をOSレベルで遮断しています。上の「URLをコピー」から Chrome / Safari で開けばワンタップでZIP保存できます！",
       inappFallbackFailedTip:
         "❌ 保存ダイアログが開きませんでした：X（Twitter）等のアプリ内ブラウザがOSレベルで保存を遮断しており、Web側からは回避できません。お手数ですが上の「URLをコピー」から Chrome / Safari で開いていただければ、長押し不要で一括・ZIP保存できます！",
       saveShareFailedTip:
@@ -280,8 +290,13 @@
       saveShareBtn: "공유 / 앨범에 저장",
       saveCopyLinkBtn: "링크 복사",
       saveTryDownloadBtn: "직접 다운로드 시도",
+      tryZipDownloadBtn: "ZIP 직접 다운로드 시도",
+      tryZipShareBtn: "공유 / ZIP 저장",
+      packingZipBtn: "ZIP 압축 중…",
       inappTryingBtn: "다운로드 확인 중…",
       inappBlockedBtn: "인앱 브라우저에서 차단됨 ✕",
+      inappZipFailedTip:
+        "❌ ZIP 다운로드 창이 뜨지 않았습니다. X(트위터) 등 인앱 브라우저에서 ZIP 및 blob 다운로드를 차단하고 있습니다. 위 '링크 복사'로 Chrome / Safari에서 여시면 한 번에 ZIP 저장이 가능합니다!",
       inappFallbackFailedTip:
         "❌ 다운로드 창이 뜨지 않았습니다. X(트위터) 등 인앱 브라우저 자체에서 저장 기능을 차단한 상태로 웹에서 우회할 수 없습니다. 위 '링크 복사'를 눌러 Chrome / Safari로 열면 한 번에 모두 저장할 수 있습니다!",
       saveShareFailedTip:
@@ -375,8 +390,13 @@
       saveShareBtn: "系统分享 / 存入相册",
       saveCopyLinkBtn: "复制链接用浏览器打开",
       saveTryDownloadBtn: "仍尝试直接下载",
+      tryZipDownloadBtn: "仍尝试直接下载 ZIP",
+      tryZipShareBtn: "系统分享 / 保存 ZIP",
+      packingZipBtn: "正在打包 ZIP…",
       inappTryingBtn: "正在尝试唤醒下载…",
       inappBlockedBtn: "已被内置浏览器拦截 ✕",
+      inappZipFailedTip:
+        "❌ 未检测到 ZIP 下载弹出：当前 App 内置浏览器同样拦截了 ZIP 打包下载（属于软件自身的限制，网页端无法绕过）。实在不行请不用再试了，点击上方「复制链接」去 Safari / Chrome 打开，就能一键打包下好整组 ZIP！",
       inappFallbackFailedTip:
         "❌ 未检测到任何下载或保存弹窗：当前 App 内置浏览器已在底层彻底屏蔽了网页下载（这是软件自身的限制，网页端无法绕过）。实在不行请不用再试了，直接点击上方「复制链接」到 Safari / Chrome 打开，就能一口气全选批量下载！",
       saveShareFailedTip:
@@ -470,8 +490,13 @@
       saveShareBtn: "系統分享 / 存入相簿",
       saveCopyLinkBtn: "複製連結用瀏覽器開啟",
       saveTryDownloadBtn: "仍嘗試直接下載",
+      tryZipDownloadBtn: "仍嘗試直接下載 ZIP",
+      tryZipShareBtn: "系統分享 / 儲存 ZIP",
+      packingZipBtn: "正在打包 ZIP…",
       inappTryingBtn: "正在嘗試喚醒下載…",
       inappBlockedBtn: "已被內建瀏覽器攔截 ✕",
+      inappZipFailedTip:
+        "❌ 未偵測到 ZIP 下載彈窗：此 App 內建瀏覽器同樣封鎖了 ZIP 打包下載（屬 App 本身限制，網頁無法繞過）。若實在無法儲存請不用再試，點擊上方「複製連結」改用 Safari / Chrome 開啟，即可一鍵打包下載整組 ZIP！",
       inappFallbackFailedTip:
         "❌ 未偵測到任何下載或儲存彈窗：此 App 內建瀏覽器已在底層徹底封鎖網頁下載（屬 App 本身限制，網頁無法繞過）。若實在無法儲存請不用再試，直接點擊上方「複製連結」改用 Safari / Chrome 開啟，即可一口氣全選批次下載！",
       saveShareFailedTip:
@@ -2389,6 +2414,7 @@
   }
 
   let activeSaveModalEntries = [];
+  let activeZipContext = null;
   let inAppFallbackCheckTimer = null;
 
   function showSaveActionStatus(msg) {
@@ -2410,6 +2436,31 @@
     if (els.saveShareBtn) els.saveShareBtn.disabled = false;
   }
 
+  function startInAppFallbackWatch(btn, blockedLabel, failMsg) {
+    const span = btn ? btn.querySelector("span") : null;
+    const onLeave = () => {
+      if (document.visibilityState === "hidden" && inAppFallbackCheckTimer) {
+        clearTimeout(inAppFallbackCheckTimer);
+        inAppFallbackCheckTimer = null;
+      }
+    };
+    document.addEventListener("visibilitychange", onLeave, { once: true });
+
+    inAppFallbackCheckTimer = setTimeout(() => {
+      inAppFallbackCheckTimer = null;
+      document.removeEventListener("visibilitychange", onLeave);
+      if (!els.saveSheetModal || els.saveSheetModal.classList.contains("hidden")) return;
+      if (span) span.textContent = blockedLabel;
+      if (btn) btn.disabled = false;
+      if (els.saveTryDownloadBtn) els.saveTryDownloadBtn.disabled = false;
+      if (els.saveShareBtn) els.saveShareBtn.disabled = false;
+      showSaveActionStatus(failMsg);
+      if (els.saveActionStatus && els.saveActionStatus.scrollIntoView) {
+        els.saveActionStatus.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }, 900);
+  }
+
   function closeSaveSheetModal() {
     clearSaveActionStatus();
     if (els.saveSheetModal) els.saveSheetModal.classList.add("hidden");
@@ -2418,24 +2469,41 @@
   async function openSaveSheetModal(entryOrEntries, opts = {}) {
     if (!els.saveSheetModal) return;
     clearSaveActionStatus();
-    const { isInApp = false, zipWarning = false } = opts;
+    const { isInApp = false, zipWarning = false, zipContext = null } = opts;
     const entries = Array.isArray(entryOrEntries)
       ? entryOrEntries.filter(Boolean)
       : entryOrEntries
       ? [entryOrEntries]
       : [];
     activeSaveModalEntries = entries;
+    activeZipContext = zipWarning ? zipContext : null;
 
     if (zipWarning) {
-      els.saveSheetEyebrow.textContent = "IN-APP BROWSER NOTICE";
+      els.saveSheetEyebrow.textContent = activeZipContext ? activeZipContext.zipFilename : "IN-APP BROWSER NOTICE";
       if (els.saveSheetTitle) els.saveSheetTitle.textContent = t("zipModalTitle");
       els.saveInappText.textContent = t("zipInAppNotice");
       els.saveInappBanner.classList.remove("hidden");
       els.saveSheetStage.classList.add("hidden");
       if (els.saveSheetGallery) els.saveSheetGallery.classList.add("hidden");
       els.saveLongpressTip.classList.add("hidden");
-      els.saveShareBtn.classList.add("hidden");
-      els.saveTryDownloadBtn.classList.add("hidden");
+
+      const trySpan = els.saveTryDownloadBtn ? els.saveTryDownloadBtn.querySelector("span") : null;
+      if (trySpan) trySpan.textContent = t("tryZipDownloadBtn");
+      if (els.saveTryDownloadBtn) els.saveTryDownloadBtn.classList.toggle("hidden", !activeZipContext);
+
+      let canShareZip = false;
+      try {
+        if (activeZipContext && navigator.share && typeof File !== "undefined") {
+          const testZip = new File([new Blob(["PK"], { type: "application/zip" })], "test.zip", { type: "application/zip" });
+          canShareZip = !navigator.canShare || navigator.canShare({ files: [testZip] });
+        }
+      } catch {
+        canShareZip = false;
+      }
+      const shareSpan = els.saveShareBtn ? els.saveShareBtn.querySelector("span") : null;
+      if (shareSpan) shareSpan.textContent = t("tryZipShareBtn");
+      if (els.saveShareBtn) els.saveShareBtn.classList.toggle("hidden", !canShareZip);
+
       els.saveSheetModal.classList.remove("hidden");
       return;
     }
@@ -2506,6 +2574,8 @@
     } catch {
       canShareFiles = false;
     }
+    const shareSpan = els.saveShareBtn ? els.saveShareBtn.querySelector("span") : null;
+    if (shareSpan) shareSpan.textContent = t("saveShareBtn");
     els.saveShareBtn.classList.toggle("hidden", !canShareFiles);
     els.saveSheetModal.classList.remove("hidden");
   }
@@ -2594,8 +2664,8 @@
     }
   }
 
-  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator) {
-    if (!window.fflate || !items.length) return;
+  async function buildZipBlob(items, progressCb) {
+    if (!window.fflate || !items.length) return null;
     const format = state.exportFormat;
     const filesObj = {};
     const usedCreators = new Map();
@@ -2616,7 +2686,7 @@
         const fname = buildExportFilename(ch, set, item.index, format);
         filesObj[`${folderName}/${fname}`] = buf;
         done++;
-        progressCb(done, items.length);
+        if (progressCb) progressCb(done, items.length);
       }
     }
 
@@ -2644,17 +2714,19 @@
     filesObj["CREDITS.txt"] = window.fflate.strToU8(creditsText);
 
     const zipped = window.fflate.zipSync(filesObj, { level: 0 });
-    triggerDownload(new Blob([zipped], { type: "application/zip" }), zipFilename);
+    return new Blob([zipped], { type: "application/zip" });
+  }
+
+  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator) {
+    const zipBlob = await buildZipBlob(items, progressCb);
+    if (!zipBlob) return;
+    triggerDownload(zipBlob, zipFilename);
     celebrateDownload();
     showCreditToast(`Exported ${zipFilename} (${items.length} files)`, primaryCh, primaryCreator);
   }
 
   async function downloadActiveSetZip() {
     unlockAudio();
-    if (isInAppWebView()) {
-      openSaveSheetModal(null, { isInApp: true, zipWarning: true });
-      return;
-    }
     const ch = getActiveChar();
     const set = getActiveSet();
     const cr = state.creatorById.get(set.cfid);
@@ -2663,6 +2735,14 @@
       items.push({ cid: ch.cid, set, index: i });
     }
     const zipName = `${sanitizeFilename(ch.names.en)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${state.exportFormat.toUpperCase()}.zip`;
+    if (isInAppWebView()) {
+      openSaveSheetModal(null, {
+        isInApp: true,
+        zipWarning: true,
+        zipContext: { items, zipFilename: zipName, primaryCh: ch, primaryCreator: cr, cachedBlob: null },
+      });
+      return;
+    }
     els.downloadSetZipBtn.disabled = true;
     try {
       await packAndDownloadZip(
@@ -2684,16 +2764,20 @@
 
   async function downloadBasketZip() {
     unlockAudio();
-    if (isInAppWebView()) {
-      openSaveSheetModal(null, { isInApp: true, zipWarning: true });
-      return;
-    }
     const items = Array.from(state.basket.values());
     if (!items.length) return;
     const first = items[0];
     const ch = state.charByCid.get(first.cid);
     const cr = state.creatorById.get(first.set.cfid);
     const zipName = `Kivotos_Selected_${items.length}_${state.exportFormat.toUpperCase()}.zip`;
+    if (isInAppWebView()) {
+      openSaveSheetModal(null, {
+        isInApp: true,
+        zipWarning: true,
+        zipContext: { items, zipFilename: zipName, primaryCh: ch, primaryCreator: cr, cachedBlob: null },
+      });
+      return;
+    }
     els.basketZipBtn.disabled = true;
     if (els.basketDirectBtn) els.basketDirectBtn.disabled = true;
     try {
@@ -3552,6 +3636,45 @@
     }
     if (els.saveShareBtn) {
       els.saveShareBtn.addEventListener("click", async () => {
+        if (activeZipContext) {
+          clearSaveActionStatus();
+          if (!navigator.share) {
+            showSaveActionStatus(t("saveShareFailedTip"));
+            return;
+          }
+          const shareSpan = els.saveShareBtn.querySelector("span");
+          els.saveShareBtn.disabled = true;
+          if (els.saveTryDownloadBtn) els.saveTryDownloadBtn.disabled = true;
+          try {
+            if (!activeZipContext.cachedBlob) {
+              activeZipContext.cachedBlob = await buildZipBlob(activeZipContext.items, (done, total) => {
+                if (shareSpan) shareSpan.textContent = `${t("packingZipBtn")} ${done}/${total}`;
+              });
+            }
+            if (shareSpan) shareSpan.textContent = t("tryZipShareBtn");
+            const zipFile = new File([activeZipContext.cachedBlob], activeZipContext.zipFilename, {
+              type: "application/zip",
+            });
+            await navigator.share({ files: [zipFile], title: activeZipContext.zipFilename });
+            closeSaveSheetModal();
+            celebrateDownload();
+            showCreditToast(
+              `Shared ${activeZipContext.zipFilename} (${activeZipContext.items.length} files)`,
+              activeZipContext.primaryCh,
+              activeZipContext.primaryCreator
+            );
+          } catch (err) {
+            if (shareSpan) shareSpan.textContent = t("tryZipShareBtn");
+            if (err && err.name === "AbortError") return;
+            const reason = err && (err.message || err.name) ? ` (${err.name || "Error"}: ${err.message || "Blocked"})` : "";
+            showSaveActionStatus(`${t("saveShareFailedTip")}${reason}`);
+          } finally {
+            els.saveShareBtn.disabled = false;
+            if (els.saveTryDownloadBtn) els.saveTryDownloadBtn.disabled = false;
+          }
+          return;
+        }
+
         const entries = activeSaveModalEntries;
         if (!entries.length) return;
         clearSaveActionStatus();
@@ -3580,10 +3703,33 @@
     }
     if (els.saveTryDownloadBtn) {
       els.saveTryDownloadBtn.addEventListener("click", async () => {
+        const trySpan = els.saveTryDownloadBtn.querySelector("span");
+        if (activeZipContext) {
+          clearSaveActionStatus();
+          els.saveTryDownloadBtn.disabled = true;
+          if (els.saveShareBtn) els.saveShareBtn.disabled = true;
+          if (trySpan) trySpan.textContent = t("packingZipBtn");
+          try {
+            if (!activeZipContext.cachedBlob) {
+              activeZipContext.cachedBlob = await buildZipBlob(activeZipContext.items, (done, total) => {
+                if (trySpan) trySpan.textContent = `${t("packingZipBtn")} ${done}/${total}`;
+              });
+            }
+            if (trySpan) trySpan.textContent = t("inappTryingBtn");
+            triggerDownload(activeZipContext.cachedBlob, activeZipContext.zipFilename);
+            startInAppFallbackWatch(els.saveTryDownloadBtn, t("inappBlockedBtn"), t("inappZipFailedTip"));
+          } catch (err) {
+            if (trySpan) trySpan.textContent = t("inappBlockedBtn");
+            els.saveTryDownloadBtn.disabled = false;
+            if (els.saveShareBtn) els.saveShareBtn.disabled = false;
+            showSaveActionStatus(`${t("inappZipFailedTip")} (${err && err.message ? err.message : "Error"})`);
+          }
+          return;
+        }
+
         if (!activeSaveModalEntries.length) return;
         clearSaveActionStatus();
         const inApp = isInAppWebView();
-        const trySpan = els.saveTryDownloadBtn.querySelector("span");
         if (inApp) {
           els.saveTryDownloadBtn.disabled = true;
           if (trySpan) trySpan.textContent = t("inappTryingBtn");
@@ -3622,25 +3768,7 @@
             return;
           }
 
-          const onLeave = () => {
-            if (document.visibilityState === "hidden" && inAppFallbackCheckTimer) {
-              clearTimeout(inAppFallbackCheckTimer);
-              inAppFallbackCheckTimer = null;
-            }
-          };
-          document.addEventListener("visibilitychange", onLeave, { once: true });
-
-          inAppFallbackCheckTimer = setTimeout(() => {
-            inAppFallbackCheckTimer = null;
-            document.removeEventListener("visibilitychange", onLeave);
-            if (!els.saveSheetModal || els.saveSheetModal.classList.contains("hidden")) return;
-            if (trySpan) trySpan.textContent = t("inappBlockedBtn");
-            els.saveTryDownloadBtn.disabled = false;
-            showSaveActionStatus(t("inappFallbackFailedTip"));
-            if (els.saveActionStatus && els.saveActionStatus.scrollIntoView) {
-              els.saveActionStatus.scrollIntoView({ block: "nearest", behavior: "smooth" });
-            }
-          }, 900);
+          startInAppFallbackWatch(els.saveTryDownloadBtn, t("inappBlockedBtn"), t("inappFallbackFailedTip"));
         } else {
           for (let i = 0; i < activeSaveModalEntries.length; i++) {
             const item = activeSaveModalEntries[i];
