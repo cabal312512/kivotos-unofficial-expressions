@@ -89,6 +89,13 @@
       saveShareBtn: "Share / Save to Photos",
       saveCopyLinkBtn: "Copy Page Link",
       saveTryDownloadBtn: "Try Browser Download",
+      inappTryingBtn: "Trying download…",
+      inappBlockedBtn: "Blocked by App WebView ✕",
+      inappFallbackFailedTip:
+        "❌ No download prompt appeared: this in-app browser (X / Twitter, etc.) silently blocks file saving at the app level and cannot be bypassed from a webpage. Don't worry — tap Copy Page Link above (or ⋯ → Open in Browser) and open in Chrome / Safari to batch-download everything effortlessly!",
+      saveShareFailedTip:
+        "❌ System Share / Save to Photos failed or was blocked by this in-app browser. Please tap Copy Page Link above and open in Chrome / Safari — once there you can save or batch-download everything cleanly!",
+      copyManualPrompt: "Copy this page URL and open it in Chrome / Safari:",
       zipInAppNotice:
         "This notice only appears in in-app browsers (X, WeChat, etc.), which block ZIP & batch downloads. Copy the link or tap ⋯ → Open in Chrome / Safari — once there, downloading is super easy: one click downloads all selected sprites or whole ZIPs at once without long-pressing one by one!",
     },
@@ -178,6 +185,13 @@
       saveShareBtn: "共有 / 写真に保存",
       saveCopyLinkBtn: "URLをコピー",
       saveTryDownloadBtn: "通常ダウンロードを試す",
+      inappTryingBtn: "保存を要求中…",
+      inappBlockedBtn: "アプリ側でブロックされました ✕",
+      inappFallbackFailedTip:
+        "❌ 保存ダイアログが開きませんでした：X（Twitter）等のアプリ内ブラウザがOSレベルで保存を遮断しており、Web側からは回避できません。お手数ですが上の「URLをコピー」から Chrome / Safari で開いていただければ、長押し不要で一括・ZIP保存できます！",
+      saveShareFailedTip:
+        "❌ 共有・写真への保存はこのアプリ内ブラウザに拒否されました。上の「URLをコピー」から Chrome / Safari で開いて保存してください！",
+      copyManualPrompt: "このURLをコピーして Chrome / Safari で開いてください:",
       zipInAppNotice:
         "この案内はアプリ内ブラウザ（X・LINE等）検出時のみ表示されます。アプリ内ではZIP・一括保存がブロックされるため、URLをコピーして Chrome / Safari で開いてください。ブラウザで開けば1枚ずつ長押しせずに全差分を一括・ZIP保存できます！",
     },
@@ -266,6 +280,13 @@
       saveShareBtn: "공유 / 앨범에 저장",
       saveCopyLinkBtn: "링크 복사",
       saveTryDownloadBtn: "직접 다운로드 시도",
+      inappTryingBtn: "다운로드 확인 중…",
+      inappBlockedBtn: "인앱 브라우저에서 차단됨 ✕",
+      inappFallbackFailedTip:
+        "❌ 다운로드 창이 뜨지 않았습니다. X(트위터) 등 인앱 브라우저 자체에서 저장 기능을 차단한 상태로 웹에서 우회할 수 없습니다. 위 '링크 복사'를 눌러 Chrome / Safari로 열면 한 번에 모두 저장할 수 있습니다!",
+      saveShareFailedTip:
+        "❌ 공유 / 앨범 저장 호출이 인앱 브라우저에서 차단되었거나 실패했습니다. 위 '링크 복사'로 Chrome / Safari에서 열어주세요!",
+      copyManualPrompt: "이 주소를 복사해서 Chrome / Safari로 열어주세요:",
       zipInAppNotice:
         "이 안내는 인앱 브라우저 감지 시에만 표시됩니다. 인앱 브라우저에서는 ZIP·일괄 저장이 차단되므로 링크를 복사해 Chrome / Safari로 열어주세요. 기본 브라우저로 열면 하나씩 길게 누를 필요 없이 선택한 이미지나 전체 ZIP을 한 번에 간편하게 내려받을 수 있습니다!",
     },
@@ -354,6 +375,13 @@
       saveShareBtn: "系统分享 / 存入相册",
       saveCopyLinkBtn: "复制链接用浏览器打开",
       saveTryDownloadBtn: "仍尝试直接下载",
+      inappTryingBtn: "正在尝试唤醒下载…",
+      inappBlockedBtn: "已被内置浏览器拦截 ✕",
+      inappFallbackFailedTip:
+        "❌ 未检测到任何下载或保存弹窗：当前 App 内置浏览器已在底层彻底屏蔽了网页下载（这是软件自身的限制，网页端无法绕过）。实在不行请不用再试了，直接点击上方「复制链接」到 Safari / Chrome 打开，就能一口气全选批量下载！",
+      saveShareFailedTip:
+        "❌ 系统分享 / 存入相册调用失败：当前 App 内置浏览器拦截了文件分享权限。请点击上方「复制链接」前往 Safari / Chrome 打开即可顺畅保存或批量打包！",
+      copyManualPrompt: "请长按全选复制下方链接，再到 Safari / Chrome 打开：",
       zipInAppNotice:
         "说明：本提示仅在检测到 App 内置浏览器（如 X / 推特、微信等）时才会出现，这类内置环境通常会拦截批量下载与 ZIP 打包。请点击上方复制链接（或点 ⋯ → 在浏览器中打开）前往 Safari / Chrome 下载——到了系统浏览器后非常方便，可以一口气全下、整组 ZIP 一键打包保存，完全不用一张一张长按！",
     },
@@ -442,6 +470,13 @@
       saveShareBtn: "系統分享 / 存入相簿",
       saveCopyLinkBtn: "複製連結用瀏覽器開啟",
       saveTryDownloadBtn: "仍嘗試直接下載",
+      inappTryingBtn: "正在嘗試喚醒下載…",
+      inappBlockedBtn: "已被內建瀏覽器攔截 ✕",
+      inappFallbackFailedTip:
+        "❌ 未偵測到任何下載或儲存彈窗：此 App 內建瀏覽器已在底層徹底封鎖網頁下載（屬 App 本身限制，網頁無法繞過）。若實在無法儲存請不用再試，直接點擊上方「複製連結」改用 Safari / Chrome 開啟，即可一口氣全選批次下載！",
+      saveShareFailedTip:
+        "❌ 系統分享 / 存入相簿呼叫失敗：此 App 內建瀏覽器封鎖了檔案分享權限。請點擊上方「複製連結」改用 Safari / Chrome 開啟即可順暢儲存或批次打包！",
+      copyManualPrompt: "請全選複製下方連結，再到 Safari / Chrome 開啟：",
       zipInAppNotice:
         "說明：此提示僅於偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現，內建環境會攔截批次與 ZIP 下載。請複製連結（或點 ⋯ → 在瀏覽器中開啟）前往 Safari / Chrome 下載——到系統瀏覽器後即可一口氣全下、一鍵打包整組 ZIP，完全不用一張一張長按！",
     },
@@ -2316,7 +2351,13 @@
     ta.style.opacity = "0";
     ta.style.left = "-9999px";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
+    try {
+      ta.setSelectionRange(0, text.length);
+    } catch {
+      // Ignore if input type doesn't support selection range
+    }
     let ok = false;
     try {
       ok = document.execCommand("copy");
@@ -2348,13 +2389,35 @@
   }
 
   let activeSaveModalEntries = [];
+  let inAppFallbackCheckTimer = null;
+
+  function showSaveActionStatus(msg) {
+    if (!els.saveActionStatus) return;
+    els.saveActionStatus.textContent = msg;
+    els.saveActionStatus.classList.remove("hidden");
+  }
+
+  function clearSaveActionStatus() {
+    if (inAppFallbackCheckTimer) {
+      clearTimeout(inAppFallbackCheckTimer);
+      inAppFallbackCheckTimer = null;
+    }
+    if (els.saveActionStatus) {
+      els.saveActionStatus.textContent = "";
+      els.saveActionStatus.classList.add("hidden");
+    }
+    if (els.saveTryDownloadBtn) els.saveTryDownloadBtn.disabled = false;
+    if (els.saveShareBtn) els.saveShareBtn.disabled = false;
+  }
 
   function closeSaveSheetModal() {
+    clearSaveActionStatus();
     if (els.saveSheetModal) els.saveSheetModal.classList.add("hidden");
   }
 
   async function openSaveSheetModal(entryOrEntries, opts = {}) {
     if (!els.saveSheetModal) return;
+    clearSaveActionStatus();
     const { isInApp = false, zipWarning = false } = opts;
     const entries = Array.isArray(entryOrEntries)
       ? entryOrEntries.filter(Boolean)
@@ -3477,16 +3540,26 @@
     }
     if (els.saveCopyUrlBtn) {
       els.saveCopyUrlBtn.addEventListener("click", async () => {
-        await copyTextSafely(window.location.href);
+        const copied = await copyTextSafely(window.location.href);
         const span = els.saveCopyUrlBtn.querySelector("span");
-        span.textContent = t("copied");
-        setTimeout(() => (span.textContent = t("saveCopyLinkBtn")), 1400);
+        if (copied) {
+          span.textContent = t("copied");
+          setTimeout(() => (span.textContent = t("saveCopyLinkBtn")), 1400);
+        } else {
+          window.prompt(t("copyManualPrompt"), window.location.href);
+        }
       });
     }
     if (els.saveShareBtn) {
       els.saveShareBtn.addEventListener("click", async () => {
         const entries = activeSaveModalEntries;
-        if (!entries.length || !navigator.share) return;
+        if (!entries.length) return;
+        clearSaveActionStatus();
+        if (!navigator.share) {
+          showSaveActionStatus(t("saveShareFailedTip"));
+          return;
+        }
+        els.saveShareBtn.disabled = true;
         try {
           const files = entries.map((item) => new File([item.blob], item.filename, { type: item.mime }));
           const title = entries.length === 1 ? entries[0].filename : `Kivotos_${entries.length}_Sprites`;
@@ -3498,31 +3571,76 @@
           showCreditToast(label, first.ch, first.creator, entries.length === 1);
         } catch (err) {
           if (err && err.name === "AbortError") return;
+          const reason = err && (err.message || err.name) ? ` (${err.name || "Error"}: ${err.message || "Blocked"})` : "";
+          showSaveActionStatus(`${t("saveShareFailedTip")}${reason}`);
+        } finally {
+          els.saveShareBtn.disabled = false;
         }
       });
     }
     if (els.saveTryDownloadBtn) {
       els.saveTryDownloadBtn.addEventListener("click", async () => {
         if (!activeSaveModalEntries.length) return;
+        clearSaveActionStatus();
         const inApp = isInAppWebView();
+        const trySpan = els.saveTryDownloadBtn.querySelector("span");
         if (inApp) {
+          els.saveTryDownloadBtn.disabled = true;
+          if (trySpan) trySpan.textContent = t("inappTryingBtn");
           els.saveInappText.textContent = t("inappDownloadStartedTip");
-          for (let i = 0; i < activeSaveModalEntries.length; i++) {
-            const item = activeSaveModalEntries[i];
-            if (!item || !item.rel) continue;
-            const webpName = item.filename.replace(/\.png$/i, ".webp");
-            const dlHref = `/api/download?path=${encodeURIComponent(item.rel)}&name=${encodeURIComponent(webpName)}`;
-            const a = document.createElement("a");
-            a.href = dlHref;
-            a.download = webpName;
-            a.rel = "noopener noreferrer";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            if (i < activeSaveModalEntries.length - 1) {
-              await new Promise((r) => setTimeout(r, 320));
+
+          let triggered = false;
+          try {
+            for (let i = 0; i < activeSaveModalEntries.length; i++) {
+              const item = activeSaveModalEntries[i];
+              if (!item || !item.rel) continue;
+              const webpName = item.filename.replace(/\.png$/i, ".webp");
+              const dlHref = `/api/download?path=${encodeURIComponent(item.rel)}&name=${encodeURIComponent(webpName)}`;
+              const a = document.createElement("a");
+              a.href = dlHref;
+              a.download = webpName;
+              a.rel = "noopener noreferrer";
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              triggered = true;
+              if (i < activeSaveModalEntries.length - 1) {
+                await new Promise((r) => setTimeout(r, 320));
+              }
             }
+          } catch (err) {
+            if (trySpan) trySpan.textContent = t("inappBlockedBtn");
+            els.saveTryDownloadBtn.disabled = false;
+            showSaveActionStatus(`${t("inappFallbackFailedTip")} (${err && err.message ? err.message : "Error"})`);
+            return;
           }
+
+          if (!triggered) {
+            if (trySpan) trySpan.textContent = t("inappBlockedBtn");
+            els.saveTryDownloadBtn.disabled = false;
+            showSaveActionStatus(t("inappFallbackFailedTip"));
+            return;
+          }
+
+          const onLeave = () => {
+            if (document.visibilityState === "hidden" && inAppFallbackCheckTimer) {
+              clearTimeout(inAppFallbackCheckTimer);
+              inAppFallbackCheckTimer = null;
+            }
+          };
+          document.addEventListener("visibilitychange", onLeave, { once: true });
+
+          inAppFallbackCheckTimer = setTimeout(() => {
+            inAppFallbackCheckTimer = null;
+            document.removeEventListener("visibilitychange", onLeave);
+            if (!els.saveSheetModal || els.saveSheetModal.classList.contains("hidden")) return;
+            if (trySpan) trySpan.textContent = t("inappBlockedBtn");
+            els.saveTryDownloadBtn.disabled = false;
+            showSaveActionStatus(t("inappFallbackFailedTip"));
+            if (els.saveActionStatus && els.saveActionStatus.scrollIntoView) {
+              els.saveActionStatus.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            }
+          }, 900);
         } else {
           for (let i = 0; i < activeSaveModalEntries.length; i++) {
             const item = activeSaveModalEntries[i];
@@ -3537,10 +3655,14 @@
     }
     if (els.spotlightCopyUrlBtn) {
       els.spotlightCopyUrlBtn.addEventListener("click", async () => {
-        await copyTextSafely(window.location.href);
+        const copied = await copyTextSafely(window.location.href);
         const span = els.spotlightCopyUrlBtn.querySelector("span");
-        span.textContent = t("copied");
-        setTimeout(() => (span.textContent = t("copyLinkShort")), 1400);
+        if (copied) {
+          span.textContent = t("copied");
+          setTimeout(() => (span.textContent = t("copyLinkShort")), 1400);
+        } else {
+          window.prompt(t("copyManualPrompt"), window.location.href);
+        }
       });
     }
 
@@ -3716,6 +3838,7 @@
       saveSheetGallery: $("save-sheet-gallery"),
       saveSheetImg: $("save-sheet-img"),
       saveLongpressTip: $("save-longpress-tip"),
+      saveActionStatus: $("save-action-status"),
       saveShareBtn: $("save-share-btn"),
       saveTryDownloadBtn: $("save-try-download-btn"),
       creditsModal: $("credits-modal"),

@@ -1104,18 +1104,18 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 11px;
+    padding: 9px 11px;
     border-radius: 12px;
-    background: linear-gradient(135deg, rgba(255, 250, 232, 0.96), rgba(238, 247, 255, 0.94));
-    border: 1px solid rgba(245, 158, 11, 0.34);
-    box-shadow: 0 2px 6px rgba(13, 33, 72, 0.07);
+    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+    border: 1.5px solid #ef4444;
+    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.16);
   }
 
   .mobile-tip-badge {
     flex-shrink: 0;
     padding: 2px 7px;
     border-radius: 999px;
-    background: linear-gradient(135deg, #00aeef, #128afa);
+    background: #dc2626;
     color: #ffffff;
     font-size: 0.63rem;
     font-weight: 800;
@@ -1128,20 +1128,20 @@ body {
     margin: 0;
     font-size: 0.72rem;
     line-height: 1.44;
-    font-weight: 600;
-    color: var(--ink-secondary);
+    font-weight: 700;
+    color: #7f1d1d;
   }
 
   .mobile-tip-copy-btn {
     flex-shrink: 0;
-    border: 1px solid rgba(18, 138, 250, 0.28);
+    border: 1px solid rgba(220, 38, 38, 0.45);
     background: #ffffff;
-    color: var(--azure-deep);
+    color: #b91c1c;
     border-radius: 8px;
     padding: 4px 9px;
     font-family: inherit;
     font-size: 0.7rem;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -3429,6 +3429,28 @@ body {
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--azure-deep);
+}
+
+.save-action-status {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 1.5px solid #ef4444;
+  color: #991b1b;
+  font-size: 0.75rem;
+  line-height: 1.48;
+  font-weight: 700;
+  text-align: left;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(239, 68, 68, 0.22);
+  animation: statusPop 0.24s var(--spring);
+}
+
+@keyframes statusPop {
+  0% { transform: scale(0.97); opacity: 0; }
+  45% { transform: translateX(-3px); opacity: 1; }
+  75% { transform: translateX(3px); }
+  100% { transform: translateX(0); }
 }
 
 .save-sheet-actions {
