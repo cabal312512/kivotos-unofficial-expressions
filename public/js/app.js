@@ -74,6 +74,7 @@
       creatorFilterPrefix: "Creator: ",
       toastSavePhoto: "Save to Photos",
       saveModalTitle: "Save Image to Device",
+      zipModalTitle: "Open in Browser for ZIP",
       saveInAppTip:
         "In-app browsers (X / Twitter, WeChat, etc.) block direct file downloads. Long-press the image below to Save to Photos, or tap ··· → Open in Browser.",
       saveLongPressTip: "👆 Long-press the image above → Save to Photos (transparent PNG)",
@@ -154,6 +155,7 @@
       creatorFilterPrefix: "制作者: ",
       toastSavePhoto: "写真に保存",
       saveModalTitle: "画像を端末に保存",
+      zipModalTitle: "外部ブラウザでZIP保存",
       saveInAppTip:
         "X（Twitter）等のアプリ内ブラウザでは直接保存がブロックされます。下の画像を長押しして「写真に保存」するか、メニューから外部ブラウザで開いてください。",
       saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（透過PNG）",
@@ -233,6 +235,7 @@
       creatorFilterPrefix: "제작자: ",
       toastSavePhoto: "앨범에 저장",
       saveModalTitle: "이미지를 기기에 저장",
+      zipModalTitle: "ZIP은 기본 브라우저에서 열기",
       saveInAppTip:
         "X(트위터) 등 인앱 브라우저에서는 파일 다운로드가 차단됩니다. 아래 이미지를 길게 눌러 '사진 저장'하거나 외부 브라우저에서 열어주세요.",
       saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (투명 PNG 유지)",
@@ -312,6 +315,7 @@
       creatorFilterPrefix: "作者筛选: ",
       toastSavePhoto: "存入相册",
       saveModalTitle: "保存图片到手机相册",
+      zipModalTitle: "请用系统浏览器下载 ZIP",
       saveInAppTip:
         "当前处于应用内浏览器（如 X / 推特、微信等），系统会拦截网页直接下载。请直接长按下方图片「保存到相册」，或点右上角 ⋯「在浏览器中打开」。",
       saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（保留透明背景）",
@@ -391,6 +395,7 @@
       creatorFilterPrefix: "作者篩選: ",
       toastSavePhoto: "存入相簿",
       saveModalTitle: "儲存圖片到手機相簿",
+      zipModalTitle: "請用系統瀏覽器下載 ZIP",
       saveInAppTip:
         "目前處於 App 內建瀏覽器（如 X / Twitter、LINE 等），系統會攔截直接下載。請長按下方圖片「儲存至相簿」，或點選右上角 ⋯「在瀏覽器中開啟」。",
       saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（保留透明背景）",
@@ -2281,22 +2286,29 @@
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   }
 
-  let activeSaveModalEntry = null;
+  let activeSaveModalEntries = [];
 
   function closeSaveSheetModal() {
     if (els.saveSheetModal) els.saveSheetModal.classList.add("hidden");
   }
 
-  async function openSaveSheetModal(entry, opts = {}) {
+  async function openSaveSheetModal(entryOrEntries, opts = {}) {
     if (!els.saveSheetModal) return;
     const { isInApp = false, zipWarning = false } = opts;
-    activeSaveModalEntry = entry || null;
+    const entries = Array.isArray(entryOrEntries)
+      ? entryOrEntries.filter(Boolean)
+      : entryOrEntries
+      ? [entryOrEntries]
+      : [];
+    activeSaveModalEntries = entries;
 
     if (zipWarning) {
       els.saveSheetEyebrow.textContent = "IN-APP BROWSER NOTICE";
+      if (els.saveSheetTitle) els.saveSheetTitle.textContent = t("zipModalTitle");
       els.saveInappText.textContent = t("zipInAppNotice");
       els.saveInappBanner.classList.remove("hidden");
       els.saveSheetStage.classList.add("hidden");
+      if (els.saveSheetGallery) els.saveSheetGallery.classList.add("hidden");
       els.saveLongpressTip.classList.add("hidden");
       els.saveShareBtn.classList.add("hidden");
       els.saveTryDownloadBtn.classList.add("hidden");
@@ -2304,31 +2316,66 @@
       return;
     }
 
-    if (!entry) return;
-    if (!entry.dataUrl) {
-      entry.dataUrl = await blobToDataUrl(entry.blob);
+    if (!entries.length) return;
+    for (const item of entries) {
+      if (!item.dataUrl) {
+        item.dataUrl = await blobToDataUrl(item.blob);
+      }
     }
 
-    els.saveSheetEyebrow.textContent = entry.filename;
-    els.saveSheetImg.src = entry.dataUrl;
-    els.saveSheetImg.alt = entry.filename;
-    els.saveSheetStage.classList.remove("hidden");
-    els.saveLongpressTip.classList.remove("hidden");
+    if (els.saveSheetTitle) els.saveSheetTitle.textContent = t("saveModalTitle");
 
+    if (entries.length === 1) {
+      const single = entries[0];
+      els.saveSheetEyebrow.textContent = single.filename;
+      els.saveSheetImg.src = single.dataUrl;
+      els.saveSheetImg.alt = single.filename;
+      els.saveSheetStage.classList.remove("hidden");
+      if (els.saveSheetGallery) {
+        els.saveSheetGallery.classList.add("hidden");
+        els.saveSheetGallery.innerHTML = "";
+      }
+      els.saveTryDownloadBtn.classList.toggle("hidden", !isInApp);
+    } else {
+      els.saveSheetEyebrow.textContent = `${entries.length} IMAGES`;
+      els.saveSheetStage.classList.add("hidden");
+      if (els.saveSheetGallery) {
+        els.saveSheetGallery.innerHTML = "";
+        const frag = document.createDocumentFragment();
+        for (const item of entries) {
+          const card = document.createElement("div");
+          card.className = "save-gallery-item";
+          const img = document.createElement("img");
+          img.className = "save-sheet-img";
+          img.src = item.dataUrl;
+          img.alt = item.filename;
+          const cap = document.createElement("span");
+          cap.className = "save-gallery-name";
+          cap.textContent = item.filename;
+          card.appendChild(img);
+          card.appendChild(cap);
+          frag.appendChild(card);
+        }
+        els.saveSheetGallery.appendChild(frag);
+        els.saveSheetGallery.classList.remove("hidden");
+      }
+      els.saveTryDownloadBtn.classList.add("hidden");
+    }
+
+    els.saveLongpressTip.classList.remove("hidden");
     els.saveInappText.textContent = t("saveInAppTip");
     els.saveInappBanner.classList.toggle("hidden", !isInApp);
-    els.saveTryDownloadBtn.classList.toggle("hidden", !isInApp);
 
-    let canShareFile = false;
+    let canShareFiles = false;
     try {
       if (navigator.share && typeof File !== "undefined") {
-        const testFile = new File([entry.blob], entry.filename, { type: entry.mime });
-        canShareFile = !navigator.canShare || navigator.canShare({ files: [testFile] });
+        const testFiles = entries.map((item) => new File([item.blob], item.filename, { type: item.mime }));
+        canShareFiles = !navigator.canShare || navigator.canShare({ files: testFiles });
       }
     } catch {
-      canShareFile = false;
+      canShareFiles = false;
     }
-    els.saveShareBtn.classList.toggle("hidden", !canShareFile);
+    els.saveShareBtn.classList.toggle("hidden", !canShareFiles);
     els.saveSheetModal.classList.remove("hidden");
   }
 
@@ -2537,16 +2584,14 @@
 
   async function downloadBasketDirect() {
     unlockAudio();
-    if (isInAppWebView()) {
-      openSaveSheetModal(null, { isInApp: true, zipWarning: true });
-      return;
-    }
     const items = Array.from(state.basket.values());
     if (!items.length) return;
     const format = state.exportFormat;
+    const mime = format === "png" ? "image/png" : "image/webp";
     const first = items[0];
     const firstCh = state.charByCid.get(first.cid);
     const firstCr = state.creatorById.get(first.set.cfid);
+    const inApp = isInAppWebView();
 
     els.basketDirectBtn.disabled = true;
     els.basketZipBtn.disabled = true;
@@ -2563,8 +2608,8 @@
           const ch = state.charByCid.get(item.cid);
           const set = item.set;
           const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
-          const fname = buildExportFilename(ch, set, item.index, format);
-          prepared[i] = { blob, fname };
+          const filename = buildExportFilename(ch, set, item.index, format);
+          prepared[i] = { blob, filename, mime, dataUrl: null, ch, creator: state.creatorById.get(set.cfid) };
           done++;
           els.basketDirectLabel.textContent = `${done}/${items.length}`;
         }
@@ -2572,17 +2617,25 @@
 
       await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, fetchWorker));
 
+      if (inApp) {
+        await openSaveSheetModal(prepared, { isInApp: true });
+        return;
+      }
+
       for (let i = 0; i < prepared.length; i++) {
         const entry = prepared[i];
         if (!entry) continue;
-        triggerDownload(entry.blob, entry.fname);
+        triggerDownload(entry.blob, entry.filename);
         if (i < prepared.length - 1) {
           await new Promise((r) => setTimeout(r, 180));
         }
       }
 
+      if (prepared.length === 1) {
+        state.lastSavedEntry = prepared[0];
+      }
       celebrateDownload();
-      showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr);
+      showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr, prepared.length === 1 && isTouchMobile());
     } catch (err) {
       alert(`Batch download failed: ${err.message}`);
     } finally {
@@ -3360,14 +3413,17 @@
     }
     if (els.saveShareBtn) {
       els.saveShareBtn.addEventListener("click", async () => {
-        const entry = activeSaveModalEntry;
-        if (!entry || !navigator.share) return;
+        const entries = activeSaveModalEntries;
+        if (!entries.length || !navigator.share) return;
         try {
-          const file = new File([entry.blob], entry.filename, { type: entry.mime });
-          await navigator.share({ files: [file], title: entry.filename });
+          const files = entries.map((item) => new File([item.blob], item.filename, { type: item.mime }));
+          const title = entries.length === 1 ? entries[0].filename : `Kivotos_${entries.length}_Sprites`;
+          await navigator.share({ files, title });
           closeSaveSheetModal();
           celebrateDownload();
-          showCreditToast(`Saved ${entry.filename}`, entry.ch, entry.creator, true);
+          const first = entries[0];
+          const label = entries.length === 1 ? `Saved ${first.filename}` : `Shared ${entries.length} files`;
+          showCreditToast(label, first.ch, first.creator, entries.length === 1);
         } catch (err) {
           if (err && err.name === "AbortError") return;
         }
@@ -3375,9 +3431,9 @@
     }
     if (els.saveTryDownloadBtn) {
       els.saveTryDownloadBtn.addEventListener("click", () => {
-        const entry = activeSaveModalEntry;
-        if (!entry) return;
-        triggerDownload(entry.blob, entry.filename);
+        const first = activeSaveModalEntries[0];
+        if (!first) return;
+        triggerDownload(first.blob, first.filename);
       });
     }
 
@@ -3544,10 +3600,12 @@
       saveSheetModal: $("save-sheet-modal"),
       closeSaveSheetBtn: $("close-save-sheet-btn"),
       saveSheetEyebrow: $("save-sheet-eyebrow"),
+      saveSheetTitle: $("save-sheet-title"),
       saveInappBanner: $("save-inapp-banner"),
       saveInappText: $("save-inapp-text"),
       saveCopyUrlBtn: $("save-copy-url-btn"),
       saveSheetStage: $("save-sheet-stage"),
+      saveSheetGallery: $("save-sheet-gallery"),
       saveSheetImg: $("save-sheet-img"),
       saveLongpressTip: $("save-longpress-tip"),
       saveShareBtn: $("save-share-btn"),
