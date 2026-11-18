@@ -680,12 +680,37 @@ body {
 }
 
 .splitter-hint-bubble {
-  bottom: calc(100% + 8px);
+  bottom: calc(100% + 7px);
   left: 50%;
   transform: translateX(-50%);
   padding: 4.5px 10px;
   font-size: 0.69rem;
-  animation: splitterBubbleIn 0.34s var(--spring);
+  animation: splitterBubbleIn 0.28s var(--spring);
+}
+
+.splitter-hint-bubble.bubble-flash {
+  animation: splitterBubbleIn 0.28s var(--spring), splitterBubblePulseFlash 0.55s ease-in-out 0.06s 2;
+}
+
+@keyframes splitterBubblePulseFlash {
+  0%, 100% {
+    border-color: rgba(0, 174, 239, 0.56);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(226, 245, 255, 0.95));
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 8px 20px -4px rgba(0, 174, 239, 0.36),
+      0 0 0 2px rgba(255, 255, 255, 0.72);
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+  50% {
+    border-color: #00aeef;
+    background: linear-gradient(135deg, #ffffff 0%, #bae8ff 100%);
+    box-shadow:
+      inset 0 1px 0 #ffffff,
+      0 0 0 4px rgba(0, 174, 239, 0.48),
+      0 0 24px rgba(0, 174, 239, 0.78);
+    transform: translateX(-50%) translateY(-2px) scale(1.03);
+  }
 }
 
 .splitter-hint-bubble::before {
@@ -703,9 +728,15 @@ body {
 }
 
 .splitter-hint-bubble.fade-out {
+  animation: none;
   opacity: 0;
   transform: translateX(-50%) translateY(4px) scale(0.94);
   pointer-events: none;
+}
+
+.creator-control-box {
+  position: relative;
+  z-index: 27;
 }
 
 .sets-control-box {
@@ -713,8 +744,9 @@ body {
   z-index: 25;
 }
 
+.control-group-box.hint-flash,
 .sets-control-box.sets-flash {
-  animation: setsDoubleFlash 0.65s ease-in-out 2;
+  animation: setsDoubleFlash 0.55s ease-in-out 2;
 }
 
 @keyframes setsDoubleFlash {
@@ -735,10 +767,44 @@ body {
   }
 }
 
+.creator-hint-bubble {
+  bottom: calc(100% + 6px);
+  right: 12px;
+  animation: bubbleInUp 0.28s var(--spring);
+}
+
+.creator-hint-bubble.bubble-flash {
+  animation: bubbleInUp 0.28s var(--spring), bubblePulseFlash 0.55s ease-in-out 0.06s 2;
+}
+
+.creator-hint-bubble::before {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  right: 22px;
+  width: 8px;
+  height: 8px;
+  background: #e4f4ff;
+  border-right: 1.5px solid rgba(0, 174, 239, 0.56);
+  border-bottom: 1.5px solid rgba(0, 174, 239, 0.56);
+  transform: rotate(45deg);
+}
+
+.creator-hint-bubble.fade-out {
+  animation: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.94);
+  pointer-events: none;
+}
+
 .sets-hint-bubble {
-  top: calc(100% + 7px);
+  top: calc(100% + 6px);
   left: 16px;
-  animation: bubbleInDown 0.32s var(--spring), bubblePulseFlash 0.65s ease-in-out 0.12s 2;
+  animation: bubbleInDown 0.28s var(--spring);
+}
+
+.sets-hint-bubble.bubble-flash {
+  animation: bubbleInDown 0.28s var(--spring), bubblePulseFlash 0.55s ease-in-out 0.06s 2;
 }
 
 .sets-hint-bubble::before {
@@ -759,6 +825,11 @@ body {
   opacity: 0;
   transform: translateY(-4px) scale(0.94);
   pointer-events: none;
+}
+
+@keyframes bubbleInUp {
+  from { opacity: 0; transform: translateY(6px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes bubbleInDown {
@@ -2287,6 +2358,7 @@ body {
 /* Tactile 3D Pull-Up / Resizable Drawer Handle Bar */
 .thumb-splitter-bar {
   position: relative;
+  z-index: 24;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -2337,11 +2409,11 @@ body {
 }
 
 .thumb-splitter-bar.splitter-flash {
-  animation: splitterLuminousFlash 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  animation: splitterLuminousFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2;
 }
 
 .thumb-splitter-bar.splitter-flash .splitter-shine-layer::after {
-  animation: splitterBeamSweep 0.78s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  animation: splitterBeamSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2;
 }
 
 @keyframes splitterLuminousFlash {
@@ -3701,19 +3773,45 @@ body {
     padding: 4px 9px;
   }
 
+  .creator-hint-bubble,
+  .sets-hint-bubble,
   .splitter-hint-bubble {
-    font-size: 0.64rem;
-    padding: 3.5px 9px;
+    font-size: 0.61rem;
+    padding: 2.5px 8px;
     gap: 4.5px;
-    bottom: calc(100% + 6px);
+    max-width: calc(100vw - 36px);
+  }
+
+  .creator-hint-bubble {
+    bottom: calc(100% + 4px);
+    right: 8px;
+  }
+
+  .creator-hint-bubble::before {
+    right: 20px;
   }
 
   .sets-hint-bubble {
-    font-size: 0.65rem;
-    padding: 4px 9px;
-    gap: 4.5px;
-    top: calc(100% + 6px);
+    top: calc(100% + 4px);
     left: 10px;
+  }
+
+  .splitter-hint-bubble {
+    top: calc(100% + 5px);
+    bottom: auto;
+  }
+
+  .splitter-hint-bubble::before {
+    top: -5px;
+    bottom: auto;
+    border-top: 1.5px solid rgba(0, 174, 239, 0.56);
+    border-left: 1.5px solid rgba(0, 174, 239, 0.56);
+    border-right: none;
+    border-bottom: none;
+  }
+
+  .splitter-hint-bubble.fade-out {
+    transform: translateX(-50%) translateY(-4px) scale(0.94);
   }
 
   .hint-dot {

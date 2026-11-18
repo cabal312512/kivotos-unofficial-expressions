@@ -22,8 +22,9 @@
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
       swipeHint: "⇄ Auto / Swipe",
       scrollCue: "Swipe / ‹ ›",
+      creatorBubble: "Switch expression creator",
       setsLabel: "Expression Sets",
-      setsBubble: "Switch variant sets here · Tap",
+      setsBubble: "Switch outfits & expression sets",
       clearCreatorFilter: "Show All Creators ✕",
       collapseBtn: "Collapse",
       expandBtn: "Expand",
@@ -42,7 +43,7 @@
       autoPause: "⏸ Pause",
       splitterExpand: "Drag Up / Expand Grid",
       splitterRestore: "Drag or Tap to Unfold Stage",
-      splitterBubble: "↕ Drag to resize · Tap",
+      splitterBubble: "↕ Drag up to expand grid",
       stageShortcuts: "Click Thumbnail · ← → Step · Scroll Zoom",
       selectSprite: "+ Basket",
       selectedSprite: "✓ In Basket",
@@ -123,8 +124,9 @@
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
       swipeHint: "⇄ 自動・スワイプ可",
       scrollCue: "左右スクロール ‹ ›",
+      creatorBubble: "ここで制作者を切替",
       setsLabel: "表情セット",
-      setsBubble: "ここで差分タイプを切替可 · タップ",
+      setsBubble: "ここで衣装・種類を切替",
       clearCreatorFilter: "全制作者を表示 ✕",
       collapseBtn: "折りたたむ",
       expandBtn: "展開する",
@@ -143,7 +145,7 @@
       autoPause: "⏸ 停止",
       splitterExpand: "上に引いて一覧拡大",
       splitterRestore: "下に引く・タップでプレビュー復帰",
-      splitterBubble: "↕ 上下にドラッグ可 · タップで閉じる",
+      splitterBubble: "↕ 上に引いて一覧を拡大",
       stageShortcuts: "クリック切替 · ← → 移動 · ホイール拡大",
       selectSprite: "+ リスト追加",
       selectedSprite: "✓ 追加済み",
@@ -223,8 +225,9 @@
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
       swipeHint: "⇄ 자동 · 스와이프",
       scrollCue: "좌우 스크롤 ‹ ›",
+      creatorBubble: "여기서 제작자 전환",
       setsLabel: "표정 세트",
-      setsBubble: "여기서 차분 종류 변경 · 터치",
+      setsBubble: "여기서 의상·종류 전환",
       clearCreatorFilter: "전체 제작자 보기 ✕",
       collapseBtn: "접기",
       expandBtn: "펼치기",
@@ -243,7 +246,7 @@
       autoPause: "⏸ 정지",
       splitterExpand: "위로 끌어 목록 확장",
       splitterRestore: "눌러서 큰 미리보기 펼치기",
-      splitterBubble: "↕ 위아래 드래그 · 터치해 닫기",
+      splitterBubble: "↕ 위로 끌어 목록 크게 보기",
       stageShortcuts: "썸네일 클릭 · ← → 이동 · 휠 확대",
       selectSprite: "+ 담기",
       selectedSprite: "✓ 담김",
@@ -323,8 +326,9 @@
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
       swipeHint: "⇄ 自动轮播 · 可左右划动",
       scrollCue: "可左右滑动 ‹ ›",
+      creatorBubble: "点此切换作者差分",
       setsLabel: "差分分组",
-      setsBubble: "点此可切换差分类型 · 轻触关闭",
+      setsBubble: "点此切换服装/差分类型",
       clearCreatorFilter: "显示全部作者 ✕",
       collapseBtn: "收起",
       expandBtn: "展开",
@@ -343,7 +347,7 @@
       autoPause: "⏸ 暂停",
       splitterExpand: "上拉扩大选图 · 拖动调节",
       splitterRestore: "下拉或点击展开大图预览",
-      splitterBubble: "↕ 可上下拖动 · 轻触关闭",
+      splitterBubble: "↕ 上拉收起预览·放大选图",
       stageShortcuts: "点击缩略图切换 · ← → 步进 · 滚轮缩放",
       selectSprite: "+ 加入打包",
       selectedSprite: "✓ 已加入",
@@ -423,8 +427,9 @@
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
       swipeHint: "⇄ 自動輪播 · 可左右滑動",
       scrollCue: "可左右滑動 ‹ ›",
+      creatorBubble: "點此切換作者差分",
       setsLabel: "差分分組",
-      setsBubble: "點此可切換差分類型 · 輕觸關閉",
+      setsBubble: "點此切換服裝/差分類型",
       clearCreatorFilter: "顯示全部作者 ✕",
       collapseBtn: "收起",
       expandBtn: "展開",
@@ -443,7 +448,7 @@
       autoPause: "⏸ 暫停",
       splitterExpand: "上拉擴大選圖 · 拖動調節",
       splitterRestore: "下拉或點擊展開大圖預覽",
-      splitterBubble: "↕ 可上下拖動 · 輕觸關閉",
+      splitterBubble: "↕ 上拉收起預覽·放大選圖",
       stageShortcuts: "點擊縮圖切換 · ← → 步進 · 滾輪縮放",
       selectSprite: "+ 加入打包",
       selectedSprite: "✓ 已加入",
@@ -571,10 +576,10 @@
     customStageHeight: null,
     isDraggingStage: false,
     basketShownOnce: false,
-    splitterBubbleShown: false,
-    splitterBubbleDismissed: false,
-    setsAttentionShown: false,
+    inspectorGuideRuns: 0,
+    creatorBubbleDismissed: false,
     setsBubbleDismissed: false,
+    splitterBubbleDismissed: false,
     lastToastCredit: "",
     lastSavedEntry: null,
     modalTab: "en",
@@ -1595,65 +1600,92 @@
     }
   }
 
-  function flashSplitter() {
-    const bar = els.thumbSplitterBar;
-    if (!bar) return;
-    bar.classList.remove("splitter-flash");
-    void bar.offsetWidth;
-    bar.classList.add("splitter-flash");
+  let inspectorGuideTimers = [];
+
+  function clearInspectorGuideTimers() {
+    while (inspectorGuideTimers.length) {
+      clearTimeout(inspectorGuideTimers.pop());
+    }
+    if (els.creatorControlBox) els.creatorControlBox.classList.remove("hint-flash");
+    if (els.setsControlBox) els.setsControlBox.classList.remove("hint-flash", "sets-flash");
+    if (els.thumbSplitterBar) els.thumbSplitterBar.classList.remove("splitter-flash");
+    if (els.creatorHintBubble) els.creatorHintBubble.classList.remove("bubble-flash");
+    if (els.setsHintBubble) els.setsHintBubble.classList.remove("bubble-flash");
+    if (els.splitterHintBubble) els.splitterHintBubble.classList.remove("bubble-flash");
   }
 
-  function dismissSplitterBubble() {
-    state.splitterBubbleDismissed = true;
-    const b = els.splitterHintBubble;
-    if (!b || b.classList.contains("hidden")) return;
-    b.classList.add("fade-out");
-    setTimeout(() => b.classList.add("hidden"), 280);
+  function dismissHintBubble(flagKey, bubbleEl) {
+    state[flagKey] = true;
+    if (!bubbleEl || bubbleEl.classList.contains("hidden")) return;
+    bubbleEl.classList.remove("bubble-flash");
+    bubbleEl.classList.add("fade-out");
+    setTimeout(() => bubbleEl.classList.add("hidden"), 280);
   }
 
-  function showSplitterBubbleOnce(delayMs = 360) {
-    if (state.splitterBubbleShown || state.splitterBubbleDismissed) return;
-    const b = els.splitterHintBubble;
-    if (!b) return;
-    state.splitterBubbleShown = true;
-    setTimeout(() => {
-      if (state.splitterBubbleDismissed) return;
-      if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
-      b.classList.remove("hidden", "fade-out");
-    }, delayMs);
+  function dismissCreatorBubble() {
+    dismissHintBubble("creatorBubbleDismissed", els.creatorHintBubble);
   }
 
   function dismissSetsBubble() {
-    state.setsBubbleDismissed = true;
-    const b = els.setsHintBubble;
-    if (!b || b.classList.contains("hidden")) return;
-    b.classList.add("fade-out");
-    setTimeout(() => b.classList.add("hidden"), 280);
+    dismissHintBubble("setsBubbleDismissed", els.setsHintBubble);
   }
 
-  function triggerSetsAttention(flashDelayMs = 120, bubbleDelayMs = 340) {
-    if (state.setsAttentionShown) return;
-    const box = els.setsControlBox;
-    const b = els.setsHintBubble;
-    if (!box) return;
-    state.setsAttentionShown = true;
+  function dismissSplitterBubble() {
+    dismissHintBubble("splitterBubbleDismissed", els.splitterHintBubble);
+  }
 
-    setTimeout(() => {
-      if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) {
-        state.setsAttentionShown = false;
-        return;
-      }
-      box.classList.remove("sets-flash");
-      void box.offsetWidth;
-      box.classList.add("sets-flash");
-    }, flashDelayMs);
+  function triggerStepFlash(boxEl, boxClass, bubbleEl, isDismissed) {
+    if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
+    if (boxEl) {
+      boxEl.classList.remove(boxClass);
+      void boxEl.offsetWidth;
+      boxEl.classList.add(boxClass);
+      inspectorGuideTimers.push(setTimeout(() => boxEl.classList.remove(boxClass), 1180));
+    }
+    if (bubbleEl && !isDismissed()) {
+      bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
+      void bubbleEl.offsetWidth;
+      bubbleEl.classList.add("bubble-flash");
+      inspectorGuideTimers.push(setTimeout(() => bubbleEl.classList.remove("bubble-flash"), 1180));
+    }
+  }
 
-    if (b && !state.setsBubbleDismissed) {
-      setTimeout(() => {
-        if (state.setsBubbleDismissed) return;
-        if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
-        b.classList.remove("hidden", "fade-out");
-      }, bubbleDelayMs);
+  function runInspectorGuideSequence(startDelayMs = 260) {
+    if (state.inspectorGuideRuns >= 2) return;
+    clearInspectorGuideTimers();
+    state.inspectorGuideRuns += 1;
+
+    const steps = [
+      {
+        box: els.creatorControlBox,
+        boxClass: "hint-flash",
+        bubble: els.creatorHintBubble,
+        isDismissed: () => state.creatorBubbleDismissed,
+      },
+      {
+        box: els.setsControlBox,
+        boxClass: "hint-flash",
+        bubble: els.setsHintBubble,
+        isDismissed: () => state.setsBubbleDismissed,
+      },
+      {
+        box: els.thumbSplitterBar,
+        boxClass: "splitter-flash",
+        bubble: els.splitterHintBubble,
+        isDismissed: () => state.splitterBubbleDismissed,
+      },
+    ];
+
+    let offset = startDelayMs;
+    for (const step of steps) {
+      if (step.isDismissed()) continue;
+      const fireAt = offset;
+      offset += 1200;
+      inspectorGuideTimers.push(
+        setTimeout(() => {
+          triggerStepFlash(step.box, step.boxClass, step.bubble, step.isDismissed);
+        }, fireAt)
+      );
     }
   }
 
@@ -1915,18 +1947,15 @@
       els.inspectorPane.classList.add("sheet-open");
       els.inspectorBackdrop.classList.add("open");
       document.body.style.overflow = "hidden";
-      flashSplitter();
-      showSplitterBubbleOnce(340);
-      triggerSetsAttention(180, 340);
+      runInspectorGuideSequence(300);
     } else if (window.innerWidth > 1024) {
-      flashSplitter();
-      showSplitterBubbleOnce(650);
-      triggerSetsAttention(180, 650);
+      runInspectorGuideSequence(opts ? 520 : 180);
     }
   }
 
   function closeMobileSheet() {
     stopAutoPlay();
+    clearInspectorGuideTimers();
     els.inspectorPane.classList.remove("sheet-open");
     els.inspectorBackdrop.classList.remove("open");
     document.body.style.overflow = "";
@@ -3336,18 +3365,27 @@
         els.inspectorPane.classList.add("sheet-open");
         els.inspectorBackdrop.classList.add("open");
         document.body.style.overflow = "hidden";
-        flashSplitter();
-        showSplitterBubbleOnce(340);
-        triggerSetsAttention(180, 340);
+        runInspectorGuideSequence(300);
         return;
       }
       selectCharacter(cid, true);
     });
 
+    if (els.creatorHintBubble) {
+      els.creatorHintBubble.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dismissCreatorBubble();
+      });
+    }
+    if (els.creatorTabsWrap) {
+      els.creatorTabsWrap.addEventListener("pointerdown", dismissCreatorBubble, { once: true });
+    }
+
     els.inspCreatorTabs.addEventListener("click", (e) => {
       if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
+      dismissCreatorBubble();
       stopAutoPlay();
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
@@ -3905,6 +3943,9 @@
       inspTotalCount: $("insp-total-count"),
       copyStudentCreditBtn: $("copy-student-credit-btn"),
       artistScrollCue: $("artist-scroll-cue"),
+      creatorControlBox: $("creator-control-box"),
+      creatorHintBubble: $("creator-hint-bubble"),
+      creatorTabsWrap: $("creator-tabs-wrap"),
       inspCreatorTabs: $("insp-creator-tabs"),
       setGroupLabel: $("set-group-label"),
       setsControlBox: $("sets-control-box"),

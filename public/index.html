@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261118-9" />
+  <link rel="stylesheet" href="css/style.css?v=20261118-10" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -278,7 +278,11 @@
 
         <!-- Redesigned Creator Tabs & Set Selector (Zero Cramped Clipping) -->
         <div class="set-controls">
-          <div class="control-group-box">
+          <div class="control-group-box creator-control-box" id="creator-control-box">
+            <button type="button" class="creator-hint-bubble hint-bubble hidden" id="creator-hint-bubble" aria-live="polite">
+              <span class="hint-dot" aria-hidden="true"></span>
+              <span id="creator-hint-text" data-i18n="creatorBubble">Switch expression creator</span>
+            </button>
             <div class="control-group-head">
               <span class="row-prefix-label" data-i18n="artistLabel">Artist</span>
               <span class="scroll-cue" id="artist-scroll-cue" data-i18n="scrollCue">Swipe / ‹ ›</span>
@@ -293,7 +297,7 @@
           <div class="control-group-box sets-control-box" id="sets-control-box">
             <button type="button" class="sets-hint-bubble hint-bubble hidden" id="sets-hint-bubble" aria-live="polite">
               <span class="hint-dot" aria-hidden="true"></span>
-              <span id="sets-hint-text" data-i18n="setsBubble">Switch variant sets here · Tap</span>
+              <span id="sets-hint-text" data-i18n="setsBubble">Switch outfits &amp; expression sets</span>
             </button>
             <div class="control-group-head">
               <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Expression Sets</span>
@@ -370,7 +374,7 @@
           <div class="splitter-shine-layer" aria-hidden="true"></div>
           <button type="button" class="splitter-hint-bubble hint-bubble hidden" id="splitter-hint-bubble" aria-live="polite">
             <span class="hint-dot" aria-hidden="true"></span>
-            <span id="splitter-hint-text" data-i18n="splitterBubble">↕ Drag to resize · Tap to hide</span>
+            <span id="splitter-hint-text" data-i18n="splitterBubble">↕ Drag up to expand grid</span>
           </button>
           <div class="splitter-left">
             <span class="splitter-mini-badge hidden" id="splitter-mini-badge">#035</span>
@@ -524,6 +528,6 @@
   </div>
 
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261118-9"></script>
+  <script src="js/app.js?v=20261118-10"></script>
 </body>
 </html>
