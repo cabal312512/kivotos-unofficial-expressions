@@ -772,19 +772,23 @@ body {
 
 .creator-hint-bubble {
   bottom: calc(100% + 6px);
-  right: 12px;
-  animation: bubbleInUp 0.28s var(--spring);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  animation: splitterBubbleIn 0.28s var(--spring);
 }
 
 .creator-hint-bubble.bubble-flash {
-  animation: bubbleInUp 0.28s var(--spring), bubblePulseFlash 0.55s ease-in-out 0.06s 2;
+  animation: splitterBubbleIn 0.28s var(--spring), splitterBubblePulseFlash 0.55s ease-in-out 0.06s 2;
 }
 
 .creator-hint-bubble::before {
   content: "";
   position: absolute;
   bottom: -5px;
-  right: 22px;
+  left: 50%;
+  right: auto;
+  margin-left: -4px;
   width: 8px;
   height: 8px;
   background: #e4f4ff;
@@ -796,7 +800,7 @@ body {
 .creator-hint-bubble.fade-out {
   animation: none;
   opacity: 0;
-  transform: translateY(4px) scale(0.94);
+  transform: translateX(-50%) translateY(4px) scale(0.94);
   pointer-events: none;
 }
 
@@ -3790,11 +3794,24 @@ body {
 
   .creator-hint-bubble {
     bottom: calc(100% + 4px);
+    left: auto;
     right: 8px;
+    transform: none;
+    animation: bubbleInUp 0.28s var(--spring);
+  }
+
+  .creator-hint-bubble.bubble-flash {
+    animation: bubbleInUp 0.28s var(--spring), bubblePulseFlash 0.55s ease-in-out 0.06s 2;
   }
 
   .creator-hint-bubble::before {
+    left: auto;
     right: 20px;
+    margin-left: 0;
+  }
+
+  .creator-hint-bubble.fade-out {
+    transform: translateY(4px) scale(0.94);
   }
 
   .sets-hint-bubble {
