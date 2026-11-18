@@ -75,6 +75,13 @@
       toastSavePhoto: "Save to Photos",
       saveModalTitle: "Save Image to Device",
       zipModalTitle: "Open in Browser for ZIP",
+      tipBadgeLabel: "TIP",
+      spotlightMobileTip:
+        "X (Twitter) & other in-app browsers often block image or ZIP saving. Tap ⋯ → Open in Safari / Chrome for best downloads!",
+      copyLinkShort: "Copy URL",
+      saveDirectWebpBtn: "Direct HTTPS WebP",
+      inappDownloadStartedTip:
+        "HTTPS download started. If X / Twitter still blocks saving inside its WebView, tap Copy Page Link above and open in Chrome or Safari!",
       saveInAppTip:
         "In-app browsers (X / Twitter, WeChat, etc.) block direct file downloads. Long-press the image below to Save to Photos, or tap ··· → Open in Browser.",
       saveLongPressTip: "👆 Long-press the image above → Save to Photos (transparent PNG)",
@@ -156,6 +163,13 @@
       toastSavePhoto: "写真に保存",
       saveModalTitle: "画像を端末に保存",
       zipModalTitle: "外部ブラウザでZIP保存",
+      tipBadgeLabel: "ヒント",
+      spotlightMobileTip:
+        "X（Twitter）等のアプリ内ブラウザでは保存やZIPダウンロードが制限されることがあります。⋯ から外部ブラウザで開くと快適にご利用いただけます。",
+      copyLinkShort: "URLコピー",
+      saveDirectWebpBtn: "HTTPS 原画直保存 (WebP)",
+      inappDownloadStartedTip:
+        "HTTPSダウンロードを開始しました。Xアプリ側でブロックされる場合は上の「URLをコピー」からChrome/Safariで開いてください。",
       saveInAppTip:
         "X（Twitter）等のアプリ内ブラウザでは直接保存がブロックされます。下の画像を長押しして「写真に保存」するか、メニューから外部ブラウザで開いてください。",
       saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（透過PNG）",
@@ -236,6 +250,13 @@
       toastSavePhoto: "앨범에 저장",
       saveModalTitle: "이미지를 기기에 저장",
       zipModalTitle: "ZIP은 기본 브라우저에서 열기",
+      tipBadgeLabel: "TIP",
+      spotlightMobileTip:
+        "X(트위터) 등 인앱 브라우저에서는 사진·ZIP 저장이 제한될 수 있습니다. ⋯ 메뉴에서 Chrome·Safari 등 기본 브라우저로 여시면 가장 안정적입니다.",
+      copyLinkShort: "링크 복사",
+      saveDirectWebpBtn: "원본 직접 저장 (WebP)",
+      inappDownloadStartedTip:
+        "HTTPS 다운로드를 요청했습니다. X 인앱 브라우저에서 계속 차단된다면 위 링크를 복사해 Chrome/Safari로 열어주세요.",
       saveInAppTip:
         "X(트위터) 등 인앱 브라우저에서는 파일 다운로드가 차단됩니다. 아래 이미지를 길게 눌러 '사진 저장'하거나 외부 브라우저에서 열어주세요.",
       saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (투명 PNG 유지)",
@@ -316,6 +337,13 @@
       toastSavePhoto: "存入相册",
       saveModalTitle: "保存图片到手机相册",
       zipModalTitle: "请用系统浏览器下载 ZIP",
+      tipBadgeLabel: "提示",
+      spotlightMobileTip:
+        "在 X (推特) / 微信等内置浏览器中可能不方便保存图片或 ZIP 包，建议点右上/底部 ⋯ 选择「在浏览器中打开」使用 Safari / Chrome 下载！",
+      copyLinkShort: "复制链接",
+      saveDirectWebpBtn: "HTTPS 原图直下 (WebP)",
+      inappDownloadStartedTip:
+        "已发起 HTTPS 原图直链下载。如果 X 客户端仍然拦截内置下载或长按菜单，请点击上方「复制链接」改用 Safari / Chrome 打开！",
       saveInAppTip:
         "当前处于应用内浏览器（如 X / 推特、微信等），系统会拦截网页直接下载。请直接长按下方图片「保存到相册」，或点右上角 ⋯「在浏览器中打开」。",
       saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（保留透明背景）",
@@ -396,6 +424,13 @@
       toastSavePhoto: "存入相簿",
       saveModalTitle: "儲存圖片到手機相簿",
       zipModalTitle: "請用系統瀏覽器下載 ZIP",
+      tipBadgeLabel: "提示",
+      spotlightMobileTip:
+        "在 X (Twitter) / LINE 等 App 內建瀏覽器中可能不便儲存圖片或 ZIP 壓縮檔，建議點選 ⋯「在瀏覽器中開啟」用 Safari / Chrome 下載！",
+      copyLinkShort: "複製連結",
+      saveDirectWebpBtn: "HTTPS 原圖直下 (WebP)",
+      inappDownloadStartedTip:
+        "已發起 HTTPS 原圖直鏈下載。若 X App 依然攔截內建下載或長按選單，請點擊上方「複製連結」改用 Safari / Chrome 開啟！",
       saveInAppTip:
         "目前處於 App 內建瀏覽器（如 X / Twitter、LINE 等），系統會攔截直接下載。請長按下方圖片「儲存至相簿」，或點選右上角 ⋯「在瀏覽器中開啟」。",
       saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（保留透明背景）",
@@ -1163,6 +1198,25 @@
     let pointerActive = false;
     let floatPos = strip.scrollLeft || 0;
     let lastTs = 0;
+    let marqueeVisible = true;
+    let scrollingPageUntil = 0;
+
+    if (typeof IntersectionObserver === "function") {
+      new IntersectionObserver(
+        (entries) => {
+          marqueeVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        },
+        { threshold: 0.02 }
+      ).observe(strip);
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        scrollingPageUntil = performance.now() + 220;
+      },
+      { passive: true }
+    );
 
     const pause = (ms = 1200) => {
       pausedUntil = performance.now() + ms;
@@ -1232,6 +1286,8 @@
       const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
       if (
         window.innerWidth <= 640 &&
+        marqueeVisible &&
+        ts >= scrollingPageUntil &&
         !state.spotlightCollapsed &&
         !sheetOpen &&
         !modalOpen &&
@@ -2328,14 +2384,13 @@
     if (entries.length === 1) {
       const single = entries[0];
       els.saveSheetEyebrow.textContent = single.filename;
-      els.saveSheetImg.src = single.dataUrl;
+      els.saveSheetImg.src = single.mime === "image/webp" && single.httpsUrl ? single.httpsUrl : single.dataUrl;
       els.saveSheetImg.alt = single.filename;
       els.saveSheetStage.classList.remove("hidden");
       if (els.saveSheetGallery) {
         els.saveSheetGallery.classList.add("hidden");
         els.saveSheetGallery.innerHTML = "";
       }
-      els.saveTryDownloadBtn.classList.toggle("hidden", !isInApp);
     } else {
       els.saveSheetEyebrow.textContent = `${entries.length} IMAGES`;
       els.saveSheetStage.classList.add("hidden");
@@ -2347,7 +2402,7 @@
           card.className = "save-gallery-item";
           const img = document.createElement("img");
           img.className = "save-sheet-img";
-          img.src = item.dataUrl;
+          img.src = item.mime === "image/webp" && item.httpsUrl ? item.httpsUrl : item.dataUrl;
           img.alt = item.filename;
           const cap = document.createElement("span");
           cap.className = "save-gallery-name";
@@ -2359,7 +2414,15 @@
         els.saveSheetGallery.appendChild(frag);
         els.saveSheetGallery.classList.remove("hidden");
       }
-      els.saveTryDownloadBtn.classList.add("hidden");
+    }
+
+    // Always keep fallback button available in both single & multi-image modes when in-app
+    const trySpan = els.saveTryDownloadBtn ? els.saveTryDownloadBtn.querySelector("span") : null;
+    if (trySpan) {
+      trySpan.textContent = isInApp ? t("saveDirectWebpBtn") : t("saveTryDownloadBtn");
+    }
+    if (els.saveTryDownloadBtn) {
+      els.saveTryDownloadBtn.classList.toggle("hidden", !isInApp);
     }
 
     els.saveLongpressTip.classList.remove("hidden");
@@ -2414,7 +2477,9 @@
     els.downloadSingleBtn.disabled = true;
     try {
       const blob = await getSpriteExportBlob(set.cfid, set.folder, idx, ext);
-      const entry = { blob, filename, mime, dataUrl: null, ch, creator };
+      const rel = getSpriteRel(set.cfid, set.folder, idx);
+      const httpsUrl = getUrlForTier(getActiveEffectiveTier(), rel);
+      const entry = { blob, filename, mime, rel, httpsUrl, dataUrl: null, ch, creator };
       state.lastSavedEntry = entry;
 
       if (isInAppWebView()) {
@@ -2608,8 +2673,10 @@
           const ch = state.charByCid.get(item.cid);
           const set = item.set;
           const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
+          const rel = getSpriteRel(set.cfid, set.folder, item.index);
+          const httpsUrl = getUrlForTier(getActiveEffectiveTier(), rel);
           const filename = buildExportFilename(ch, set, item.index, format);
-          prepared[i] = { blob, filename, mime, dataUrl: null, ch, creator: state.creatorById.get(set.cfid) };
+          prepared[i] = { blob, filename, mime, rel, httpsUrl, dataUrl: null, ch, creator: state.creatorById.get(set.cfid) };
           done++;
           els.basketDirectLabel.textContent = `${done}/${items.length}`;
         }
@@ -2873,7 +2940,7 @@
   /* ==================== Creative Sky Halos & Geometric Particle Canvas ==================== */
   function initParticles() {
     const canvas = $("bg-particles");
-    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || window.innerWidth <= 1024 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = canvas.getContext("2d");
     const isMobile = window.innerWidth <= 1024;
     let w = 0;
@@ -3430,10 +3497,45 @@
       });
     }
     if (els.saveTryDownloadBtn) {
-      els.saveTryDownloadBtn.addEventListener("click", () => {
-        const first = activeSaveModalEntries[0];
-        if (!first) return;
-        triggerDownload(first.blob, first.filename);
+      els.saveTryDownloadBtn.addEventListener("click", async () => {
+        if (!activeSaveModalEntries.length) return;
+        const inApp = isInAppWebView();
+        if (inApp) {
+          els.saveInappText.textContent = t("inappDownloadStartedTip");
+          for (let i = 0; i < activeSaveModalEntries.length; i++) {
+            const item = activeSaveModalEntries[i];
+            if (!item || !item.rel) continue;
+            const webpName = item.filename.replace(/\.png$/i, ".webp");
+            const dlHref = `/api/download?path=${encodeURIComponent(item.rel)}&name=${encodeURIComponent(webpName)}`;
+            const a = document.createElement("a");
+            a.href = dlHref;
+            a.download = webpName;
+            a.rel = "noopener noreferrer";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            if (i < activeSaveModalEntries.length - 1) {
+              await new Promise((r) => setTimeout(r, 320));
+            }
+          }
+        } else {
+          for (let i = 0; i < activeSaveModalEntries.length; i++) {
+            const item = activeSaveModalEntries[i];
+            if (!item) continue;
+            triggerDownload(item.blob, item.filename);
+            if (i < activeSaveModalEntries.length - 1) {
+              await new Promise((r) => setTimeout(r, 200));
+            }
+          }
+        }
+      });
+    }
+    if (els.spotlightCopyUrlBtn) {
+      els.spotlightCopyUrlBtn.addEventListener("click", async () => {
+        await copyTextSafely(window.location.href);
+        const span = els.spotlightCopyUrlBtn.querySelector("span");
+        span.textContent = t("copied");
+        setTimeout(() => (span.textContent = t("copyLinkShort")), 1400);
       });
     }
 
@@ -3525,6 +3627,7 @@
       creatorStrip: $("creator-strip"),
       clearCreatorFilter: $("clear-creator-filter"),
       toggleSpotlightBtn: $("toggle-spotlight-btn"),
+      spotlightCopyUrlBtn: $("spotlight-copy-url-btn"),
       searchInput: $("search-input"),
       searchClearBtn: $("search-clear-btn"),
       activeCreatorChip: $("active-creator-chip"),
