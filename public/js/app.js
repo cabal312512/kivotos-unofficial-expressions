@@ -7,7 +7,7 @@
       brandTag: "EXPRESSION ARCHIVE",
       cdnAuto: "CDN: Auto",
       cdnLocal: "Local Preview",
-      creditsBtn: "Credits & Terms",
+      creditsBtn: "Notice & Site Author",
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
@@ -109,7 +109,7 @@
       brandTag: "表情差分アーカイブ",
       cdnAuto: "CDN: 自動",
       cdnLocal: "ローカル",
-      creditsBtn: "クレジット・規約",
+      creditsBtn: "免責・運営者連絡",
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
@@ -211,7 +211,7 @@
       brandTag: "표정 아카이브",
       cdnAuto: "CDN: 자동",
       cdnLocal: "로컬 미리보기",
-      creditsBtn: "출처 및 약관",
+      creditsBtn: "공지 · 운영자 연락",
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
@@ -312,7 +312,7 @@
       brandTag: "拓展差分档案馆",
       cdnAuto: "CDN: 自动",
       cdnLocal: "本地直连",
-      creditsBtn: "署名与免责声明",
+      creditsBtn: "声明与联系网站作者",
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
@@ -413,7 +413,7 @@
       brandTag: "擴展差分檔案館",
       cdnAuto: "CDN: 自動",
       cdnLocal: "本機直連",
-      creditsBtn: "署名與免責聲明",
+      creditsBtn: "聲明與聯繫網站作者",
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
