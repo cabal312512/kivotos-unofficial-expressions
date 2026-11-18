@@ -1248,8 +1248,20 @@
         </svg>`
       : "";
     const crownSvg = isVipGold
-      ? `<svg class="creator-vip-crown" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">
-          <path d="M2 16L4.2 5.5L9.2 10L12 3.2L14.8 10L19.8 5.5L22 16H2ZM3 17.6H21V19.4H3V17.6Z"/>
+      ? `<svg class="creator-vip-crown" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 17L3.2 8.2L10.4 11.8L18 3.6L25.6 11.8L32.8 8.2L31 17H5Z" fill="#b45309"/>
+          <path d="M5.6 16.5L4.4 9.2L11.2 12.6L18 4.4L24.8 12.6L31.6 9.2L30.4 16.5H5.6Z" fill="#f59e0b"/>
+          <path d="M18 4.4L11.2 12.6L14.2 16.5H21.8L24.8 12.6L18 4.4Z" fill="#fbbf24"/>
+          <path d="M18 5.2L15.4 12.2L18 16.2L20.6 12.2L18 5.2Z" fill="#fde047"/>
+          <rect x="4.8" y="16.5" width="26.4" height="3.2" rx="1.4" fill="#d97706"/>
+          <rect x="5.6" y="16.9" width="24.8" height="1.1" rx="0.55" fill="#fef08a"/>
+          <circle cx="3.8" cy="7.5" r="1.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+          <circle cx="32.2" cy="7.5" r="1.5" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+          <circle cx="18" cy="2.9" r="1.8" fill="#fef08a" stroke="#b45309" stroke-width="0.9"/>
+          <path d="M18 10.6L20.1 13.1L18 15.6L15.9 13.1L18 10.6Z" fill="#00aeef" stroke="#fffbeb" stroke-width="0.6"/>
+          <path d="M18 11.2L19 12.8L18 13.4L17 12.8L18 11.2Z" fill="#bae6fd"/>
+          <circle cx="10.4" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
+          <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
     return `

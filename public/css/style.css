@@ -1435,6 +1435,8 @@ body {
 
 /* Regal Imperial-Gold Showcase Theme for CFID_6 (人名or朽神RM) */
 .creator-card.creator-vip-gold {
+  padding-top: 15px;
+  padding-bottom: 11px;
   background: linear-gradient(142deg, #fffef8 0%, #fef3c7 36%, #fde68a 74%, #fffbeb 100%);
   border: 1.5px solid #d97706;
   box-shadow:
@@ -1505,6 +1507,10 @@ body {
     inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
 }
 
+.creator-card.creator-vip-gold .creator-avatar-wrap {
+  margin-top: 9px;
+}
+
 .creator-card.creator-vip-gold .creator-avatar-img {
   border: 2px solid #fffbeb;
   box-shadow:
@@ -1514,13 +1520,12 @@ body {
 
 .creator-vip-crown {
   position: absolute;
-  top: -8px;
-  left: -6px;
-  width: 21px;
-  height: 18px;
-  color: #f59e0b;
-  filter: drop-shadow(0 1.5px 2px rgba(120, 53, 15, 0.35));
-  transform: rotate(-13deg);
+  bottom: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 17px;
+  filter: drop-shadow(0 1.5px 2px rgba(120, 53, 15, 0.32));
   pointer-events: none;
   z-index: 2;
 }
