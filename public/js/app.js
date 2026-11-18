@@ -65,6 +65,7 @@
       copyCreditToast: "Copy Credit",
       modalTitle: "Creators, Open-Source Credits & Disclaimer",
       namedTag: "Named Moods",
+      vipCreatorBadge: "♛ ARCHIVE LEGEND",
       charsUnit: "chars",
       spritesUnit: "sprites",
       akaPrefix: "aka: ",
@@ -167,6 +168,7 @@
       copyCreditToast: "表記をコピー",
       modalTitle: "制作者一覧・クレジット・免責事項",
       namedTag: "表情名付き",
+      vipCreatorBadge: "♛ 殿堂クリエイター",
       charsUnit: "名",
       spritesUnit: "枚",
       akaPrefix: "旧名: ",
@@ -268,6 +270,7 @@
       copyCreditToast: "출처 복사",
       modalTitle: "제작자 목록 · 출처 · 면책 조항",
       namedTag: "표정명 포함",
+      vipCreatorBadge: "♛ 전당 크리에이터",
       charsUnit: "명",
       spritesUnit: "장",
       akaPrefix: "구 닉네임: ",
@@ -369,6 +372,7 @@
       copyCreditToast: "复制英文署名",
       modalTitle: "原作者名单 · 开源致谢 · 版权与免责声明",
       namedTag: "含表情命名",
+      vipCreatorBadge: "♛ 镇馆巨匠",
       charsUnit: "角色",
       spritesUnit: "张",
       akaPrefix: "原名/别名: ",
@@ -470,6 +474,7 @@
       copyCreditToast: "複製英文署名",
       modalTitle: "原作者名單 · 開源致謝 · 版權與免責聲明",
       namedTag: "含表情命名",
+      vipCreatorBadge: "♛ 鎮館巨匠",
       charsUnit: "角色",
       spritesUnit: "張",
       akaPrefix: "原名/別名: ",
@@ -1223,6 +1228,8 @@
   function creatorCardHtml(c, idx, isClone = false) {
     const active = state.activeCreatorFilter === c.id ? "active" : "";
     const cloneCls = isClone ? "creator-card-clone" : "";
+    const isVipGold = c.id === "CFID_6";
+    const goldCls = isVipGold ? "creator-vip-gold" : "";
     const avatarSrc = c.avatar || "assets/creators/moetalk.jpg";
     const links = getCreatorLinks(c);
     const linkPills = links
@@ -1231,15 +1238,32 @@
           `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${PLAT_LABELS[l.platform] || l.platform} ↗</a>`
       )
       .join("");
+    const goldDeco = isVipGold
+      ? `<svg class="creator-vip-filigree" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+          <path d="M64 4C50 4 42 12 42 26M64 11C55 11 49 17 49 26M56 4L64 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M35 12L36.8 16.2L41 18L36.8 19.8L35 24L33.2 19.8L29 18L33.2 16.2L35 12Z" fill="currentColor"/>
+          <path d="M53 31L54.2 33.8L57 35L54.2 36.2L53 39L51.8 36.2L49 35L51.8 33.8L53 31Z" fill="currentColor"/>
+          <circle cx="24" cy="10" r="1.4" fill="currentColor"/>
+          <circle cx="60" cy="44" r="1.4" fill="currentColor"/>
+        </svg>`
+      : "";
+    const crownSvg = isVipGold
+      ? `<svg class="creator-vip-crown" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true">
+          <path d="M2 16L4.2 5.5L9.2 10L12 3.2L14.8 10L19.8 5.5L22 16H2ZM3 17.6H21V19.4H3V17.6Z"/>
+        </svg>`
+      : "";
     return `
-      <article class="creator-card ${active} ${cloneCls}" data-cfid="${c.id}" style="animation-delay:${Math.min(idx * 24, 240)}ms" tabindex="${isClone ? "-1" : "0"}" role="button" aria-pressed="${Boolean(active)}" ${isClone ? 'aria-hidden="true"' : ""}>
+      <article class="creator-card ${active} ${goldCls} ${cloneCls}" data-cfid="${c.id}" style="animation-delay:${Math.min(idx * 24, 240)}ms" tabindex="${isClone ? "-1" : "0"}" role="button" aria-pressed="${Boolean(active)}" ${isClone ? 'aria-hidden="true"' : ""}>
+        ${goldDeco}
         <div class="creator-card-row">
           <div class="creator-avatar-wrap">
+            ${crownSvg}
             <img class="creator-avatar-img ring-${c.platform}" src="${avatarSrc}" alt="${c.name}" loading="lazy" draggable="false" />
           </div>
           <div class="creator-info">
             <div class="creator-badges">
               ${links.map((l) => platformBadgeHtml(l.platform)).join("")}
+              ${isVipGold ? `<span class="vip-gold-tag">${t("vipCreatorBadge")}</span>` : ""}
               ${c.hasNamedLabels ? `<span class="named-tag">${t("namedTag")}</span>` : ""}
             </div>
             <div class="creator-name" title="${c.name}">${c.name}</div>
@@ -2032,12 +2056,13 @@
         const cr = state.creatorById.get(cfid);
         const sum = ch.sets.filter((s) => s.cfid === cfid).reduce((a, s) => a + s.count, 0);
         const active = cfid === state.activeCreatorTab ? "active" : "";
+        const isVipGold = cfid === "CFID_6";
         const avatarImg = cr && cr.avatar ? `<img class="creator-tab-avatar" src="${cr.avatar}" alt="" draggable="false" />` : "";
         const primaryUrl = cr ? getCreatorLinks(cr)[0].url : "";
         return `
-        <div class="creator-tab ${active}" data-cfid="${cfid}" role="tab" tabindex="0" aria-selected="${Boolean(active)}" title="${cr && cr.formerName ? cr.formerName : ""}">
+        <div class="creator-tab ${active} ${isVipGold ? "creator-tab-gold" : ""}" data-cfid="${cfid}" role="tab" tabindex="0" aria-selected="${Boolean(active)}" title="${cr && cr.formerName ? cr.formerName : ""}">
           ${avatarImg}
-          <span class="creator-tab-name">${cr ? cr.name : cfid}</span>
+          <span class="creator-tab-name">${isVipGold ? "♛ " : ""}${cr ? cr.name : cfid}</span>
           <span>(${sum.toLocaleString()})</span>
           ${primaryUrl ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Homepage">↗</a>` : ""}
         </div>`;
@@ -3031,13 +3056,14 @@
                       `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${PLAT_LABELS[l.platform] || l.platform} ↗</a>`
                   )
                   .join(" ");
+                const isVipGold = c.id === "CFID_6";
                 return `
-              <tr>
+              <tr class="${isVipGold ? "modal-tr-gold" : ""}">
                 <td class="modal-td-creator">
                   <div class="modal-creator-cell">
                     <img class="modal-creator-avatar" src="${c.avatar || "assets/creators/moetalk.jpg"}" alt="" loading="lazy" decoding="async" draggable="false" />
                     <div>
-                      <div><strong>${c.name}</strong>${c.hasNamedLabels ? " ✦" : ""}</div>
+                      <div><strong>${isVipGold ? "♛ " : ""}${c.name}</strong>${c.hasNamedLabels ? " ✦" : ""}</div>
                       ${c.formerName ? `<div style="font-size:0.71rem;color:#6e85ac">${c.formerName}</div>` : ""}
                     </div>
                   </div>
