@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kivotos Expression Archive — Unofficial Blue Archive Expressions</title>
+  <meta name="description" content="Unofficial fan-made Blue Archive expression sprites from community artists. Instant PNG &amp; ZIP export." />
+  <meta name="theme-color" content="#00aeef" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Kivotos Expression Archive" />
+  <meta property="og:url" content="https://kivotos-unofficial-expressions.pages.dev/" />
+  <meta property="og:title" content="Kivotos Expression Archive — Unofficial Blue Archive Expressions" />
+  <meta property="og:description" content="Unofficial fan-made Blue Archive expression sprites from community artists. Instant PNG &amp; ZIP export." />
+  <meta property="og:image" content="https://kivotos-unofficial-expressions.pages.dev/assets/ui/og-preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="Kivotos Expression Archive web preview" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kivotos Expression Archive — Unofficial Blue Archive Expressions" />
+  <meta name="twitter:description" content="Unofficial fan-made Blue Archive expression sprites from community artists. Instant PNG &amp; ZIP export." />
+  <meta name="twitter:image" content="https://kivotos-unofficial-expressions.pages.dev/assets/ui/og-preview.jpg" />
+  <meta name="twitter:image:alt" content="Kivotos Expression Archive web preview" />
+  <link rel="icon" type="image/jpeg" href="assets/ui/favicon.jpg" />
+  <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
+  <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
+  <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=20261118-3" />
+</head>
+<body>
+  <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="sky-wash"></div>
+    <div class="sky-beam sky-beam-1"></div>
+    <div class="sky-beam sky-beam-2"></div>
+    <div class="mesh-orb orb-1"></div>
+    <div class="mesh-orb orb-2"></div>
+    <div class="mesh-orb orb-3"></div>
+    <div class="hexa-pattern"></div>
+    <div class="halftone-overlay"></div>
+    <div class="horizon-grid"></div>
+    <canvas id="bg-particles"></canvas>
+  </div>
+
+  <!-- Celebratory Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="top-nav glass-panel">
+    <div class="nav-top-beam" aria-hidden="true"></div>
+    <div class="nav-inner">
+      <a href="#top" class="brand-cluster" aria-label="Kivotos Expression Archive Home">
+        <div class="brand-prism" aria-hidden="true">
+          <span class="prism-bar prism-1"></span>
+          <span class="prism-bar prism-2"></span>
+        </div>
+        <div class="brand-wordmark">
+          <span class="brand-title font-ba">KIVOTOS</span>
+          <span class="brand-pill" data-i18n="brandTag">EXPRESSION ARCHIVE</span>
+        </div>
+      </a>
+
+      <div class="nav-controls">
+        <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="raised-pill nav-upstream" title="Upstream MoeTalk GitHub">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span>MoeTalk</span>
+        </a>
+
+        <div class="seg-control nav-fmt" role="group" aria-label="Export Format">
+          <button type="button" class="seg-btn active" data-format="png" id="fmt-png">PNG</button>
+          <button type="button" class="seg-btn" data-format="webp" id="fmt-webp">WebP</button>
+        </div>
+
+        <div class="select-wrap nav-cdn" title="Image CDN Source">
+          <select id="cdn-select" aria-label="CDN Source">
+            <option value="auto" data-i18n="cdnAuto">CDN: Auto</option>
+            <option value="r2_cdn">Cloudflare CDN</option>
+            <option value="r2">Cloudflare R2</option>
+            <option value="local" data-i18n="cdnLocal">Local Preview</option>
+            <option value="jsdelivr">jsDelivr Global</option>
+            <option value="github">GitHub Raw</option>
+          </select>
+        </div>
+
+        <div class="lang-cluster" id="lang-cluster">
+          <span class="geo-badge" id="geo-badge" title="Cloudflare IP Auto-Language">IP</span>
+          <div class="select-wrap" title="Interface Language">
+            <select id="lang-select" aria-label="Interface Language">
+              <option value="auto">Auto (IP)</option>
+              <option value="en">EN</option>
+              <option value="jp">日本語</option>
+              <option value="kr">한국어</option>
+              <option value="zh_cn">简体中文</option>
+              <option value="zh_tw">繁體中文</option>
+            </select>
+          </div>
+          <button type="button" class="lang-hint-bubble hint-bubble hidden" id="lang-hint-bubble" role="status">
+            <span class="hint-dot" aria-hidden="true"></span>
+            <span>Select language here</span>
+          </button>
+        </div>
+
+        <button type="button" class="cta-btn shine-fx nav-credits" id="open-credits-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span class="credits-btn-text" data-i18n="creditsBtn">Credits &amp; Terms</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell" id="top">
+    <!-- Upstream MoeTalk Showcase & Hero Section -->
+    <section class="hero-banner glass-panel hud-frame">
+      <div class="hero-stripes" aria-hidden="true"></div>
+      <div class="hero-deco" aria-hidden="true"></div>
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="hero-top-meta">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span data-i18n="heroEyebrow">SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES</span>
+            </div>
+            <div class="hero-stat-chips" id="hero-stats">
+              <span class="stat-pill">68,073 Sprites</span>
+              <span class="stat-pill">145 Students</span>
+              <span class="stat-pill">11 Creators</span>
+            </div>
+          </div>
+          <h1 class="hero-heading" data-i18n="heroTitle">
+            Blue Archive Unofficial Expression Archive
+          </h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.
+          </p>
+        </div>
+
+        <aside class="upstream-card glass-subpanel">
+          <div class="upstream-head-row">
+            <img id="upstream-avatar" src="assets/creators/moetalk.jpg" alt="ggg555ttt" class="upstream-avatar" draggable="false" />
+            <div class="upstream-head-meta">
+              <div class="upstream-badge" data-i18n="upstreamLabel">UPSTREAM OPEN-SOURCE PROJECT</div>
+              <div class="upstream-title-row">
+                <strong>ggg555ttt / MoeTalk</strong>
+                <span class="pill-tag" data-i18n="upstreamBased">Based on Raun0129/MolluTalk</span>
+              </div>
+            </div>
+          </div>
+          <p class="upstream-note" data-i18n="upstreamNote">
+            All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:
+          </p>
+          <p class="upstream-future-note" data-i18n="upstreamFuture">
+            ✦ Continuously Updated: Additional fan-made sprite packs from other artists &amp; community sources will also be collected here over time.
+          </p>
+          <div class="upstream-links">
+            <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip">GitHub ↗</a>
+            <a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip">GitLab ↗</a>
+            <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer" class="ext-chip ext-bili">Bilibili ↗</a>
+            <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer" class="ext-chip ext-tieba">Tieba ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Creator Spotlight Wall -->
+    <section class="spotlight-section" aria-labelledby="spotlight-heading">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight · 11 Community Artists</h2>
+          <span class="section-hint" data-i18n="spotlightHint">Click a creator card to filter their students · Visit homepages to support them</span>
+          <span class="swipe-hint-pill" data-i18n="swipeHint">⇄ Auto / Swipe</span>
+        </div>
+        <div class="spotlight-actions">
+          <button type="button" class="text-btn hidden" id="clear-creator-filter" data-i18n="clearCreatorFilter">Show All Creators ✕</button>
+          <button type="button" class="text-btn" id="toggle-spotlight-btn" data-i18n="collapseBtn">Collapse</button>
+        </div>
+      </div>
+      <div class="creator-marquee-shell">
+        <div class="creator-strip" id="creator-strip">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & School Filter Control Dock -->
+    <section class="filter-bar glass-panel" aria-label="Search and School Filters">
+      <div class="filter-top-row">
+        <div class="search-cluster">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="search-input" autocomplete="off" spellcheck="false" placeholder="Search Yuuka, 优香, ユウカ, 유우카, Seminar..." />
+            <button type="button" class="search-clear-btn hidden" id="search-clear-btn" aria-label="Clear search">✕</button>
+            <kbd class="kbd-hint">/</kbd>
+          </div>
+          <button type="button" class="active-filter-pill hidden" id="active-creator-chip"></button>
+        </div>
+
+        <div class="filter-meta-controls">
+          <div class="seg-control sort-seg" id="sort-seg" role="group" aria-label="Sort Students">
+            <button type="button" class="seg-btn active" data-sort="sprites" data-i18n="sortShortSprites">Most Sprites</button>
+            <button type="button" class="seg-btn" data-sort="name" data-i18n="sortShortName">A–Z</button>
+            <button type="button" class="seg-btn" data-sort="cid" data-i18n="sortShortCid">CharID</button>
+          </div>
+          <span class="result-badge" id="roster-count-badge">145 / 145</span>
+        </div>
+      </div>
+
+      <div class="filter-divider" aria-hidden="true"></div>
+
+      <div class="h-scroll-wrap school-scroll-wrap" id="school-pills-wrap">
+        <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll schools left">‹</button>
+        <div class="school-pills-grid h-scroll-track" id="school-pills" role="tablist" aria-label="Schools">
+          <!-- Populated by app.js -->
+        </div>
+        <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll schools right">›</button>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workbench -->
+    <section class="workbench" id="workbench">
+      <!-- Left Column: Student Roster -->
+      <div class="roster-pane">
+        <div class="roster-grid" id="roster-grid">
+          <!-- Populated by app.js -->
+        </div>
+        <div class="empty-state hidden" id="roster-empty">
+          <p data-i18n="noStudentsFound">No students match the current search or filters.</p>
+          <button type="button" class="cta-btn" id="reset-all-filters">
+            <span data-i18n="resetFilters">Reset Filters</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column (Desktop Sticky) / Bottom Sheet (Mobile): Stage Inspector & Virtual Grid -->
+      <aside class="inspector-backdrop" id="inspector-backdrop" aria-hidden="true"></aside>
+      <section class="inspector-pane glass-panel hud-frame" id="inspector-pane" aria-label="Expression Inspector">
+        <div class="sheet-handle-bar" id="sheet-handle" aria-hidden="true">
+          <span class="sheet-handle-pill"></span>
+        </div>
+
+        <!-- Student Inspector Header -->
+        <div class="inspector-head">
+          <div class="inspector-student">
+            <span class="insp-accent-pill" aria-hidden="true"></span>
+            <img id="insp-avatar" src="" alt="" class="insp-avatar" draggable="false" />
+            <div class="insp-titles">
+              <div class="insp-name-line">
+                <h2 id="insp-name">Select a Student</h2>
+                <span class="cid-chip" id="insp-cid">CharID</span>
+              </div>
+              <p class="insp-subnames" id="insp-subnames"></p>
+              <div class="insp-club-line">
+                <span class="mini-school-badge"><img id="insp-school-icon" src="" alt="" class="mini-school-icon" draggable="false" /></span>
+                <span class="insp-club-text" id="insp-school-club"></span>
+                <span class="insp-count-badge" id="insp-total-count"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="insp-head-actions">
+            <button type="button" class="icon-pill-btn" id="copy-student-credit-btn" title="Copy Creator Credit">
+              <span data-i18n="copyCreditShort">Copy Credit</span>
+            </button>
+            <button type="button" class="close-sheet-btn" id="close-sheet-btn" aria-label="Close Inspector">✕</button>
+          </div>
+        </div>
+
+        <!-- Redesigned Creator Tabs & Set Selector (Zero Cramped Clipping) -->
+        <div class="set-controls">
+          <div class="control-group-box">
+            <div class="control-group-head">
+              <span class="row-prefix-label" data-i18n="artistLabel">Artist</span>
+              <span class="scroll-cue" id="artist-scroll-cue" data-i18n="scrollCue">Swipe / ‹ ›</span>
+            </div>
+            <div class="h-scroll-wrap" id="creator-tabs-wrap">
+              <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll artists left">‹</button>
+              <div class="creator-tabs h-scroll-track" id="insp-creator-tabs" role="tablist"></div>
+              <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll artists right">›</button>
+            </div>
+          </div>
+
+          <div class="control-group-box sets-control-box" id="sets-control-box">
+            <button type="button" class="sets-hint-bubble hint-bubble hidden" id="sets-hint-bubble" aria-live="polite">
+              <span class="hint-dot" aria-hidden="true"></span>
+              <span id="sets-hint-text" data-i18n="setsBubble">Switch variant sets here · Tap</span>
+            </button>
+            <div class="control-group-head">
+              <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Expression Sets</span>
+              <button type="button" class="cta-btn btn-xs" id="download-set-zip-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span id="download-set-zip-label" data-i18n="downloadSetZip">Set ZIP</span>
+              </button>
+            </div>
+            <div class="h-scroll-wrap" id="set-pills-wrap">
+              <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll sets left">‹</button>
+              <div class="set-pills h-scroll-track" id="insp-set-pills"></div>
+              <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll sets right">›</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Foldable Stage Preview Area -->
+        <div class="stage-fold-shell" id="stage-fold-shell">
+          <div class="stage-card" id="stage-card">
+            <div class="stage-toolbar">
+              <div class="stage-bg-group" role="group" aria-label="Stage Background">
+                <button type="button" class="bg-swatch swatch-check active" data-bg="checker" title="Transparent Checkerboard"></button>
+                <button type="button" class="bg-swatch swatch-white" data-bg="white" title="Pure White"></button>
+                <button type="button" class="bg-swatch swatch-green" data-bg="green" title="Chroma Key Green (#00FF00)"></button>
+                <button type="button" class="bg-swatch swatch-navy" data-bg="navy" title="Deep Schale Navy"></button>
+              </div>
+
+              <div class="stage-mode-group">
+                <button type="button" class="mini-ctrl-btn play-btn" id="autoplay-btn" title="Auto-play expressions like a flipbook">▶ Auto</button>
+                <div class="zoom-controls">
+                  <button type="button" class="mini-ctrl-btn" id="zoom-out-btn" title="Zoom Out">−</button>
+                  <span id="zoom-readout">100%</span>
+                  <button type="button" class="mini-ctrl-btn" id="zoom-in-btn" title="Zoom In">+</button>
+                  <button type="button" class="mini-ctrl-btn" id="zoom-reset-btn" title="Reset View">↺</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-viewport bg-checker" id="stage-viewport">
+              <div class="stage-frame">
+                <img id="stage-img" src="" alt="" crossorigin="anonymous" draggable="false" />
+              </div>
+              <div class="stage-spinner hidden" id="stage-spinner"></div>
+              <div class="stage-nav-arrows">
+                <button type="button" class="stage-arrow" id="prev-sprite-btn" aria-label="Previous Sprite">‹</button>
+                <button type="button" class="stage-arrow" id="next-sprite-btn" aria-label="Next Sprite">›</button>
+              </div>
+              <div class="stage-kbd-tip" data-i18n="stageShortcuts">Click Thumbnail · ← → Step · Scroll Zoom</div>
+            </div>
+
+            <!-- Active Sprite Action Bar -->
+            <div class="sprite-action-bar">
+              <div class="sprite-meta">
+                <span class="sprite-index-badge" id="active-sprite-idx">#000</span>
+                <span class="sprite-label-text" id="active-sprite-label">Sprite 000</span>
+              </div>
+              <div class="sprite-btns">
+                <button type="button" class="action-pill" id="select-current-btn">
+                  <span data-i18n="selectSprite">+ Basket</span>
+                </button>
+                <button type="button" class="action-pill" id="copy-png-btn">
+                  <span data-i18n="copyPng">Copy PNG</span>
+                </button>
+                <button type="button" class="action-pill action-pill-primary shine-fx" id="download-single-btn">
+                  <span id="download-single-label">Download PNG</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactile 3D Pull-Up / Resizable Drawer Handle -->
+        <div class="thumb-splitter-bar" id="thumb-splitter-bar" role="separator" aria-orientation="horizontal" title="Drag up to fold preview & expand grid">
+          <div class="splitter-shine-layer" aria-hidden="true"></div>
+          <button type="button" class="splitter-hint-bubble hint-bubble hidden" id="splitter-hint-bubble" aria-live="polite">
+            <span class="hint-dot" aria-hidden="true"></span>
+            <span id="splitter-hint-text" data-i18n="splitterBubble">↕ Drag to resize · Tap to hide</span>
+          </button>
+          <div class="splitter-left">
+            <span class="splitter-mini-badge hidden" id="splitter-mini-badge">#035</span>
+          </div>
+          <div class="splitter-grip" aria-hidden="true">
+            <span class="splitter-grip-pill"></span>
+            <span class="splitter-drag-label" id="splitter-drag-label">Drag Up / Expand Grid</span>
+          </div>
+          <div class="splitter-right">
+            <button type="button" class="splitter-toggle-btn" id="toggle-stage-fold-btn" aria-expanded="true" aria-label="Toggle stage preview">
+              <span class="splitter-chevron">▴</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bilingual Emotion Tag Filter (when labels exist) & Thumb Search -->
+        <div class="emotion-bar" id="emotion-bar">
+          <div class="h-scroll-wrap emotion-scroll-wrap" id="emotion-chips-wrap">
+            <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll moods left">‹</button>
+            <div class="emotion-chips h-scroll-track" id="emotion-chips"></div>
+            <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll moods right">›</button>
+          </div>
+          <div class="thumb-tools">
+            <input type="search" id="label-filter-input" class="thumb-filter-input" placeholder="Filter # or mood..." />
+            <button type="button" class="mini-ctrl-btn" id="select-visible-btn" title="Select all visible in set">☑ All</button>
+          </div>
+        </div>
+
+        <!-- Virtual Scrolling Thumbnail Grid -->
+        <div class="thumb-viewport" id="thumb-viewport" tabindex="0">
+          <div class="thumb-spacer" id="thumb-spacer">
+            <div class="thumb-grid" id="thumb-grid"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer glass-panel">
+    <div class="footer-inner">
+      <div class="footer-copy">
+        <strong data-i18n="footerTitle">Kivotos Expression Archive (MIT Open-Source Showcase)</strong>
+        <p data-i18n="footerDisclaimer">
+          Non-commercial fan archive. Custom expression sprites belong to the 11 original community creators; upstream metadata from ggg555ttt/MoeTalk; Blue Archive IP belongs to NEXON Games &amp; Yostar.
+        </p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="text-btn" id="footer-credits-btn" data-i18n="viewFullTerms">Full Credits &amp; Takedown Policy</button>
+        <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="text-btn">MoeTalk GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Multi-Select Basket Dock -->
+  <div class="basket-dock glass-panel hidden" id="basket-dock" role="region" aria-label="Batch Selection">
+    <div class="basket-info">
+      <span class="basket-count" id="basket-count">0</span>
+      <span data-i18n="basketSelected">sprites selected</span>
+    </div>
+    <div class="basket-actions">
+      <button type="button" class="text-btn" id="basket-clear-btn" data-i18n="clearBtn">Clear</button>
+      <button type="button" class="icon-pill-btn basket-direct-btn" id="basket-direct-btn">
+        <span id="basket-direct-label" data-i18n="downloadDirect">Direct Save</span>
+      </button>
+      <button type="button" class="cta-btn btn-sm shine-fx" id="basket-zip-btn">
+        <span id="basket-zip-label" data-i18n="downloadZip">Download ZIP</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1-Click Credit Copy Toast -->
+  <div class="credit-toast glass-panel hidden" id="credit-toast" role="status" aria-live="polite">
+    <div class="toast-body">
+      <div class="toast-title" id="toast-title">Saved Hayase_Yuuka_000.png</div>
+      <div class="toast-sub" id="toast-sub">Sprites by 人名or朽神RM (Bilibili) · via MoeTalk</div>
+    </div>
+    <div class="toast-actions">
+      <button type="button" class="cta-btn btn-sm" id="toast-copy-credit-btn">
+        <span data-i18n="copyCreditToast">Copy Credit</span>
+      </button>
+      <button type="button" class="toast-close" id="toast-close-btn" aria-label="Dismiss">✕</button>
+    </div>
+  </div>
+
+  <!-- Credits, Creators & 3-Layer Disclaimer Modal -->
+  <div class="modal-overlay hidden" id="credits-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-panel hud-frame">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">TRANSPARENCY &amp; ATTRIBUTION</span>
+          <h2 id="modal-title" data-i18n="modalTitle">Creators, Open-Source Credits &amp; Disclaimer</h2>
+        </div>
+        <button type="button" class="close-modal-btn" id="close-modal-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" data-mtab="en">English</button>
+        <button type="button" class="modal-tab" data-mtab="kr">한국어</button>
+        <button type="button" class="modal-tab" data-mtab="zh">简体中文</button>
+        <button type="button" class="modal-tab" data-mtab="jp">日本語</button>
+      </div>
+
+      <div class="modal-body" id="modal-body">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/fflate.min.js"></script>
+  <script src="js/app.js?v=20261118-3"></script>
+</body>
+</html>

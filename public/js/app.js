@@ -1,0 +1,3364 @@
+/* Kivotos Expression Archive — Schale Daylight Glass Frontend (MIT License) */
+(() => {
+  "use strict";
+
+  const I18N = {
+    en: {
+      brandTag: "EXPRESSION ARCHIVE",
+      cdnAuto: "CDN: Auto",
+      cdnLocal: "Local Preview",
+      creditsBtn: "Credits & Terms",
+      heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
+      heroTitle: "Blue Archive Unofficial Expression Archive",
+      heroDesc:
+        "Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+      upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
+      upstreamBased: "Based on Raun0129/MolluTalk",
+      upstreamNote:
+        "All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:",
+      upstreamFuture:
+        "✦ Continuously Updated: Additional fan-made sprite packs from other artists & community sources will also be collected here over time.",
+      spotlightTitle: "Creator Spotlight · 11 Community Artists",
+      spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
+      swipeHint: "⇄ Auto / Swipe",
+      scrollCue: "Swipe / ‹ ›",
+      setsLabel: "Expression Sets",
+      setsBubble: "Switch variant sets here · Tap",
+      clearCreatorFilter: "Show All Creators ✕",
+      collapseBtn: "Collapse",
+      expandBtn: "Expand",
+      searchPlaceholder: "Search Yuuka, 优香, ユウカ, 유우카, Seminar...",
+      sortShortSprites: "Most Sprites",
+      sortShortName: "A–Z",
+      sortShortCid: "CharID",
+      allSchools: "All Schools",
+      noStudentsFound: "No students match the current search or filters.",
+      resetFilters: "Reset Filters",
+      copyCreditShort: "Copy Credit",
+      copied: "Copied!",
+      artistLabel: "Artist:",
+      downloadSetZip: "Set ZIP",
+      autoPlay: "▶ Auto",
+      autoPause: "⏸ Pause",
+      splitterExpand: "Drag Up / Expand Grid",
+      splitterRestore: "Drag or Tap to Unfold Stage",
+      splitterBubble: "↕ Drag to resize · Tap",
+      stageShortcuts: "Click Thumbnail · ← → Step · Scroll Zoom",
+      selectSprite: "+ Basket",
+      selectedSprite: "✓ In Basket",
+      copyPng: "Copy PNG",
+      downloadPng: "Download PNG",
+      downloadWebp: "Download WebP",
+      selectAllVisible: "☑ All",
+      deselectAllVisible: "☐ Clear",
+      filterLabelPlaceholder: "Filter # or mood...",
+      allMoods: "All Moods",
+      footerTitle: "Kivotos Expression Archive (MIT Open-Source Showcase)",
+      footerDisclaimer:
+        "Non-commercial fan archive. Custom expression sprites belong to the 11 original community creators; upstream metadata from ggg555ttt/MoeTalk; Blue Archive IP belongs to NEXON Games & Yostar.",
+      viewFullTerms: "Credits & Author Notice",
+      basketSelected: "sprites selected",
+      clearBtn: "Clear",
+      downloadDirect: "Direct Batch",
+      downloadZip: "Download ZIP",
+      copyCreditToast: "Copy Credit",
+      modalTitle: "Creators, Open-Source Credits & Disclaimer",
+      namedTag: "Named Moods",
+      charsUnit: "chars",
+      spritesUnit: "sprites",
+      akaPrefix: "aka: ",
+      groupDefault: "Default",
+      groupOld: "Legacy",
+      groupSetPrefix: "Set ",
+      clipboardFail: "Clipboard blocked by browser; use Download PNG.",
+      creatorFilterPrefix: "Creator: ",
+    },
+    jp: {
+      brandTag: "表情差分アーカイブ",
+      cdnAuto: "CDN: 自動",
+      cdnLocal: "ローカル",
+      creditsBtn: "クレジット・規約",
+      heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
+      heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
+      heroDesc:
+        "中華圏の有志クリエイター11名による145生徒・全68,073点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+      upstreamLabel: "元のオープンソースプロジェクト",
+      upstreamBased: "Raun0129/MolluTalk 派生",
+      upstreamNote:
+        "すべてのカスタム表情は MoeTalk リポジトリから収集されています。元プロジェクトと制作者を応援しましょう：",
+      upstreamFuture:
+        "✦ 継続アップデート予定：今後も他の制作者やコミュニティからの非公式差分を順次追加予定です。",
+      spotlightTitle: "制作者スポットライト · 11名のコミュニティ作家",
+      spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
+      swipeHint: "⇄ 自動・スワイプ可",
+      scrollCue: "左右スクロール ‹ ›",
+      setsLabel: "表情セット",
+      setsBubble: "ここで差分タイプを切替可 · タップ",
+      clearCreatorFilter: "全制作者を表示 ✕",
+      collapseBtn: "折りたたむ",
+      expandBtn: "展開する",
+      searchPlaceholder: "ユウカ, Yuuka, 优香, セミナー, CharID で検索...",
+      sortShortSprites: "枚数順",
+      sortShortName: "名前順",
+      sortShortCid: "CharID",
+      allSchools: "すべての学園",
+      noStudentsFound: "条件に一致する生徒が見つかりません。",
+      resetFilters: "フィルターをリセット",
+      copyCreditShort: "クレジットコピー",
+      copied: "コピー完了!",
+      artistLabel: "制作者:",
+      downloadSetZip: "セットZIP",
+      autoPlay: "▶ 自動再生",
+      autoPause: "⏸ 停止",
+      splitterExpand: "上に引いて一覧拡大",
+      splitterRestore: "下に引く・タップでプレビュー復帰",
+      splitterBubble: "↕ 上下にドラッグ可 · タップで閉じる",
+      stageShortcuts: "クリック切替 · ← → 移動 · ホイール拡大",
+      selectSprite: "+ リスト追加",
+      selectedSprite: "✓ 追加済み",
+      copyPng: "PNGコピー",
+      downloadPng: "PNG保存",
+      downloadWebp: "WebP保存",
+      selectAllVisible: "☑ 全選択",
+      deselectAllVisible: "☐ 解除",
+      filterLabelPlaceholder: "番号・表情で絞り込み...",
+      allMoods: "すべて",
+      footerTitle: "Kivotos Expression Archive (MIT オープンソース)",
+      footerDisclaimer:
+        "非営利のファンアーカイブです。表情差分の著作権は11名の原作者に、データは ggg555ttt/MoeTalk に、公式IPは NEXON Games & Yostar に帰属します。",
+      viewFullTerms: "クレジット・ご連絡案内",
+      basketSelected: "点選択中",
+      clearBtn: "クリア",
+      downloadDirect: "一括個別保存",
+      downloadZip: "ZIP一括保存",
+      copyCreditToast: "表記をコピー",
+      modalTitle: "制作者一覧・クレジット・免責事項",
+      namedTag: "表情名付き",
+      charsUnit: "名",
+      spritesUnit: "枚",
+      akaPrefix: "旧名: ",
+      groupDefault: "メイン",
+      groupOld: "旧版",
+      groupSetPrefix: "セット ",
+      clipboardFail: "クリップボード権限がありません。PNG保存をご利用ください。",
+      creatorFilterPrefix: "制作者: ",
+    },
+    kr: {
+      brandTag: "표정 아카이브",
+      cdnAuto: "CDN: 자동",
+      cdnLocal: "로컬 미리보기",
+      creditsBtn: "출처 및 약관",
+      heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
+      heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
+      heroDesc:
+        "11명의 크리에이터가 제작한 145명 학생의 68,073개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+      upstreamLabel: "원본 오픈소스 프로젝트",
+      upstreamBased: "Raun0129/MolluTalk 기반",
+      upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
+      upstreamFuture:
+        "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
+      spotlightTitle: "크리에이터 스포트라이트 · 11명의 제작자",
+      spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
+      swipeHint: "⇄ 자동 · 스와이프",
+      scrollCue: "좌우 스크롤 ‹ ›",
+      setsLabel: "표정 세트",
+      setsBubble: "여기서 차분 종류 변경 · 터치",
+      clearCreatorFilter: "전체 제작자 보기 ✕",
+      collapseBtn: "접기",
+      expandBtn: "펼치기",
+      searchPlaceholder: "유우카, Yuuka, 优香, 세미나 또는 CharID...",
+      sortShortSprites: "이미지순",
+      sortShortName: "이름순",
+      sortShortCid: "CharID",
+      allSchools: "전체 학원",
+      noStudentsFound: "검색 조건에 맞는 학생이 없습니다.",
+      resetFilters: "필터 초기화",
+      copyCreditShort: "출처 복사",
+      copied: "복사됨!",
+      artistLabel: "제작자:",
+      downloadSetZip: "세트 ZIP",
+      autoPlay: "▶ 자동재생",
+      autoPause: "⏸ 정지",
+      splitterExpand: "위로 끌어 목록 확장",
+      splitterRestore: "눌러서 큰 미리보기 펼치기",
+      splitterBubble: "↕ 위아래 드래그 · 터치해 닫기",
+      stageShortcuts: "썸네일 클릭 · ← → 이동 · 휠 확대",
+      selectSprite: "+ 담기",
+      selectedSprite: "✓ 담김",
+      copyPng: "PNG 복사",
+      downloadPng: "PNG 저장",
+      downloadWebp: "WebP 저장",
+      selectAllVisible: "☑ 전체 선택",
+      deselectAllVisible: "☐ 해제",
+      filterLabelPlaceholder: "번호/표정 필터...",
+      allMoods: "전체",
+      footerTitle: "Kivotos Expression Archive (MIT 오픈소스)",
+      footerDisclaimer:
+        "비영리 팬 아카이브입니다. 표정 차분의 권리는 11명의 원작자에게, 메타데이터는 MoeTalk에, 원작 IP는 NEXON Games & Yostar에 있습니다.",
+      viewFullTerms: "전체 출처 및 삭제 요청 안내",
+      basketSelected: "개 선택됨",
+      clearBtn: "비우기",
+      downloadDirect: "개별 일괄 저장",
+      downloadZip: "ZIP 다운로드",
+      copyCreditToast: "출처 복사",
+      modalTitle: "제작자 목록 · 출처 · 면책 조항",
+      namedTag: "표정명 포함",
+      charsUnit: "명",
+      spritesUnit: "장",
+      akaPrefix: "구 닉네임: ",
+      groupDefault: "기본",
+      groupOld: "구버전",
+      groupSetPrefix: "세트 ",
+      clipboardFail: "클립보드 복사가 차단되었습니다. PNG 저장을 이용해 주세요.",
+      creatorFilterPrefix: "제작자: ",
+    },
+    zh_cn: {
+      brandTag: "拓展差分档案馆",
+      cdnAuto: "CDN: 自动",
+      cdnLocal: "本地直连",
+      creditsBtn: "署名与免责声明",
+      heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
+      heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
+      heroDesc:
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,073 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+      upstreamLabel: "上游开源项目致谢",
+      upstreamBased: "基于 Raun0129/MolluTalk 衍生",
+      upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
+      upstreamFuture:
+        "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
+      spotlightTitle: "11 位原作者荣誉墙 · Creator Spotlight",
+      spotlightHint: "点击卡片即可筛选该作者绘制的角色",
+      swipeHint: "⇄ 自动轮播 · 可左右划动",
+      scrollCue: "可左右滑动 ‹ ›",
+      setsLabel: "差分分组",
+      setsBubble: "点此可切换差分类型 · 轻触关闭",
+      clearCreatorFilter: "显示全部作者 ✕",
+      collapseBtn: "收起",
+      expandBtn: "展开",
+      searchPlaceholder: "搜索 优香 / Yuuka / ユウカ / 研讨会 / CharID...",
+      sortShortSprites: "差分最多",
+      sortShortName: "名称 A–Z",
+      sortShortCid: "CharID",
+      allSchools: "全部学园",
+      noStudentsFound: "没有找到符合条件的角色。",
+      resetFilters: "重置筛选",
+      copyCreditShort: "复制署名",
+      copied: "已复制!",
+      artistLabel: "差分作者:",
+      downloadSetZip: "整组 ZIP",
+      autoPlay: "▶ 轮播",
+      autoPause: "⏸ 暂停",
+      splitterExpand: "上拉扩大选图 · 拖动调节",
+      splitterRestore: "下拉或点击展开大图预览",
+      splitterBubble: "↕ 可上下拖动 · 轻触关闭",
+      stageShortcuts: "点击缩略图切换 · ← → 步进 · 滚轮缩放",
+      selectSprite: "+ 加入打包",
+      selectedSprite: "✓ 已加入",
+      copyPng: "复制 PNG",
+      downloadPng: "下载 PNG",
+      downloadWebp: "下载 WebP",
+      selectAllVisible: "☑ 全选本组",
+      deselectAllVisible: "☐ 取消全选",
+      filterLabelPlaceholder: "按编号或表情过滤...",
+      allMoods: "全部情绪",
+      footerTitle: "Kivotos Expression Archive (MIT 开源展示站)",
+      footerDisclaimer:
+        "非盈利同人公益归档站。拓展差分版权归上述 11 位原作者所有，上游数据来自 ggg555ttt/MoeTalk，原游戏 IP 归 NEXON Games & Yostar 所有。",
+      viewFullTerms: "查看完整作者名单与联系说明",
+      basketSelected: "张已选",
+      clearBtn: "清空",
+      downloadDirect: "批量直接下载",
+      downloadZip: "打包下载 ZIP",
+      copyCreditToast: "复制英文署名",
+      modalTitle: "原作者名单 · 开源致谢 · 版权与免责声明",
+      namedTag: "含表情命名",
+      charsUnit: "角色",
+      spritesUnit: "张",
+      akaPrefix: "原名/别名: ",
+      groupDefault: "默认",
+      groupOld: "旧版",
+      groupSetPrefix: "组 ",
+      clipboardFail: "浏览器限制了剪贴板写入图片，请使用下载 PNG。",
+      creatorFilterPrefix: "作者筛选: ",
+    },
+    zh_tw: {
+      brandTag: "擴展差分檔案館",
+      cdnAuto: "CDN: 自動",
+      cdnLocal: "本機直連",
+      creditsBtn: "署名與免責聲明",
+      heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
+      heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
+      heroDesc:
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,073 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+      upstreamLabel: "上游開源專案致謝",
+      upstreamBased: "基於 Raun0129/MolluTalk 衍生",
+      upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
+      upstreamFuture:
+        "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
+      spotlightTitle: "11 位社群原作者榮譽牆 · Creator Spotlight",
+      spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
+      swipeHint: "⇄ 自動輪播 · 可左右滑動",
+      scrollCue: "可左右滑動 ‹ ›",
+      setsLabel: "差分分組",
+      setsBubble: "點此可切換差分類型 · 輕觸關閉",
+      clearCreatorFilter: "顯示全部作者 ✕",
+      collapseBtn: "收起",
+      expandBtn: "展開",
+      searchPlaceholder: "搜尋 佑香 / Yuuka / ユウカ / CharID...",
+      sortShortSprites: "差分最多",
+      sortShortName: "名稱 A–Z",
+      sortShortCid: "CharID",
+      allSchools: "全部學園",
+      noStudentsFound: "沒有找到符合條件的角色。",
+      resetFilters: "重設篩選",
+      copyCreditShort: "複製署名",
+      copied: "已複製!",
+      artistLabel: "差分作者:",
+      downloadSetZip: "整組 ZIP",
+      autoPlay: "▶ 輪播",
+      autoPause: "⏸ 暫停",
+      splitterExpand: "上拉擴大選圖 · 拖動調節",
+      splitterRestore: "下拉或點擊展開大圖預覽",
+      splitterBubble: "↕ 可上下拖動 · 輕觸關閉",
+      stageShortcuts: "點擊縮圖切換 · ← → 步進 · 滾輪縮放",
+      selectSprite: "+ 加入打包",
+      selectedSprite: "✓ 已加入",
+      copyPng: "複製 PNG",
+      downloadPng: "下載 PNG",
+      downloadWebp: "下載 WebP",
+      selectAllVisible: "☑ 全選本組",
+      deselectAllVisible: "☐ 取消",
+      filterLabelPlaceholder: "按編號或表情篩選...",
+      allMoods: "全部情緒",
+      footerTitle: "Kivotos Expression Archive (MIT 開源展示站)",
+      footerDisclaimer:
+        "非營利同人歸檔站。擴展差分版權歸 11 位原作者所有，上游資料來自 ggg555ttt/MoeTalk，原遊戲 IP 歸 NEXON Games & Yostar 所有。",
+      viewFullTerms: "查看完整作者名單與聯繫說明",
+      basketSelected: "張已選",
+      clearBtn: "清空",
+      downloadDirect: "批次直接下載",
+      downloadZip: "打包下載 ZIP",
+      copyCreditToast: "複製英文署名",
+      modalTitle: "原作者名單 · 開源致謝 · 版權與免責聲明",
+      namedTag: "含表情命名",
+      charsUnit: "角色",
+      spritesUnit: "張",
+      akaPrefix: "原名/別名: ",
+      groupDefault: "預設",
+      groupOld: "舊版",
+      groupSetPrefix: "組 ",
+      clipboardFail: "瀏覽器限制寫入剪貼簿圖片，請使用下載 PNG。",
+      creatorFilterPrefix: "作者篩選: ",
+    },
+  };
+
+  const MOOD_RULES = [
+    { match: ["哭", "哀", "伤心", "难过", "委屈", "可怜"], en: "Crying / Sad", jp: "泣き・悲しみ", kr: "울음/슬픔" },
+    { match: ["脸红", "害羞", "羞羞", "2-羞", "3-害羞", "2-害羞"], en: "Blush / Shy", jp: "照れ・赤面", kr: "홍조/부끄러움" },
+    { match: ["猫猫", "猫耳"], en: "Cat Ears (Bonus)", jp: "猫耳（おまけ）", kr: "고양이 귀" },
+    { match: ["怒", "生气", "气鼓鼓", "傲娇"], en: "Angry / Tsundere", jp: "怒り・ツンデレ", kr: "화남/츤데레" },
+    { match: ["喜", "开心", "高兴", "笑", "可爱", "Wink"], en: "Happy / Smile", jp: "喜び・笑顔", kr: "기쁨/미소" },
+    { match: ["阴沉", "黑脸", "负面", "战损"], en: "Gloomy / Dark", jp: "陰鬱・闇", kr: "어두움/흑화" },
+    { match: ["涩涩", "好康", "舔嘴", "暴露"], en: "Teasing / Flirty", jp: "誘惑・いたずら", kr: "장난/유혹" },
+    { match: ["眼镜", "无眼镜", "去眼镜"], en: "Glasses Variant", jp: "メガネ差分", kr: "안경 차분" },
+    { match: ["怪", "整活", "头套", "屑"], en: "Meme / Smug", jp: "ネタ・ドヤ顔", kr: "개그/능글" },
+    { match: ["惊", "慌乱", "烦恼", "呆", "失神"], en: "Shocked / Dazed", jp: "驚き・呆然", kr: "놀람/멍함" },
+    { match: ["常态", "常规", "平常", "基础"], en: "Normal / Base", jp: "通常", kr: "기본" },
+  ];
+
+  const COUNTRY_TO_LANG = {
+    CN: "zh_cn",
+    TW: "zh_tw",
+    HK: "zh_tw",
+    MO: "zh_tw",
+    JP: "jp",
+    KR: "kr",
+  };
+
+  const PLAT_LABELS = {
+    bilibili: "Bilibili",
+    tieba: "Tieba",
+    x: "X",
+    wiki: "Kivo.wiki",
+  };
+
+  const state = {
+    catalog: null,
+    creatorById: new Map(),
+    schoolById: new Map(),
+    charByCid: new Map(),
+    lang: "kr",
+    langMode: "auto",
+    geoCountry: null,
+    exportFormat: "png",
+    cdnMode: "auto",
+    autoTierIdx: 0,
+    localAvailable: false,
+    searchQuery: "",
+    activeSchool: "ALL",
+    activeCreatorFilter: null,
+    sortBy: "sprites",
+    selectedCid: null,
+    activeCreatorTab: null,
+    activeSetIdx: 0,
+    activeMoodFilter: "ALL",
+    labelFilter: "",
+    activeSpriteIdx: 0,
+    stageBg: "checker",
+    autoPlayTimer: null,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    basket: new Map(),
+    visibleItems: [],
+    spotlightCollapsed: false,
+    stageCollapsed: false,
+    customStageHeight: null,
+    isDraggingStage: false,
+    basketShownOnce: false,
+    splitterBubbleShown: false,
+    splitterBubbleDismissed: false,
+    setsAttentionShown: false,
+    setsBubbleDismissed: false,
+    lastToastCredit: "",
+    modalTab: "en",
+  };
+
+  const els = {};
+  const preloadCache = new Map();
+  let lastGridSignature = "";
+  let lastDatasetKey = "";
+  let lastSpacerHeight = -1;
+  let lastRenderedBottomPx = 0;
+  let lastScrollTop = 0;
+  let hasMoreRowsBelow = false;
+  let vCols = 5;
+  let vCellW = 100;
+  let vCellH = 124;
+  let vGap = 8;
+  let audioCtx = null;
+  let popperNoiseBuf = null;
+  let rareAudioBuffer = null;
+  let rareAudioLoading = false;
+  let confettiRaf = 0;
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function t(key) {
+    const dict = I18N[state.lang] || I18N.kr;
+    return dict[key] || I18N.en[key] || key;
+  }
+
+  /* ==================== Cloudflare IP Geolocation -> Language (KR Default Fallback) ==================== */
+  function mapCountryToLang(countryCode) {
+    const cc = (countryCode || "").toUpperCase();
+    if (!cc || cc === "XX" || cc === "T1") return null;
+    if (COUNTRY_TO_LANG[cc]) return COUNTRY_TO_LANG[cc];
+    if (cc === "SG" || cc === "MY") {
+      return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh_cn" : "en";
+    }
+    return "en";
+  }
+
+  async function detectVisitorLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    const paramLang = params.get("lang");
+    if (paramLang && I18N[paramLang]) {
+      state.lang = paramLang;
+      state.langMode = "manual";
+      els.langSelect.value = paramLang;
+      els.geoBadge.textContent = "URL";
+      return;
+    }
+
+    const mockCountry = params.get("country");
+    const saved = localStorage.getItem("kea_lang");
+    if (!mockCountry && saved && saved !== "auto" && I18N[saved]) {
+      state.lang = saved;
+      state.langMode = "manual";
+      els.langSelect.value = saved;
+      els.geoBadge.textContent = "Manual";
+      return;
+    }
+
+    state.langMode = "auto";
+    els.langSelect.value = "auto";
+
+    try {
+      const geoUrl = mockCountry ? `/api/geo?country=${encodeURIComponent(mockCountry)}` : "/api/geo";
+      const resp = await fetch(geoUrl, { cache: "no-store" });
+      if (resp.ok) {
+        const data = await resp.json();
+        const mapped = data && data.country ? mapCountryToLang(data.country) : null;
+        if (mapped) {
+          state.geoCountry = data.country.toUpperCase();
+          state.lang = mapped;
+          els.geoBadge.textContent = `IP: ${state.geoCountry}`;
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+
+    try {
+      const traceResp = await fetch("/cdn-cgi/trace", { cache: "no-store" });
+      if (traceResp.ok) {
+        const txt = await traceResp.text();
+        const m = txt.match(/^loc=([A-Z]{2})/m);
+        const mapped = m && m[1] ? mapCountryToLang(m[1]) : null;
+        if (mapped) {
+          state.geoCountry = m[1];
+          state.lang = mapped;
+          els.geoBadge.textContent = `IP: ${state.geoCountry}`;
+          return;
+        }
+      }
+    } catch {
+      // Fallback below
+    }
+
+    // Undetected IP or error -> Default to Korean per requirement
+    state.lang = "kr";
+    els.geoBadge.textContent = "KR";
+  }
+
+  function triggerLangAttention() {
+    els.langCluster.classList.remove("lang-flash");
+    void els.langCluster.offsetWidth;
+    els.langCluster.classList.add("lang-flash");
+
+    els.langHintBubble.classList.remove("hidden", "fade-out", "bubble-flash");
+    void els.langHintBubble.offsetWidth;
+    els.langHintBubble.classList.add("bubble-flash");
+
+    const hideLangBubble = () => {
+      if (els.langHintBubble.classList.contains("hidden")) return;
+      els.langHintBubble.classList.add("fade-out");
+      setTimeout(() => els.langHintBubble.classList.add("hidden"), 280);
+    };
+    els.langHintBubble.addEventListener(
+      "click",
+      (e) => {
+        e.stopPropagation();
+        hideLangBubble();
+      },
+      { once: true }
+    );
+    els.langSelect.addEventListener("pointerdown", hideLangBubble, { once: true });
+    els.langSelect.addEventListener("focus", hideLangBubble, { once: true });
+    els.langSelect.addEventListener("change", hideLangBubble, { once: true });
+    els.langCluster.addEventListener("click", hideLangBubble, { once: true });
+  }
+
+  /* ==================== Confetti Cannon & Web Audio Sound Effect ==================== */
+  function preloadRareAudio() {
+    if (rareAudioBuffer || rareAudioLoading || !audioCtx) return;
+    rareAudioLoading = true;
+    fetch("assets/audio/panpakapan.mp3")
+      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("audio load failed"))))
+      .then((buf) => audioCtx.decodeAudioData(buf))
+      .then((decoded) => {
+        rareAudioBuffer = decoded;
+      })
+      .catch(() => {
+        rareAudioLoading = false;
+      });
+  }
+
+  function unlockAudio() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      preloadRareAudio();
+    } catch {
+      // Ignore if blocked
+    }
+  }
+
+  function playCelebrationSound() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    try {
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      preloadRareAudio();
+
+      // Rare (~5%) Blue Archive "Panpakapan!" celebration Easter egg
+      if (rareAudioBuffer && Math.random() < 0.05) {
+        const src = audioCtx.createBufferSource();
+        const gain = audioCtx.createGain();
+        src.buffer = rareAudioBuffer;
+        gain.gain.value = 0.8;
+        src.connect(gain).connect(audioCtx.destination);
+        src.start(0);
+        return;
+      }
+
+      const now = audioCtx.currentTime;
+
+      // 1) Crisp party-popper air burst (cached buffer avoids per-click audio synthesis overhead)
+      if (!popperNoiseBuf || popperNoiseBuf.sampleRate !== audioCtx.sampleRate) {
+        const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
+        popperNoiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = popperNoiseBuf.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
+        }
+      }
+      const noiseBuf = popperNoiseBuf;
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(1600, now);
+      filter.Q.value = 1.2;
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(0.16, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      noiseSrc.connect(filter).connect(noiseGain).connect(audioCtx.destination);
+      noiseSrc.start(now);
+
+      // 2) Sparkling Blue-Archive-style bright crystal chime arpeggio
+      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
+      notes.forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        const start = now + 0.03 + idx * 0.055;
+        osc.type = idx % 2 === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.42);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(start);
+        osc.stop(start + 0.45);
+      });
+    } catch {
+      // Ignore audio errors
+    }
+  }
+
+  function launchConfetti() {
+    const canvas = $("confetti-canvas");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    if (confettiRaf) {
+      cancelAnimationFrame(confettiRaf);
+      confettiRaf = 0;
+    }
+
+    canvas.style.display = "block";
+    const ctx = canvas.getContext("2d", { alpha: true });
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    // Cap DPR cleanly on mobile (1x) and desktop (1.5x) to slash full-screen pixel fill cost
+    const dpr = vw <= 1024 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    const targetW = Math.floor(vw * dpr);
+    const targetH = Math.floor(vh * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    } else {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, targetW, targetH);
+    }
+
+    const colors = ["#00AEEF", "#3AD1FF", "#128AFA", "#FFD166", "#FF6B9D", "#FFFFFF", "#34D399"];
+    const buckets = colors.map(() => []);
+    const total = vw < 640 ? 48 : vw <= 1024 ? 64 : 88;
+    const fadeLine = vh * 0.88;
+
+    for (let i = 0; i < total; i++) {
+      const fromLeft = i % 2 === 0;
+      const originX = fromLeft ? vw * 0.28 : vw * 0.72;
+      const originY = vh * 0.72;
+      const angle = (fromLeft ? -Math.PI * 0.36 : -Math.PI * 0.64) + (Math.random() - 0.5) * 0.85;
+      const speed = 9 + Math.random() * 14;
+      const colorIdx = i % colors.length;
+      buckets[colorIdx].push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 3,
+        w: 6 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.25,
+        tilt: Math.random() * Math.PI,
+        vtilt: 0.08 + Math.random() * 0.12,
+        alpha: 1,
+        star: i % 5 === 0,
+      });
+    }
+
+    let lastTs = 0;
+    let prevDirtyX = 0;
+    let prevDirtyY = 0;
+    let prevDirtyW = 0;
+    let prevDirtyH = 0;
+
+    function step(ts) {
+      let dtFactor = 1;
+      if (lastTs === 0) {
+        lastTs = ts;
+      } else {
+        dtFactor = Math.min(2.0, Math.max(0.35, (ts - lastTs) / 16.6667));
+        lastTs = ts;
+      }
+
+      if (prevDirtyW > 0 && prevDirtyH > 0) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(prevDirtyX, prevDirtyY, prevDirtyW, prevDirtyH);
+      }
+
+      const decay = Math.pow(0.985, dtFactor);
+      const grav = 0.38 * dtFactor;
+      const rotStep = dtFactor;
+      let alive = false;
+      let minX = targetW;
+      let minY = targetH;
+      let maxX = 0;
+      let maxY = 0;
+      let curAlpha = -1;
+
+      for (let b = 0; b < buckets.length; b++) {
+        const list = buckets[b];
+        if (!list.length) continue;
+        ctx.fillStyle = colors[b];
+
+        for (let i = 0; i < list.length; i++) {
+          const p = list[i];
+          if (p.alpha <= 0.02 || p.y >= vh + 40) continue;
+
+          p.vx *= decay;
+          p.vy = p.vy * decay + grav;
+          p.x += p.vx * rotStep;
+          p.y += p.vy * rotStep;
+          p.rot += p.vrot * rotStep;
+          p.tilt += p.vtilt * rotStep;
+          if (p.y > fadeLine) p.alpha -= 0.04 * rotStep;
+          if (p.alpha <= 0.02 || p.y >= vh + 40) continue;
+
+          alive = true;
+          const a = p.alpha >= 0.99 ? 1 : p.alpha < 0 ? 0 : p.alpha;
+          if (a !== curAlpha) {
+            ctx.globalAlpha = a;
+            curAlpha = a;
+          }
+
+          const cos = Math.cos(p.rot);
+          const sin = Math.sin(p.rot);
+          const sy = Math.cos(p.tilt);
+          const tx = p.x * dpr;
+          const ty = p.y * dpr;
+          ctx.setTransform(cos * dpr, sin * dpr, -sin * sy * dpr, cos * sy * dpr, tx, ty);
+
+          if (p.star) {
+            const hw = p.w * 0.6;
+            const hh = p.w * 0.8;
+            ctx.beginPath();
+            ctx.moveTo(0, -hh);
+            ctx.lineTo(hw, 0);
+            ctx.lineTo(0, hh);
+            ctx.lineTo(-hw, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+          }
+
+          const pad = p.w * dpr + 4;
+          if (tx - pad < minX) minX = tx - pad;
+          if (ty - pad < minY) minY = ty - pad;
+          if (tx + pad > maxX) maxX = tx + pad;
+          if (ty + pad > maxY) maxY = ty + pad;
+        }
+      }
+
+      if (curAlpha !== 1) ctx.globalAlpha = 1;
+
+      if (alive) {
+        prevDirtyX = Math.max(0, Math.floor(minX));
+        prevDirtyY = Math.max(0, Math.floor(minY));
+        prevDirtyW = Math.min(targetW, Math.ceil(maxX)) - prevDirtyX;
+        prevDirtyH = Math.min(targetH, Math.ceil(maxY)) - prevDirtyY;
+        confettiRaf = requestAnimationFrame(step);
+      } else {
+        confettiRaf = 0;
+        prevDirtyW = 0;
+        prevDirtyH = 0;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, targetW, targetH);
+        canvas.style.display = "none";
+      }
+    }
+    confettiRaf = requestAnimationFrame(step);
+  }
+
+  function celebrateDownload() {
+    playCelebrationSound();
+    launchConfetti();
+  }
+
+  /* ==================== Localization & Data Helpers ==================== */
+  function localizeGroup(rawGroup) {
+    if (state.lang === "zh_cn" || state.lang === "zh_tw") return rawGroup;
+    if (rawGroup === "默认") return t("groupDefault");
+    if (rawGroup === "旧版") return t("groupOld");
+    if (rawGroup.startsWith("组")) return t("groupSetPrefix") + rawGroup.slice(1);
+    return rawGroup;
+  }
+
+  function translateMoodCategory(rawCategory) {
+    if (!rawCategory) return "";
+    if (state.lang === "zh_cn" || state.lang === "zh_tw") return rawCategory;
+    for (const rule of MOOD_RULES) {
+      if (rule.match.some((m) => rawCategory.includes(m))) {
+        return rule[state.lang] || rule.en;
+      }
+    }
+    return rawCategory;
+  }
+
+  function formatSpriteLabel(rawLabel) {
+    if (!rawLabel) return "";
+    if (state.lang === "zh_cn" || state.lang === "zh_tw") return rawLabel;
+    const parts = rawLabel.split("/");
+    if (parts.length > 1) {
+      const cat = translateMoodCategory(parts[0]);
+      return cat === parts[0] ? rawLabel : `${cat} · ${parts.slice(1).join("/")}`;
+    }
+    return rawLabel;
+  }
+
+  function getCharName(ch, lang = state.lang) {
+    return ch.names[lang] || ch.names.en || ch.key;
+  }
+
+  function getSchoolName(schoolObj, lang = state.lang) {
+    return schoolObj.names[lang] || schoolObj.names.en || schoolObj.id;
+  }
+
+  const R2_CUSTOM_BASE = "https://ba-cdn.somethingnicehere.com";
+  const R2_PUBLIC_BASE = "https://pub-dd7c68047288490aaed41bf7e8b16858.r2.dev";
+  const JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/ggg555ttt/MoeTalk@main/GameData/BLDA/CharFace";
+  const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ggg555ttt/MoeTalk/main/GameData/BLDA/CharFace";
+  const CDN_PROBE_REL = "CFID_6/CharID_104/0.webp";
+  const AUTO_CDN_TIERS = ["r2_cdn", "r2", "jsdelivr", "github"];
+  const tierProbeInFlight = new Map();
+  const tierLastOkAt = new Map();
+  const tierErrBurst = new Map();
+  const PROBE_COOLDOWN_MS = 3000;
+  const PROBE_TIMEOUT_MS = 5000;
+  const FETCH_TIMEOUT_MS = 15000;
+
+  function getSpriteRel(cfid, folder, idx) {
+    return `${cfid}/${folder}/${idx}.webp`;
+  }
+
+  function getUrlForTier(tier, rel) {
+    if (tier === "local") return `/sprites/${rel}`;
+    if (tier === "r2_cdn") return `${R2_CUSTOM_BASE}/${rel}`;
+    if (tier === "r2") {
+      const r2Base =
+        typeof window.R2_PUBLIC_URL === "string" && window.R2_PUBLIC_URL
+          ? window.R2_PUBLIC_URL.replace(/\/$/, "")
+          : R2_PUBLIC_BASE;
+      return `${r2Base}/${rel}`;
+    }
+    if (tier === "github") return `${GITHUB_RAW_BASE}/${rel}`;
+    return `${JSDELIVR_BASE}/${rel}`;
+  }
+
+  function getActiveEffectiveTier() {
+    if (state.cdnMode !== "auto") return state.cdnMode;
+    if (state.localAvailable) return "local";
+    return AUTO_CDN_TIERS[Math.min(state.autoTierIdx, AUTO_CDN_TIERS.length - 1)];
+  }
+
+  function getSpriteUrl(cfid, folder, idx) {
+    return getUrlForTier(getActiveEffectiveTier(), getSpriteRel(cfid, folder, idx));
+  }
+
+  async function probeTierHealth(tier) {
+    const url = getUrlForTier(tier, CDN_PROBE_REL);
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), PROBE_TIMEOUT_MS) : 0;
+    try {
+      const resp = await fetch(url, {
+        method: "GET",
+        mode: "cors",
+        cache: "no-store",
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!resp.ok) return false;
+      if (resp.body && typeof resp.body.cancel === "function") {
+        resp.body.cancel().catch(() => {});
+      }
+      return true;
+    } catch {
+      return false;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  function probeAndAdvanceTier(failedTier, force = false) {
+    if (state.cdnMode !== "auto" || state.localAvailable) return Promise.resolve(false);
+    if (getActiveEffectiveTier() !== failedTier) return Promise.resolve(true);
+
+    const failedIdx = AUTO_CDN_TIERS.indexOf(failedTier);
+    if (failedIdx < 0 || failedIdx >= AUTO_CDN_TIERS.length - 1) return Promise.resolve(false);
+
+    if (tierProbeInFlight.has(failedTier)) return tierProbeInFlight.get(failedTier);
+
+    const lastOk = tierLastOkAt.get(failedTier) || 0;
+    const burstCount = (tierErrBurst.get(failedTier) || 0) + 1;
+    tierErrBurst.set(failedTier, burstCount);
+    if (!force && burstCount < 2 && Date.now() - lastOk < PROBE_COOLDOWN_MS) return Promise.resolve(false);
+
+    const job = (async () => {
+      try {
+        const stillAlive = await probeTierHealth(failedTier);
+        if (stillAlive) {
+          tierLastOkAt.set(failedTier, Date.now());
+          tierErrBurst.set(failedTier, 0);
+          return false;
+        }
+        if (state.cdnMode !== "auto" || state.localAvailable || getActiveEffectiveTier() !== failedTier) {
+          return false;
+        }
+        for (let nextIdx = failedIdx + 1; nextIdx < AUTO_CDN_TIERS.length; nextIdx++) {
+          const cand = AUTO_CDN_TIERS[nextIdx];
+          if (await probeTierHealth(cand)) {
+            if (state.cdnMode === "auto" && !state.localAvailable && state.autoTierIdx < nextIdx) {
+              state.autoTierIdx = nextIdx;
+              tierErrBurst.clear();
+              preloadCache.clear();
+              if (state.catalog) {
+                updateStageSprite(state.activeSpriteIdx, false, false);
+                renderVirtualGrid(false);
+              }
+            }
+            return true;
+          }
+        }
+        return false;
+      } finally {
+        tierProbeInFlight.delete(failedTier);
+      }
+    })();
+
+    tierProbeInFlight.set(failedTier, job);
+    return job;
+  }
+
+  function getActiveChar() {
+    return state.charByCid.get(state.selectedCid) || state.catalog.characters[0];
+  }
+
+  function getSetsForActiveTab(ch) {
+    if (!ch) return [];
+    return ch.sets.filter((s) => s.cfid === state.activeCreatorTab);
+  }
+
+  function getActiveSet() {
+    const ch = getActiveChar();
+    const sets = getSetsForActiveTab(ch);
+    return sets[state.activeSetIdx] || sets[0] || ch.sets[0];
+  }
+
+  function padIndex(n) {
+    return String(n).padStart(3, "0");
+  }
+
+  function sanitizeFilename(s) {
+    return String(s).replace(/[<>:"/\\|?*\s]+/g, "_").replace(/^_+|_+$/g, "");
+  }
+
+  function getCreatorLinks(creator) {
+    if (!creator) return [];
+    if (Array.isArray(creator.links) && creator.links.length) return creator.links;
+    return [{ platform: creator.platform, url: creator.link }];
+  }
+
+  function buildCreditSnippet(ch, creator) {
+    const cname = ch ? `${ch.names.en} (${ch.names.zh_cn})` : "Blue Archive";
+    const linksText = creator
+      ? getCreatorLinks(creator)
+          .map((l) => `${PLAT_LABELS[l.platform] || l.platform}: ${l.url}`)
+          .join(" | ")
+      : "";
+    const authorLine = creator ? `${creator.name} (${linksText})` : "MoeTalk Community Creators";
+    return [
+      `Expression Sprites: ${cname}`,
+      `Sprite Creator: ${authorLine}`,
+      `Curated via MoeTalk: https://github.com/ggg555ttt/MoeTalk`,
+      `Archive: ${window.location.origin}`,
+    ].join("\n");
+  }
+
+  /* ==================== Language & Static Text Sync ==================== */
+  function applyI18n() {
+    document.documentElement.lang = state.lang.replace("_", "-");
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.getAttribute("data-i18n");
+      el.textContent = t(k);
+    });
+    els.searchInput.placeholder = t("searchPlaceholder");
+    els.labelFilterInput.placeholder = t("filterLabelPlaceholder");
+    els.toggleSpotlightBtn.textContent = state.spotlightCollapsed ? t("expandBtn") : t("collapseBtn");
+    els.autoplayBtn.textContent = state.autoPlayTimer ? t("autoPause") : t("autoPlay");
+    if (els.splitterDragLabel) {
+      els.splitterDragLabel.textContent = state.stageCollapsed ? t("splitterRestore") : t("splitterExpand");
+    }
+    const m = state.catalog.meta;
+    if (state.lang === "zh_cn" || state.lang === "zh_tw") {
+      els.heroStats.innerHTML = `
+        <span class="stat-pill">${m.totalSprites.toLocaleString()} 张差分</span>
+        <span class="stat-pill">${m.totalCharacters} 名角色</span>
+        <span class="stat-pill">${m.totalCreators} 位作者</span>`;
+    } else {
+      els.heroStats.innerHTML = `
+        <span class="stat-pill">${m.totalSprites.toLocaleString()} ${t("spritesUnit")}</span>
+        <span class="stat-pill">${m.totalCharacters} ${t("charsUnit")}</span>
+        <span class="stat-pill">${m.totalCreators} Creators</span>`;
+    }
+    updateExportButtonLabels();
+    updateActiveCreatorChip();
+    refreshAllScrollAffordances();
+  }
+
+  function updateExportButtonLabels() {
+    const isPng = state.exportFormat === "png";
+    const fmt = isPng ? "PNG" : "WebP";
+    els.downloadSingleLabel.textContent = isPng ? t("downloadPng") : t("downloadWebp");
+    if (els.basketDirectLabel) {
+      els.basketDirectLabel.textContent = `${t("downloadDirect")} (${fmt})`;
+    }
+    els.basketZipLabel.textContent = `${t("downloadZip")} (${fmt})`;
+  }
+
+  function updateActiveCreatorChip() {
+    if (!state.activeCreatorFilter) {
+      els.activeCreatorChip.classList.add("hidden");
+      return;
+    }
+    const cr = state.creatorById.get(state.activeCreatorFilter);
+    els.activeCreatorChip.textContent = `${t("creatorFilterPrefix")}${cr ? cr.name : state.activeCreatorFilter} ✕`;
+    els.activeCreatorChip.classList.remove("hidden");
+  }
+
+  /* ==================== Creator Spotlight & Mobile Continuous Marquee ==================== */
+  function platformBadgeHtml(plat) {
+    return `<span class="platform-badge plat-${plat}">${PLAT_LABELS[plat] || plat}</span>`;
+  }
+
+  function creatorCardHtml(c, idx, isClone = false) {
+    const active = state.activeCreatorFilter === c.id ? "active" : "";
+    const cloneCls = isClone ? "creator-card-clone" : "";
+    const avatarSrc = c.avatar || "assets/creators/moetalk.jpg";
+    const links = getCreatorLinks(c);
+    const linkPills = links
+      .map(
+        (l) =>
+          `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${PLAT_LABELS[l.platform] || l.platform} ↗</a>`
+      )
+      .join("");
+    return `
+      <article class="creator-card ${active} ${cloneCls}" data-cfid="${c.id}" style="animation-delay:${Math.min(idx * 24, 240)}ms" tabindex="${isClone ? "-1" : "0"}" role="button" aria-pressed="${Boolean(active)}" ${isClone ? 'aria-hidden="true"' : ""}>
+        <div class="creator-card-row">
+          <div class="creator-avatar-wrap">
+            <img class="creator-avatar-img ring-${c.platform}" src="${avatarSrc}" alt="${c.name}" loading="lazy" draggable="false" />
+          </div>
+          <div class="creator-info">
+            <div class="creator-badges">
+              ${links.map((l) => platformBadgeHtml(l.platform)).join("")}
+              ${c.hasNamedLabels ? `<span class="named-tag">${t("namedTag")}</span>` : ""}
+            </div>
+            <div class="creator-name" title="${c.name}">${c.name}</div>
+            ${c.formerName ? `<div class="creator-former" title="${c.formerName}">${t("akaPrefix")}${c.formerName}</div>` : ""}
+          </div>
+        </div>
+        <div class="creator-bottom">
+          <span><strong>${c.spriteCount.toLocaleString()}</strong> ${t("spritesUnit")} · ${c.charCount} ${t("charsUnit")}</span>
+          <div class="creator-links-row">${linkPills}</div>
+        </div>
+      </article>`;
+  }
+
+  function renderCreators() {
+    const primary = state.catalog.creators.map((c, idx) => creatorCardHtml(c, idx, false)).join("");
+    const clones = state.catalog.creators.map((c, idx) => creatorCardHtml(c, idx, true)).join("");
+    els.creatorStrip.innerHTML = primary + clones;
+    els.clearCreatorFilter.classList.toggle("hidden", !state.activeCreatorFilter);
+    updateActiveCreatorChip();
+  }
+
+  function initCreatorMarquee() {
+    const strip = els.creatorStrip;
+    let pausedUntil = 0;
+    let activeTouches = 0;
+    let pointerActive = false;
+    let floatPos = strip.scrollLeft || 0;
+    let lastTs = 0;
+
+    const pause = (ms = 1200) => {
+      pausedUntil = performance.now() + ms;
+      floatPos = strip.scrollLeft || 0;
+    };
+
+    strip.addEventListener(
+      "touchstart",
+      (e) => {
+        activeTouches = e.touches ? e.touches.length : 1;
+        pause(1600);
+      },
+      { passive: true }
+    );
+    strip.addEventListener(
+      "touchend",
+      (e) => {
+        activeTouches = e.touches ? e.touches.length : 0;
+        if (activeTouches === 0) pointerActive = false;
+        pause(1100);
+      },
+      { passive: true }
+    );
+    strip.addEventListener(
+      "touchcancel",
+      () => {
+        activeTouches = 0;
+        pointerActive = false;
+        pause(900);
+      },
+      { passive: true }
+    );
+    strip.addEventListener(
+      "pointerdown",
+      (e) => {
+        if (e.pointerType === "mouse") {
+          pointerActive = true;
+        }
+        pause(1600);
+      },
+      { passive: true }
+    );
+    const clearPointer = () => {
+      pointerActive = false;
+      activeTouches = 0;
+    };
+    window.addEventListener("pointerup", clearPointer, { passive: true });
+    window.addEventListener("pointercancel", clearPointer, { passive: true });
+    window.addEventListener("blur", clearPointer);
+    strip.addEventListener("wheel", () => pause(1300), { passive: true });
+    strip.addEventListener(
+      "scroll",
+      () => {
+        if (activeTouches > 0 || pointerActive || performance.now() < pausedUntil) {
+          floatPos = strip.scrollLeft || 0;
+        }
+      },
+      { passive: true }
+    );
+
+    function tick(ts) {
+      if (lastTs === 0) lastTs = ts;
+      const dt = Math.min(48, ts - lastTs);
+      lastTs = ts;
+
+      const sheetOpen = els.inspectorPane && els.inspectorPane.classList.contains("sheet-open");
+      const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
+      if (
+        window.innerWidth <= 640 &&
+        !state.spotlightCollapsed &&
+        !sheetOpen &&
+        !modalOpen &&
+        activeTouches === 0 &&
+        !pointerActive &&
+        !document.hidden &&
+        ts >= pausedUntil &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const half = strip.scrollWidth / 2;
+        if (half > strip.clientWidth) {
+          // Brisk, silky subpixel accumulator (~96 px/sec) with seamless loop
+          floatPos += dt * 0.096;
+          if (floatPos >= half) {
+            floatPos -= half;
+          }
+          strip.scrollLeft = floatPos;
+        }
+      } else {
+        floatPos = strip.scrollLeft || 0;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ==================== Horizontal Scroll Edge Glow & Chevrons ==================== */
+  function updateHScrollWrap(wrap) {
+    if (!wrap) return;
+    const track = wrap.querySelector(".h-scroll-track");
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const scrollable = maxScroll > 6;
+    const hasLeft = scrollable && track.scrollLeft > 4;
+    const hasRight = scrollable && track.scrollLeft < maxScroll - 4;
+    wrap.classList.toggle("has-left", hasLeft);
+    wrap.classList.toggle("has-right", hasRight);
+
+    if (wrap.id === "creator-tabs-wrap" && els.artistScrollCue) {
+      els.artistScrollCue.classList.toggle("visible", scrollable);
+    }
+  }
+
+  function refreshAllScrollAffordances() {
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".h-scroll-wrap").forEach(updateHScrollWrap);
+    });
+  }
+
+  function initHScrollAffordances() {
+    const rafMap = new WeakMap();
+    const scheduleUpdate = (wrap) => {
+      if (rafMap.get(wrap)) return;
+      rafMap.set(
+        wrap,
+        requestAnimationFrame(() => {
+          rafMap.delete(wrap);
+          updateHScrollWrap(wrap);
+        })
+      );
+    };
+
+    document.querySelectorAll(".h-scroll-wrap").forEach((wrap) => {
+      const track = wrap.querySelector(".h-scroll-track");
+      const leftBtn = wrap.querySelector(".h-scroll-left");
+      const rightBtn = wrap.querySelector(".h-scroll-right");
+      if (!track) return;
+
+      track.addEventListener("scroll", () => scheduleUpdate(wrap), { passive: true });
+      if (leftBtn) {
+        leftBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          track.scrollBy({ left: -Math.max(150, Math.round(track.clientWidth * 0.65)), behavior: "smooth" });
+        });
+      }
+      if (rightBtn) {
+        rightBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          track.scrollBy({ left: Math.max(150, Math.round(track.clientWidth * 0.65)), behavior: "smooth" });
+        });
+      }
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(() => {
+          if (state.isDraggingStage) return;
+          scheduleUpdate(wrap);
+        });
+        ro.observe(wrap);
+        ro.observe(track);
+      }
+    });
+    window.addEventListener("resize", refreshAllScrollAffordances, { passive: true });
+  }
+
+  /* ==================== School Pills & Roster Filtering ==================== */
+  function renderSchools() {
+    const totalCount = state.catalog.characters.length;
+    const pills = [
+      `<button type="button" class="school-pill school-pill-all ${state.activeSchool === "ALL" ? "active" : ""}" data-school="ALL" role="tab">
+        <span>${t("allSchools")}</span>
+        <span class="school-pill-count">${totalCount}</span>
+      </button>`,
+    ];
+    for (const s of state.catalog.schools) {
+      const active = state.activeSchool === s.id ? "active" : "";
+      pills.push(`
+        <button type="button" class="school-pill ${active}" data-school="${s.id}" role="tab">
+          <span class="school-icon-badge"><img src="${s.icon}" alt="" loading="lazy" draggable="false" /></span>
+          <span>${getSchoolName(s)}</span>
+          <span class="school-pill-count">${s.count}</span>
+        </button>`);
+    }
+    els.schoolPills.innerHTML = pills.join("");
+    refreshAllScrollAffordances();
+  }
+
+  function getFilteredCharacters() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const list = state.catalog.characters.filter((ch) => {
+      if (state.activeSchool !== "ALL" && ch.schoolId !== state.activeSchool) return false;
+      if (state.activeCreatorFilter && !ch.creatorIds.includes(state.activeCreatorFilter)) return false;
+      if (!q) return true;
+      if (`charid_${ch.cid}` === q || String(ch.cid) === q) return true;
+      const fields = [
+        ch.names.en,
+        ch.names.jp,
+        ch.names.kr,
+        ch.names.zh_cn,
+        ch.names.zh_tw,
+        ch.names.pinyin,
+        ch.clubNames.en,
+        ch.clubNames.jp,
+        ch.clubNames.zh_cn,
+        ch.schoolId,
+      ];
+      return fields.some((v) => v && v.toLowerCase().includes(q));
+    });
+
+    if (state.sortBy === "name") {
+      list.sort((a, b) => getCharName(a).localeCompare(getCharName(b)));
+    } else if (state.sortBy === "cid") {
+      list.sort((a, b) => a.cid - b.cid);
+    } else {
+      list.sort((a, b) => {
+        const countA = state.activeCreatorFilter
+          ? a.sets.filter((s) => s.cfid === state.activeCreatorFilter).reduce((acc, s) => acc + s.count, 0)
+          : a.totalSprites;
+        const countB = state.activeCreatorFilter
+          ? b.sets.filter((s) => s.cfid === state.activeCreatorFilter).reduce((acc, s) => acc + s.count, 0)
+          : b.totalSprites;
+        return countB - countA || a.cid - b.cid;
+      });
+    }
+    return list;
+  }
+
+  function renderRoster(withTransition = false) {
+    const filtered = getFilteredCharacters();
+    els.rosterCountBadge.textContent = `${filtered.length} / ${state.catalog.characters.length}`;
+    els.rosterEmpty.classList.toggle("hidden", filtered.length > 0);
+
+    const draw = () => {
+      els.rosterGrid.innerHTML = filtered
+        .map((ch, idx) => {
+          const school = state.schoolById.get(ch.schoolId);
+          const count = state.activeCreatorFilter
+            ? ch.sets.filter((s) => s.cfid === state.activeCreatorFilter).reduce((acc, s) => acc + s.count, 0)
+            : ch.totalSprites;
+          const mainName = getCharName(ch);
+          const subName = state.lang === "en" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
+          const active = ch.cid === state.selectedCid ? "active" : "";
+          const delay = Math.min(idx * 10, 200);
+          return `
+          <article class="char-card ${active}" data-cid="${ch.cid}" style="animation-delay:${delay}ms" tabindex="0">
+            <div class="char-avatar-box">
+              <img src="${ch.avatar}" alt="${mainName}" loading="lazy" decoding="async" draggable="false" />
+              ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
+              <div class="char-count-pill"><span>${count.toLocaleString()}</span></div>
+            </div>
+            <div class="char-name-main" title="${mainName}">${mainName}</div>
+            <div class="char-name-sub" title="${subName}">${subName}</div>
+          </article>`;
+        })
+        .join("");
+    };
+
+    if (
+      withTransition &&
+      typeof document.startViewTransition === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.startViewTransition(draw);
+    } else {
+      draw();
+    }
+  }
+
+  /* ==================== 3D Tilt & Spotlight Pointer Effects ==================== */
+  function attachTiltDelegate(container, selector) {
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+    container.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const card = e.target.closest(selector);
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height - 0.5) * -7).toFixed(2);
+      const ry = ((x / rect.width - 0.5) * 7).toFixed(2);
+      card.style.setProperty("--mx", `${x}px`);
+      card.style.setProperty("--my", `${y}px`);
+      card.style.setProperty("--rx", `${rx}deg`);
+      card.style.setProperty("--ry", `${ry}deg`);
+    });
+    container.addEventListener("pointerleave", () => {
+      container.querySelectorAll(selector).forEach((c) => {
+        c.style.removeProperty("--rx");
+        c.style.removeProperty("--ry");
+      });
+    });
+    container.addEventListener(
+      "pointerout",
+      (e) => {
+        const card = e.target.closest(selector);
+        if (card && !card.contains(e.relatedTarget)) {
+          card.style.removeProperty("--rx");
+          card.style.removeProperty("--ry");
+        }
+      },
+      true
+    );
+  }
+
+  /* ==================== Inspector & Virtual Thumbnail Grid ==================== */
+  function stopAutoPlay() {
+    if (state.autoPlayTimer) {
+      clearInterval(state.autoPlayTimer);
+      state.autoPlayTimer = null;
+      els.autoplayBtn.classList.remove("playing");
+      els.autoplayBtn.textContent = t("autoPlay");
+    }
+  }
+
+  function flashSplitter() {
+    const bar = els.thumbSplitterBar;
+    if (!bar) return;
+    bar.classList.remove("splitter-flash");
+    void bar.offsetWidth;
+    bar.classList.add("splitter-flash");
+  }
+
+  function dismissSplitterBubble() {
+    state.splitterBubbleDismissed = true;
+    const b = els.splitterHintBubble;
+    if (!b || b.classList.contains("hidden")) return;
+    b.classList.add("fade-out");
+    setTimeout(() => b.classList.add("hidden"), 280);
+  }
+
+  function showSplitterBubbleOnce(delayMs = 360) {
+    if (state.splitterBubbleShown || state.splitterBubbleDismissed) return;
+    const b = els.splitterHintBubble;
+    if (!b) return;
+    state.splitterBubbleShown = true;
+    setTimeout(() => {
+      if (state.splitterBubbleDismissed) return;
+      if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
+      b.classList.remove("hidden", "fade-out");
+    }, delayMs);
+  }
+
+  function dismissSetsBubble() {
+    state.setsBubbleDismissed = true;
+    const b = els.setsHintBubble;
+    if (!b || b.classList.contains("hidden")) return;
+    b.classList.add("fade-out");
+    setTimeout(() => b.classList.add("hidden"), 280);
+  }
+
+  function triggerSetsAttention(flashDelayMs = 120, bubbleDelayMs = 340) {
+    if (state.setsAttentionShown) return;
+    const box = els.setsControlBox;
+    const b = els.setsHintBubble;
+    if (!box) return;
+    state.setsAttentionShown = true;
+
+    setTimeout(() => {
+      if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) {
+        state.setsAttentionShown = false;
+        return;
+      }
+      box.classList.remove("sets-flash");
+      void box.offsetWidth;
+      box.classList.add("sets-flash");
+    }, flashDelayMs);
+
+    if (b && !state.setsBubbleDismissed) {
+      setTimeout(() => {
+        if (state.setsBubbleDismissed) return;
+        if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
+        b.classList.remove("hidden", "fade-out");
+      }, bubbleDelayMs);
+    }
+  }
+
+  function setStageCollapsed(collapsed, customHeight = null) {
+    state.stageCollapsed = Boolean(collapsed);
+    state.customStageHeight = collapsed ? null : customHeight;
+    state.isDraggingStage = false;
+    const shell = els.stageFoldShell;
+    const pane = els.inspectorPane;
+    if (!shell || !pane) return;
+
+    shell.classList.remove("dragging", "fold-locked");
+    pane.classList.remove("dragging-stage");
+    els.stageCard.style.height = "";
+    els.thumbSplitterBar.classList.remove("active-drag");
+
+    if (collapsed) {
+      pane.classList.add("stage-collapsed");
+      pane.classList.remove("has-custom-stage");
+      shell.classList.remove("has-custom-height");
+      shell.style.height = "0px";
+      els.stageCard.style.setProperty("--fold", "1");
+      els.splitterMiniBadge.classList.remove("hidden");
+    } else if (typeof customHeight === "number" && customHeight > 0) {
+      pane.classList.remove("stage-collapsed");
+      pane.classList.add("has-custom-stage");
+      shell.classList.add("has-custom-height");
+      shell.style.height = `${Math.round(customHeight)}px`;
+      els.stageCard.style.setProperty("--fold", "0");
+      els.splitterMiniBadge.classList.add("hidden");
+    } else {
+      pane.classList.remove("stage-collapsed", "has-custom-stage");
+      shell.classList.remove("has-custom-height");
+      shell.style.height = "";
+      els.stageCard.style.removeProperty("--fold");
+      els.splitterMiniBadge.classList.add("hidden");
+    }
+
+    els.toggleStageFoldBtn.setAttribute("aria-expanded", String(!collapsed));
+    els.splitterDragLabel.textContent = collapsed ? t("splitterRestore") : t("splitterExpand");
+    setTimeout(() => renderVirtualGrid(false), 380);
+  }
+
+  function initStageSplitter() {
+    const bar = els.thumbSplitterBar;
+    const shell = els.stageFoldShell;
+    if (!bar || !shell) return;
+
+    let dragging = false;
+    let activePointerId = null;
+    let startY = 0;
+    let startH = 0;
+    let baseNaturalH = 260;
+    let maxStageH = 420;
+    let lastY = 0;
+    let lastTime = 0;
+    let lastVy = 0;
+    let moved = false;
+    let dragRaf = 0;
+    let latestClientY = 0;
+    let latestMoveTime = 0;
+    let foldCardLocked = false;
+    let baseVpH = 220;
+
+    const getNaturalStageHeight = () => {
+      const wasCollapsed = state.stageCollapsed;
+      const hadCustom = shell.classList.contains("has-custom-height");
+      if (!wasCollapsed && !hadCustom) {
+        return Math.max(190, shell.getBoundingClientRect().height || 260);
+      }
+      return Math.min(300, Math.max(210, Math.round(els.inspectorPane.clientHeight * 0.36)));
+    };
+
+    const applyDragFrame = () => {
+      dragRaf = 0;
+      if (!dragging) return;
+
+      const dy = latestClientY - startY;
+      if (Math.abs(dy) > 3) moved = true;
+      const nextH = Math.max(0, Math.min(maxStageH, startH + dy));
+      const dt = latestMoveTime - lastTime;
+      if (dt > 0) {
+        lastVy = (latestClientY - lastY) / dt;
+        lastY = latestClientY;
+        lastTime = latestMoveTime;
+      }
+
+      const isMobileLayout = window.innerWidth <= 1024;
+      const lockThreshold = isMobileLayout
+        ? Math.round(baseNaturalH)
+        : Math.min(180, Math.max(120, Math.round(baseNaturalH * 0.68)));
+      const foldThreshold = isMobileLayout ? Math.round(baseNaturalH * 0.94) : lockThreshold;
+
+      const shouldLockCard = nextH < lockThreshold;
+      if (shouldLockCard !== foldCardLocked) {
+        foldCardLocked = shouldLockCard;
+        if (shouldLockCard) {
+          els.stageCard.style.height = `${lockThreshold}px`;
+          shell.classList.add("fold-locked");
+        } else {
+          els.stageCard.style.height = "";
+          shell.classList.remove("fold-locked");
+        }
+      }
+
+      const roundedH = Math.round(nextH);
+      shell.style.height = `${roundedH}px`;
+
+      const foldProgress = nextH < foldThreshold ? Math.min(1, (foldThreshold - nextH) / foldThreshold) : 0;
+      els.stageCard.style.setProperty("--fold", foldProgress.toFixed(3));
+
+      // Skip mid-drag virtual grid reflows unless expanded beyond pre-rendered bottom overscan rows
+      const approxExpandedVp = baseVpH + (startH - roundedH);
+      if (hasMoreRowsBelow && lastScrollTop + approxExpandedVp > lastRenderedBottomPx - 24) {
+        renderVirtualGrid(false);
+      }
+    };
+
+    const onPointerMove = (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      latestClientY = e.clientY;
+      latestMoveTime = performance.now();
+      if (!dragRaf) {
+        dragRaf = requestAnimationFrame(applyDragFrame);
+      }
+    };
+
+    const finishDrag = (e) => {
+      if (!dragging || (e && e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
+      if (dragRaf) {
+        cancelAnimationFrame(dragRaf);
+        dragRaf = 0;
+        applyDragFrame();
+      }
+      dragging = false;
+      state.isDraggingStage = false;
+      activePointerId = null;
+      bar.releasePointerCapture?.(e?.pointerId);
+
+      const finalH = shell.getBoundingClientRect().height;
+      if (!moved) {
+        // Restore cleanly without altering state if it wasn't dragged
+        if (state.stageCollapsed) setStageCollapsed(true);
+        else setStageCollapsed(false, state.customStageHeight);
+        return;
+      }
+
+      if ((lastVy < -0.45 && finalH < baseNaturalH + 20) || finalH < 105) {
+        setStageCollapsed(true);
+      } else if (lastVy > 0.45 && startH <= 10 && finalH > 20) {
+        setStageCollapsed(false, null);
+      } else if (Math.abs(finalH - baseNaturalH) <= 22) {
+        setStageCollapsed(false, null);
+      } else {
+        setStageCollapsed(false, Math.max(130, Math.round(finalH)));
+      }
+      renderVirtualGrid(false);
+    };
+
+    if (els.splitterHintBubble) {
+      els.splitterHintBubble.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+      });
+      els.splitterHintBubble.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dismissSplitterBubble();
+      });
+    }
+
+    bar.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("#toggle-stage-fold-btn") || e.target.closest("#splitter-hint-bubble")) return;
+      if (e.button !== undefined && e.button !== 0) return;
+      dismissSplitterBubble();
+
+      baseNaturalH = getNaturalStageHeight();
+      maxStageH = Math.max(260, Math.min(440, Math.round(els.inspectorPane.clientHeight * 0.56)));
+      startH = state.stageCollapsed ? 0 : shell.getBoundingClientRect().height || baseNaturalH;
+      baseVpH = els.thumbViewport.clientHeight || 220;
+      startY = e.clientY;
+      lastY = e.clientY;
+      latestClientY = e.clientY;
+      lastTime = performance.now();
+      latestMoveTime = lastTime;
+      lastVy = 0;
+      moved = false;
+      foldCardLocked = false;
+      dragging = true;
+      state.isDraggingStage = true;
+      activePointerId = e.pointerId;
+
+      els.inspectorPane.classList.remove("stage-collapsed");
+      els.inspectorPane.classList.add("has-custom-stage", "dragging-stage");
+      shell.classList.add("dragging", "has-custom-height");
+      bar.classList.add("active-drag");
+      shell.style.height = `${Math.round(startH)}px`;
+      if (startH < Math.round(baseNaturalH)) {
+        const lockH =
+          window.innerWidth <= 1024
+            ? Math.round(baseNaturalH)
+            : Math.min(180, Math.max(120, Math.round(baseNaturalH * 0.68)));
+        if (startH < lockH) {
+          els.stageCard.style.height = `${lockH}px`;
+          shell.classList.add("fold-locked");
+          foldCardLocked = true;
+        }
+      }
+      bar.setPointerCapture?.(e.pointerId);
+    });
+
+    bar.addEventListener("pointermove", onPointerMove);
+    bar.addEventListener("pointerup", finishDrag);
+    bar.addEventListener("pointercancel", finishDrag);
+
+    bar.addEventListener("dblclick", (e) => {
+      if (e.target.closest("#toggle-stage-fold-btn") || e.target.closest("#splitter-hint-bubble")) return;
+      dismissSplitterBubble();
+      setStageCollapsed(!state.stageCollapsed);
+    });
+
+    els.toggleStageFoldBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dismissSplitterBubble();
+      setStageCollapsed(!state.stageCollapsed);
+    });
+  }
+
+  function selectCharacter(cid, openMobileSheet = false, opts = null) {
+    const ch = state.charByCid.get(cid);
+    if (!ch) return;
+    stopAutoPlay();
+    state.selectedCid = cid;
+    state.activeMoodFilter = "ALL";
+    state.labelFilter = "";
+    els.labelFilterInput.value = "";
+
+    if (opts && opts.creatorTab && ch.creatorIds.includes(opts.creatorTab)) {
+      state.activeCreatorTab = opts.creatorTab;
+    } else if (state.activeCreatorFilter && ch.creatorIds.includes(state.activeCreatorFilter)) {
+      state.activeCreatorTab = state.activeCreatorFilter;
+    } else if (!ch.creatorIds.includes(state.activeCreatorTab)) {
+      state.activeCreatorTab = ch.creatorIds[0];
+    }
+    const setsForTab = getSetsForActiveTab(ch);
+    state.activeSetIdx = opts && Number.isFinite(opts.setIdx) && opts.setIdx < setsForTab.length ? opts.setIdx : 0;
+    const targetSet = setsForTab[state.activeSetIdx] || ch.sets[0];
+    state.activeSpriteIdx =
+      opts && Number.isFinite(opts.spriteIdx) && targetSet && opts.spriteIdx < targetSet.count
+        ? opts.spriteIdx
+        : 0;
+    resetStageTransform();
+
+    document.querySelectorAll(".char-card.active").forEach((el) => el.classList.remove("active"));
+    const card = els.rosterGrid.querySelector(`.char-card[data-cid="${cid}"]`);
+    if (card) card.classList.add("active");
+
+    renderInspector();
+
+    if (openMobileSheet && window.innerWidth <= 1024) {
+      els.inspectorPane.classList.add("sheet-open");
+      els.inspectorBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+      flashSplitter();
+      showSplitterBubbleOnce(340);
+      triggerSetsAttention(180, 340);
+    } else if (window.innerWidth > 1024) {
+      flashSplitter();
+      showSplitterBubbleOnce(650);
+      triggerSetsAttention(180, 650);
+    }
+  }
+
+  function closeMobileSheet() {
+    stopAutoPlay();
+    els.inspectorPane.classList.remove("sheet-open");
+    els.inspectorBackdrop.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function renderInspector() {
+    const ch = getActiveChar();
+    if (!ch) return;
+    const school = state.schoolById.get(ch.schoolId);
+
+    els.inspAvatar.src = ch.avatar;
+    els.inspAvatar.alt = getCharName(ch);
+    els.inspName.textContent = getCharName(ch);
+    els.inspCid.textContent = `CharID_${ch.cid}`;
+    els.inspSubnames.textContent = `${ch.names.en} · ${ch.names.jp} · ${ch.names.kr} · ${ch.names.zh_cn}`;
+    if (school) {
+      els.inspSchoolIcon.src = school.icon;
+      els.inspSchoolClub.textContent = `${getSchoolName(school)} · ${ch.clubNames[state.lang] || ch.clubNames.en}`;
+    }
+    els.inspTotalCount.textContent = `${ch.totalSprites.toLocaleString()} ${t("spritesUnit")}`;
+
+    els.inspCreatorTabs.innerHTML = ch.creatorIds
+      .map((cfid) => {
+        const cr = state.creatorById.get(cfid);
+        const sum = ch.sets.filter((s) => s.cfid === cfid).reduce((a, s) => a + s.count, 0);
+        const active = cfid === state.activeCreatorTab ? "active" : "";
+        const avatarImg = cr && cr.avatar ? `<img class="creator-tab-avatar" src="${cr.avatar}" alt="" draggable="false" />` : "";
+        const primaryUrl = cr ? getCreatorLinks(cr)[0].url : "";
+        return `
+        <div class="creator-tab ${active}" data-cfid="${cfid}" role="tab" tabindex="0" aria-selected="${Boolean(active)}" title="${cr && cr.formerName ? cr.formerName : ""}">
+          ${avatarImg}
+          <span class="creator-tab-name">${cr ? cr.name : cfid}</span>
+          <span>(${sum.toLocaleString()})</span>
+          ${primaryUrl ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Homepage">↗</a>` : ""}
+        </div>`;
+      })
+      .join("");
+
+    const sets = getSetsForActiveTab(ch);
+    if (state.activeSetIdx >= sets.length) state.activeSetIdx = 0;
+    if (els.setGroupLabel) {
+      els.setGroupLabel.textContent = `${t("setsLabel")} (${sets.length})`;
+    }
+    els.inspSetPills.innerHTML = sets
+      .map((s, idx) => {
+        const active = idx === state.activeSetIdx ? "active" : "";
+        return `<button type="button" class="set-pill ${active}" data-set-idx="${idx}">${localizeGroup(s.group)} (${s.count})</button>`;
+      })
+      .join("");
+
+    const activeSet = getActiveSet();
+    els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${activeSet.count})`;
+
+    renderMoodChips(activeSet);
+    rebuildVisibleItems(activeSet);
+    renderVirtualGrid(true);
+    updateStageSprite(state.activeSpriteIdx, state.activeSpriteIdx > 0, false);
+    refreshAllScrollAffordances();
+  }
+
+  function renderMoodChips(activeSet) {
+    const labels = activeSet.labels || {};
+    const keys = Object.keys(labels);
+    if (keys.length === 0) {
+      els.emotionChips.innerHTML = "";
+      refreshAllScrollAffordances();
+      return;
+    }
+    const catMap = new Map();
+    for (const k of keys) {
+      const raw = labels[k];
+      const cat = raw.includes("/") ? raw.split("/")[0] : "";
+      if (cat && !catMap.has(cat)) {
+        catMap.set(cat, translateMoodCategory(cat));
+      }
+    }
+    if (catMap.size === 0) {
+      els.emotionChips.innerHTML = "";
+      refreshAllScrollAffordances();
+      return;
+    }
+    const chips = [
+      `<button type="button" class="emotion-chip ${state.activeMoodFilter === "ALL" ? "active" : ""}" data-mood="ALL">${t("allMoods")}</button>`,
+    ];
+    for (const [rawCat, translated] of catMap.entries()) {
+      const active = state.activeMoodFilter === rawCat ? "active" : "";
+      chips.push(
+        `<button type="button" class="emotion-chip ${active}" data-mood="${rawCat.replace(/"/g, "&quot;")}">${translated}</button>`
+      );
+    }
+    els.emotionChips.innerHTML = chips.join("");
+    refreshAllScrollAffordances();
+  }
+
+  function rebuildVisibleItems(activeSet) {
+    const q = state.labelFilter.trim().toLowerCase();
+    const labels = activeSet.labels || {};
+    const items = [];
+    for (let i = 0; i < activeSet.count; i++) {
+      const rawLabel = labels[String(i)] || "";
+      if (state.activeMoodFilter !== "ALL") {
+        if (!rawLabel.startsWith(state.activeMoodFilter + "/")) continue;
+      }
+      if (q) {
+        const display = formatSpriteLabel(rawLabel).toLowerCase();
+        const pad = padIndex(i);
+        if (!pad.includes(q) && !String(i).includes(q) && !rawLabel.toLowerCase().includes(q) && !display.includes(q)) {
+          continue;
+        }
+      }
+      items.push({ index: i, rawLabel });
+    }
+    state.visibleItems = items;
+    if (items.length > 0 && !items.some((x) => x.index === state.activeSpriteIdx)) {
+      state.activeSpriteIdx = items[0].index;
+    }
+    updateSelectAllButton();
+  }
+
+  function updateStageSprite(spriteIndex, scrollThumb = false, animatePop = false) {
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    if (!ch || !set) return;
+    state.activeSpriteIdx = spriteIndex;
+
+    const rel = getSpriteRel(set.cfid, set.folder, spriteIndex);
+    const activeTier = getActiveEffectiveTier();
+    const url = getUrlForTier(activeTier, rel);
+    const rawLabel = (set.labels && set.labels[String(spriteIndex)]) || "";
+    const labelText = rawLabel ? formatSpriteLabel(rawLabel) : `${localizeGroup(set.group)} #${padIndex(spriteIndex)}`;
+
+    els.activeSpriteIdx.textContent = `#${padIndex(spriteIndex)}`;
+    if (els.splitterMiniBadge) {
+      els.splitterMiniBadge.textContent = `#${padIndex(spriteIndex)}`;
+    }
+    els.activeSpriteLabel.textContent = labelText;
+    els.activeSpriteLabel.title = rawLabel || labelText;
+
+    const cached = preloadCache.get(url);
+    const alreadyShown = els.stageImg.src === url && els.stageImg.complete && els.stageImg.naturalWidth > 0;
+    if ((!cached || !cached.complete) && !alreadyShown) {
+      els.stageSpinner.classList.remove("hidden");
+    }
+    if (animatePop) {
+      els.stageImg.classList.remove("stage-img-pop");
+      void els.stageImg.offsetWidth;
+      els.stageImg.classList.add("stage-img-pop");
+    }
+    els.stageImg.dataset.rel = rel;
+    els.stageImg.dataset.tier = activeTier;
+    els.stageImg.dataset.fbIdx = String(Math.max(0, AUTO_CDN_TIERS.indexOf(activeTier)));
+    els.stageImg.src = url;
+    els.stageImg.alt = `${getCharName(ch)} ${labelText}`;
+
+    const pos = state.visibleItems.findIndex((x) => x.index === spriteIndex);
+    for (const offset of [-1, 1, 2, 3]) {
+      const adj = state.visibleItems[pos + offset];
+      if (adj) {
+        const adjUrl = getSpriteUrl(set.cfid, set.folder, adj.index);
+        if (!preloadCache.has(adjUrl)) {
+          const im = new Image();
+          im.crossOrigin = "anonymous";
+          im.decoding = "async";
+          im.src = adjUrl;
+          preloadCache.set(adjUrl, im);
+          if (preloadCache.size > 48) {
+            const oldest = preloadCache.keys().next().value;
+            preloadCache.delete(oldest);
+          }
+        }
+      }
+    }
+
+    els.thumbGrid.querySelectorAll(".thumb-cell").forEach((cell) => {
+      cell.classList.toggle("active", Number(cell.dataset.idx) === spriteIndex);
+    });
+
+    const bKey = basketKey(ch.cid, set.cfid, set.folder, spriteIndex);
+    const inBasket = state.basket.has(bKey);
+    els.selectCurrentBtn.classList.toggle("selected", inBasket);
+    els.selectCurrentBtn.querySelector("span").textContent = inBasket ? t("selectedSprite") : t("selectSprite");
+
+    if (scrollThumb && pos >= 0) {
+      const row = Math.floor(pos / vCols);
+      const top = row * (vCellH + vGap);
+      const bottom = top + vCellH;
+      const vp = els.thumbViewport;
+      if (top < vp.scrollTop) vp.scrollTop = top;
+      else if (bottom > vp.scrollTop + vp.clientHeight - 16) vp.scrollTop = bottom - vp.clientHeight + 24;
+      renderVirtualGrid(false);
+    }
+  }
+
+  /* ==================== Virtual Grid Engine ==================== */
+  function computeVirtualLayout(clientW = els.thumbViewport.clientWidth) {
+    const w = Math.max(240, clientW - 14);
+    const minCard = window.innerWidth <= 640 ? 74 : 90;
+    vGap = 8;
+    vCols = Math.max(3, Math.floor((w + vGap) / (minCard + vGap)));
+    vCellW = (w - vGap * (vCols - 1)) / vCols;
+    vCellH = Math.round(vCellW + 24);
+  }
+
+  function renderVirtualGrid(resetScroll = false) {
+    const vp = els.thumbViewport;
+    if (resetScroll) {
+      vp.scrollTop = 0;
+      lastGridSignature = "";
+      lastSpacerHeight = -1;
+    }
+
+    // Batch all layout reads before any DOM style writes to avoid forced synchronous reflow
+    const vpWidth = vp.clientWidth;
+    const vpHeight = vp.clientHeight || 360;
+    const scrollTop = vp.scrollTop;
+
+    computeVirtualLayout(vpWidth);
+    const items = state.visibleItems;
+    const totalRows = Math.ceil(items.length / vCols);
+    const totalHeight = Math.max(120, totalRows * (vCellH + vGap) - vGap);
+
+    const rowStep = vCellH + vGap;
+    const startRow = Math.max(0, Math.floor(scrollTop / rowStep) - 2);
+    const endRow = Math.min(totalRows - 1, Math.ceil((scrollTop + vpHeight) / rowStep) + 3);
+    lastRenderedBottomPx = (endRow + 1) * rowStep;
+    lastScrollTop = scrollTop;
+    hasMoreRowsBelow = endRow < totalRows - 1;
+
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    const activeTier = getActiveEffectiveTier();
+    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${state.activeMoodFilter}|${state.labelFilter}|${state.lang}|${state.cdnMode}|${activeTier}`;
+    const sig = `${datasetKey}|${vCols}|${startRow}|${endRow}`;
+
+    if (lastSpacerHeight !== totalHeight) {
+      els.thumbSpacer.style.height = `${totalHeight}px`;
+      lastSpacerHeight = totalHeight;
+    }
+    if (sig === lastGridSignature) return;
+    lastGridSignature = sig;
+
+    if (resetScroll || datasetKey !== lastDatasetKey) {
+      els.thumbGrid.innerHTML = "";
+      lastDatasetKey = datasetKey;
+    }
+
+    const existing = new Map();
+    for (const child of els.thumbGrid.children) {
+      existing.set(Number(child.dataset.idx), child);
+    }
+
+    const needed = new Set();
+    const frag = document.createDocumentFragment();
+    for (let r = startRow; r <= endRow; r++) {
+      for (let c = 0; c < vCols; c++) {
+        const i = r * vCols + c;
+        if (i >= items.length) break;
+        const item = items[i];
+        needed.add(item.index);
+
+        const x = Math.round(c * (vCellW + vGap));
+        const y = Math.round(r * rowStep);
+        const isActive = item.index === state.activeSpriteIdx;
+        const bKey = basketKey(ch.cid, set.cfid, set.folder, item.index);
+        const checked = state.basket.has(bKey);
+
+        const prev = existing.get(item.index);
+        if (prev) {
+          prev.classList.toggle("active", isActive);
+          prev.style.width = `${vCellW}px`;
+          prev.style.height = `${vCellH}px`;
+          prev.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          const chk = prev.querySelector(".thumb-check");
+          if (chk) chk.classList.toggle("checked", checked);
+          continue;
+        }
+
+        const cell = document.createElement("div");
+        cell.className = "thumb-cell" + (isActive ? " active" : "");
+        cell.dataset.idx = String(item.index);
+        cell.style.width = `${vCellW}px`;
+        cell.style.height = `${vCellH}px`;
+        cell.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+        const label = item.rawLabel ? formatSpriteLabel(item.rawLabel) : "";
+        const itemRel = getSpriteRel(set.cfid, set.folder, item.index);
+        cell.innerHTML = `
+          <div class="thumb-img-wrap">
+            <img src="${getUrlForTier(activeTier, itemRel)}" alt="#${padIndex(item.index)}" crossorigin="anonymous" loading="lazy" decoding="async" draggable="false" />
+            <button type="button" class="thumb-check ${checked ? "checked" : ""}" data-check="${item.index}" aria-label="Select sprite">✓</button>
+          </div>
+          <div class="thumb-caption">
+            <span>#${padIndex(item.index)}</span>
+            ${label ? `<span class="thumb-caption-label" title="${label}">${label}</span>` : ""}
+          </div>`;
+        const imgEl = cell.querySelector("img");
+        imgEl.dataset.rel = itemRel;
+        imgEl.dataset.tier = activeTier;
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          cell.querySelector(".thumb-img-wrap").classList.add("loaded");
+        } else {
+          imgEl.addEventListener("load", () => cell.querySelector(".thumb-img-wrap").classList.add("loaded"), { once: true });
+        }
+        imgEl.addEventListener("error", () => {
+          if (state.cdnMode !== "auto" || state.localAvailable) {
+            cell.querySelector(".thumb-img-wrap").classList.add("loaded");
+            return;
+          }
+          const rel = imgEl.dataset.rel;
+          const failedTier = imgEl.dataset.tier;
+          probeAndAdvanceTier(failedTier);
+          const startIdx = AUTO_CDN_TIERS.indexOf(failedTier);
+          const step = imgEl.dataset.fbIdx !== undefined ? Number(imgEl.dataset.fbIdx) : startIdx;
+          const nextIdx = step + 1;
+          if (nextIdx >= 0 && nextIdx < AUTO_CDN_TIERS.length && rel) {
+            const nextTier = AUTO_CDN_TIERS[nextIdx];
+            imgEl.dataset.fbIdx = String(nextIdx);
+            imgEl.dataset.tier = nextTier;
+            imgEl.src = getUrlForTier(nextTier, rel);
+          } else {
+            cell.querySelector(".thumb-img-wrap").classList.add("loaded");
+          }
+        });
+        frag.appendChild(cell);
+      }
+    }
+
+    for (const [idx, node] of existing.entries()) {
+      if (!needed.has(idx)) node.remove();
+    }
+    if (frag.childNodes.length) {
+      els.thumbGrid.appendChild(frag);
+    }
+  }
+
+  /* ==================== Stage Zoom & Pan ==================== */
+  function applyStageTransform() {
+    els.stageImg.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.zoom})`;
+    els.zoomReadout.textContent = `${Math.round(state.zoom * 100)}%`;
+  }
+
+  function resetStageTransform() {
+    state.zoom = 1;
+    state.panX = 0;
+    state.panY = 0;
+    applyStageTransform();
+  }
+
+  /* ==================== Export, Canvas PNG & ZIP Packaging ==================== */
+  function basketKey(cid, cfid, folder, idx) {
+    return `${cid}|${cfid}|${folder}|${idx}`;
+  }
+
+  async function fetchBlob(url, timeoutMs = FETCH_TIMEOUT_MS) {
+    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : 0;
+    try {
+      const resp = await fetch(url, { mode: "cors", signal: ctrl ? ctrl.signal : undefined });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      return await resp.blob();
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function fetchSpriteBlob(cfid, folder, idx) {
+    const rel = getSpriteRel(cfid, folder, idx);
+    const activeTier = getActiveEffectiveTier();
+    if (state.cdnMode !== "auto" || state.localAvailable) {
+      return await fetchBlob(getUrlForTier(activeTier, rel));
+    }
+
+    const startIdx = Math.max(0, AUTO_CDN_TIERS.indexOf(activeTier));
+    let lastErr = null;
+    for (let i = startIdx; i < AUTO_CDN_TIERS.length; i++) {
+      const tier = AUTO_CDN_TIERS[i];
+      try {
+        return await fetchBlob(getUrlForTier(tier, rel));
+      } catch (err) {
+        lastErr = err;
+        if (i === startIdx) {
+          await probeAndAdvanceTier(tier, true);
+        }
+      }
+    }
+    throw lastErr || new Error("Failed to fetch sprite from all CDN tiers");
+  }
+
+  async function blobToPngBlob(webpBlob) {
+    const bitmapUrl = URL.createObjectURL(webpBlob);
+    try {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+        img.src = bitmapUrl;
+      });
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      return await new Promise((resolve, reject) =>
+        canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Canvas toBlob failed"))), "image/png")
+      );
+    } finally {
+      URL.revokeObjectURL(bitmapUrl);
+    }
+  }
+
+  async function getSpriteExportBlob(cfid, folder, idx, format) {
+    const rawBlob = await fetchSpriteBlob(cfid, folder, idx);
+    if (format === "webp") return rawBlob;
+    return await blobToPngBlob(rawBlob);
+  }
+
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+
+  function buildExportFilename(ch, set, idx, ext) {
+    const creator = state.creatorById.get(set.cfid);
+    const cname = sanitizeFilename(ch.names.en || `CharID_${ch.cid}`);
+    const aname = sanitizeFilename(creator ? creator.name : set.cfid);
+    const grp = sanitizeFilename(localizeGroup(set.group));
+    const rawLabel = (set.labels && set.labels[String(idx)]) || "";
+    const tag = rawLabel ? "_" + sanitizeFilename(rawLabel.split("/").pop()) : "";
+    return `${cname}_${aname}_${grp}_${padIndex(idx)}${tag}.${ext}`;
+  }
+
+  function showCreditToast(titleText, ch, creator) {
+    els.toastTitle.textContent = titleText;
+    els.toastSub.textContent = creator
+      ? `Sprites by ${creator.name} (${PLAT_LABELS[creator.platform] || creator.platform}) · via MoeTalk`
+      : "Curated via ggg555ttt/MoeTalk";
+    state.lastToastCredit = buildCreditSnippet(ch, creator);
+    els.creditToast.classList.remove("hidden");
+  }
+
+  async function downloadCurrentSprite() {
+    unlockAudio();
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    const idx = state.activeSpriteIdx;
+    const ext = state.exportFormat;
+    const filename = buildExportFilename(ch, set, idx, ext);
+
+    els.downloadSingleBtn.disabled = true;
+    try {
+      const blob = await getSpriteExportBlob(set.cfid, set.folder, idx, ext);
+      triggerDownload(blob, filename);
+      celebrateDownload();
+      showCreditToast(`Saved ${filename}`, ch, state.creatorById.get(set.cfid));
+    } catch (err) {
+      alert(`Download failed: ${err.message}`);
+    } finally {
+      els.downloadSingleBtn.disabled = false;
+    }
+  }
+
+  async function copyCurrentPng() {
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    const idx = state.activeSpriteIdx;
+
+    if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
+      alert(t("clipboardFail"));
+      return;
+    }
+    els.copyPngBtn.disabled = true;
+    try {
+      const pngBlob = await getSpriteExportBlob(set.cfid, set.folder, idx, "png");
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+      els.copyPngBtn.querySelector("span").textContent = t("copied");
+      setTimeout(() => {
+        els.copyPngBtn.querySelector("span").textContent = t("copyPng");
+      }, 1500);
+      showCreditToast(`Copied #${padIndex(idx)} PNG to clipboard`, ch, state.creatorById.get(set.cfid));
+    } catch {
+      alert(t("clipboardFail"));
+    } finally {
+      els.copyPngBtn.disabled = false;
+    }
+  }
+
+  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator) {
+    if (!window.fflate || !items.length) return;
+    const format = state.exportFormat;
+    const filesObj = {};
+    const usedCreators = new Map();
+    let done = 0;
+    const concurrency = 6;
+    let cursor = 0;
+
+    async function worker() {
+      while (cursor < items.length) {
+        const item = items[cursor++];
+        const ch = state.charByCid.get(item.cid);
+        const set = item.set;
+        const cr = state.creatorById.get(set.cfid);
+        if (cr) usedCreators.set(cr.id, cr);
+        const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
+        const buf = new Uint8Array(await blob.arrayBuffer());
+        const folderName = sanitizeFilename(ch.names.en || `CharID_${ch.cid}`);
+        const fname = buildExportFilename(ch, set, item.index, format);
+        filesObj[`${folderName}/${fname}`] = buf;
+        done++;
+        progressCb(done, items.length);
+      }
+    }
+
+    await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+
+    const creditsText = [
+      "=== KIVOTOS EXPRESSION ARCHIVE · CREDITS & USAGE NOTICE ===",
+      "",
+      "Original Fan-Made Sprite Creators included in this pack:",
+      ...Array.from(usedCreators.values()).map((c) => {
+        const ls = getCreatorLinks(c).map((l) => `${PLAT_LABELS[l.platform] || l.platform}: ${l.url}`).join(" | ");
+        return `- ${c.name}${c.formerName ? ` (${c.formerName})` : ""} -> ${ls}`;
+      }),
+      "",
+      "Upstream Open-Source Project (Dataset & Metadata):",
+      "- ggg555ttt/MoeTalk: https://github.com/ggg555ttt/MoeTalk",
+      "- Derived from Raun0129/MolluTalk: https://github.com/Raun0129/MolluTalk",
+      "",
+      "Usage Terms:",
+      "1. Fan-made expressions remain the work of the creators listed above.",
+      "   Please credit them when sharing videos, memes, or edits!",
+      "2. Strictly non-commercial. Do NOT resell or use for AI model training.",
+      "3. Blue Archive characters & official IP belong to NEXON Games & Yostar.",
+    ].join("\n");
+    filesObj["CREDITS.txt"] = window.fflate.strToU8(creditsText);
+
+    const zipped = window.fflate.zipSync(filesObj, { level: 0 });
+    triggerDownload(new Blob([zipped], { type: "application/zip" }), zipFilename);
+    celebrateDownload();
+    showCreditToast(`Exported ${zipFilename} (${items.length} files)`, primaryCh, primaryCreator);
+  }
+
+  async function downloadActiveSetZip() {
+    unlockAudio();
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    const cr = state.creatorById.get(set.cfid);
+    const items = [];
+    for (let i = 0; i < set.count; i++) {
+      items.push({ cid: ch.cid, set, index: i });
+    }
+    const zipName = `${sanitizeFilename(ch.names.en)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${state.exportFormat.toUpperCase()}.zip`;
+    els.downloadSetZipBtn.disabled = true;
+    try {
+      await packAndDownloadZip(
+        items,
+        zipName,
+        (done, total) => {
+          els.downloadSetZipLabel.textContent = `${done}/${total}`;
+        },
+        ch,
+        cr
+      );
+    } catch (err) {
+      alert(`ZIP export failed: ${err.message}`);
+    } finally {
+      els.downloadSetZipBtn.disabled = false;
+      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
+    }
+  }
+
+  async function downloadBasketZip() {
+    unlockAudio();
+    const items = Array.from(state.basket.values());
+    if (!items.length) return;
+    const first = items[0];
+    const ch = state.charByCid.get(first.cid);
+    const cr = state.creatorById.get(first.set.cfid);
+    const zipName = `Kivotos_Selected_${items.length}_${state.exportFormat.toUpperCase()}.zip`;
+    els.basketZipBtn.disabled = true;
+    if (els.basketDirectBtn) els.basketDirectBtn.disabled = true;
+    try {
+      await packAndDownloadZip(
+        items,
+        zipName,
+        (done, total) => {
+          els.basketZipLabel.textContent = `${done}/${total}`;
+        },
+        ch,
+        cr
+      );
+    } catch (err) {
+      alert(`ZIP export failed: ${err.message}`);
+    } finally {
+      els.basketZipBtn.disabled = false;
+      if (els.basketDirectBtn) els.basketDirectBtn.disabled = false;
+      updateExportButtonLabels();
+    }
+  }
+
+  async function downloadBasketDirect() {
+    unlockAudio();
+    const items = Array.from(state.basket.values());
+    if (!items.length) return;
+    const format = state.exportFormat;
+    const first = items[0];
+    const firstCh = state.charByCid.get(first.cid);
+    const firstCr = state.creatorById.get(first.set.cfid);
+
+    els.basketDirectBtn.disabled = true;
+    els.basketZipBtn.disabled = true;
+    try {
+      const prepared = [];
+      let done = 0;
+      const concurrency = 4;
+      let cursor = 0;
+
+      async function fetchWorker() {
+        while (cursor < items.length) {
+          const i = cursor++;
+          const item = items[i];
+          const ch = state.charByCid.get(item.cid);
+          const set = item.set;
+          const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
+          const fname = buildExportFilename(ch, set, item.index, format);
+          prepared[i] = { blob, fname };
+          done++;
+          els.basketDirectLabel.textContent = `${done}/${items.length}`;
+        }
+      }
+
+      await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, fetchWorker));
+
+      for (let i = 0; i < prepared.length; i++) {
+        const entry = prepared[i];
+        if (!entry) continue;
+        triggerDownload(entry.blob, entry.fname);
+        if (i < prepared.length - 1) {
+          await new Promise((r) => setTimeout(r, 180));
+        }
+      }
+
+      celebrateDownload();
+      showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr);
+    } catch (err) {
+      alert(`Batch download failed: ${err.message}`);
+    } finally {
+      els.basketDirectBtn.disabled = false;
+      els.basketZipBtn.disabled = false;
+      updateExportButtonLabels();
+    }
+  }
+
+  /* ==================== Basket Selection Helpers ==================== */
+  function toggleBasketItem(ch, set, idx) {
+    const key = basketKey(ch.cid, set.cfid, set.folder, idx);
+    if (state.basket.has(key)) state.basket.delete(key);
+    else state.basket.set(key, { cid: ch.cid, set, index: idx });
+    syncBasketUI();
+  }
+
+  function syncBasketUI() {
+    const n = state.basket.size;
+    els.basketCount.textContent = String(n);
+    const wasHidden = els.basketDock.classList.contains("hidden");
+    els.basketDock.classList.toggle("hidden", n === 0);
+    if (n > 0 && wasHidden && !state.basketShownOnce) {
+      state.basketShownOnce = true;
+      els.basketDock.classList.remove("dock-flash");
+      void els.basketDock.offsetWidth;
+      els.basketDock.classList.add("dock-flash");
+    } else if (n === 0) {
+      els.basketDock.classList.remove("dock-flash");
+    }
+
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    if (ch && set) {
+      const activeKey = basketKey(ch.cid, set.cfid, set.folder, state.activeSpriteIdx);
+      const inBasket = state.basket.has(activeKey);
+      els.selectCurrentBtn.classList.toggle("selected", inBasket);
+      els.selectCurrentBtn.querySelector("span").textContent = inBasket ? t("selectedSprite") : t("selectSprite");
+
+      els.thumbGrid.querySelectorAll(".thumb-check").forEach((btn) => {
+        const idx = Number(btn.dataset.check);
+        btn.classList.toggle("checked", state.basket.has(basketKey(ch.cid, set.cfid, set.folder, idx)));
+      });
+    }
+    updateSelectAllButton();
+  }
+
+  function updateSelectAllButton() {
+    const ch = getActiveChar();
+    const set = getActiveSet();
+    if (!ch || !set || !state.visibleItems.length) return;
+    const allChecked = state.visibleItems.every((it) =>
+      state.basket.has(basketKey(ch.cid, set.cfid, set.folder, it.index))
+    );
+    els.selectVisibleBtn.textContent = allChecked ? t("deselectAllVisible") : t("selectAllVisible");
+  }
+
+  /* ==================== Credits & 3-Layer Disclaimer Modal ==================== */
+  function renderModalContent() {
+    const mtab = state.modalTab;
+    const statLabels = {
+      en: ["Sprites", "Students"],
+      zh: ["差分", "学生"],
+      jp: ["差分", "生徒"],
+      kr: ["표정", "학생"],
+    }[mtab] || ["Sprites", "Students"];
+    const creatorsTable = `
+      <div class="modal-table-wrap">
+        <table class="modal-table">
+          <thead>
+            <tr>
+              <th>Creator</th>
+              <th>Sprites</th>
+              <th>Students</th>
+              <th>Homepages</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.catalog.creators
+              .map((c) => {
+                const linksHtml = getCreatorLinks(c)
+                  .map(
+                    (l) =>
+                      `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${PLAT_LABELS[l.platform] || l.platform} ↗</a>`
+                  )
+                  .join(" ");
+                return `
+              <tr>
+                <td class="modal-td-creator">
+                  <div class="modal-creator-cell">
+                    <img class="modal-creator-avatar" src="${c.avatar || "assets/creators/moetalk.jpg"}" alt="" loading="lazy" decoding="async" draggable="false" />
+                    <div>
+                      <div><strong>${c.name}</strong>${c.hasNamedLabels ? " ✦" : ""}</div>
+                      ${c.formerName ? `<div style="font-size:0.71rem;color:#6e85ac">${c.formerName}</div>` : ""}
+                    </div>
+                  </div>
+                </td>
+                <td class="modal-td-stat" data-label="${statLabels[0]}">${c.spriteCount.toLocaleString()}</td>
+                <td class="modal-td-stat" data-label="${statLabels[1]}">${c.charCount}</td>
+                <td class="modal-td-links">${linksHtml}</td>
+              </tr>`;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+
+    const sections = {
+      en: `
+        <div class="modal-section">
+          <h3>1. Community Creators' Rights &amp; Attribution</h3>
+          <p>All 68,073 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
+          <ul>
+            <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
+            <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
+            <li><strong>Creator Notice &amp; Removal:</strong> This archive is built purely out of appreciation to help share community creators' work. If hosting your sprites causes any inconvenience, concern, or copyright issue, we sincerely apologize — please contact me via X (Twitter) below and I will update credits or remove your work immediately.</li>
+          </ul>
+          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
+            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+            <div class="maintainer-meta">
+              <div class="maintainer-title">
+                <span class="maintainer-x-badge">𝕏</span>
+                <strong>@cabal312512_</strong>
+              </div>
+              <div class="maintainer-sub">Contact via X (Twitter) · Credit edits &amp; removal</div>
+            </div>
+            <span class="maintainer-arrow">↗</span>
+          </a>
+        </div>
+        <div class="modal-section">
+          <h3>2. Upstream Open-Source Project &amp; Ongoing Collection</h3>
+          <p>Sprite files and multilingual student metadata are sourced from <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a> (<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>), derived from <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>. We will continue collecting fan-made packs from additional artists &amp; sources over time.</p>
+        </div>
+        <div class="modal-section">
+          <h3>3. Official IP Disclaimer</h3>
+          <p><em>Blue Archive</em>, student characters, names, and school emblems are trademarks and copyrights of <strong>NEXON Games</strong> &amp; <strong>Yostar</strong>. This site is strictly non-profit and unaffiliated with the official publishers.</p>
+        </div>`,
+      zh: `
+        <div class="modal-section">
+          <h3>1. 同人二创作者署名与使用规范</h3>
+          <p>本站展示的 68,073 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
+          <ul>
+            <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
+            <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
+            <li><strong>作者联系与移除：</strong>本站纯粹出于对各位作者作品的喜爱而自发整理分享，绝无冒犯或商业意图。若本站的收录给您带来任何困扰、不适或侵权方面的顾虑，在此致以最诚挚的歉意；恳请随时通过下方推特（X）联系我，看到后必将在第一时间无条件配合修改署名或彻底撤下相关内容。</li>
+          </ul>
+          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
+            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+            <div class="maintainer-meta">
+              <div class="maintainer-title">
+                <span class="maintainer-x-badge">𝕏</span>
+                <strong>@cabal312512_</strong>
+              </div>
+              <div class="maintainer-sub">通过我的推特 (X) 联系 · 修改署名 / 下架移除</div>
+            </div>
+            <span class="maintainer-arrow">↗</span>
+          </a>
+        </div>
+        <div class="modal-section">
+          <h3>2. 上游开源项目致谢与持续收录</h3>
+          <p>当前差分资源与多语言角色表提取自开源项目 <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a>（<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">贴吧</a>），衍生自 <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>。本站之后也会持续收集其他渠道的同人差分并保持更新。前端代码采用 <strong>MIT License</strong> 开源。</p>
+        </div>
+        <div class="modal-section">
+          <h3>3. 官方版权免责声明</h3>
+          <p>《碧蓝档案 / 蔚蓝档案（Blue Archive）》角色形象、姓名及校徽等原始知识产权归 <strong>NEXON Games</strong> 与 <strong>Yostar（悠星）</strong> 所有。本站为非盈利粉丝档案站，与官方无任何关联。</p>
+        </div>`,
+      jp: `
+        <div class="modal-section">
+          <h3>1. 制作者の権利とクレジット表記について</h3>
+          <p>収録されている 68,073 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
+          <ul>
+            <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
+            <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
+            <li><strong>掲載修正・削除のご連絡：</strong>本サイトは制作者様への敬意と非営利ファン活動の一環として運営しており、権利侵害の意図は一切ございません。万が一、掲載によりご迷惑や不利益、著作権上の懸念をおかけしておりましたら心より深くお詫び申し上げます。大変お手数ですが下記の X (Twitter) よりご連絡いただければ、確認次第ただちに表記修正または掲載削除いたします。</li>
+          </ul>
+          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
+            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+            <div class="maintainer-meta">
+              <div class="maintainer-title">
+                <span class="maintainer-x-badge">𝕏</span>
+                <strong>@cabal312512_</strong>
+              </div>
+              <div class="maintainer-sub">X (Twitter) で連絡する · 表記修正・掲載削除</div>
+            </div>
+            <span class="maintainer-arrow">↗</span>
+          </a>
+        </div>
+        <div class="modal-section">
+          <h3>2. 元オープンソースプロジェクト・今後の拡張</h3>
+          <p>差分データおよび多言語生徒リストは <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a>（派生元：<a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>）に由来します。今後も他の制作者や情報源からの非公式差分を順次追加予定です。</p>
+        </div>
+        <div class="modal-section">
+          <h3>3. 公式 IP に関する免責事項</h3>
+          <p>『ブルーアーカイブ』のキャラクター・名称・学園エンブレム等の公式知的財産権は <strong>NEXON Games</strong> および <strong>Yostar</strong> に帰属します。本サイトは公式とは一切関係ありません。</p>
+        </div>`,
+      kr: `
+        <div class="modal-section">
+          <h3>1. 원작자 출처 표기 및 이용 안내</h3>
+          <p>본 아카이브에 수록된 68,073점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+          <ul>
+            <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
+            <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
+            <li><strong>원작자 문의 및 삭제 안내:</strong> 본 사이트는 오직 제작자분들의 작품을 향한 애정과 존경에서 자발적으로 정리한 공간이며, 결코 권리를 침해하거나 상업적으로 이용할 의도가 없습니다. 만약 수록으로 인해 조금이라도 불편함이나 피해, 저작권 관련 우려를 끼쳤다면 진심으로 사과드립니다. 아래 X(트위터)로 편하게 연락해 주시면 확인 즉시 무조건 출처 수정 또는 즉시 삭제 조치하겠습니다.</li>
+          </ul>
+          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
+            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+            <div class="maintainer-meta">
+              <div class="maintainer-title">
+                <span class="maintainer-x-badge">𝕏</span>
+                <strong>@cabal312512_</strong>
+              </div>
+              <div class="maintainer-sub">X(트위터)로 연락하기 · 출처 수정 및 삭제</div>
+            </div>
+            <span class="maintainer-arrow">↗</span>
+          </a>
+        </div>
+        <div class="modal-section">
+          <h3>2. 원본 오픈소스 프로젝트 및 지속 업데이트</h3>
+          <p>표정 차분 데이터 및 다국어 학생 정보는 오픈소스 프로젝트 <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a>(<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>)에서 정리되었으며, <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>을 기반으로 합니다. 앞으로도 다른 제작자와 출처의 비공식 표정 차분을 꾸준히 추가해 나갈 예정입니다.</p>
+        </div>
+        <div class="modal-section">
+          <h3>3. 공식 IP 면책 조항</h3>
+          <p>『블루 아카이브』의 캐릭터, 이름, 학원 엠블럼 등 공식 지식재산권은 <strong>NEXON Games</strong> 및 <strong>Yostar</strong>에 있습니다. 본 사이트는 공식과 전혀 무관한 비영리 팬 아카이브입니다.</p>
+        </div>`,
+    };
+
+    els.modalBody.innerHTML = `
+      ${sections[mtab] || sections.en}
+      <div class="modal-section">
+        <h3>11 Community Creators (${state.catalog.meta.totalSprites.toLocaleString()} Sprites)</h3>
+        ${creatorsTable}
+      </div>`;
+  }
+
+  /* ==================== Creative Sky Halos & Geometric Particle Canvas ==================== */
+  function initParticles() {
+    const canvas = $("bg-particles");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    const isMobile = window.innerWidth <= 1024;
+    let w = 0;
+    let h = 0;
+    const motes = [];
+    const halos = [];
+    const count = isMobile ? 10 : 28;
+    const haloCount = isMobile ? 2 : 5;
+    let lastDraw = 0;
+    const frameInterval = isMobile ? 42 : 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    for (let i = 0; i < count; i++) {
+      motes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: 2 + Math.random() * 4.5,
+        vy: -0.16 - Math.random() * 0.3,
+        vx: (Math.random() - 0.5) * 0.2,
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.012,
+        alpha: 0.14 + Math.random() * 0.28,
+        diamond: i % 2 === 0,
+      });
+    }
+
+    for (let i = 0; i < haloCount; i++) {
+      halos.push({
+        x: (i + 0.5) * (w / haloCount) + (Math.random() - 0.5) * 80,
+        y: h * (0.2 + Math.random() * 0.6),
+        rx: 42 + Math.random() * 48,
+        ry: 14 + Math.random() * 14,
+        tilt: -0.25 + Math.random() * 0.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.008 + Math.random() * 0.008,
+        driftX: (Math.random() - 0.5) * 0.12,
+        alpha: 0.07 + Math.random() * 0.06,
+      });
+    }
+
+    function frame(ts) {
+      const sheetCovering = isMobile && els.inspectorPane && els.inspectorPane.classList.contains("sheet-open");
+      const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
+      if (!document.hidden && !sheetCovering && !modalOpen && (!frameInterval || ts - lastDraw >= frameInterval)) {
+        lastDraw = ts;
+        ctx.clearRect(0, 0, w, h);
+
+        // Translucent floating BA Halo rings
+        for (const hl of halos) {
+          hl.phase += hl.speed;
+          hl.x += hl.driftX;
+          if (hl.x < -120) hl.x = w + 120;
+          if (hl.x > w + 120) hl.x = -120;
+          const dy = Math.sin(hl.phase) * 10;
+
+          ctx.save();
+          ctx.translate(hl.x, hl.y + dy);
+          ctx.rotate(hl.tilt + Math.sin(hl.phase * 0.6) * 0.06);
+          ctx.strokeStyle = `rgba(0, 174, 239, ${hl.alpha})`;
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, hl.rx, hl.ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = `rgba(18, 138, 250, ${hl.alpha * 0.75})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, hl.rx * 0.64, hl.ry * 0.6, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Shimmering crystal diamonds & orbs
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          m.rot += m.vrot;
+          if (m.y < -20) {
+            m.y = h + 20;
+            m.x = Math.random() * w;
+          }
+          if (m.x < -20) m.x = w + 20;
+          if (m.x > w + 20) m.x = -20;
+
+          ctx.save();
+          ctx.translate(m.x, m.y);
+          ctx.rotate(m.rot);
+          ctx.fillStyle = `rgba(0, 174, 239, ${m.alpha})`;
+          if (m.diamond) {
+            ctx.beginPath();
+            ctx.moveTo(0, -m.r);
+            ctx.lineTo(m.r * 0.75, 0);
+            ctx.lineTo(0, m.r);
+            ctx.lineTo(-m.r * 0.75, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, m.r * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ==================== Event Bindings & Bootstrap ==================== */
+  function syncSearchClearBtn() {
+    els.searchClearBtn.classList.toggle("hidden", !els.searchInput.value);
+  }
+
+  function bindEvents() {
+    els.langSelect.addEventListener("change", async () => {
+      const val = els.langSelect.value;
+      if (val === "auto") {
+        localStorage.removeItem("kea_lang");
+        await detectVisitorLanguage();
+      } else {
+        localStorage.setItem("kea_lang", val);
+        state.lang = val;
+        state.langMode = "manual";
+        els.geoBadge.textContent = "Manual";
+      }
+      applyI18n();
+      renderCreators();
+      renderSchools();
+      renderRoster(false);
+      renderInspector();
+    });
+
+    els.cdnSelect.addEventListener("change", () => {
+      state.cdnMode = els.cdnSelect.value;
+      if (state.cdnMode === "auto") {
+        state.autoTierIdx = 0;
+        tierLastOkAt.clear();
+        tierErrBurst.clear();
+      }
+      preloadCache.clear();
+      updateStageSprite(state.activeSpriteIdx, false, false);
+      renderVirtualGrid(false);
+    });
+
+    document.querySelectorAll("[data-format]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-format]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.exportFormat = btn.dataset.format;
+        updateExportButtonLabels();
+      });
+    });
+
+    els.sortSeg.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sort]");
+      if (!btn) return;
+      els.sortSeg.querySelectorAll("[data-sort]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.sortBy = btn.dataset.sort;
+      renderRoster(true);
+    });
+
+    els.toggleSpotlightBtn.addEventListener("click", () => {
+      state.spotlightCollapsed = !state.spotlightCollapsed;
+      els.creatorStrip.classList.toggle("collapsed", state.spotlightCollapsed);
+      els.toggleSpotlightBtn.textContent = state.spotlightCollapsed ? t("expandBtn") : t("collapseBtn");
+    });
+
+    const clearCreatorFilter = () => {
+      state.activeCreatorFilter = null;
+      renderCreators();
+      renderRoster(true);
+    };
+
+    els.creatorStrip.addEventListener("click", (e) => {
+      const card = e.target.closest(".creator-card");
+      if (!card) return;
+      const cfid = card.dataset.cfid;
+      state.activeCreatorFilter = state.activeCreatorFilter === cfid ? null : cfid;
+      renderCreators();
+      renderRoster(true);
+      const filtered = getFilteredCharacters();
+      if (filtered.length && !filtered.some((c) => c.cid === state.selectedCid)) {
+        selectCharacter(filtered[0].cid, false);
+      } else {
+        selectCharacter(state.selectedCid, false);
+      }
+    });
+
+    els.clearCreatorFilter.addEventListener("click", clearCreatorFilter);
+    els.activeCreatorChip.addEventListener("click", clearCreatorFilter);
+
+    els.schoolPills.addEventListener("click", (e) => {
+      const pill = e.target.closest(".school-pill");
+      if (!pill) return;
+      state.activeSchool = pill.dataset.school;
+      renderSchools();
+      renderRoster(true);
+    });
+
+    els.searchInput.addEventListener("input", () => {
+      state.searchQuery = els.searchInput.value;
+      syncSearchClearBtn();
+      renderRoster(false);
+    });
+
+    els.searchClearBtn.addEventListener("click", () => {
+      els.searchInput.value = "";
+      state.searchQuery = "";
+      syncSearchClearBtn();
+      renderRoster(false);
+      els.searchInput.focus();
+    });
+
+    els.resetAllFilters.addEventListener("click", () => {
+      state.searchQuery = "";
+      state.activeSchool = "ALL";
+      state.activeCreatorFilter = null;
+      els.searchInput.value = "";
+      syncSearchClearBtn();
+      renderCreators();
+      renderSchools();
+      renderRoster(true);
+    });
+
+    els.rosterGrid.addEventListener("click", (e) => {
+      const card = e.target.closest(".char-card");
+      if (!card) return;
+      const cid = Number(card.dataset.cid);
+      const keepInitial =
+        cid === state.selectedCid &&
+        (!state.activeCreatorFilter || state.activeCreatorFilter === state.activeCreatorTab);
+      if (keepInitial && window.innerWidth <= 1024) {
+        els.inspectorPane.classList.add("sheet-open");
+        els.inspectorBackdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+        flashSplitter();
+        showSplitterBubbleOnce(340);
+        triggerSetsAttention(180, 340);
+        return;
+      }
+      selectCharacter(cid, true);
+    });
+
+    els.inspCreatorTabs.addEventListener("click", (e) => {
+      if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
+      const tab = e.target.closest(".creator-tab");
+      if (!tab) return;
+      stopAutoPlay();
+      state.activeCreatorTab = tab.dataset.cfid;
+      state.activeSetIdx = 0;
+      state.activeMoodFilter = "ALL";
+      state.labelFilter = "";
+      els.labelFilterInput.value = "";
+      renderInspector();
+    });
+
+    els.inspCreatorTabs.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const tab = e.target.closest(".creator-tab");
+      if (!tab) return;
+      e.preventDefault();
+      stopAutoPlay();
+      state.activeCreatorTab = tab.dataset.cfid;
+      state.activeSetIdx = 0;
+      state.activeMoodFilter = "ALL";
+      state.labelFilter = "";
+      els.labelFilterInput.value = "";
+      renderInspector();
+    });
+
+    if (els.setsHintBubble) {
+      els.setsHintBubble.addEventListener("click", (e) => {
+        e.stopPropagation();
+        dismissSetsBubble();
+      });
+    }
+    if (els.setPillsWrap) {
+      els.setPillsWrap.addEventListener("pointerdown", dismissSetsBubble, { once: true });
+    }
+    els.downloadSetZipBtn.addEventListener("click", dismissSetsBubble, { once: true });
+
+    els.inspSetPills.addEventListener("click", (e) => {
+      const pill = e.target.closest(".set-pill");
+      if (!pill) return;
+      dismissSetsBubble();
+      stopAutoPlay();
+      state.activeSetIdx = Number(pill.dataset.setIdx);
+      state.activeMoodFilter = "ALL";
+      state.labelFilter = "";
+      els.labelFilterInput.value = "";
+      state.activeSpriteIdx = 0;
+      const set = getActiveSet();
+      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
+      document.querySelectorAll(".set-pill").forEach((p, idx) => p.classList.toggle("active", idx === state.activeSetIdx));
+      renderMoodChips(set);
+      rebuildVisibleItems(set);
+      updateStageSprite(state.activeSpriteIdx, false, true);
+      renderVirtualGrid(true);
+    });
+
+    els.emotionChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".emotion-chip");
+      if (!chip) return;
+      stopAutoPlay();
+      state.activeMoodFilter = chip.dataset.mood;
+      document.querySelectorAll(".emotion-chip").forEach((c) => c.classList.toggle("active", c === chip));
+      rebuildVisibleItems(getActiveSet());
+      updateStageSprite(state.activeSpriteIdx, false, true);
+      renderVirtualGrid(true);
+    });
+
+    els.labelFilterInput.addEventListener("input", () => {
+      stopAutoPlay();
+      state.labelFilter = els.labelFilterInput.value;
+      rebuildVisibleItems(getActiveSet());
+      if (state.visibleItems.length) updateStageSprite(state.activeSpriteIdx, false, false);
+      renderVirtualGrid(true);
+    });
+
+    els.selectVisibleBtn.addEventListener("click", () => {
+      const ch = getActiveChar();
+      const set = getActiveSet();
+      const allChecked = state.visibleItems.every((it) =>
+        state.basket.has(basketKey(ch.cid, set.cfid, set.folder, it.index))
+      );
+      for (const it of state.visibleItems) {
+        const k = basketKey(ch.cid, set.cfid, set.folder, it.index);
+        if (allChecked) state.basket.delete(k);
+        else state.basket.set(k, { cid: ch.cid, set, index: it.index });
+      }
+      syncBasketUI();
+    });
+
+    document.querySelectorAll(".bg-swatch").forEach((sw) => {
+      sw.addEventListener("click", () => {
+        document.querySelectorAll(".bg-swatch").forEach((b) => b.classList.remove("active"));
+        sw.classList.add("active");
+        state.stageBg = sw.dataset.bg;
+        els.stageViewport.className = `stage-viewport bg-${state.stageBg}`;
+      });
+    });
+
+    els.stageImg.addEventListener("load", () => {
+      els.stageSpinner.classList.add("hidden");
+    });
+
+    els.stageImg.addEventListener("error", () => {
+      if (state.cdnMode !== "auto" || state.localAvailable) {
+        els.stageSpinner.classList.add("hidden");
+        return;
+      }
+      const ch = getActiveChar();
+      const set = getActiveSet();
+      const currentRel = ch && set ? getSpriteRel(set.cfid, set.folder, state.activeSpriteIdx) : "";
+      const imgRel = els.stageImg.dataset.rel;
+      if (!imgRel || imgRel !== currentRel) return;
+
+      const failedTier = els.stageImg.dataset.tier;
+      probeAndAdvanceTier(failedTier);
+      const step = Number(els.stageImg.dataset.fbIdx);
+      const nextIdx = Number.isFinite(step) ? step + 1 : -1;
+      if (nextIdx > 0 && nextIdx < AUTO_CDN_TIERS.length) {
+        const nextTier = AUTO_CDN_TIERS[nextIdx];
+        els.stageImg.dataset.fbIdx = String(nextIdx);
+        els.stageImg.dataset.tier = nextTier;
+        els.stageImg.src = getUrlForTier(nextTier, imgRel);
+      } else {
+        els.stageSpinner.classList.add("hidden");
+      }
+    });
+
+    const stepSprite = (dir, pop = true) => {
+      if (!state.visibleItems.length) return;
+      const pos = state.visibleItems.findIndex((x) => x.index === state.activeSpriteIdx);
+      const next = (pos + dir + state.visibleItems.length) % state.visibleItems.length;
+      updateStageSprite(state.visibleItems[next].index, true, pop);
+    };
+
+    els.autoplayBtn.addEventListener("click", () => {
+      if (state.autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        els.autoplayBtn.classList.add("playing");
+        els.autoplayBtn.textContent = t("autoPause");
+        state.autoPlayTimer = setInterval(() => stepSprite(1, false), 420);
+      }
+    });
+
+    els.zoomInBtn.addEventListener("click", () => {
+      state.zoom = Math.min(3, +(state.zoom + 0.25).toFixed(2));
+      applyStageTransform();
+    });
+    els.zoomOutBtn.addEventListener("click", () => {
+      state.zoom = Math.max(0.75, +(state.zoom - 0.25).toFixed(2));
+      applyStageTransform();
+    });
+    els.zoomResetBtn.addEventListener("click", resetStageTransform);
+
+    els.stageViewport.addEventListener(
+      "wheel",
+      (e) => {
+        e.preventDefault();
+        const delta = e.deltaY < 0 ? 0.15 : -0.15;
+        state.zoom = Math.min(3, Math.max(0.75, +(state.zoom + delta).toFixed(2)));
+        applyStageTransform();
+      },
+      { passive: false }
+    );
+
+    let dragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    els.stageViewport.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".stage-arrow")) return;
+      dragging = true;
+      dragStartX = e.clientX - state.panX;
+      dragStartY = e.clientY - state.panY;
+      els.stageViewport.setPointerCapture(e.pointerId);
+    });
+    els.stageViewport.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      state.panX = e.clientX - dragStartX;
+      state.panY = e.clientY - dragStartY;
+      applyStageTransform();
+    });
+    els.stageViewport.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    els.prevSpriteBtn.addEventListener("click", () => {
+      stopAutoPlay();
+      stepSprite(-1, true);
+    });
+    els.nextSpriteBtn.addEventListener("click", () => {
+      stopAutoPlay();
+      stepSprite(1, true);
+    });
+
+    let scrollTicking = false;
+    els.thumbViewport.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            scrollTicking = false;
+            renderVirtualGrid(false);
+          });
+        }
+      },
+      { passive: true }
+    );
+
+    let gridResizeRaf = 0;
+    new ResizeObserver(() => {
+      if (state.isDraggingStage || gridResizeRaf) return;
+      gridResizeRaf = requestAnimationFrame(() => {
+        gridResizeRaf = 0;
+        if (!state.isDraggingStage) renderVirtualGrid(false);
+      });
+    }).observe(els.thumbViewport);
+
+    // Click-only thumbnail preview (hover no longer changes preview)
+    els.thumbGrid.addEventListener("click", (e) => {
+      const chk = e.target.closest(".thumb-check");
+      if (chk) {
+        e.stopPropagation();
+        toggleBasketItem(getActiveChar(), getActiveSet(), Number(chk.dataset.check));
+        return;
+      }
+      const cell = e.target.closest(".thumb-cell");
+      if (!cell) return;
+      stopAutoPlay();
+      updateStageSprite(Number(cell.dataset.idx), false, true);
+    });
+
+    els.selectCurrentBtn.addEventListener("click", () =>
+      toggleBasketItem(getActiveChar(), getActiveSet(), state.activeSpriteIdx)
+    );
+    els.downloadSingleBtn.addEventListener("click", downloadCurrentSprite);
+    els.copyPngBtn.addEventListener("click", copyCurrentPng);
+    els.downloadSetZipBtn.addEventListener("click", downloadActiveSetZip);
+    els.basketDirectBtn.addEventListener("click", downloadBasketDirect);
+    els.basketZipBtn.addEventListener("click", downloadBasketZip);
+    els.basketClearBtn.addEventListener("click", () => {
+      state.basket.clear();
+      syncBasketUI();
+    });
+
+    els.copyStudentCreditBtn.addEventListener("click", async () => {
+      const ch = getActiveChar();
+      const cr = state.creatorById.get(state.activeCreatorTab);
+      await navigator.clipboard.writeText(buildCreditSnippet(ch, cr));
+      const span = els.copyStudentCreditBtn.querySelector("span");
+      span.textContent = t("copied");
+      setTimeout(() => (span.textContent = t("copyCreditShort")), 1400);
+    });
+
+    els.toastCopyCreditBtn.addEventListener("click", async () => {
+      if (!state.lastToastCredit) return;
+      await navigator.clipboard.writeText(state.lastToastCredit);
+      const span = els.toastCopyCreditBtn.querySelector("span");
+      span.textContent = t("copied");
+      setTimeout(() => (span.textContent = t("copyCreditToast")), 1400);
+    });
+    els.toastCloseBtn.addEventListener("click", () => els.creditToast.classList.add("hidden"));
+
+    els.closeSheetBtn.addEventListener("click", closeMobileSheet);
+    els.inspectorBackdrop.addEventListener("click", closeMobileSheet);
+
+    let touchStartY = 0;
+    els.sheetHandle.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    els.sheetHandle.addEventListener("touchend", (e) => {
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (dy > 60) closeMobileSheet();
+    });
+
+    const openModal = () => {
+      state.modalTab = state.lang.startsWith("zh")
+        ? "zh"
+        : state.lang === "jp"
+        ? "jp"
+        : state.lang === "kr"
+        ? "kr"
+        : "en";
+      document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b.dataset.mtab === state.modalTab));
+      renderModalContent();
+      els.creditsModal.classList.remove("hidden");
+    };
+    const closeModal = () => els.creditsModal.classList.add("hidden");
+    els.openCreditsBtn.addEventListener("click", openModal);
+    els.footerCreditsBtn.addEventListener("click", openModal);
+    els.closeModalBtn.addEventListener("click", closeModal);
+    els.creditsModal.addEventListener("click", (e) => {
+      if (e.target === els.creditsModal) closeModal();
+    });
+    document.querySelectorAll(".modal-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.modalTab = btn.dataset.mtab;
+        document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        renderModalContent();
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!els.creditsModal.classList.contains("hidden")) closeModal();
+        else closeMobileSheet();
+        return;
+      }
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") {
+        return;
+      }
+      if (e.key === "/") {
+        e.preventDefault();
+        els.searchInput.focus();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stopAutoPlay();
+        stepSprite(-1, true);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stopAutoPlay();
+        stepSprite(1, true);
+      } else if (e.key.toLowerCase() === "c") {
+        copyCurrentPng();
+      } else if (e.key.toLowerCase() === "d") {
+        downloadCurrentSprite();
+      }
+    });
+
+    attachTiltDelegate(els.creatorStrip, ".creator-card");
+    attachTiltDelegate(els.rosterGrid, ".char-card");
+  }
+
+  async function init() {
+    Object.assign(els, {
+      heroStats: $("hero-stats"),
+      geoBadge: $("geo-badge"),
+      langCluster: $("lang-cluster"),
+      langHintBubble: $("lang-hint-bubble"),
+      langSelect: $("lang-select"),
+      cdnSelect: $("cdn-select"),
+      openCreditsBtn: $("open-credits-btn"),
+      footerCreditsBtn: $("footer-credits-btn"),
+      upstreamAvatar: $("upstream-avatar"),
+      creatorStrip: $("creator-strip"),
+      clearCreatorFilter: $("clear-creator-filter"),
+      toggleSpotlightBtn: $("toggle-spotlight-btn"),
+      searchInput: $("search-input"),
+      searchClearBtn: $("search-clear-btn"),
+      activeCreatorChip: $("active-creator-chip"),
+      sortSeg: $("sort-seg"),
+      rosterCountBadge: $("roster-count-badge"),
+      schoolPills: $("school-pills"),
+      rosterGrid: $("roster-grid"),
+      rosterEmpty: $("roster-empty"),
+      resetAllFilters: $("reset-all-filters"),
+      inspectorBackdrop: $("inspector-backdrop"),
+      inspectorPane: $("inspector-pane"),
+      sheetHandle: $("sheet-handle"),
+      closeSheetBtn: $("close-sheet-btn"),
+      inspAvatar: $("insp-avatar"),
+      inspName: $("insp-name"),
+      inspCid: $("insp-cid"),
+      inspSubnames: $("insp-subnames"),
+      inspSchoolIcon: $("insp-school-icon"),
+      inspSchoolClub: $("insp-school-club"),
+      inspTotalCount: $("insp-total-count"),
+      copyStudentCreditBtn: $("copy-student-credit-btn"),
+      artistScrollCue: $("artist-scroll-cue"),
+      inspCreatorTabs: $("insp-creator-tabs"),
+      setGroupLabel: $("set-group-label"),
+      setsControlBox: $("sets-control-box"),
+      setsHintBubble: $("sets-hint-bubble"),
+      setPillsWrap: $("set-pills-wrap"),
+      inspSetPills: $("insp-set-pills"),
+      downloadSetZipBtn: $("download-set-zip-btn"),
+      downloadSetZipLabel: $("download-set-zip-label"),
+      stageFoldShell: $("stage-fold-shell"),
+      stageCard: $("stage-card"),
+      thumbSplitterBar: $("thumb-splitter-bar"),
+      splitterHintBubble: $("splitter-hint-bubble"),
+      toggleStageFoldBtn: $("toggle-stage-fold-btn"),
+      splitterDragLabel: $("splitter-drag-label"),
+      splitterMiniBadge: $("splitter-mini-badge"),
+      autoplayBtn: $("autoplay-btn"),
+      zoomInBtn: $("zoom-in-btn"),
+      zoomOutBtn: $("zoom-out-btn"),
+      zoomResetBtn: $("zoom-reset-btn"),
+      zoomReadout: $("zoom-readout"),
+      stageViewport: $("stage-viewport"),
+      stageImg: $("stage-img"),
+      stageSpinner: $("stage-spinner"),
+      prevSpriteBtn: $("prev-sprite-btn"),
+      nextSpriteBtn: $("next-sprite-btn"),
+      activeSpriteIdx: $("active-sprite-idx"),
+      activeSpriteLabel: $("active-sprite-label"),
+      selectCurrentBtn: $("select-current-btn"),
+      copyPngBtn: $("copy-png-btn"),
+      downloadSingleBtn: $("download-single-btn"),
+      downloadSingleLabel: $("download-single-label"),
+      emotionChips: $("emotion-chips"),
+      labelFilterInput: $("label-filter-input"),
+      selectVisibleBtn: $("select-visible-btn"),
+      thumbViewport: $("thumb-viewport"),
+      thumbSpacer: $("thumb-spacer"),
+      thumbGrid: $("thumb-grid"),
+      basketDock: $("basket-dock"),
+      basketCount: $("basket-count"),
+      basketClearBtn: $("basket-clear-btn"),
+      basketDirectBtn: $("basket-direct-btn"),
+      basketDirectLabel: $("basket-direct-label"),
+      basketZipBtn: $("basket-zip-btn"),
+      basketZipLabel: $("basket-zip-label"),
+      creditToast: $("credit-toast"),
+      toastTitle: $("toast-title"),
+      toastSub: $("toast-sub"),
+      toastCopyCreditBtn: $("toast-copy-credit-btn"),
+      toastCloseBtn: $("toast-close-btn"),
+      creditsModal: $("credits-modal"),
+      closeModalBtn: $("close-modal-btn"),
+      modalBody: $("modal-body"),
+    });
+
+    initParticles();
+
+    const [, , catalogData] = await Promise.all([
+      detectVisitorLanguage(),
+      (async () => {
+        try {
+          const probe = await fetch("/api/local", { cache: "no-store" });
+          if (probe.ok) {
+            const info = await probe.json();
+            state.localAvailable = Boolean(info && info.local);
+          }
+        } catch {
+          state.localAvailable = false;
+        }
+      })(),
+      fetch("data/catalog.json").then((r) => r.json()),
+    ]);
+
+    state.catalog = catalogData;
+    for (const cr of state.catalog.creators) state.creatorById.set(cr.id, cr);
+    for (const sc of state.catalog.schools) state.schoolById.set(sc.id, sc);
+    for (const ch of state.catalog.characters) state.charByCid.set(ch.cid, ch);
+
+    if (state.catalog.meta.upstream && state.catalog.meta.upstream.avatar) {
+      els.upstreamAvatar.src = state.catalog.meta.upstream.avatar;
+    }
+
+    bindEvents();
+    initStageSplitter();
+    initHScrollAffordances();
+    applyI18n();
+    renderCreators();
+    renderSchools();
+    renderRoster(false);
+    if (state.catalog.characters.length) {
+      const defaultCid = state.charByCid.has(175) ? 175 : state.catalog.characters[0].cid;
+      selectCharacter(defaultCid, false, { creatorTab: "CFID_1", setIdx: 0, spriteIdx: 35 });
+    }
+    initCreatorMarquee();
+    refreshAllScrollAffordances();
+    triggerLangAttention();
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

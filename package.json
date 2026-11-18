@@ -1,0 +1,20 @@
+{
+  "name": "kivotos-expression-archive",
+  "version": "1.0.0",
+  "description": "Kivotos Custom Expression Archive — A Schale Daylight Glass static web showcase and multi-language converter for 68,073 fan-made Blue Archive character expression sprites curated from MoeTalk.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "build:data": "python scripts/build_catalog.py",
+    "dev": "python scripts/dev_server.py"
+  },
+  "keywords": [
+    "blue-archive",
+    "moetalk",
+    "momotalk",
+    "expressions",
+    "sprites",
+    "cloudflare-pages",
+    "static-site"
+  ]
+}

@@ -1,0 +1,171 @@
+import csv
+import http.server
+import json
+import mimetypes
+import os
+import posixpath
+import sys
+import urllib.parse
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
+FACES_ROOT = os.environ.get("MOETALK_FACES_DIR", r"F:\TEST\MoeTalk_BA_Faces")
+INDEX_CSV = os.path.join(FACES_ROOT, "索引.csv")
+
+mimetypes.add_type("image/webp", ".webp")
+mimetypes.add_type("font/woff2", ".woff2")
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("application/json", ".json")
+
+
+def load_sprite_map():
+    mapping = {}
+    if not os.path.exists(INDEX_CSV):
+        print(f"[warn] Local sprite index not found: {INDEX_CSV}", flush=True)
+        return mapping
+    prefix = "GameData/BLDA/CharFace/"
+    with open(INDEX_CSV, "r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            repo_path = row.get("仓库原路径", "")
+            local_rel = row.get("本地文件", "")
+            if repo_path.startswith(prefix) and local_rel:
+                key = repo_path[len(prefix):].replace("\\", "/")
+                mapping[key] = os.path.join(FACES_ROOT, local_rel)
+    print(f"[ok] Indexed {len(mapping):,} local sprites from {INDEX_CSV}", flush=True)
+    return mapping
+
+
+class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
+    sprite_map = {}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=PUBLIC_DIR, **kwargs)
+
+    def log_message(self, format, *args):
+        # Keep console concise
+        pass
+
+    def end_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "*")
+        super().end_headers()
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.end_headers()
+
+    def do_HEAD(self):
+        self.handle_request(send_body=False)
+
+    def do_GET(self):
+        self.handle_request(send_body=True)
+
+    def send_file(self, path, send_body=True, cache_max_age=86400):
+        if not os.path.isfile(path):
+            self.send_error(404, "File not found")
+            return
+        ctype, _ = mimetypes.guess_type(path)
+        ctype = ctype or "application/octet-stream"
+        size = os.path.getsize(path)
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(size))
+        self.send_header("Cache-Control", f"public, max-age={cache_max_age}")
+        self.end_headers()
+        if send_body:
+            with open(path, "rb") as f:
+                while True:
+                    chunk = f.read(65536)
+                    if not chunk:
+                        break
+                    self.wfile.write(chunk)
+
+    def handle_request(self, send_body=True):
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = urllib.parse.unquote(parsed.path)
+
+        if req_path == "/api/local":
+            payload = json.dumps({
+                "local": bool(self.sprite_map),
+                "count": len(self.sprite_map),
+            }).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
+            return
+
+        if req_path == "/api/geo":
+            qs = urllib.parse.parse_qs(parsed.query)
+            mock_cc = (qs.get("country", [""])[0] or "").upper()
+            cc_map = {"CN": "zh_cn", "TW": "zh_tw", "HK": "zh_tw", "MO": "zh_tw", "JP": "jp", "KR": "kr"}
+            valid_cc = mock_cc if mock_cc and mock_cc not in {"XX", "T1"} else None
+            payload = json.dumps({
+                "country": valid_cc,
+                "lang": cc_map.get(valid_cc, "en") if valid_cc else "kr",
+                "source": "local-mock" if mock_cc else "local-dev",
+            }).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
+            return
+
+        if req_path.startswith("/sprites/"):
+            rel_key = req_path[len("/sprites/"):].lstrip("/")
+            local_file = self.sprite_map.get(rel_key)
+            if local_file:
+                self.send_file(local_file, send_body=send_body, cache_max_age=86400)
+            else:
+                self.send_error(404, f"Sprite not found: {rel_key}")
+            return
+
+        # Serve static files from PUBLIC_DIR safely
+        clean_path = posixpath.normpath(req_path).lstrip("/")
+        if clean_path == "" or clean_path == ".":
+            clean_path = "index.html"
+        target = os.path.abspath(os.path.join(PUBLIC_DIR, clean_path))
+        if not target.startswith(os.path.abspath(PUBLIC_DIR)):
+            self.send_error(403, "Forbidden")
+            return
+        if os.path.isdir(target):
+            target = os.path.join(target, "index.html")
+        if os.path.isfile(target):
+            self.send_file(target, send_body=send_body, cache_max_age=60)
+        else:
+            # SPA fallback to index.html for unknown routes without extensions
+            if "." not in os.path.basename(clean_path):
+                self.send_file(os.path.join(PUBLIC_DIR, "index.html"), send_body=send_body, cache_max_age=60)
+            else:
+                self.send_error(404, "Not found")
+
+
+class ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+def main():
+    port = int(os.environ.get("PORT", "8080"))
+    host = os.environ.get("HOST", "127.0.0.1")
+    ArchiveHandler.sprite_map = load_sprite_map()
+    server = ReusableThreadingHTTPServer((host, port), ArchiveHandler)
+    print(f"[ok] Preview server running at http://{host}:{port}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()
