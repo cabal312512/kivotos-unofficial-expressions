@@ -83,7 +83,7 @@ The frontend connects to an edge-cached **Cloudflare R2** custom domain first (z
 
 ```mermaid
 flowchart LR
-    U["🌐 Visitor Browser\n(CDN: Auto)"] -->|"Tier 1 · Edge Cached (HIT)"| T1["⚡ ba-cdn.somethingnicehere.com\nCloudflare R2 Custom Domain"]
+    U["🌐 Visitor Browser\n(CDN: Auto)"] -->|"Tier 1 · Edge Cached (HIT)"| T1["⚡ Custom R2 Edge CDN\nCloudflare Cache-Backed Origin"]
     T1 -.->|"Health Probe Fails\n(Domain Expired / 5xx)"| T2["☁️ pub-...r2.dev\nTier 2 · Direct R2 Public Bucket"]
     T2 -.->|"Probe Fails\n(Quota / 429)"| T3["📦 jsDelivr Global\nTier 3 · Public OSS CDN Mirror"]
     T3 -.->|"Probe Fails"| T4["🐙 GitHub Raw\nTier 4 · Upstream Repository"]
@@ -129,7 +129,7 @@ flowchart LR
 ## 📁 Project Structure
 
 ```text
-Kivotos-Expression-Archive/
+kivotos-unofficial-expressions/
 ├─ LICENSE                  # MIT License (application code) & asset IP notice
 ├─ README.md                # Project documentation
 ├─ package.json             # NPM convenience scripts & project metadata
