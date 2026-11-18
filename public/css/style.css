@@ -3340,22 +3340,39 @@ body {
 }
 
 .save-sheet-card {
-  max-width: 440px;
-  gap: 12px;
+  max-width: 450px;
+  gap: 11px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .save-inapp-banner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 7px;
+  padding: 11px 12px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(255, 248, 225, 0.96), rgba(240, 249, 255, 0.94));
-  border: 1px solid rgba(245, 158, 11, 0.34);
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--ink-primary);
+  background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+  border: 1.5px solid #ef4444;
+  box-shadow: 0 4px 12px -4px rgba(239, 68, 68, 0.22);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  font-weight: 600;
+  color: #7f1d1d;
+  flex-shrink: 0;
+}
+
+.save-inapp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
 }
 
 .save-inapp-banner p {
@@ -3363,17 +3380,22 @@ body {
 }
 
 .save-copy-link-btn {
-  font-size: 0.74rem;
-  padding: 5px 11px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  background: #ffffff;
+  border-color: rgba(220, 38, 38, 0.45);
+  color: #b91c1c;
 }
 
 .save-sheet-stage {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px;
-  min-height: 180px;
-  max-height: 44dvh;
+  padding: 12px;
+  min-height: 140px;
+  max-height: 32dvh;
+  flex-shrink: 0;
   border-radius: 14px;
   border: 1px solid rgba(18, 138, 250, 0.22);
   background-color: #ffffff;
@@ -3387,7 +3409,7 @@ body {
 
 .save-sheet-img {
   max-width: 100%;
-  max-height: 38dvh;
+  max-height: 28dvh;
   width: auto;
   height: auto;
   object-fit: contain;

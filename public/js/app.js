@@ -74,22 +74,23 @@
       creatorFilterPrefix: "Creator: ",
       toastSavePhoto: "Save to Photos",
       saveModalTitle: "Save Image to Device",
-      zipModalTitle: "Open in Browser for ZIP",
+      zipModalTitle: "Open in Browser for Batch / ZIP",
       tipBadgeLabel: "TIP",
+      saveInAppBadge: "SHOWN ONLY IN IN-APP BROWSERS",
       spotlightMobileTip:
         "X (Twitter) & other in-app browsers often block image or ZIP saving. Tap ⋯ → Open in Safari / Chrome for best downloads!",
       copyLinkShort: "Copy URL",
       saveDirectWebpBtn: "Direct HTTPS WebP",
       inappDownloadStartedTip:
-        "HTTPS download started. If X / Twitter still blocks saving inside its WebView, tap Copy Page Link above and open in Chrome or Safari!",
+        "HTTPS direct download started (this helper only shows in in-app browsers). If nothing happens at all, you MUST open this page in Chrome or Safari — once there, you can batch-download everything or ZIPs in one tap without long-pressing one by one!",
       saveInAppTip:
-        "In-app browsers (X / Twitter, WeChat, etc.) block direct file downloads. Long-press the image below to Save to Photos, or tap ··· → Open in Browser.",
+        "This panel only appears because an in-app browser (X / Twitter, WeChat, etc.) was detected, whose sandbox often blocks downloads. Try long-pressing the image or buttons below — if nothing reacts at all, you MUST open this site in Chrome / Safari (⋯ → Open in Browser or Copy Link). Once in your browser, you can batch-download everything at once without long-pressing one by one!",
       saveLongPressTip: "👆 Long-press the image above → Save to Photos (transparent PNG)",
       saveShareBtn: "Share / Save to Photos",
       saveCopyLinkBtn: "Copy Page Link",
       saveTryDownloadBtn: "Try Browser Download",
       zipInAppNotice:
-        "ZIP & batch downloads are blocked inside most in-app browsers (X, WeChat, etc.). Please copy the link and open this page in Safari or Chrome.",
+        "This notice only appears in in-app browsers (X, WeChat, etc.), which block ZIP & batch downloads. Copy the link or tap ⋯ → Open in Chrome / Safari — once there, downloading is super easy: one click downloads all selected sprites or whole ZIPs at once without long-pressing one by one!",
     },
     jp: {
       brandTag: "表情差分アーカイブ",
@@ -162,22 +163,23 @@
       creatorFilterPrefix: "制作者: ",
       toastSavePhoto: "写真に保存",
       saveModalTitle: "画像を端末に保存",
-      zipModalTitle: "外部ブラウザでZIP保存",
+      zipModalTitle: "一括・ZIP保存は外部ブラウザで",
       tipBadgeLabel: "ヒント",
+      saveInAppBadge: "アプリ内ブラウザ検出時のみ表示",
       spotlightMobileTip:
         "X（Twitter）等のアプリ内ブラウザでは保存やZIPダウンロードが制限されることがあります。⋯ から外部ブラウザで開くと快適にご利用いただけます。",
       copyLinkShort: "URLコピー",
       saveDirectWebpBtn: "HTTPS 原画直保存 (WebP)",
       inappDownloadStartedTip:
-        "HTTPSダウンロードを開始しました。Xアプリ側でブロックされる場合は上の「URLをコピー」からChrome/Safariで開いてください。",
+        "HTTPS直保存を開始しました（このパネルはアプリ内ブラウザ検出時のみ表示されます）。全く反応がない場合は、リンクをコピーしてChrome / Safariで開いてください。通常ブラウザなら1枚ずつ長押し不要で一括・ZIP保存が快適にできます！",
       saveInAppTip:
-        "X（Twitter）等のアプリ内ブラウザでは直接保存がブロックされます。下の画像を長押しして「写真に保存」するか、メニューから外部ブラウザで開いてください。",
+        "このパネルはアプリ内ブラウザ（X / LINE等）を検出した時のみ表示されます。アプリ内制限により保存や長押しが効かない場合があります。下の長押しやボタンで全く反応しない場合は、必ず ⋯ →「ブラウザで開く」またはURLコピーで Chrome / Safari から開いてください。通常ブラウザなら1枚ずつ長押しせず一括で全保存できます！",
       saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（透過PNG）",
       saveShareBtn: "共有 / 写真に保存",
       saveCopyLinkBtn: "URLをコピー",
       saveTryDownloadBtn: "通常ダウンロードを試す",
       zipInAppNotice:
-        "ZIP・一括保存はXなどのアプリ内ブラウザでは制限されます。URLをコピーしてSafariやChromeで開いてください。",
+        "この案内はアプリ内ブラウザ（X・LINE等）検出時のみ表示されます。アプリ内ではZIP・一括保存がブロックされるため、URLをコピーして Chrome / Safari で開いてください。ブラウザで開けば1枚ずつ長押しせずに全差分を一括・ZIP保存できます！",
     },
     kr: {
       brandTag: "표정 아카이브",
@@ -249,22 +251,23 @@
       creatorFilterPrefix: "제작자: ",
       toastSavePhoto: "앨범에 저장",
       saveModalTitle: "이미지를 기기에 저장",
-      zipModalTitle: "ZIP은 기본 브라우저에서 열기",
+      zipModalTitle: "일괄·ZIP은 기본 브라우저에서",
       tipBadgeLabel: "TIP",
+      saveInAppBadge: "인앱 브라우저 감지 시에만 표시",
       spotlightMobileTip:
         "X(트위터) 등 인앱 브라우저에서는 사진·ZIP 저장이 제한될 수 있습니다. ⋯ 메뉴에서 Chrome·Safari 등 기본 브라우저로 여시면 가장 안정적입니다.",
       copyLinkShort: "링크 복사",
       saveDirectWebpBtn: "원본 직접 저장 (WebP)",
       inappDownloadStartedTip:
-        "HTTPS 다운로드를 요청했습니다. X 인앱 브라우저에서 계속 차단된다면 위 링크를 복사해 Chrome/Safari로 열어주세요.",
+        "HTTPS 직접 다운로드를 요청했습니다 (이 창은 인앱 브라우저에서만 뜹니다). 그래도 아무 반응이 없다면 링크를 복사해 Chrome / Safari에서 열어주세요. 기본 브라우저에서는 하나씩 길게 누를 필요 없이 한 번에 일괄·ZIP 다운로드가 가능합니다!",
       saveInAppTip:
-        "X(트위터) 등 인앱 브라우저에서는 파일 다운로드가 차단됩니다. 아래 이미지를 길게 눌러 '사진 저장'하거나 외부 브라우저에서 열어주세요.",
+        "이 안내 창은 인앱 브라우저(X·트위터·카카오톡 등)가 감지되었을 때만 표시됩니다. 앱 자체 제한으로 다운로드나 길게 누르기가 막힐 수 있습니다. 아래 버튼이나 길게 누르기가 전혀 작동하지 않는다면 반드시 ⋯ → '브라우저로 열기' 또는 링크 복사로 Chrome / Safari에서 열어주세요. 기본 브라우저에서는 일일이 길게 누르지 않고 한꺼번에 모두 저장할 수 있습니다!",
       saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (투명 PNG 유지)",
       saveShareBtn: "공유 / 앨범에 저장",
       saveCopyLinkBtn: "링크 복사",
       saveTryDownloadBtn: "직접 다운로드 시도",
       zipInAppNotice:
-        "ZIP·일괄 다운로드는 인앱 브라우저에서 차단됩니다. 링크를 복사해 Chrome·Safari 등 기본 브라우저에서 열어주세요.",
+        "이 안내는 인앱 브라우저 감지 시에만 표시됩니다. 인앱 브라우저에서는 ZIP·일괄 저장이 차단되므로 링크를 복사해 Chrome / Safari로 열어주세요. 기본 브라우저로 열면 하나씩 길게 누를 필요 없이 선택한 이미지나 전체 ZIP을 한 번에 간편하게 내려받을 수 있습니다!",
     },
     zh_cn: {
       brandTag: "拓展差分档案馆",
@@ -336,22 +339,23 @@
       creatorFilterPrefix: "作者筛选: ",
       toastSavePhoto: "存入相册",
       saveModalTitle: "保存图片到手机相册",
-      zipModalTitle: "请用系统浏览器下载 ZIP",
+      zipModalTitle: "请到系统浏览器批量/下 ZIP",
       tipBadgeLabel: "提示",
+      saveInAppBadge: "仅检测到内置浏览器时出现",
       spotlightMobileTip:
         "在 X (推特) / 微信等内置浏览器中可能不方便保存图片或 ZIP 包，建议点右上/底部 ⋯ 选择「在浏览器中打开」使用 Safari / Chrome 下载！",
       copyLinkShort: "复制链接",
       saveDirectWebpBtn: "HTTPS 原图直下 (WebP)",
       inappDownloadStartedTip:
-        "已发起 HTTPS 原图直链下载。如果 X 客户端仍然拦截内置下载或长按菜单，请点击上方「复制链接」改用 Safari / Chrome 打开！",
+        "已发起 HTTPS 原图直链下载（说明：本面板仅在检测到内置浏览器时出现）。如果依然没有任何反应，说明当前 App 彻底屏蔽了网页下载，请务必点击上方「复制链接」改用 Safari / Chrome 打开——去系统浏览器后就能一键批量下载或下 ZIP，不用一张张长按！",
       saveInAppTip:
-        "当前处于应用内浏览器（如 X / 推特、微信等），系统会拦截网页直接下载。请直接长按下方图片「保存到相册」，或点右上角 ⋯「在浏览器中打开」。",
+        "注意：本面板仅在检测到内置浏览器（如 X / 推特、微信等）时才会出现。由于这类 App 自带浏览器会拦截网页下载甚至屏蔽长按保存，您可以先尝试长按下方图片或点击底部按钮；如果真的还是没有任何反应，那就必须复制链接（或点右上/底部 ⋯）到 Safari / Chrome 浏览器中去下载！到了正常浏览器后下载会非常方便，可以直接一口气全选批量下载或打包 ZIP，不用一张一张长按！",
       saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（保留透明背景）",
       saveShareBtn: "系统分享 / 存入相册",
       saveCopyLinkBtn: "复制链接用浏览器打开",
       saveTryDownloadBtn: "仍尝试直接下载",
       zipInAppNotice:
-        "应用内浏览器（如 X / 推特、微信等）通常会拦截 ZIP 和批量下载。请复制页面链接，使用 Safari / Chrome 等系统浏览器打开！",
+        "说明：本提示仅在检测到 App 内置浏览器（如 X / 推特、微信等）时才会出现，这类内置环境通常会拦截批量下载与 ZIP 打包。请点击上方复制链接（或点 ⋯ → 在浏览器中打开）前往 Safari / Chrome 下载——到了系统浏览器后非常方便，可以一口气全下、整组 ZIP 一键打包保存，完全不用一张一张长按！",
     },
     zh_tw: {
       brandTag: "擴展差分檔案館",
@@ -423,22 +427,23 @@
       creatorFilterPrefix: "作者篩選: ",
       toastSavePhoto: "存入相簿",
       saveModalTitle: "儲存圖片到手機相簿",
-      zipModalTitle: "請用系統瀏覽器下載 ZIP",
+      zipModalTitle: "請至系統瀏覽器批次/下載 ZIP",
       tipBadgeLabel: "提示",
+      saveInAppBadge: "僅於偵測到內建瀏覽器時顯示",
       spotlightMobileTip:
         "在 X (Twitter) / LINE 等 App 內建瀏覽器中可能不便儲存圖片或 ZIP 壓縮檔，建議點選 ⋯「在瀏覽器中開啟」用 Safari / Chrome 下載！",
       copyLinkShort: "複製連結",
       saveDirectWebpBtn: "HTTPS 原圖直下 (WebP)",
       inappDownloadStartedTip:
-        "已發起 HTTPS 原圖直鏈下載。若 X App 依然攔截內建下載或長按選單，請點擊上方「複製連結」改用 Safari / Chrome 開啟！",
+        "已發起 HTTPS 原圖直鏈下載（說明：此面板僅於偵測到內建瀏覽器時顯示）。若依然沒有任何反應，表示此 App 封鎖了網頁下載，請務必點擊上方「複製連結」改用 Safari / Chrome 開啟——到正常瀏覽器後即可一鍵批次全下，不用一張一張長按！",
       saveInAppTip:
-        "目前處於 App 內建瀏覽器（如 X / Twitter、LINE 等），系統會攔截直接下載。請長按下方圖片「儲存至相簿」，或點選右上角 ⋯「在瀏覽器中開啟」。",
+        "說明：此面板僅在偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現。因內建瀏覽器會攔截網頁下載甚至封鎖長按儲存，您可先試著長按下方圖片或點擊底部按鈕；若真的還是沒有任何反應，就必須複製連結（或點 ⋯ → 在瀏覽器中開啟）到 Safari / Chrome 下載！到系統瀏覽器後非常方便，能一口氣全選批次下載或打包 ZIP，不用一張一張慢慢長按！",
       saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（保留透明背景）",
       saveShareBtn: "系統分享 / 存入相簿",
       saveCopyLinkBtn: "複製連結用瀏覽器開啟",
       saveTryDownloadBtn: "仍嘗試直接下載",
       zipInAppNotice:
-        "App 內建瀏覽器（如 X / Twitter、LINE 等）不支援直接下載 ZIP 壓縮檔，請複製連結後改用 Safari / Chrome 開啟！",
+        "說明：此提示僅於偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現，內建環境會攔截批次與 ZIP 下載。請複製連結（或點 ⋯ → 在瀏覽器中開啟）前往 Safari / Chrome 下載——到系統瀏覽器後即可一口氣全下、一鍵打包整組 ZIP，完全不用一張一張長按！",
     },
   };
 
