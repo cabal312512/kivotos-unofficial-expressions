@@ -1263,6 +1263,8 @@
 
   function initCreatorMarquee() {
     const strip = els.creatorStrip;
+    const mobileMq = window.matchMedia("(max-width: 640px)");
+    const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pausedUntil = 0;
     let activeTouches = 0;
     let pointerActive = false;
@@ -1270,6 +1272,7 @@
     let lastTs = 0;
     let marqueeVisible = true;
     let scrollingPageUntil = 0;
+    let marqueeRaf = 0;
 
     if (typeof IntersectionObserver === "function") {
       new IntersectionObserver(
@@ -1283,7 +1286,7 @@
     window.addEventListener(
       "scroll",
       () => {
-        scrollingPageUntil = performance.now() + 220;
+        if (mobileMq.matches) scrollingPageUntil = performance.now() + 220;
       },
       { passive: true }
     );
@@ -1348,6 +1351,11 @@
     );
 
     function tick(ts) {
+      marqueeRaf = 0;
+      if (!mobileMq.matches || reducedMotionMq.matches || document.hidden) {
+        lastTs = 0;
+        return;
+      }
       if (lastTs === 0) lastTs = ts;
       const dt = Math.min(48, ts - lastTs);
       lastTs = ts;
@@ -1355,7 +1363,6 @@
       const sheetOpen = els.inspectorPane && els.inspectorPane.classList.contains("sheet-open");
       const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
       if (
-        window.innerWidth <= 640 &&
         marqueeVisible &&
         ts >= scrollingPageUntil &&
         !state.spotlightCollapsed &&
@@ -1363,9 +1370,7 @@
         !modalOpen &&
         activeTouches === 0 &&
         !pointerActive &&
-        !document.hidden &&
-        ts >= pausedUntil &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ts >= pausedUntil
       ) {
         const half = strip.scrollWidth / 2;
         if (half > strip.clientWidth) {
@@ -1379,9 +1384,23 @@
       } else {
         floatPos = strip.scrollLeft || 0;
       }
-      requestAnimationFrame(tick);
+      marqueeRaf = requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+
+    function syncMarqueeLoop() {
+      if (mobileMq.matches && !reducedMotionMq.matches && !document.hidden) {
+        if (!marqueeRaf) marqueeRaf = requestAnimationFrame(tick);
+      } else if (marqueeRaf) {
+        cancelAnimationFrame(marqueeRaf);
+        marqueeRaf = 0;
+        lastTs = 0;
+      }
+    }
+
+    mobileMq.addEventListener?.("change", syncMarqueeLoop);
+    reducedMotionMq.addEventListener?.("change", syncMarqueeLoop);
+    document.addEventListener("visibilitychange", syncMarqueeLoop);
+    syncMarqueeLoop();
   }
 
   /* ==================== Horizontal Scroll Edge Glow & Chevrons ==================== */
@@ -1557,33 +1576,64 @@
   /* ==================== 3D Tilt & Spotlight Pointer Effects ==================== */
   function attachTiltDelegate(container, selector) {
     if (window.matchMedia("(pointer: coarse)").matches) return;
-    container.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const card = e.target.closest(selector);
+    let activeCard = null;
+    let pendingEvent = null;
+    let tiltRaf = 0;
+
+    function resetCard(card) {
       if (!card) return;
+      card.style.removeProperty("--rx");
+      card.style.removeProperty("--ry");
+    }
+
+    function applyTiltFrame() {
+      tiltRaf = 0;
+      const ev = pendingEvent;
+      if (!ev) return;
+      const card = ev.card;
+      if (!card || !card.isConnected) {
+        activeCard = null;
+        return;
+      }
+      if (activeCard && activeCard !== card) {
+        resetCard(activeCard);
+      }
+      activeCard = card;
       const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
+      if (!rect.width || !rect.height) return;
+      const x = ev.clientX - rect.left;
+      const y = ev.clientY - rect.top;
       const rx = ((y / rect.height - 0.5) * -7).toFixed(2);
       const ry = ((x / rect.width - 0.5) * 7).toFixed(2);
       card.style.setProperty("--mx", `${x}px`);
       card.style.setProperty("--my", `${y}px`);
       card.style.setProperty("--rx", `${rx}deg`);
       card.style.setProperty("--ry", `${ry}deg`);
+    }
+
+    container.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const card = e.target.closest(selector);
+      if (!card) return;
+      pendingEvent = { card, clientX: e.clientX, clientY: e.clientY };
+      if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTiltFrame);
     });
     container.addEventListener("pointerleave", () => {
-      container.querySelectorAll(selector).forEach((c) => {
-        c.style.removeProperty("--rx");
-        c.style.removeProperty("--ry");
-      });
+      pendingEvent = null;
+      if (tiltRaf) {
+        cancelAnimationFrame(tiltRaf);
+        tiltRaf = 0;
+      }
+      resetCard(activeCard);
+      activeCard = null;
     });
     container.addEventListener(
       "pointerout",
       (e) => {
         const card = e.target.closest(selector);
         if (card && !card.contains(e.relatedTarget)) {
-          card.style.removeProperty("--rx");
-          card.style.removeProperty("--ry");
+          resetCard(card);
+          if (activeCard === card) activeCard = null;
         }
       },
       true
@@ -2129,9 +2179,12 @@
       }
     }
 
-    els.thumbGrid.querySelectorAll(".thumb-cell").forEach((cell) => {
-      cell.classList.toggle("active", Number(cell.dataset.idx) === spriteIndex);
-    });
+    const prevActive = els.thumbGrid.querySelector(".thumb-cell.active");
+    if (prevActive && Number(prevActive.dataset.idx) !== spriteIndex) {
+      prevActive.classList.remove("active");
+    }
+    const nextActive = els.thumbGrid.querySelector(`.thumb-cell[data-idx="${spriteIndex}"]`);
+    if (nextActive) nextActive.classList.add("active");
 
     const bKey = basketKey(ch.cid, set.cfid, set.folder, spriteIndex);
     const inBasket = state.basket.has(bKey);
@@ -2223,13 +2276,18 @@
         const checked = state.basket.has(bKey);
 
         const prev = existing.get(item.index);
+        const layoutSig = `${vCellW}x${vCellH}@${x},${y}`;
         if (prev) {
-          prev.classList.toggle("active", isActive);
-          prev.style.width = `${vCellW}px`;
-          prev.style.height = `${vCellH}px`;
-          prev.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-          const chk = prev.querySelector(".thumb-check");
-          if (chk) chk.classList.toggle("checked", checked);
+          if (prev.classList.contains("active") !== isActive) {
+            prev.classList.toggle("active", isActive);
+          }
+          if (prev._layoutSig !== layoutSig) {
+            prev.style.width = `${vCellW}px`;
+            prev.style.height = `${vCellH}px`;
+            prev.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            prev._layoutSig = layoutSig;
+          }
+          if (prev._chkBtn) prev._chkBtn.classList.toggle("checked", checked);
           continue;
         }
 
@@ -2239,6 +2297,7 @@
         cell.style.width = `${vCellW}px`;
         cell.style.height = `${vCellH}px`;
         cell.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        cell._layoutSig = layoutSig;
 
         const label = item.rawLabel ? formatSpriteLabel(item.rawLabel) : "";
         const itemRel = getSpriteRel(set.cfid, set.folder, item.index);
@@ -2251,17 +2310,19 @@
             <span>#${padIndex(item.index)}</span>
             ${label ? `<span class="thumb-caption-label" title="${label}">${label}</span>` : ""}
           </div>`;
+        cell._chkBtn = cell.querySelector(".thumb-check");
+        const imgWrap = cell.querySelector(".thumb-img-wrap");
         const imgEl = cell.querySelector("img");
         imgEl.dataset.rel = itemRel;
         imgEl.dataset.tier = activeTier;
         if (imgEl.complete && imgEl.naturalWidth > 0) {
-          cell.querySelector(".thumb-img-wrap").classList.add("loaded");
+          imgWrap.classList.add("loaded");
         } else {
-          imgEl.addEventListener("load", () => cell.querySelector(".thumb-img-wrap").classList.add("loaded"), { once: true });
+          imgEl.addEventListener("load", () => imgWrap.classList.add("loaded"), { once: true });
         }
         imgEl.addEventListener("error", () => {
           if (state.cdnMode !== "auto" || state.localAvailable) {
-            cell.querySelector(".thumb-img-wrap").classList.add("loaded");
+            imgWrap.classList.add("loaded");
             return;
           }
           const rel = imgEl.dataset.rel;
@@ -2276,7 +2337,7 @@
             imgEl.dataset.tier = nextTier;
             imgEl.src = getUrlForTier(nextTier, rel);
           } else {
-            cell.querySelector(".thumb-img-wrap").classList.add("loaded");
+            imgWrap.classList.add("loaded");
           }
         });
         frag.appendChild(cell);
@@ -3121,26 +3182,49 @@
   /* ==================== Creative Sky Halos & Geometric Particle Canvas ==================== */
   function initParticles() {
     const canvas = $("bg-particles");
-    if (!canvas || window.innerWidth <= 1024 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!canvas || reducedMotionMq.matches) return;
     const ctx = canvas.getContext("2d");
-    const isMobile = window.innerWidth <= 1024;
+    if (!ctx) return;
     let w = 0;
     let h = 0;
     const motes = [];
     const halos = [];
-    const count = isMobile ? 10 : 28;
-    const haloCount = isMobile ? 2 : 5;
+    const count = 24;
+    const haloCount = 5;
     let lastDraw = 0;
-    const frameInterval = isMobile ? 42 : 0;
+    const frameInterval = 32; // Smooth ~30fps cap saves 50-78% Canvas work on 60-144Hz monitors
+    let particleRaf = 0;
+    let resizeRaf = 0;
 
     function resize() {
+      if (window.innerWidth <= 1024) {
+        if (canvas.width) canvas.width = 0;
+        if (canvas.height) canvas.height = 0;
+        w = 0;
+        h = 0;
+        return;
+      }
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
     }
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!resizeRaf) {
+          resizeRaf = requestAnimationFrame(() => {
+            resizeRaf = 0;
+            resize();
+            syncParticleLoop();
+          });
+        }
+      },
+      { passive: true }
+    );
 
     for (let i = 0; i < count; i++) {
+      const alpha = 0.14 + Math.random() * 0.28;
       motes.push({
         x: Math.random() * w,
         y: Math.random() * h,
@@ -3149,12 +3233,13 @@
         vx: (Math.random() - 0.5) * 0.2,
         rot: Math.random() * Math.PI,
         vrot: (Math.random() - 0.5) * 0.012,
-        alpha: 0.14 + Math.random() * 0.28,
+        fillStyle: `rgba(0, 174, 239, ${alpha.toFixed(3)})`,
         diamond: i % 2 === 0,
       });
     }
 
     for (let i = 0; i < haloCount; i++) {
+      const alpha = 0.07 + Math.random() * 0.06;
       halos.push({
         x: (i + 0.5) * (w / haloCount) + (Math.random() - 0.5) * 80,
         y: h * (0.2 + Math.random() * 0.6),
@@ -3164,47 +3249,57 @@
         phase: Math.random() * Math.PI * 2,
         speed: 0.008 + Math.random() * 0.008,
         driftX: (Math.random() - 0.5) * 0.12,
-        alpha: 0.07 + Math.random() * 0.06,
+        outerStyle: `rgba(0, 174, 239, ${alpha.toFixed(3)})`,
+        innerStyle: `rgba(18, 138, 250, ${(alpha * 0.75).toFixed(3)})`,
       });
     }
 
+    function shouldRunParticles() {
+      return !document.hidden && !reducedMotionMq.matches && window.innerWidth > 1024;
+    }
+
     function frame(ts) {
-      const sheetCovering = isMobile && els.inspectorPane && els.inspectorPane.classList.contains("sheet-open");
+      particleRaf = 0;
+      if (!shouldRunParticles()) return;
+
       const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
-      if (!document.hidden && !sheetCovering && !modalOpen && (!frameInterval || ts - lastDraw >= frameInterval)) {
+      const elapsed = lastDraw ? ts - lastDraw : frameInterval;
+      if (!modalOpen && elapsed >= frameInterval) {
+        const dtScale = Math.min(2.5, elapsed / 16.67);
         lastDraw = ts;
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, w, h);
 
         // Translucent floating BA Halo rings
         for (const hl of halos) {
-          hl.phase += hl.speed;
-          hl.x += hl.driftX;
+          hl.phase += hl.speed * dtScale;
+          hl.x += hl.driftX * dtScale;
           if (hl.x < -120) hl.x = w + 120;
           if (hl.x > w + 120) hl.x = -120;
           const dy = Math.sin(hl.phase) * 10;
+          const angle = hl.tilt + Math.sin(hl.phase * 0.6) * 0.06;
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
 
-          ctx.save();
-          ctx.translate(hl.x, hl.y + dy);
-          ctx.rotate(hl.tilt + Math.sin(hl.phase * 0.6) * 0.06);
-          ctx.strokeStyle = `rgba(0, 174, 239, ${hl.alpha})`;
+          ctx.setTransform(cos, sin, -sin, cos, hl.x, hl.y + dy);
+          ctx.strokeStyle = hl.outerStyle;
           ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.ellipse(0, 0, hl.rx, hl.ry, 0, 0, Math.PI * 2);
           ctx.stroke();
 
-          ctx.strokeStyle = `rgba(18, 138, 250, ${hl.alpha * 0.75})`;
+          ctx.strokeStyle = hl.innerStyle;
           ctx.lineWidth = 1.1;
           ctx.beginPath();
           ctx.ellipse(0, 0, hl.rx * 0.64, hl.ry * 0.6, 0, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.restore();
         }
 
         // Shimmering crystal diamonds & orbs
         for (const m of motes) {
-          m.x += m.vx;
-          m.y += m.vy;
-          m.rot += m.vrot;
+          m.x += m.vx * dtScale;
+          m.y += m.vy * dtScale;
+          m.rot += m.vrot * dtScale;
           if (m.y < -20) {
             m.y = h + 20;
             m.x = Math.random() * w;
@@ -3212,10 +3307,10 @@
           if (m.x < -20) m.x = w + 20;
           if (m.x > w + 20) m.x = -20;
 
-          ctx.save();
-          ctx.translate(m.x, m.y);
-          ctx.rotate(m.rot);
-          ctx.fillStyle = `rgba(0, 174, 239, ${m.alpha})`;
+          const cos = Math.cos(m.rot);
+          const sin = Math.sin(m.rot);
+          ctx.setTransform(cos, sin, -sin, cos, m.x, m.y);
+          ctx.fillStyle = m.fillStyle;
           if (m.diamond) {
             ctx.beginPath();
             ctx.moveTo(0, -m.r);
@@ -3229,12 +3324,27 @@
             ctx.arc(0, 0, m.r * 0.65, 0, Math.PI * 2);
             ctx.fill();
           }
-          ctx.restore();
         }
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
       }
-      requestAnimationFrame(frame);
+      particleRaf = requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
+
+    function syncParticleLoop() {
+      if (shouldRunParticles()) {
+        if (!particleRaf) {
+          lastDraw = 0;
+          particleRaf = requestAnimationFrame(frame);
+        }
+      } else if (particleRaf) {
+        cancelAnimationFrame(particleRaf);
+        particleRaf = 0;
+      }
+    }
+
+    document.addEventListener("visibilitychange", syncParticleLoop);
+    reducedMotionMq.addEventListener?.("change", syncParticleLoop);
+    syncParticleLoop();
   }
 
   /* ==================== Event Bindings & Bootstrap ==================== */
@@ -3329,13 +3439,20 @@
       renderRoster(true);
     });
 
+    let searchDebounce = 0;
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       syncSearchClearBtn();
-      renderRoster(false);
+      clearTimeout(searchDebounce);
+      if (!state.searchQuery) {
+        renderRoster(false);
+        return;
+      }
+      searchDebounce = setTimeout(() => renderRoster(false), 65);
     });
 
     els.searchClearBtn.addEventListener("click", () => {
+      clearTimeout(searchDebounce);
       els.searchInput.value = "";
       state.searchQuery = "";
       syncSearchClearBtn();
@@ -3551,6 +3668,7 @@
     let dragging = false;
     let dragStartX = 0;
     let dragStartY = 0;
+    let panRaf = 0;
     els.stageViewport.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".stage-arrow")) return;
       dragging = true;
@@ -3562,11 +3680,18 @@
       if (!dragging) return;
       state.panX = e.clientX - dragStartX;
       state.panY = e.clientY - dragStartY;
-      applyStageTransform();
+      if (!panRaf) {
+        panRaf = requestAnimationFrame(() => {
+          panRaf = 0;
+          applyStageTransform();
+        });
+      }
     });
-    els.stageViewport.addEventListener("pointerup", () => {
+    const endPan = () => {
       dragging = false;
-    });
+    };
+    els.stageViewport.addEventListener("pointerup", endPan);
+    els.stageViewport.addEventListener("pointercancel", endPan);
 
     els.prevSpriteBtn.addEventListener("click", () => {
       stopAutoPlay();
