@@ -2,6 +2,7 @@
 const SAFE_PATH_RE = /^CFID_\d+\/[A-Za-z0-9_-]+\/\d+\.webp$/;
 const UPSTREAM_BASES = [
   "https://ba-cdn.somethingnicehere.com",
+  "https://pub-dd7c68047288490aaed41bf7e8b16858.r2.dev",
   "https://cdn.jsdelivr.net/gh/ggg555ttt/MoeTalk@main/GameData/BLDA/CharFace",
   "https://raw.githubusercontent.com/ggg555ttt/MoeTalk/main/GameData/BLDA/CharFace",
 ];
