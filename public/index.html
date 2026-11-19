@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261119-14" />
+  <link rel="stylesheet" href="css/style.css?v=20261119-17" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -97,7 +97,7 @@
 
         <button type="button" class="cta-btn shine-fx nav-credits" id="open-credits-btn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-          <span class="credits-btn-text" data-i18n="creditsBtn">Notice &amp; Site Author</span>
+          <span class="credits-btn-text" data-i18n="creditsBtn">Copyright &amp; Disclaimer</span>
         </button>
       </div>
     </div>
@@ -110,32 +110,47 @@
       <div class="hero-deco" aria-hidden="true"></div>
       <div class="hero-grid">
         <div class="hero-main">
-          <div class="hero-top-meta">
-            <div class="hero-eyebrow">
-              <span class="pulse-dot"></span>
-              <span data-i18n="heroEyebrow">SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES</span>
-            </div>
-            <div class="hero-stat-chips" id="hero-stats">
-              <span class="stat-pill">68,073 Sprites</span>
-              <span class="stat-pill">145 Students</span>
-              <span class="stat-pill">11 Creators</span>
-            </div>
-          </div>
           <h1 class="hero-heading" data-i18n="heroTitle">
             Blue Archive Unofficial Expression Archive
           </h1>
-          <p class="hero-desc" data-i18n="heroDesc">
+          <p class="hero-desc" id="hero-desc" data-i18n="heroDesc">
             Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.
           </p>
-          <div class="hero-noncommercial-note" role="note">
-            <span class="hero-nc-stamp">
-              <svg class="hero-nc-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9.5"/>
-                <line x1="5.3" y1="5.3" x2="18.7" y2="18.7"/>
-              </svg>
-              <span data-i18n="heroNcTag">NO COMMERCIAL</span>
-            </span>
-            <span class="hero-nc-body" data-i18n="heroNonCommercial">Free fan archive · No resale / paid use</span>
+          <div class="hero-status-bar">
+            <div class="hero-noncommercial-note" role="note">
+              <span class="hero-nc-stamp">
+                <svg class="hero-nc-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5"/>
+                  <line x1="5.3" y1="5.3" x2="18.7" y2="18.7"/>
+                </svg>
+                <span data-i18n="heroNcTag">NO COMMERCIAL</span>
+              </span>
+              <span class="hero-nc-body" data-i18n="heroNonCommercial">Free fan archive · No resale / paid use</span>
+            </div>
+            <div class="hero-meta-chips">
+              <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
+                <span class="hero-mini-dot" aria-hidden="true"></span>
+                <span data-i18n="changelogBtn">Changelog</span>
+                <span class="hero-mini-ver">11.19</span>
+              </button>
+              <div class="hero-mini-chip is-downloads" id="hero-downloads-pill" title="0">
+                <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"/>
+                  <path d="m7 10 5 5 5-5"/>
+                  <path d="M4 19.5h16"/>
+                </svg>
+                <span class="hero-dl-label" data-i18n="heroDownloadsLabel">Downloads</span>
+                <strong class="hero-dl-num" id="hero-download-count">--</strong>
+              </div>
+              <a class="hero-mini-chip is-author" id="hero-author-link" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
+                <svg class="hero-mini-twitter" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                </svg>
+                <span data-i18n="siteAuthorLabel">Site Author</span>
+                <strong class="hero-author-handle">@cabal312512_</strong>
+                <span class="hero-mini-ext" aria-hidden="true">↗</span>
+              </a>
+            </div>
           </div>
         </div>
 
@@ -550,8 +565,19 @@
     </div>
   </div>
 
+  <!-- Changelog Modal -->
+  <div class="modal-overlay hidden" id="changelog-modal" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title">
+    <div class="modal-card changelog-modal-card glass-panel">
+      <div class="modal-header changelog-modal-header">
+        <h2 id="changelog-modal-title" data-i18n="changelogTitle">Changelog</h2>
+        <button type="button" class="close-modal-btn" id="close-changelog-modal-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="changelog-list" id="changelog-list"></div>
+    </div>
+  </div>
+
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261119-14"></script>
+  <script src="js/app.js?v=20261119-17"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

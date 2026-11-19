@@ -5,13 +5,21 @@
   const I18N = {
     en: {
       brandTag: "EXPRESSION ARCHIVE",
-      creditsBtn: "Notice & Site Author",
+      creditsBtn: "Copyright & Disclaimer",
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
         "Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Free fan archive · No resale / paid use",
+      changelogBtn: "Changelog",
+      heroDownloadsLabel: "Downloads",
+      siteAuthorLabel: "Author",
+      changelogTitle: "Changelog",
+      changelogTotalDownloads: "Total Downloads",
+      changelogSourceGlobal: "Global",
+      changelogSourceLocal: "Local",
+      changelogSourcePending: "D1 Pending",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
       upstreamBased: "Based on Raun0129/MolluTalk",
       upstreamNote:
@@ -123,13 +131,21 @@
     },
     jp: {
       brandTag: "表情差分アーカイブ",
-      creditsBtn: "免責・運営者連絡",
+      creditsBtn: "著作権・免責事項",
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
         "中華圏の有志クリエイター11名による145生徒・全68,073点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファン企画 · 販売や有料配布禁止",
+      changelogBtn: "更新履歴",
+      heroDownloadsLabel: "累計DL",
+      siteAuthorLabel: "サイト作者",
+      changelogTitle: "更新履歴",
+      changelogTotalDownloads: "累計ダウンロード数",
+      changelogSourceGlobal: "全体集計",
+      changelogSourceLocal: "ローカル集計",
+      changelogSourcePending: "D1未接続",
       upstreamLabel: "元のオープンソースプロジェクト",
       upstreamBased: "Raun0129/MolluTalk 派生",
       upstreamNote:
@@ -241,13 +257,21 @@
     },
     kr: {
       brandTag: "표정 아카이브",
-      creditsBtn: "공지 · 운영자 연락",
+      creditsBtn: "저작권 및 면책조항",
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
         "11명의 크리에이터가 제작한 145명 학생의 68,073개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 판매 및 유료 공유 금지",
+      changelogBtn: "업데이트 로그",
+      heroDownloadsLabel: "누적 다운",
+      siteAuthorLabel: "사이트 운영",
+      changelogTitle: "업데이트 로그",
+      changelogTotalDownloads: "누적 다운로드",
+      changelogSourceGlobal: "전체 집계",
+      changelogSourceLocal: "로컬 집계",
+      changelogSourcePending: "D1 미연결",
       upstreamLabel: "원본 오픈소스 프로젝트",
       upstreamBased: "Raun0129/MolluTalk 기반",
       upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
@@ -358,13 +382,21 @@
     },
     zh_cn: {
       brandTag: "拓展差分档案馆",
-      creditsBtn: "声明与联系网站作者",
+      creditsBtn: "版权与免责声明",
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
         "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,073 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非盈利同人归档 · 严禁售卖与商业用途",
+      changelogBtn: "更新日志",
+      heroDownloadsLabel: "累计下载",
+      siteAuthorLabel: "网站作者",
+      changelogTitle: "更新日志",
+      changelogTotalDownloads: "累计下载次数",
+      changelogSourceGlobal: "全站统计",
+      changelogSourceLocal: "本地统计",
+      changelogSourcePending: "待绑定 D1",
       upstreamLabel: "上游开源项目致谢",
       upstreamBased: "基于 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
@@ -475,13 +507,21 @@
     },
     zh_tw: {
       brandTag: "擴展差分檔案館",
-      creditsBtn: "聲明與聯繫網站作者",
+      creditsBtn: "版權與免責聲明",
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
         "收錄 11 位社群作者繪製的 145 位學生、共 68,073 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 嚴禁販售與商業用途",
+      changelogBtn: "更新日誌",
+      heroDownloadsLabel: "累計下載",
+      siteAuthorLabel: "網站作者",
+      changelogTitle: "更新日誌",
+      changelogTotalDownloads: "累計下載次數",
+      changelogSourceGlobal: "全站統計",
+      changelogSourceLocal: "本地統計",
+      changelogSourcePending: "待綁定 D1",
       upstreamLabel: "上游開源專案致謝",
       upstreamBased: "基於 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
@@ -664,6 +704,9 @@
     lastToastCredit: "",
     lastSavedEntry: null,
     modalTab: "en",
+    totalDownloads: 0,
+    downloadsSource: "init",
+    downloadsPersisted: false,
   };
 
   const els = {};
@@ -1556,12 +1599,28 @@
     ].join("\n");
   }
 
+  function escapeHtmlText(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  function formatHeroDescWithNums(rawText) {
+    const escaped = escapeHtmlText(rawText);
+    return escaped.replace(/(^|[^\w,])(68,073|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>');
+  }
+
   /* ==================== Language & Static Text Sync ==================== */
   function applyI18n() {
     document.documentElement.lang = state.lang.replace("_", "-");
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      el.textContent = t(k);
+      if (k === "heroDesc") {
+        el.innerHTML = formatHeroDescWithNums(t(k));
+      } else {
+        el.textContent = t(k);
+      }
     });
     els.searchInput.placeholder = t("searchPlaceholder");
     els.labelFilterInput.placeholder = t("filterLabelPlaceholder");
@@ -1570,21 +1629,13 @@
     if (els.splitterDragLabel) {
       els.splitterDragLabel.textContent = state.stageCollapsed ? t("splitterRestore") : t("splitterExpand");
     }
-    const m = state.catalog.meta;
-    if (state.lang === "zh_cn" || state.lang === "zh_tw") {
-      els.heroStats.innerHTML = `
-        <span class="stat-pill">${m.totalSprites.toLocaleString()} 张差分</span>
-        <span class="stat-pill">${m.totalCharacters} 名角色</span>
-        <span class="stat-pill">${m.totalCreators} 位作者</span>`;
-    } else {
-      els.heroStats.innerHTML = `
-        <span class="stat-pill">${m.totalSprites.toLocaleString()} ${t("spritesUnit")}</span>
-        <span class="stat-pill">${m.totalCharacters} ${t("charsUnit")}</span>
-        <span class="stat-pill">${m.totalCreators} Creators</span>`;
-    }
     updateExportButtonLabels();
     updateActiveCreatorChip();
     refreshCdnUi();
+    updateChangelogStatsUI();
+    if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) {
+      renderChangelogModal();
+    }
     refreshAllScrollAffordances();
   }
 
@@ -3154,6 +3205,7 @@
         entry.dataUrl = await blobToDataUrl(blob);
       }
       triggerDownload(blob, filename);
+      trackDownloadCount(1);
       celebrateDownload();
       showCreditToast(`Saved ${filename}`, ch, creator, isTouchMobile());
     } catch (err) {
@@ -3245,6 +3297,7 @@
     const zipBlob = await buildZipBlob(items, progressCb);
     if (!zipBlob) return;
     triggerDownload(zipBlob, zipFilename);
+    trackDownloadCount(items.length);
     celebrateDownload();
     showCreditToast(`Exported ${zipFilename} (${items.length} files)`, primaryCh, primaryCreator);
   }
@@ -3377,6 +3430,7 @@
       if (prepared.length === 1) {
         state.lastSavedEntry = prepared[0];
       }
+      trackDownloadCount(prepared.length);
       celebrateDownload();
       showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr, prepared.length === 1 && isTouchMobile());
     } catch (err) {
@@ -3611,6 +3665,216 @@
         <h3>11 Community Creators (${state.catalog.meta.totalSprites.toLocaleString()} Sprites)</h3>
         ${creatorsTable}
       </div>`;
+  }
+
+  /* ==================== Changelog & Cumulative Download Counter ==================== */
+  const LOCAL_DOWNLOADS_KEY = "kea_local_downloads_v1";
+
+  const CHANGELOG_ENTRIES = [
+    {
+      date: "2026-11-19",
+      title: {
+        zh_cn: "6 阶容灾图床与界面优化",
+        zh_tw: "6 階容災圖床與介面最佳化",
+        en: "6-Tier Route Failover & UI Polish",
+        jp: "6段階ルート冗長化・UI改善",
+        kr: "6단계 이미지 경로 및 UI 개선",
+      },
+      items: {
+        zh_cn: [
+          "新增 6 级自动顺延备用线路与直角切换面板，接入独立全量 GitHub 镜像仓库。",
+          "优化原作者荣誉墙响应式布局、禁止商用标识与更新日志及累计下载统计。",
+        ],
+        zh_tw: [
+          "新增 6 級自動順延備援鏈路與直角切換面板，接入獨立全量 GitHub 鏡像倉庫。",
+          "最佳化原作者榮譽牆響應式排版、禁止商用標誌與更新日誌及累計下載統計。",
+        ],
+        en: [
+          "Added 6-tier failover delivery with signal-indicator route panel and self-hosted GitHub mirror.",
+          "Refined Creator Spotlight grid responsiveness, non-commercial notice bar, changelog, and export tracking.",
+        ],
+        jp: [
+          "6段階自動フォールバック配信と信号インジケーター付き切替パネル・独自ミラーを導入。",
+          "制作者スポットライトのレスポンシブ調整、商用禁止バッジ、更新履歴・累計ダウンロード表示を追加。",
+        ],
+        kr: [
+          "6단계 자동 페일오버 전송 및 상태 표시등 경로 패널과 자체 미러 저장소를 연동했습니다.",
+          "제작자 스포트라이트 반응형 배치, 상업 이용 금지 배지, 업데이트 로그 및 누적 다운로드 카운터를 추가했습니다.",
+        ],
+      },
+    },
+    {
+      date: "2026-11-18",
+      title: {
+        zh_cn: "移动端保存适配与内嵌浏览器优化",
+        zh_tw: "行動端儲存適配與內建瀏覽器最佳化",
+        en: "Mobile Save Flow & In-App WebView Fixes",
+        jp: "モバイル保存対応・アプリ内ブラウザ最適化",
+        kr: "모바일 저장 및 인앱 브라우저 개선",
+      },
+      items: {
+        zh_cn: [
+          "适配 X / 微信等内置浏览器保存提示与代理下载链路，支持直接系统分享/长按存图。",
+          "优化 iPhone 滚动与拖拽分隔条体验，减轻移动端动画 GPU 负载。",
+        ],
+        zh_tw: [
+          "適配 X / LINE 等內建瀏覽器儲存提示與代理下載鏈路，支援直接系統分享與長按存圖。",
+          "最佳化手機捲動與拖曳分隔條體驗，減輕行動端動畫 GPU 負載。",
+        ],
+        en: [
+          "Added in-app WebView save sheet, proxied attachment downloads, and native Share integration.",
+          "Smoothed mobile scrolling, stage splitter ergonomics, and reduced mobile GPU blur cost.",
+        ],
+        jp: [
+          "X・LINE等のアプリ内ブラウザ向け保存シートと添付ダウンロードプロキシを実装。",
+          "モバイルスクロール・分割バー操作を改善し、GPU負荷を軽減。",
+        ],
+        kr: [
+          "X·인앱 브라우저용 저장 안내 시트 및 프록시 첨부 다운로드를 구현했습니다.",
+          "모바일 스크롤과 스테이지 분할 바 조작성을 개선하고 GPU 부하를 낮췄습니다.",
+        ],
+      },
+    },
+    {
+      date: "2026-11-16",
+      title: {
+        zh_cn: "档案馆首版上线",
+        zh_tw: "檔案館首版上線",
+        en: "Initial Archive Launch",
+        jp: "アーカイブ初版公開",
+        kr: "아카이브 첫 공개",
+      },
+      items: {
+        zh_cn: [
+          "收录 11 位社区作者的 145 名角色、68,073 张拓展差分，支持 5 语检索、无损转透明 PNG 与 ZIP 打包。",
+        ],
+        zh_tw: [
+          "收錄 11 位社群作者的 145 名角色、68,073 張擴展差分，支援 5 語檢索、無損轉透明 PNG 與 ZIP 打包。",
+        ],
+        en: [
+          "Launched with 68,073 sprites across 145 students by 11 creators, 5-language search, PNG conversion, and ZIP packs.",
+        ],
+        jp: [
+          "11名の制作者による145生徒・68,073点の差分を収録し、5言語検索・透過PNG変換・ZIP一括保存に対応。",
+        ],
+        kr: [
+          "11명 제작자의 145명 학생·68,073장 차분 수록, 5개 언어 검색, 투명 PNG 변환 및 ZIP 일괄 저장을 지원합니다.",
+        ],
+      },
+    },
+  ];
+
+  function formatCompactDownloadCount(n, lang) {
+    const val = Math.max(0, Math.floor(Number(n) || 0));
+    const trimZero = (v) => v.toFixed(1).replace(/\.0$/, "");
+    if (lang === "zh_cn" || lang === "zh_tw" || lang === "jp" || lang === "kr") {
+      const wanUnit = lang === "kr" ? "만" : "万";
+      const yiUnit = lang === "kr" ? "억" : (lang === "jp" || lang === "zh_tw") ? "億" : "亿";
+      if (val >= 1e8) return `${trimZero(val / 1e8)}${yiUnit}`;
+      if (val >= 1e4) return `${trimZero(val / 1e4)}${wanUnit}`;
+      return val.toLocaleString();
+    }
+    if (val >= 1e9) return `${trimZero(val / 1e9)}B`;
+    if (val >= 1e6) return `${trimZero(val / 1e6)}M`;
+    if (val >= 1e3) return `${trimZero(val / 1e3)}K`;
+    return val.toLocaleString();
+  }
+
+  function updateChangelogStatsUI() {
+    const val = Math.max(0, Number(state.totalDownloads) || 0);
+    if (els.heroDownloadCount) {
+      els.heroDownloadCount.textContent = formatCompactDownloadCount(val, state.lang || "en");
+    }
+    if (els.heroDownloadsPill) {
+      els.heroDownloadsPill.title = `${t("changelogTotalDownloads")}: ${val.toLocaleString()}`;
+    }
+  }
+
+  function renderChangelogModal() {
+    updateChangelogStatsUI();
+    if (!els.changelogList) return;
+    const lang = state.lang || "en";
+    els.changelogList.innerHTML = CHANGELOG_ENTRIES.map((entry) => {
+      const title = entry.title[lang] || entry.title.en;
+      const items = entry.items[lang] || entry.items.en;
+      return `
+        <article class="changelog-entry">
+          <div class="changelog-entry-head">
+            <strong class="changelog-entry-title">${escapeHtmlText(title)}</strong>
+            <span class="changelog-date">${escapeHtmlText(entry.date)}</span>
+          </div>
+          <ul class="changelog-items">
+            ${items.map((line) => `<li>${escapeHtmlText(line)}</li>`).join("")}
+          </ul>
+        </article>`;
+    }).join("");
+  }
+
+  function openChangelogModal() {
+    if (!els.changelogModal) return;
+    renderChangelogModal();
+    els.changelogModal.classList.remove("hidden");
+    fetchDownloadCount();
+  }
+
+  function closeChangelogModal() {
+    if (!els.changelogModal) return;
+    els.changelogModal.classList.add("hidden");
+  }
+
+  async function fetchDownloadCount() {
+    let localFallback = 0;
+    try {
+      localFallback = Math.max(0, parseInt(localStorage.getItem(LOCAL_DOWNLOADS_KEY) || "0", 10) || 0);
+    } catch {
+      localFallback = 0;
+    }
+    try {
+      const resp = await fetch("/api/downloads", { cache: "no-store" });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.persisted && typeof data.total === "number") {
+          state.totalDownloads = Math.max(state.totalDownloads, data.total);
+          state.downloadsSource = data.source || "d1";
+          state.downloadsPersisted = true;
+          updateChangelogStatsUI();
+          return;
+        }
+        state.downloadsSource = (data && data.source) || "unconfigured";
+      }
+    } catch {
+      // Static offline fallback
+    }
+    state.totalDownloads = Math.max(state.totalDownloads, localFallback);
+    state.downloadsPersisted = false;
+    updateChangelogStatsUI();
+  }
+
+  function trackDownloadCount(delta = 1) {
+    const count = Math.max(1, Math.round(Number(delta) || 1));
+    state.totalDownloads = (Number(state.totalDownloads) || 0) + count;
+    try {
+      const prev = Math.max(0, parseInt(localStorage.getItem(LOCAL_DOWNLOADS_KEY) || "0", 10) || 0);
+      localStorage.setItem(LOCAL_DOWNLOADS_KEY, String(prev + count));
+    } catch {}
+    updateChangelogStatsUI();
+
+    fetch("/api/downloads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ delta: count }),
+      keepalive: true,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.persisted && typeof data.total === "number") {
+          state.totalDownloads = Math.max(state.totalDownloads, data.total);
+          state.downloadsSource = data.source || "d1";
+          state.downloadsPersisted = true;
+          updateChangelogStatsUI();
+        }
+      })
+      .catch(() => {});
   }
 
   /* ==================== Creative Sky Halos & Geometric Particle Canvas ==================== */
@@ -4476,9 +4740,22 @@
       });
     });
 
+    if (els.openChangelogBtn) {
+      els.openChangelogBtn.addEventListener("click", openChangelogModal);
+    }
+    if (els.closeChangelogModalBtn) {
+      els.closeChangelogModalBtn.addEventListener("click", closeChangelogModal);
+    }
+    if (els.changelogModal) {
+      els.changelogModal.addEventListener("click", (e) => {
+        if (e.target === els.changelogModal) closeChangelogModal();
+      });
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
+        else if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) closeChangelogModal();
         else if (!els.creditsModal.classList.contains("hidden")) closeModal();
         else closeMobileSheet();
         return;
@@ -4510,7 +4787,13 @@
 
   async function init() {
     Object.assign(els, {
-      heroStats: $("hero-stats"),
+      heroDesc: $("hero-desc"),
+      heroDownloadsPill: $("hero-downloads-pill"),
+      heroDownloadCount: $("hero-download-count"),
+      openChangelogBtn: $("open-changelog-btn"),
+      changelogModal: $("changelog-modal"),
+      closeChangelogModalBtn: $("close-changelog-modal-btn"),
+      changelogList: $("changelog-list"),
       geoBadge: $("geo-badge"),
       langCluster: $("lang-cluster"),
       langHintBubble: $("lang-hint-bubble"),
@@ -4654,6 +4937,7 @@
     initCreatorMarquee();
     refreshAllScrollAffordances();
     triggerLangAttention();
+    fetchDownloadCount();
   }
 
   document.addEventListener("DOMContentLoaded", init);

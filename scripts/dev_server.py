@@ -5,12 +5,44 @@ import mimetypes
 import os
 import posixpath
 import sys
+import threading
 import urllib.parse
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 FACES_ROOT = os.environ.get("MOETALK_FACES_DIR", r"F:\TEST\MoeTalk_BA_Faces")
 INDEX_CSV = os.path.join(FACES_ROOT, "索引.csv")
+DOWNLOADS_CACHE_FILE = os.path.join(ROOT_DIR, ".cache", "local_downloads.json")
+DOWNLOADS_LOCK = threading.Lock()
+
+
+def read_local_downloads():
+    with DOWNLOADS_LOCK:
+        try:
+            if os.path.isfile(DOWNLOADS_CACHE_FILE):
+                with open(DOWNLOADS_CACHE_FILE, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    return max(0, int(data.get("total", 0)))
+        except Exception:
+            pass
+        return 0
+
+
+def add_local_downloads(delta):
+    delta = max(1, min(2000, int(delta)))
+    with DOWNLOADS_LOCK:
+        cur = 0
+        try:
+            if os.path.isfile(DOWNLOADS_CACHE_FILE):
+                with open(DOWNLOADS_CACHE_FILE, "r", encoding="utf-8") as f:
+                    cur = max(0, int(json.load(f).get("total", 0)))
+        except Exception:
+            cur = 0
+        nxt = cur + delta
+        os.makedirs(os.path.dirname(DOWNLOADS_CACHE_FILE), exist_ok=True)
+        with open(DOWNLOADS_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump({"total": nxt}, f)
+        return nxt
 
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("font/woff2", ".woff2")
@@ -48,7 +80,7 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Methods", "GET, HEAD, OPTIONS")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, HEAD, OPTIONS")
         self.send_header("Access-Control-Allow-Headers", "*")
         super().end_headers()
 
@@ -61,6 +93,30 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         self.handle_request(send_body=True)
+
+    def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
+        req_path = urllib.parse.unquote(parsed.path)
+        if req_path == "/api/downloads":
+            delta = 1
+            try:
+                length = int(self.headers.get("Content-Length", "0") or 0)
+                if 0 < length <= 4096:
+                    raw = self.rfile.read(length).decode("utf-8")
+                    body = json.loads(raw)
+                    delta = int(body.get("delta", 1))
+            except Exception:
+                delta = 1
+            total = add_local_downloads(delta)
+            payload = json.dumps({"ok": True, "total": total, "persisted": True, "source": "local-dev"}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(payload)
+            return
+        self.send_error(405, "Method not allowed")
 
     def send_file(self, path, send_body=True, cache_max_age=86400):
         if not os.path.isfile(path):
@@ -91,6 +147,18 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
                 "local": bool(self.sprite_map),
                 "count": len(self.sprite_map),
             }).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
+            return
+
+        if req_path == "/api/downloads":
+            total = read_local_downloads()
+            payload = json.dumps({"ok": True, "total": total, "persisted": True, "source": "local-dev"}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
