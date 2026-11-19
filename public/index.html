@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261119-11" />
+  <link rel="stylesheet" href="css/style.css?v=20261119-14" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -69,17 +69,13 @@
           <button type="button" class="seg-btn" data-format="webp" id="fmt-webp">WebP</button>
         </div>
 
-        <div class="select-wrap nav-cdn" title="Image CDN Source">
-          <select id="cdn-select" aria-label="CDN Source">
-            <option value="auto" data-i18n="cdnAuto">CDN: Auto</option>
-            <option value="r2_cdn">Cloudflare CDN</option>
-            <option value="r2">Cloudflare R2</option>
-            <option value="jsdelivr">MoeTalk · jsDelivr</option>
-            <option value="github">MoeTalk · GitHub</option>
-            <option value="mirror_jsdelivr">Backup · jsDelivr</option>
-            <option value="mirror_github">Backup · GitHub</option>
-          </select>
-        </div>
+        <button type="button" class="cdn-trigger-btn nav-cdn tier-r2_cdn" id="cdn-trigger-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Sprite Route">
+          <span class="cdn-led-bezel" aria-hidden="true">
+            <span class="cdn-led tier-r2_cdn is-selected" id="cdn-trigger-led"></span>
+          </span>
+          <span class="cdn-trigger-label" id="cdn-trigger-label">Cloudflare CDN</span>
+          <span class="cdn-tech-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
 
         <div class="lang-cluster" id="lang-cluster">
           <span class="geo-badge" id="geo-badge" title="Cloudflare IP Auto-Language">IP</span>
@@ -538,8 +534,24 @@
     </div>
   </div>
 
+  <!-- Compact 6-Tier CDN Route Console Card -->
+  <div class="modal-overlay hidden" id="cdn-modal" role="dialog" aria-modal="true" aria-label="Sprite Image Route">
+    <div class="modal-card cdn-route-card glass-panel hud-frame">
+      <button type="button" class="close-modal-btn cdn-close-btn" id="close-cdn-modal-btn" aria-label="Close">✕</button>
+      <div class="cdn-route-body">
+        <div class="cdn-pipeline-col" id="cdn-tier-list" role="radiogroup" aria-label="Sprite Image Route">
+          <!-- Populated dynamically with 6 nodes & downward circuit arrows -->
+        </div>
+
+        <aside class="cdn-detail-panel" id="cdn-detail-panel" aria-live="polite">
+          <!-- Populated dynamically with active/inspected tier explanation & close control -->
+        </aside>
+      </div>
+    </div>
+  </div>
+
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261119-11"></script>
+  <script src="js/app.js?v=20261119-14"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -5,7 +5,6 @@
   const I18N = {
     en: {
       brandTag: "EXPRESSION ARCHIVE",
-      cdnAuto: "CDN: Auto",
       creditsBtn: "Notice & Site Author",
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
@@ -106,10 +105,24 @@
       copyManualPrompt: "Copy this page URL and open it in Chrome / Safari:",
       zipInAppNotice:
         "This notice only appears in in-app browsers (X, WeChat, etc.), which block ZIP & batch downloads. Copy the link or tap ⋯ → Open in Chrome / Safari — once there, downloading is super easy: one click downloads all selected sprites or whole ZIPs at once without long-pressing one by one!",
+      cdnModalEyebrow: "IMAGE ROUTING",
+      cdnModalTitle: "Image Delivery Routes",
+      cdnModeCascade: "Primary Route Active",
+      cdnModePinned: "Manually Selected",
+      cdnCauseLabel: "Routing Mechanism",
+      cdnRiskLabel: "Limitations & Risks",
+      cdnStateActive: "Active",
+      cdnStateReady: "Standby",
+      cdnStateLocked: "Protected",
+      cdnStateDown: "Unavailable",
+      cdnLockedBanner: "Direct R2 access stays locked while Tier 1 CDN is healthy to preserve the 10M/mo free read quota.",
+      cdnDownBanner: "Health check failed. This node is unavailable and traffic has automatically fallen back.",
+      cdnOkBanner: "Connected via manual fallback route.",
+      cdnRetryBtn: "Re-probe",
+      cdnRestorePrimaryBtn: "Restore Primary",
     },
     jp: {
       brandTag: "表情差分アーカイブ",
-      cdnAuto: "CDN: 自動",
       creditsBtn: "免責・運営者連絡",
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
@@ -210,10 +223,24 @@
       copyManualPrompt: "このURLをコピーして Chrome / Safari で開いてください:",
       zipInAppNotice:
         "この案内はアプリ内ブラウザ（X・LINE等）検出時のみ表示されます。アプリ内ではZIP・一括保存がブロックされるため、URLをコピーして Chrome / Safari で開いてください。ブラウザで開けば1枚ずつ長押しせずに全差分を一括・ZIP保存できます！",
+      cdnModalEyebrow: "IMAGE ROUTING",
+      cdnModalTitle: "画像配信ルート",
+      cdnModeCascade: "標準ルート稼働中",
+      cdnModePinned: "手動選択中",
+      cdnCauseLabel: "ルーティング仕様",
+      cdnRiskLabel: "制限・留意事項",
+      cdnStateActive: "使用中",
+      cdnStateReady: "待機中",
+      cdnStateLocked: "保護ロック",
+      cdnStateDown: "応答不可",
+      cdnLockedBanner: "第1経路が正常なため、月間1,000万回のR2無料読み取り枠保護として直接接続はロックされています。",
+      cdnDownBanner: "疎通確認に失敗したため選択できません。有効な経路へ自動切替済みです。",
+      cdnOkBanner: "手動で選択された代替ルートで通信中です。",
+      cdnRetryBtn: "再計測",
+      cdnRestorePrimaryBtn: "第1経路へ戻す",
     },
     kr: {
       brandTag: "표정 아카이브",
-      cdnAuto: "CDN: 자동",
       creditsBtn: "공지 · 운영자 연락",
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
@@ -313,10 +340,24 @@
       copyManualPrompt: "이 주소를 복사해서 Chrome / Safari로 열어주세요:",
       zipInAppNotice:
         "이 안내는 인앱 브라우저 감지 시에만 표시됩니다. 인앱 브라우저에서는 ZIP·일괄 저장이 차단되므로 링크를 복사해 Chrome / Safari로 열어주세요. 기본 브라우저로 열면 하나씩 길게 누를 필요 없이 선택한 이미지나 전체 ZIP을 한 번에 간편하게 내려받을 수 있습니다!",
+      cdnModalEyebrow: "IMAGE ROUTING",
+      cdnModalTitle: "이미지 전송 경로",
+      cdnModeCascade: "기본 경로 가동 중",
+      cdnModePinned: "수동 선택됨",
+      cdnCauseLabel: "라우팅 방식",
+      cdnRiskLabel: "제한 및 유의사항",
+      cdnStateActive: "사용 중",
+      cdnStateReady: "대기 중",
+      cdnStateLocked: "보호 잠금",
+      cdnStateDown: "연결 불가",
+      cdnLockedBanner: "주 CDN 경로가 정상이므로 월 1,000만 회 R2 무료 읽기 할당량 보호를 위해 직접 연결이 잠겨 있습니다.",
+      cdnDownBanner: "상태 확인에 실패하여 선택할 수 없으며, 다음 가용 경로로 자동 전환되었습니다.",
+      cdnOkBanner: "수동 지정한 보조 경로로 연결되어 있습니다.",
+      cdnRetryBtn: "재측정",
+      cdnRestorePrimaryBtn: "기본 경로 복귀",
     },
     zh_cn: {
       brandTag: "拓展差分档案馆",
-      cdnAuto: "CDN: 自动",
       creditsBtn: "声明与联系网站作者",
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
@@ -416,10 +457,24 @@
       copyManualPrompt: "请长按全选复制下方链接，再到 Safari / Chrome 打开：",
       zipInAppNotice:
         "说明：本提示仅在检测到 App 内置浏览器（如 X / 推特、微信等）时才会出现，这类内置环境通常会拦截批量下载与 ZIP 打包。请点击上方复制链接（或点 ⋯ → 在浏览器中打开）前往 Safari / Chrome 下载——到了系统浏览器后非常方便，可以一口气全下、整组 ZIP 一键打包保存，完全不用一张一张长按！",
+      cdnModalEyebrow: "IMAGE ROUTING",
+      cdnModalTitle: "图像分发链路",
+      cdnModeCascade: "默认主链路运行中",
+      cdnModePinned: "已手动指定",
+      cdnCauseLabel: "路由机制",
+      cdnRiskLabel: "局限与风险",
+      cdnStateActive: "使用中",
+      cdnStateReady: "待命",
+      cdnStateLocked: "保护锁定",
+      cdnStateDown: "不可用",
+      cdnLockedBanner: "主链路正常运行时锁定 R2 源站直连，以保护每月 1,000 万次免费读取额度；仅主链路异常时解锁。",
+      cdnDownBanner: "该节点探测异常，当前不可选择，已自动切换至下一可用节点。",
+      cdnOkBanner: "当前正通过手动指定的备用链路加载。",
+      cdnRetryBtn: "重新探测",
+      cdnRestorePrimaryBtn: "切回主链路",
     },
     zh_tw: {
       brandTag: "擴展差分檔案館",
-      cdnAuto: "CDN: 自動",
       creditsBtn: "聲明與聯繫網站作者",
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
@@ -519,6 +574,21 @@
       copyManualPrompt: "請全選複製下方連結，再到 Safari / Chrome 開啟：",
       zipInAppNotice:
         "說明：此提示僅於偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現，內建環境會攔截批次與 ZIP 下載。請複製連結（或點 ⋯ → 在瀏覽器中開啟）前往 Safari / Chrome 下載——到系統瀏覽器後即可一口氣全下、一鍵打包整組 ZIP，完全不用一張一張長按！",
+      cdnModalEyebrow: "IMAGE ROUTING",
+      cdnModalTitle: "圖像分發鏈路",
+      cdnModeCascade: "預設主鏈路運行中",
+      cdnModePinned: "已手動指定",
+      cdnCauseLabel: "路由機制",
+      cdnRiskLabel: "局限與風險",
+      cdnStateActive: "使用中",
+      cdnStateReady: "待命",
+      cdnStateLocked: "保護鎖定",
+      cdnStateDown: "不可用",
+      cdnLockedBanner: "主鏈路正常時鎖定 R2 源站直連，以保護每月 1,000 萬次免費讀取額度；僅主鏈路異常時解鎖。",
+      cdnDownBanner: "此節點探測異常，目前無法選取，已自動切換至下一可用節點。",
+      cdnOkBanner: "目前正透過手動指定的備用鏈路載入。",
+      cdnRetryBtn: "重新探測",
+      cdnRestorePrimaryBtn: "切回主鏈路",
     },
   };
 
@@ -563,6 +633,8 @@
     exportFormat: "png",
     cdnMode: "auto",
     autoTierIdx: 0,
+    cdnInspectedTier: "r2_cdn",
+    lastModalProbeAt: 0,
     searchQuery: "",
     activeSchool: "ALL",
     activeCreatorFilter: null,
@@ -1057,6 +1129,246 @@
     return getUrlForTier(getActiveEffectiveTier(), getSpriteRel(cfid, folder, idx));
   }
 
+  const tierHealth = new Map();
+
+  const CDN_TIER_META = {
+    r2_cdn: {
+      name: "Cloudflare CDN",
+      why: {
+        zh_cn: "主链路通过 Cloudflare 全球边缘节点缓存分发（命中率 >99%），请求在就近节点响应，兼顾低延迟访问与源站 R2 配额保护。",
+        zh_tw: "主鏈路透過 Cloudflare 全球邊緣節點快取分發（命中率 >99%），請求於就近節點回應，兼顧低延遲存取與源站 R2 配額保護。",
+        en: "Primary global Cloudflare edge cache (>99% hit ratio). Serves assets directly from nearby PoPs with lowest latency and zero origin read consumption.",
+        jp: "Cloudflare グローバルエッジキャッシュ（ヒット率99%超）を優先利用し、低遅延配信と R2 オリジン読み取り枠の保護を両立します。",
+        kr: "Cloudflare 글로벌 엣지 캐시(적중률 99%+)를 최우선으로 사용하여 최소 지연 시간과 R2 원본 읽기 한도 보호를 동시에 달성합니다.",
+      },
+      risk: {
+        zh_cn: "部分冷门节点首次回源耗时略长；异常爬虫标识或第三方盗链来源头（Referer）可能触发 WAF 防护拦截（HTTP 403）。",
+        zh_tw: "部分冷門節點首次回源耗時略長；異常爬蟲標頭或第三方盜鏈來源標頭（Referer）可能觸發 WAF 攔截（HTTP 403）。",
+        en: "First cold fetch on less-trafficked edge PoPs is slightly slower; malformed scraper headers or hotlink Referers trigger WAF 403 blocks.",
+        jp: "未キャッシュ地域への初回配信はやや遅延する場合があります。また、不正なクローラUAや外部直リンクは WAF（403）で遮断されます。",
+        kr: "미캐시 지역의 초기 조회는 다소 느릴 수 있으며, 비정상 크롤러 UA 및 외부 핫링크 Referer는 WAF 403으로 차단될 수 있습니다.",
+      },
+    },
+    r2: {
+      name: "Cloudflare R2",
+      why: {
+        zh_cn: "直连自有 R2 存储桶源站地址，绕过自定义域名与 WAF 策略。为防止消耗每月 1,000 万次免费 Class B 读取额度，仅在主链路故障时解锁。",
+        zh_tw: "直連自有 R2 儲存桶源站位址，繞過自訂網域與 WAF 策略。為保護每月 1,000 萬次免費 Class B 讀取額度，僅在主鏈路故障時解鎖。",
+        en: "Direct origin connection to the self-hosted Cloudflare R2 bucket, bypassing custom domain WAF. Locked while Tier 1 works to preserve the 10M/mo read cap.",
+        jp: "独自ドメインや WAF をバイパスして R2 バケットへ直接接続する経路です。月1,000万回の無料読み取り枠保護のため第1経路障害時のみ解禁されます。",
+        kr: "커스텀 도메인 및 WAF를 우회하는 R2 버킷 원본 직결 경로입니다. 월 1,000만 회 무료 읽기 한도 보호를 위해 주 경로 장애 시에만 잠금 해제됩니다.",
+      },
+      risk: {
+        zh_cn: "缺乏全球边缘缓存加速，跨区传输延迟高于 CDN，且每次资源请求均会直接计入 R2 月度免费读取配额。",
+        zh_tw: "缺乏全球邊緣快取加速，跨區傳輸延遲高於 CDN，且每次資源請求均會直接計入 R2 月度免費讀取配額。",
+        en: "No edge caching: higher cross-region latency than Tier 1, and every image request counts directly against monthly R2 Class B operations.",
+        jp: "エッジキャッシュが存在しないため地域間レイテンシが高くなり、全リクエストが月間 R2 読み取り上限に直接加算されます。",
+        kr: "엣지 캐시 가속이 없어 지역 간 지연 시간이 길며, 모든 이미지 요청이 월간 R2 Class B 무료 한도에서 직접 차감됩니다.",
+      },
+    },
+    jsdelivr: {
+      name: "MoeTalk · jsDelivr",
+      why: {
+        zh_cn: "借助 jsDelivr 公共多网 CDN 代理上游开源项目 MoeTalk 的 GitHub 仓库。当自有源站受限时，优先由公共 CDN 分担访问流量。",
+        zh_tw: "借助 jsDelivr 公共多網 CDN 代理上游開源專案 MoeTalk 的 GitHub 倉庫。當自有源站受限時，優先由公共 CDN 分擔流量。",
+        en: "Routes through jsDelivr multi-CDN over the upstream MoeTalk GitHub repository so public CDN infrastructure absorbs failovers first.",
+        jp: "本家 MoeTalk GitHub リポジトリを jsDelivr マルチCDN経由で配信し、一次系統障害時のトラフィックを公共ネットワーク側で受け止めます。",
+        kr: "상위 오픈소스 MoeTalk GitHub 저장소를 jsDelivr 멀티 CDN으로 중계하여, 자체 회선 제한 시 외부 공용 대역폭이 우선 처리합니다.",
+      },
+      risk: {
+        zh_cn: "依赖上游目录结构；若站内后续收录上游未同步的新增差分，该节点将无法命中（单图会自动回退至后置自有镜像补齐）。",
+        zh_tw: "依賴上游目錄結構；若站內後續收錄上游未同步的新增差分，該節點將無法命中（單圖會自動回退至後置自有鏡像補齊）。",
+        en: "Coupled to upstream repository structure; any future archive-exclusive sprites will 404 here before falling back to the self-owned mirror.",
+        jp: "本家リポジトリ構造に依存するため、本サイト独自に追加された新規差分は取得できません（個別フォールバックでミラー層から補完されます）。",
+        kr: "원 저장소 구조에 의존하므로 본 아카이브에만 추가된 신규 차분은 누락될 수 있습니다(개별 폴백으로 후순위 미러에서 자동 복구).",
+      },
+    },
+    github: {
+      name: "MoeTalk · GitHub",
+      why: {
+        zh_cn: "直连上游 MoeTalk 的 GitHub Raw 源文件接口，用于在 jsDelivr 公共缓存异常或区域性调度失效时直接获取原始图库文件。",
+        zh_tw: "直連上游 MoeTalk 的 GitHub Raw 源檔介面，用於在 jsDelivr 公共快取異常或區域排程失效時直接取得原始檔案。",
+        en: "Direct raw.githubusercontent.com fallback targeting upstream MoeTalk, bypassing jsDelivr in case third-party edge nodes become unreachable.",
+        jp: "jsDelivr 側のキャッシュ不整合や経路障害時に、本家 MoeTalk の GitHub Raw へ直接接続して元ファイルをフェッチします。",
+        kr: "jsDelivr 엣지 장애 또는 캐시 지연 시, 중계 CDN을 거치지 않고 원작자 MoeTalk GitHub Raw 엔드포인트에서 직접 파일을 수신합니다.",
+      },
+      risk: {
+        zh_cn: "响应延迟高于边缘 CDN，中国大陆等部分网络环境下连通性受限，且同样不包含站点后续独享补充的资源。",
+        zh_tw: "回應延遲高於邊緣 CDN，部分網路環境下連通性受限，且同樣不包含站點後續獨享補充的資源。",
+        en: "Higher origin latency than edge CDNs, frequently throttled or blocked in mainland China, and lacks future archive-exclusive sprites.",
+        jp: "CDN と比較して応答が遅く、中国本土など一部地域では接続が不安定になるほか、本サイト独自追加差分には対応しません。",
+        kr: "CDN 대비 응답 지연이 크고 중국 본토 등 일부 망 환경에서는 접속이 차단·제한될 수 있으며, 아카이브 독점 차분은 포함되지 않습니다.",
+      },
+    },
+    mirror_jsdelivr: {
+      name: "Backup · jsDelivr",
+      why: {
+        zh_cn: "经由 jsDelivr 分发独立维护的 68,073 张全量同步镜像图库。资源完全自主可控，可在上游变更或删档时提供完整覆盖。",
+        zh_tw: "經由 jsDelivr 分發獨立維護的 68,073 張全量同步鏡像圖庫。資源完全自主可控，可在上游變更或刪檔時提供完整覆蓋。",
+        en: "Serves the self-owned 68,073-sprite GitHub mirror via jsDelivr — remains complete and immune to upstream edits or deletions.",
+        jp: "独自に保有する全68,073枚の完全ミラー倉庫を jsDelivr 経由で配信します。本家の削除・構成変更に左右されず全差分を保持します。",
+        kr: "독립 유지 중인 68,073장 전체 미러 저장소를 jsDelivr로 가속 배포합니다. 원본 삭제·변경 시에도 모든 차분을 온전히 제공합니다.",
+      },
+      risk: {
+        zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
+        zh_tw: "冷門檔案首次觸發 CDN 快取回源時存在約數百毫秒延遲；極高並發場景下可能觸及 jsDelivr 公共速率限制。",
+        en: "First-access cold files incur ~500ms+ origin pull delay; sustained bursts may encounter jsDelivr public fair-use throttling.",
+        jp: "初回キャッシュ取得時に数百ミリ秒の遅延が生じるほか、高負荷アクセス時には jsDelivr のレート制限に達する場合があります。",
+        kr: "미캐시 파일 첫 조회 시 수백 ms의 지연이 발생할 수 있으며, 과부하 시 jsDelivr 공용 트래픽 제한이 적용될 수 있습니다.",
+      },
+    },
+    mirror_github: {
+      name: "Backup · GitHub",
+      why: {
+        zh_cn: "终极容灾兜底线路，直连独立维护的全量 GitHub 镜像仓库源地址，不依赖任何中间 CDN 层，确保极端情况下仍可完整访问。",
+        zh_tw: "終極容災備援鏈路，直連獨立維護的全量 GitHub 鏡像倉庫源位址，不依賴任何中間 CDN 層，確保極端情況下仍可存取。",
+        en: "Final fallback routed directly to the self-owned GitHub mirror origin without intermediate CDN dependencies.",
+        jp: "最終フォールバック経路として、仲介 CDN を介さず自前ミラーの GitHub Raw へ直接接続し、広域障害時でも閲覧・保存を維持します。",
+        kr: "최종 예비 경로로서 중간 CDN 의존 없이 자체 미러 GitHub Raw 원본에 직접 접속해 광범위 장애 시에도 접근성을 유지합니다.",
+      },
+      risk: {
+        zh_cn: "单文件下载耗时较高，部分网络区域可能出现直连超时；高频连续请求时可能受 GitHub Raw 端频次策略限制。",
+        zh_tw: "單檔下載耗時較高，部分網路區域可能出現直連逾時；高頻連續請求時可能受 GitHub Raw 端頻次策略限制。",
+        en: "Slowest single-asset transfer rate, prone to regional blocking in mainland China, and subject to GitHub Raw request rate limits.",
+        jp: "単体取得速度が他経路より低く、地域制限によるタイムアウトや高頻度アクセス時の GitHub 側レート制限を受ける恐れがあります。",
+        kr: "전송 속도가 가장 느리며 일부 지역에서 타임아웃이 발생할 수 있고, 연속 대량 요청 시 GitHub Raw 속도 제한에 걸릴 수 있습니다.",
+      },
+    },
+  };
+
+  function getTierHealth(tier) {
+    return tierHealth.get(tier) || "unknown";
+  }
+
+  function isR2Locked() {
+    return getTierHealth("r2_cdn") !== "down";
+  }
+
+  function updateCdnTriggerUI() {
+    if (!els.cdnTriggerBtn || !els.cdnTriggerLed || !els.cdnTriggerLabel) return;
+    const activeTier = getActiveEffectiveTier();
+    const meta = CDN_TIER_META[activeTier] || CDN_TIER_META.r2_cdn;
+    const isDown = getTierHealth(activeTier) === "down";
+    els.cdnTriggerBtn.className = `cdn-trigger-btn nav-cdn tier-${activeTier}${isDown ? " is-down" : ""}`;
+    const bezel = els.cdnTriggerBtn.querySelector(".cdn-led-bezel");
+    if (bezel) bezel.classList.toggle("is-down-bezel", isDown);
+    els.cdnTriggerLed.className = `cdn-led tier-${activeTier} ${isDown ? "is-down" : "is-selected"}`;
+    els.cdnTriggerLabel.textContent = meta.name;
+  }
+
+  function renderCdnModal() {
+    if (!els.cdnModal || !els.cdnTierList || !els.cdnDetailPanel) return;
+    const activeTier = getActiveEffectiveTier();
+    const inspectedTier = CDN_TIER_META[state.cdnInspectedTier] ? state.cdnInspectedTier : activeTier;
+    const r2Locked = isR2Locked();
+
+    const downArrowSvg = `<svg width="10" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.5v8"/><path d="M2.8 6.8 6 10l3.2-3.2"/></svg>`;
+
+    els.cdnTierList.innerHTML = AUTO_CDN_TIERS.map((tier, idx) => {
+      const meta = CDN_TIER_META[tier];
+      const health = getTierHealth(tier);
+      const isSelected = tier === activeTier;
+      const isInspected = tier === inspectedTier;
+      const isDown = health === "down";
+      const locked = tier === "r2" && r2Locked;
+
+      let badgeHtml = "";
+      if (isDown) {
+        badgeHtml = `<span class="cdn-tier-state state-down">${t("cdnStateDown")}</span>`;
+      } else if (isSelected) {
+        badgeHtml = `<span class="cdn-tier-state state-active">${t("cdnStateActive")}</span>`;
+      } else if (locked) {
+        badgeHtml = `<span class="cdn-tier-state state-locked" aria-label="${t("cdnStateLocked")}">🔒</span>`;
+      }
+
+      const ledCls = `cdn-led tier-${tier}${isDown ? " is-down" : isSelected ? " is-selected" : ""}`;
+      const rowCls = [
+        "cdn-tier-item",
+        `tier-${tier}`,
+        isSelected ? "is-selected" : "",
+        isInspected ? "is-inspected" : "",
+        locked ? "is-locked" : "",
+        isDown ? "is-down" : "",
+      ].filter(Boolean).join(" ");
+
+      const rowHtml = `
+        <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${(isDown || locked) ? 'aria-disabled="true"' : ""}>
+          <span class="cdn-led-bezel${isDown ? " is-down-bezel" : ""}"><span class="${ledCls}" aria-hidden="true"></span></span>
+          <span class="cdn-tier-name">${meta.name}</span>
+          ${badgeHtml}
+        </button>`;
+
+      if (idx < AUTO_CDN_TIERS.length - 1) {
+        const nextDown = getTierHealth(AUTO_CDN_TIERS[idx + 1]) === "down" || isDown;
+        return `${rowHtml}<div class="cdn-flow-arrow${nextDown ? " is-down-path" : ""}" aria-hidden="true">${downArrowSvg}</div>`;
+      }
+      return rowHtml;
+    }).join("");
+
+    // Render Right/Bottom Detail Panel for inspectedTier
+    const dMeta = CDN_TIER_META[inspectedTier];
+    const dHealth = getTierHealth(inspectedTier);
+    const dSelected = inspectedTier === activeTier;
+    const dDown = dHealth === "down";
+    const dLocked = inspectedTier === "r2" && r2Locked;
+
+    let dBadgeHtml = "";
+    if (dDown) {
+      dBadgeHtml = `<span class="cdn-tier-state state-down">${t("cdnStateDown")}</span>`;
+    } else if (dSelected) {
+      dBadgeHtml = `<span class="cdn-tier-state state-active">${t("cdnStateActive")}</span>`;
+    } else if (dLocked) {
+      dBadgeHtml = `<span class="cdn-tier-state state-locked">🔒 ${t("cdnStateLocked")}</span>`;
+    }
+
+    const dLedCls = `cdn-led tier-${inspectedTier}${dDown ? " is-down" : dSelected ? " is-selected" : ""}`;
+    const whyText = dMeta.why[state.lang] || dMeta.why.en;
+    const riskText = dMeta.risk[state.lang] || dMeta.risk.en;
+
+    let noticeHtml = "";
+    if (dDown) {
+      noticeHtml = `<div class="cdn-detail-notice notice-down"><span>${t("cdnDownBanner")}</span><button type="button" class="cdn-mini-action-btn" data-cdn-action="retry" data-tier="${inspectedTier}">${t("cdnRetryBtn")}</button></div>`;
+    } else if (dLocked) {
+      noticeHtml = `<div class="cdn-detail-notice notice-locked"><span>${t("cdnLockedBanner")}</span></div>`;
+    } else if (state.cdnMode !== "auto" && getTierHealth("r2_cdn") !== "down") {
+      noticeHtml = `<div class="cdn-detail-notice notice-ok"><span>${t("cdnOkBanner")}</span><button type="button" class="cdn-mini-action-btn" data-cdn-action="restore">${t("cdnRestorePrimaryBtn")}</button></div>`;
+    }
+
+    els.cdnDetailPanel.innerHTML = `
+      <div class="cdn-detail-top tier-${inspectedTier}">
+        <div class="cdn-detail-heading">
+          <span class="cdn-led-bezel${dDown ? " is-down-bezel" : ""}"><span class="${dLedCls}" aria-hidden="true"></span></span>
+          <h3>${dMeta.name}</h3>
+        </div>
+        ${dBadgeHtml}
+      </div>
+      <div class="cdn-detail-points">
+        <div class="cdn-point-row">
+          <span class="cdn-point-tag">${t("cdnCauseLabel")}</span>
+          <p>${whyText}</p>
+        </div>
+        <div class="cdn-point-row is-risk">
+          <span class="cdn-point-tag">${t("cdnRiskLabel")}</span>
+          <p>${riskText}</p>
+        </div>
+      </div>
+      ${noticeHtml}`;
+  }
+
+  function refreshCdnUi() {
+    updateCdnTriggerUI();
+    if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
+      renderCdnModal();
+    }
+  }
+
+  function markTierHealth(tier, status) {
+    if (!tier || !CDN_TIER_META[tier]) return;
+    if (tierHealth.get(tier) === status) return;
+    tierHealth.set(tier, status);
+    refreshCdnUi();
+  }
+
   async function probeTierHealth(tier) {
     const url = getUrlForTier(tier, CDN_PROBE_REL);
     const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
@@ -1068,15 +1380,83 @@
         cache: "no-store",
         signal: ctrl ? ctrl.signal : undefined,
       });
-      if (!resp.ok) return false;
+      if (!resp.ok) {
+        markTierHealth(tier, "down");
+        return false;
+      }
       if (resp.body && typeof resp.body.cancel === "function") {
         resp.body.cancel().catch(() => {});
       }
+      markTierHealth(tier, "ok");
       return true;
     } catch {
+      markTierHealth(tier, "down");
       return false;
     } finally {
       if (timer) clearTimeout(timer);
+    }
+  }
+
+  async function probeAllModalTiers(force = false) {
+    const now = Date.now();
+    if (!force && now - state.lastModalProbeAt < 15000) return;
+    state.lastModalProbeAt = now;
+    const primaryOk = await probeTierHealth("r2_cdn");
+    const targets = primaryOk
+      ? ["jsdelivr", "github", "mirror_jsdelivr", "mirror_github"]
+      : ["r2", "jsdelivr", "github", "mirror_jsdelivr", "mirror_github"];
+    await Promise.allSettled(targets.map((tier) => probeTierHealth(tier)));
+    if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
+      renderCdnModal();
+    }
+  }
+
+  function openCdnModal() {
+    if (!els.cdnModal) return;
+    state.cdnInspectedTier = getActiveEffectiveTier();
+    renderCdnModal();
+    els.cdnModal.classList.remove("hidden");
+    if (els.cdnTriggerBtn) els.cdnTriggerBtn.setAttribute("aria-expanded", "true");
+    probeAllModalTiers(false);
+  }
+
+  function closeCdnModal() {
+    if (!els.cdnModal) return;
+    els.cdnModal.classList.add("hidden");
+    if (els.cdnTriggerBtn) els.cdnTriggerBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function applyTierSelection(tier, rowEl = null) {
+    if (!CDN_TIER_META[tier]) return;
+    const isDown = getTierHealth(tier) === "down";
+    const locked = tier === "r2" && isR2Locked();
+    state.cdnInspectedTier = tier;
+
+    if (isDown || locked) {
+      renderCdnModal();
+      const targetRow = els.cdnTierList && els.cdnTierList.querySelector(`[data-tier="${tier}"]`);
+      if (targetRow) {
+        targetRow.classList.remove("is-denied-shake");
+        void targetRow.offsetWidth;
+        targetRow.classList.add("is-denied-shake");
+      }
+      return;
+    }
+
+    if (tier === "r2_cdn") {
+      state.cdnMode = "auto";
+      state.autoTierIdx = 0;
+      tierLastOkAt.clear();
+      tierErrBurst.clear();
+    } else {
+      state.cdnMode = tier;
+    }
+
+    preloadCache.clear();
+    refreshCdnUi();
+    if (state.catalog) {
+      updateStageSprite(state.activeSpriteIdx, false, false);
+      renderVirtualGrid(false);
     }
   }
 
@@ -1112,6 +1492,7 @@
               state.autoTierIdx = nextIdx;
               tierErrBurst.clear();
               preloadCache.clear();
+              refreshCdnUi();
               if (state.catalog) {
                 updateStageSprite(state.activeSpriteIdx, false, false);
                 renderVirtualGrid(false);
@@ -1203,6 +1584,7 @@
     }
     updateExportButtonLabels();
     updateActiveCreatorChip();
+    refreshCdnUi();
     refreshAllScrollAffordances();
   }
 
@@ -2364,16 +2746,21 @@
         imgEl.dataset.tier = activeTier;
         if (imgEl.complete && imgEl.naturalWidth > 0) {
           imgWrap.classList.add("loaded");
+          if (imgEl.dataset.tier) markTierHealth(imgEl.dataset.tier, "ok");
         } else {
-          imgEl.addEventListener("load", () => imgWrap.classList.add("loaded"), { once: true });
+          imgEl.addEventListener("load", () => {
+            imgWrap.classList.add("loaded");
+            if (imgEl.dataset.tier) markTierHealth(imgEl.dataset.tier, "ok");
+          }, { once: true });
         }
         imgEl.addEventListener("error", () => {
+          const failedTier = imgEl.dataset.tier;
           if (state.cdnMode !== "auto") {
+            if (failedTier) probeTierHealth(failedTier);
             imgWrap.classList.add("loaded");
             return;
           }
           const rel = imgEl.dataset.rel;
-          const failedTier = imgEl.dataset.tier;
           probeAndAdvanceTier(failedTier);
           const startIdx = AUTO_CDN_TIERS.indexOf(failedTier);
           const step = imgEl.dataset.fbIdx !== undefined ? Number(imgEl.dataset.fbIdx) : startIdx;
@@ -3418,17 +3805,57 @@
       renderInspector();
     });
 
-    els.cdnSelect.addEventListener("change", () => {
-      state.cdnMode = els.cdnSelect.value;
-      if (state.cdnMode === "auto") {
-        state.autoTierIdx = 0;
-        tierLastOkAt.clear();
-        tierErrBurst.clear();
-      }
-      preloadCache.clear();
-      updateStageSprite(state.activeSpriteIdx, false, false);
-      renderVirtualGrid(false);
-    });
+    if (els.cdnTriggerBtn) {
+      els.cdnTriggerBtn.addEventListener("click", () => {
+        if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
+          closeCdnModal();
+        } else {
+          openCdnModal();
+        }
+      });
+    }
+    if (els.closeCdnModalBtn) {
+      els.closeCdnModalBtn.addEventListener("click", closeCdnModal);
+    }
+    if (els.cdnModal) {
+      els.cdnModal.addEventListener("click", (e) => {
+        if (e.target === els.cdnModal) closeCdnModal();
+      });
+    }
+    if (els.cdnTierList) {
+      els.cdnTierList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-tier]");
+        if (!btn) return;
+        applyTierSelection(btn.dataset.tier, btn);
+      });
+    }
+    if (els.cdnDetailPanel) {
+      els.cdnDetailPanel.addEventListener("click", async (e) => {
+        const actBtn = e.target.closest("[data-cdn-action]");
+        if (!actBtn) return;
+        const action = actBtn.dataset.cdnAction;
+        if (action === "retry") {
+          const tier = actBtn.dataset.tier;
+          actBtn.disabled = true;
+          const ok = await probeTierHealth(tier);
+          if (ok && tier === "r2_cdn") {
+            state.cdnMode = "auto";
+            state.autoTierIdx = 0;
+            tierLastOkAt.clear();
+            tierErrBurst.clear();
+            refreshCdnUi();
+            if (state.catalog) {
+              updateStageSprite(state.activeSpriteIdx, false, false);
+              renderVirtualGrid(false);
+            }
+          } else {
+            renderCdnModal();
+          }
+        } else if (action === "restore") {
+          applyTierSelection("r2_cdn");
+        }
+      });
+    }
 
     document.querySelectorAll("[data-format]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -3647,10 +4074,13 @@
 
     els.stageImg.addEventListener("load", () => {
       els.stageSpinner.classList.add("hidden");
+      if (els.stageImg.dataset.tier) markTierHealth(els.stageImg.dataset.tier, "ok");
     });
 
     els.stageImg.addEventListener("error", () => {
+      const failedTier = els.stageImg.dataset.tier;
       if (state.cdnMode !== "auto") {
+        if (failedTier) probeTierHealth(failedTier);
         els.stageSpinner.classList.add("hidden");
         return;
       }
@@ -3660,7 +4090,6 @@
       const imgRel = els.stageImg.dataset.rel;
       if (!imgRel || imgRel !== currentRel) return;
 
-      const failedTier = els.stageImg.dataset.tier;
       probeAndAdvanceTier(failedTier);
       const step = Number(els.stageImg.dataset.fbIdx);
       const nextIdx = Number.isFinite(step) ? step + 1 : -1;
@@ -4049,7 +4478,8 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (!els.creditsModal.classList.contains("hidden")) closeModal();
+        if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
+        else if (!els.creditsModal.classList.contains("hidden")) closeModal();
         else closeMobileSheet();
         return;
       }
@@ -4085,7 +4515,14 @@
       langCluster: $("lang-cluster"),
       langHintBubble: $("lang-hint-bubble"),
       langSelect: $("lang-select"),
-      cdnSelect: $("cdn-select"),
+      cdnTriggerBtn: $("cdn-trigger-btn"),
+      cdnTriggerLed: $("cdn-trigger-led"),
+      cdnTriggerLabel: $("cdn-trigger-label"),
+      cdnModal: $("cdn-modal"),
+      closeCdnModalBtn: $("close-cdn-modal-btn"),
+      cdnModePill: $("cdn-mode-pill"),
+      cdnTierList: $("cdn-tier-list"),
+      cdnDetailPanel: $("cdn-detail-panel"),
       openCreditsBtn: $("open-credits-btn"),
       footerCreditsBtn: $("footer-credits-btn"),
       upstreamAvatar: $("upstream-avatar"),
