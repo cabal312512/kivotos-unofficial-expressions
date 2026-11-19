@@ -1009,6 +1009,31 @@ body {
   max-width: 66ch;
 }
 
+.hero-noncommercial-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 12px 6px 10px;
+  max-width: 66ch;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.94), rgba(255, 228, 230, 0.78));
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  border-left: 3.5px solid #e11d48;
+  box-shadow:
+    0 3px 10px -4px rgba(225, 29, 72, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  color: #9f1239;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.hero-nc-icon {
+  flex-shrink: 0;
+  color: #e11d48;
+}
+
 .upstream-card {
   border-radius: var(--radius-lg);
   padding: 15px 17px;
@@ -1247,10 +1272,124 @@ body {
 
 .creator-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(236px, 1fr));
-  gap: 11px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
   scroll-behavior: auto;
   transition: opacity 0.25s ease;
+}
+
+@media (min-width: 1025px) and (max-width: 1259px) {
+  .creator-card.creator-vip-gold:not(.creator-card-clone) {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1260px) {
+  /* Bento 1A: 2-row tall imperial-gold hero card on left + 5x2 equal grid on right = 11 zero-gap cards */
+  .creator-strip {
+    grid-template-columns: minmax(218px, 1.16fr) repeat(5, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    align-items: stretch;
+  }
+
+  .creator-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 11px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    padding: 17px 14px 13px;
+    text-align: center;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-card-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: auto 0;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-avatar-wrap {
+    width: 64px;
+    height: 64px;
+    margin-top: 15px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-avatar-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 17px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-vip-crown {
+    width: 34px;
+    height: 21px;
+    bottom: calc(100% + 3px);
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-info {
+    width: 100%;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-badges {
+    justify-content: center;
+    margin-bottom: 4px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-name {
+    font-size: 1.02rem;
+    white-space: normal;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding-top: 10px;
+    margin-top: 10px;
+    font-size: 0.74rem;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-home-link {
+    padding: 3.5px 12px;
+    font-size: 0.72rem;
+    border-radius: 7px;
+  }
+
+  .creator-bottom {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+}
+
+@media (min-width: 1260px) and (max-width: 1419px) {
+  .creator-card:not(.creator-vip-gold) .creator-avatar-wrap,
+  .creator-card:not(.creator-vip-gold) .creator-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-card-row {
+    gap: 9px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-name {
+    font-size: 0.84rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-bottom {
+    font-size: 0.68rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-home-link {
+    padding: 2px 5.5px;
+    font-size: 0.65rem;
+  }
 }
 
 .creator-marquee-shell:has(.creator-strip.collapsed) {
@@ -4083,6 +4222,14 @@ body {
 
   .hero-desc {
     font-size: 0.83rem;
+  }
+
+  .hero-noncommercial-note {
+    display: flex;
+    margin-top: 8px;
+    padding: 5.5px 10px 5.5px 9px;
+    font-size: 0.72rem;
+    gap: 7px;
   }
 
   .swipe-hint-pill {

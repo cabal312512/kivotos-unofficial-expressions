@@ -12,6 +12,8 @@
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
         "Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+      heroNonCommercial:
+        "Non-Commercial Only: Strictly prohibited for commercial use, paid resale, or AI training.",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
       upstreamBased: "Based on Raun0129/MolluTalk",
       upstreamNote:
@@ -114,6 +116,8 @@
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
         "中華圏の有志クリエイター11名による145生徒・全68,073点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+      heroNonCommercial:
+        "商用利用厳禁：非営利の二次創作向けアーカイブです。商用・有料再配布・AI学習利用は禁止です。",
       upstreamLabel: "元のオープンソースプロジェクト",
       upstreamBased: "Raun0129/MolluTalk 派生",
       upstreamNote:
@@ -216,6 +220,8 @@
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
         "11명의 크리에이터가 제작한 145명 학생의 68,073개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+      heroNonCommercial:
+        "상업적 이용 금지: 비영리 팬 아카이브입니다. 상업 이용·유료 재배포·AI 학습 이용을 금지합니다.",
       upstreamLabel: "원본 오픈소스 프로젝트",
       upstreamBased: "Raun0129/MolluTalk 기반",
       upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
@@ -317,6 +323,8 @@
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
         "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,073 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+      heroNonCommercial:
+        "严禁商业使用：本站仅为非盈利同人分享，禁止用于商业售卖、付费打包或 AI 模型训练。",
       upstreamLabel: "上游开源项目致谢",
       upstreamBased: "基于 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
@@ -418,6 +426,8 @@
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
         "收錄 11 位社群作者繪製的 145 位學生、共 68,073 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+      heroNonCommercial:
+        "嚴禁商業使用：本站僅供非營利同人分享，禁止用於商業販售、付費打包或 AI 模型訓練。",
       upstreamLabel: "上游開源專案致謝",
       upstreamBased: "基於 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
