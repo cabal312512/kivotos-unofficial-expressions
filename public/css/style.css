@@ -1297,9 +1297,8 @@ body {
   transition: opacity 0.25s ease;
 }
 
-@media (min-width: 1025px) and (max-width: 1259px) {
+@media (min-width: 641px) and (max-width: 1259px) {
   .creator-strip {
-    grid-template-rows: repeat(3, 1fr);
     align-items: stretch;
   }
 
@@ -1307,10 +1306,189 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    padding: 10px 11px 9px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-card-row {
+    gap: 9px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-avatar-wrap,
+  .creator-card:not(.creator-vip-gold) .creator-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-badges {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .platform-badge {
+    padding: 1px 5.5px;
+    font-size: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .creator-card:not(.creator-vip-gold) .named-tag {
+    padding: 1px 5px;
+    font-size: 0.59rem;
+    white-space: nowrap;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-name {
+    font-size: 0.85rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-former {
+    font-size: 0.65rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-bottom {
+    margin-top: 8px;
+    padding-top: 6px;
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 0.67rem;
+    white-space: nowrap;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-bottom > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-links-row {
+    gap: 3px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-home-link {
+    padding: 2px 6px;
+    font-size: 0.64rem;
+  }
+
+  /* Span-2 horizontal hero banner on tablet / medium desktop = 12 grid cells (zero orphan gaps) */
+  .creator-card.creator-vip-gold:not(.creator-card-clone) {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    align-content: space-between;
+    padding: 12px 14px 10px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-card-row {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 11px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-avatar-wrap {
+    width: 48px;
+    height: 48px;
+    margin-top: 8px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-avatar-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-vip-share {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0 0 0 12px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.74);
+    border: 1px solid rgba(217, 119, 6, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    font-size: 0.69rem;
+    font-weight: 800;
+    color: #92400e;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-bottom {
+    flex: 1 0 100%;
+    margin-top: 9px;
+    padding-top: 7px;
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1120px) and (max-width: 1259px) {
+  .creator-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .creator-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 1fr);
+    gap: 9px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 900px) {
+  .creator-card {
+    padding: 9px 9px 8px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-card-row {
+    gap: 7.5px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-avatar-wrap,
+  .creator-card:not(.creator-vip-gold) .creator-avatar-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-name {
+    font-size: 0.8rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-former {
+    font-size: 0.62rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-bottom {
+    font-size: 0.63rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-home-link {
+    padding: 1.5px 4.5px;
+    font-size: 0.6rem;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) {
-    grid-column: span 2;
+    padding: 10px 12px 9px;
+  }
+
+  .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-vip-share {
+    font-size: 0.64rem;
+    padding: 3px 9px;
+    margin-left: 8px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 767px) {
+  .creator-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, 1fr);
+    gap: 9px;
   }
 }
 
@@ -1342,10 +1520,9 @@ body {
   }
 
   .creator-card:not(.creator-vip-gold) .creator-badges {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 4px;
     margin-bottom: 2px;
-    overflow: hidden;
   }
 
   .creator-card:not(.creator-vip-gold) .platform-badge {
@@ -1372,8 +1549,8 @@ body {
     margin-top: 8px;
     padding-top: 6px;
     flex-wrap: nowrap;
-    gap: 4px;
-    font-size: 0.66rem;
+    gap: 3px;
+    font-size: 0.63rem;
     white-space: nowrap;
   }
 
@@ -1388,8 +1565,8 @@ body {
   }
 
   .creator-card:not(.creator-vip-gold) .creator-home-link {
-    padding: 2px 5px;
-    font-size: 0.63rem;
+    padding: 2px 4.5px;
+    font-size: 0.6rem;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) {
@@ -1471,11 +1648,38 @@ body {
 }
 
 @media (min-width: 1260px) and (max-width: 1379px) {
+  .creator-strip {
+    grid-template-columns: minmax(194px, 1.02fr) repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .creator-card:not(.creator-vip-gold) {
+    padding: 8.5px 8.5px 7.5px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-card-row {
+    gap: 7px;
+  }
+
   .creator-card:not(.creator-vip-gold) .creator-avatar-wrap,
   .creator-card:not(.creator-vip-gold) .creator-avatar-img {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 10px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-badges {
+    gap: 2.5px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .platform-badge {
+    padding: 1px 4px;
+    font-size: 0.56rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .named-tag {
+    padding: 1px 3.5px;
+    font-size: 0.55rem;
   }
 
   .creator-card:not(.creator-vip-gold) .creator-name {
@@ -1483,12 +1687,17 @@ body {
   }
 
   .creator-card:not(.creator-vip-gold) .creator-bottom {
-    font-size: 0.62rem;
+    gap: 2.5px;
+    font-size: 0.58rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-links-row {
+    gap: 2.5px;
   }
 
   .creator-card:not(.creator-vip-gold) .creator-home-link {
-    padding: 1.5px 4.5px;
-    font-size: 0.6rem;
+    padding: 1.5px 3.5px;
+    font-size: 0.56rem;
   }
 }
 
