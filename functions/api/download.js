@@ -5,6 +5,8 @@ const UPSTREAM_BASES = [
   "https://pub-dd7c68047288490aaed41bf7e8b16858.r2.dev",
   "https://cdn.jsdelivr.net/gh/ggg555ttt/MoeTalk@main/GameData/BLDA/CharFace",
   "https://raw.githubusercontent.com/ggg555ttt/MoeTalk/main/GameData/BLDA/CharFace",
+  "https://cdn.jsdelivr.net/gh/cabal312512/kivotos-expressions-mirror@main",
+  "https://raw.githubusercontent.com/cabal312512/kivotos-expressions-mirror/main",
 ];
 
 function sanitizeDownloadName(rawName, fallbackName) {

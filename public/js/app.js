@@ -6,7 +6,6 @@
     en: {
       brandTag: "EXPRESSION ARCHIVE",
       cdnAuto: "CDN: Auto",
-      cdnLocal: "Local Preview",
       creditsBtn: "Notice & Site Author",
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
@@ -111,7 +110,6 @@
     jp: {
       brandTag: "表情差分アーカイブ",
       cdnAuto: "CDN: 自動",
-      cdnLocal: "ローカル",
       creditsBtn: "免責・運営者連絡",
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
@@ -216,7 +214,6 @@
     kr: {
       brandTag: "표정 아카이브",
       cdnAuto: "CDN: 자동",
-      cdnLocal: "로컬 미리보기",
       creditsBtn: "공지 · 운영자 연락",
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
@@ -320,7 +317,6 @@
     zh_cn: {
       brandTag: "拓展差分档案馆",
       cdnAuto: "CDN: 自动",
-      cdnLocal: "本地直连",
       creditsBtn: "声明与联系网站作者",
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
@@ -424,7 +420,6 @@
     zh_tw: {
       brandTag: "擴展差分檔案館",
       cdnAuto: "CDN: 自動",
-      cdnLocal: "本機直連",
       creditsBtn: "聲明與聯繫網站作者",
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
@@ -568,7 +563,6 @@
     exportFormat: "png",
     cdnMode: "auto",
     autoTierIdx: 0,
-    localAvailable: false,
     searchQuery: "",
     activeSchool: "ALL",
     activeCreatorFilter: null,
@@ -1024,8 +1018,10 @@
   const R2_PUBLIC_BASE = "https://pub-dd7c68047288490aaed41bf7e8b16858.r2.dev";
   const JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/ggg555ttt/MoeTalk@main/GameData/BLDA/CharFace";
   const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ggg555ttt/MoeTalk/main/GameData/BLDA/CharFace";
+  const MIRROR_JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/cabal312512/kivotos-expressions-mirror@main";
+  const MIRROR_GITHUB_RAW_BASE = "https://raw.githubusercontent.com/cabal312512/kivotos-expressions-mirror/main";
   const CDN_PROBE_REL = "CFID_6/CharID_104/0.webp";
-  const AUTO_CDN_TIERS = ["r2_cdn", "r2", "jsdelivr", "github"];
+  const AUTO_CDN_TIERS = ["r2_cdn", "r2", "jsdelivr", "github", "mirror_jsdelivr", "mirror_github"];
   const tierProbeInFlight = new Map();
   const tierLastOkAt = new Map();
   const tierErrBurst = new Map();
@@ -1038,7 +1034,6 @@
   }
 
   function getUrlForTier(tier, rel) {
-    if (tier === "local") return `/sprites/${rel}`;
     if (tier === "r2_cdn") return `${R2_CUSTOM_BASE}/${rel}`;
     if (tier === "r2") {
       const r2Base =
@@ -1048,12 +1043,13 @@
       return `${r2Base}/${rel}`;
     }
     if (tier === "github") return `${GITHUB_RAW_BASE}/${rel}`;
+    if (tier === "mirror_jsdelivr") return `${MIRROR_JSDELIVR_BASE}/${rel}`;
+    if (tier === "mirror_github") return `${MIRROR_GITHUB_RAW_BASE}/${rel}`;
     return `${JSDELIVR_BASE}/${rel}`;
   }
 
   function getActiveEffectiveTier() {
     if (state.cdnMode !== "auto") return state.cdnMode;
-    if (state.localAvailable) return "local";
     return AUTO_CDN_TIERS[Math.min(state.autoTierIdx, AUTO_CDN_TIERS.length - 1)];
   }
 
@@ -1085,7 +1081,7 @@
   }
 
   function probeAndAdvanceTier(failedTier, force = false) {
-    if (state.cdnMode !== "auto" || state.localAvailable) return Promise.resolve(false);
+    if (state.cdnMode !== "auto") return Promise.resolve(false);
     if (getActiveEffectiveTier() !== failedTier) return Promise.resolve(true);
 
     const failedIdx = AUTO_CDN_TIERS.indexOf(failedTier);
@@ -1106,13 +1102,13 @@
           tierErrBurst.set(failedTier, 0);
           return false;
         }
-        if (state.cdnMode !== "auto" || state.localAvailable || getActiveEffectiveTier() !== failedTier) {
+        if (state.cdnMode !== "auto" || getActiveEffectiveTier() !== failedTier) {
           return false;
         }
         for (let nextIdx = failedIdx + 1; nextIdx < AUTO_CDN_TIERS.length; nextIdx++) {
           const cand = AUTO_CDN_TIERS[nextIdx];
           if (await probeTierHealth(cand)) {
-            if (state.cdnMode === "auto" && !state.localAvailable && state.autoTierIdx < nextIdx) {
+            if (state.cdnMode === "auto" && state.autoTierIdx < nextIdx) {
               state.autoTierIdx = nextIdx;
               tierErrBurst.clear();
               preloadCache.clear();
@@ -2372,7 +2368,7 @@
           imgEl.addEventListener("load", () => imgWrap.classList.add("loaded"), { once: true });
         }
         imgEl.addEventListener("error", () => {
-          if (state.cdnMode !== "auto" || state.localAvailable) {
+          if (state.cdnMode !== "auto") {
             imgWrap.classList.add("loaded");
             return;
           }
@@ -2436,7 +2432,7 @@
   async function fetchSpriteBlob(cfid, folder, idx) {
     const rel = getSpriteRel(cfid, folder, idx);
     const activeTier = getActiveEffectiveTier();
-    if (state.cdnMode !== "auto" || state.localAvailable) {
+    if (state.cdnMode !== "auto") {
       return await fetchBlob(getUrlForTier(activeTier, rel));
     }
 
@@ -3654,7 +3650,7 @@
     });
 
     els.stageImg.addEventListener("error", () => {
-      if (state.cdnMode !== "auto" || state.localAvailable) {
+      if (state.cdnMode !== "auto") {
         els.stageSpinner.classList.add("hidden");
         return;
       }
@@ -4193,19 +4189,8 @@
 
     initParticles();
 
-    const [, , catalogData] = await Promise.all([
+    const [, catalogData] = await Promise.all([
       detectVisitorLanguage(),
-      (async () => {
-        try {
-          const probe = await fetch("/api/local", { cache: "no-store" });
-          if (probe.ok) {
-            const info = await probe.json();
-            state.localAvailable = Boolean(info && info.local);
-          }
-        } catch {
-          state.localAvailable = false;
-        }
-      })(),
       fetch("data/catalog.json").then((r) => r.json()),
     ]);
 
