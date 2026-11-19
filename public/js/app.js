@@ -12,8 +12,8 @@
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
         "Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
-      heroNcTag: "NON-COMMERCIAL",
-      heroNonCommercial: "Strictly for free fan creation · No resale or paid use",
+      heroNcTag: "NO COMMERCIAL",
+      heroNonCommercial: "Free fan archive · No resale / paid use",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
       upstreamBased: "Based on Raun0129/MolluTalk",
       upstreamNote:
@@ -117,8 +117,8 @@
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
         "中華圏の有志クリエイター11名による145生徒・全68,073点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
-      heroNcTag: "商用利用厳禁",
-      heroNonCommercial: "非営利ファンアーカイブ · 販売や有料配布は一切禁止",
+      heroNcTag: "商用厳禁",
+      heroNonCommercial: "非営利ファン企画 · 販売や有料配布禁止",
       upstreamLabel: "元のオープンソースプロジェクト",
       upstreamBased: "Raun0129/MolluTalk 派生",
       upstreamNote:
@@ -222,8 +222,8 @@
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
         "11명의 크리에이터가 제작한 145명 학생의 68,073개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
-      heroNcTag: "상업 이용 금지",
-      heroNonCommercial: "비영리 팬 아카이브 · 판매 및 유료 재배포 엄격 금지",
+      heroNcTag: "상업 금지",
+      heroNonCommercial: "비영리 팬 아카이브 · 판매 및 유료 공유 금지",
       upstreamLabel: "원본 오픈소스 프로젝트",
       upstreamBased: "Raun0129/MolluTalk 기반",
       upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
@@ -327,7 +327,7 @@
       heroDesc:
         "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,073 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
-      heroNonCommercial: "非盈利同人公益归档 · 严禁用于售卖与一切商业用途",
+      heroNonCommercial: "非盈利同人归档 · 严禁售卖与商业用途",
       upstreamLabel: "上游开源项目致谢",
       upstreamBased: "基于 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
@@ -431,7 +431,7 @@
       heroDesc:
         "收錄 11 位社群作者繪製的 145 位學生、共 68,073 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
-      heroNonCommercial: "非營利同人公益歸檔 · 嚴禁用於販售與一切商業用途",
+      heroNonCommercial: "非營利同人歸檔 · 嚴禁販售與商業用途",
       upstreamLabel: "上游開源專案致謝",
       upstreamBased: "基於 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",

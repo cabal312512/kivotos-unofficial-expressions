@@ -4334,23 +4334,40 @@ body {
 
   .hero-noncommercial-note {
     display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-wrap: nowrap;
+    align-items: stretch;
     margin-top: 8px;
-    border-radius: 11px;
-    padding: 4px;
-    gap: 6px;
+    border-radius: 999px;
+    overflow: hidden;
+    padding: 0;
+    gap: 0;
+    max-width: 100%;
   }
 
   .hero-nc-stamp {
-    padding: 3.5px 8px;
-    border-radius: 7px;
-    font-size: 0.64rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px 5px 10px;
+    border-radius: 0;
+    font-size: 0.62rem;
+    line-height: 1.2;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .hero-nc-icon {
+    width: 11px;
+    height: 11px;
   }
 
   .hero-nc-body {
-    padding: 2px 6px;
-    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    padding: 5px 11px 5px 8px;
+    font-size: 0.66rem;
+    line-height: 1.28;
+    min-width: 0;
   }
 
   .swipe-hint-pill {
