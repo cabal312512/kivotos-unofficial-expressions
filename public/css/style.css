@@ -1260,17 +1260,41 @@ body {
 
 .hero-status-bar {
   display: flex;
-  align-items: center;
+  flex-direction: row;
   flex-wrap: wrap;
-  gap: 7px 8px;
-  margin-top: 13px;
+  align-items: center;
+  gap: 7px 7px;
+  margin-top: 11px;
 }
 
 .hero-meta-chips {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: contents;
+}
+
+.hero-mini-chip.is-feedback {
+  min-height: 25px;
+  height: auto;
+  max-width: 100%;
+  padding: 3.5px 10.5px;
+  gap: 5px;
+  border: 1px dashed rgba(18, 138, 250, 0.3);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.94), rgba(235, 246, 255, 0.88));
+  color: var(--ink-secondary);
+  font-size: 0.69rem;
+  font-weight: 600;
+  white-space: normal;
+  line-height: 1.38;
+}
+
+.hero-mini-chip.is-feedback:hover {
+  border-style: solid;
+  border-color: rgba(18, 138, 250, 0.52);
+  color: var(--azure-deep);
+}
+
+.hero-feedback-icon {
+  color: var(--azure);
+  flex-shrink: 0;
 }
 
 .hero-mini-chip {
@@ -5496,6 +5520,8 @@ body {
   }
 
   .hero-meta-chips {
+    display: inline-flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 5.5px 6px;
   }
@@ -5505,6 +5531,15 @@ body {
     padding: 0 8.5px;
     gap: 4.5px;
     font-size: 0.67rem;
+  }
+
+  .hero-mini-chip.is-feedback {
+    height: auto;
+    min-height: 24px;
+    padding: 3.5px 10px;
+    font-size: 0.65rem;
+    text-align: center;
+    justify-content: center;
   }
 
   .hero-dl-num {
