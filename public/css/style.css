@@ -1011,27 +1011,46 @@ body {
 
 .hero-noncommercial-note {
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 6px 12px 6px 10px;
-  max-width: 66ch;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(255, 241, 242, 0.94), rgba(255, 228, 230, 0.78));
-  border: 1px solid rgba(225, 29, 72, 0.28);
-  border-left: 3.5px solid #e11d48;
+  align-items: stretch;
+  margin-top: 11px;
+  max-width: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(225, 29, 72, 0.34);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.92) 100%);
   box-shadow:
-    0 3px 10px -4px rgba(225, 29, 72, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88);
-  color: #9f1239;
-  font-size: 0.78rem;
-  font-weight: 700;
-  line-height: 1.45;
+    0 5px 14px -5px rgba(225, 29, 72, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.hero-nc-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4.5px 10px 4.5px 11px;
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 55%, #be123c 100%);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-shadow: 0 1px 1px rgba(136, 19, 55, 0.25);
 }
 
 .hero-nc-icon {
   flex-shrink: 0;
-  color: #e11d48;
+  color: #fff1f2;
+}
+
+.hero-nc-body {
+  display: inline-flex;
+  align-items: center;
+  padding: 4.5px 13px 4.5px 10px;
+  color: #9f1239;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
 .upstream-card {
@@ -1279,15 +1298,27 @@ body {
 }
 
 @media (min-width: 1025px) and (max-width: 1259px) {
+  .creator-strip {
+    grid-template-rows: repeat(3, 1fr);
+    align-items: stretch;
+  }
+
+  .creator-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .creator-card.creator-vip-gold:not(.creator-card-clone) {
     grid-column: span 2;
   }
 }
 
 @media (min-width: 1260px) {
-  /* Bento 1A: 2-row tall imperial-gold hero card on left + 5x2 equal grid on right = 11 zero-gap cards */
+  /* Bento 1A: 2-row tall imperial-gold hero card on left + uniform 5x2 grid on right = 11 zero-gap cards */
   .creator-strip {
-    grid-template-columns: minmax(218px, 1.16fr) repeat(5, minmax(0, 1fr));
+    grid-template-columns: minmax(210px, 1.08fr) repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
     grid-auto-flow: dense;
     align-items: stretch;
   }
@@ -1296,39 +1327,101 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 10px 11px;
+    padding: 10px 10px 9px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-card-row {
+    gap: 8.5px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-avatar-wrap,
+  .creator-card:not(.creator-vip-gold) .creator-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-badges {
+    flex-wrap: nowrap;
+    gap: 4px;
+    margin-bottom: 2px;
+    overflow: hidden;
+  }
+
+  .creator-card:not(.creator-vip-gold) .platform-badge {
+    padding: 1px 5px;
+    font-size: 0.59rem;
+    white-space: nowrap;
+  }
+
+  .creator-card:not(.creator-vip-gold) .named-tag {
+    padding: 1px 4.5px;
+    font-size: 0.58rem;
+    white-space: nowrap;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-name {
+    font-size: 0.82rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-former {
+    font-size: 0.64rem;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-bottom {
+    margin-top: 8px;
+    padding-top: 6px;
+    flex-wrap: nowrap;
+    gap: 4px;
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-bottom > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-links-row {
+    gap: 3px;
+  }
+
+  .creator-card:not(.creator-vip-gold) .creator-home-link {
+    padding: 2px 5px;
+    font-size: 0.63rem;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) {
     grid-column: 1;
     grid-row: 1 / span 2;
-    padding: 17px 14px 13px;
+    padding: 14px 13px 11px;
     text-align: center;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-card-row {
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     margin: auto 0;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-avatar-wrap {
-    width: 64px;
-    height: 64px;
-    margin-top: 15px;
+    width: 56px;
+    height: 56px;
+    margin-top: 13px;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-avatar-img {
-    width: 64px;
-    height: 64px;
-    border-radius: 17px;
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-vip-crown {
-    width: 34px;
-    height: 21px;
-    bottom: calc(100% + 3px);
+    width: 32px;
+    height: 20px;
+    bottom: calc(100% + 2.5px);
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-info {
@@ -1337,58 +1430,49 @@ body {
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-badges {
     justify-content: center;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-name {
-    font-size: 1.02rem;
+    font-size: 0.98rem;
     white-space: normal;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-bottom {
     flex-direction: column;
     align-items: center;
-    gap: 7px;
-    padding-top: 10px;
-    margin-top: 10px;
-    font-size: 0.74rem;
+    gap: 6px;
+    padding-top: 8px;
+    margin-top: 8px;
+    font-size: 0.72rem;
   }
 
   .creator-card.creator-vip-gold:not(.creator-card-clone) .creator-home-link {
-    padding: 3.5px 12px;
-    font-size: 0.72rem;
+    padding: 3px 13px;
+    font-size: 0.7rem;
     border-radius: 7px;
-  }
-
-  .creator-bottom {
-    flex-wrap: wrap;
-    row-gap: 4px;
   }
 }
 
-@media (min-width: 1260px) and (max-width: 1419px) {
+@media (min-width: 1260px) and (max-width: 1379px) {
   .creator-card:not(.creator-vip-gold) .creator-avatar-wrap,
   .creator-card:not(.creator-vip-gold) .creator-avatar-img {
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-  }
-
-  .creator-card:not(.creator-vip-gold) .creator-card-row {
-    gap: 9px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
   }
 
   .creator-card:not(.creator-vip-gold) .creator-name {
-    font-size: 0.84rem;
+    font-size: 0.78rem;
   }
 
   .creator-card:not(.creator-vip-gold) .creator-bottom {
-    font-size: 0.68rem;
+    font-size: 0.62rem;
   }
 
   .creator-card:not(.creator-vip-gold) .creator-home-link {
-    padding: 2px 5.5px;
-    font-size: 0.65rem;
+    padding: 1.5px 4.5px;
+    font-size: 0.6rem;
   }
 }
 
@@ -1406,6 +1490,9 @@ body {
 
 .creator-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   border-radius: var(--radius-md);
   padding: 12px 13px;
   background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.85));
@@ -1624,9 +1711,47 @@ body {
 }
 
 .creator-card.creator-vip-gold .creator-card-row,
+.creator-card.creator-vip-gold .creator-vip-share,
 .creator-card.creator-vip-gold .creator-bottom {
   position: relative;
   z-index: 1;
+}
+
+.creator-vip-share {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 5px 9px 6px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(217, 119, 6, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.creator-vip-share-text {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #92400e;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+}
+
+.creator-vip-share-track {
+  display: block;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(217, 119, 6, 0.16);
+  overflow: hidden;
+}
+
+.creator-vip-share-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #d97706 0%, #f59e0b 55%, #fde047 100%);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.45);
 }
 
 .creator-card.creator-vip-gold:hover {
@@ -4225,11 +4350,24 @@ body {
   }
 
   .hero-noncommercial-note {
-    display: flex;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
     margin-top: 8px;
-    padding: 5.5px 10px 5.5px 9px;
-    font-size: 0.72rem;
-    gap: 7px;
+    border-radius: 11px;
+    padding: 4px;
+    gap: 6px;
+  }
+
+  .hero-nc-stamp {
+    padding: 3.5px 8px;
+    border-radius: 7px;
+    font-size: 0.64rem;
+  }
+
+  .hero-nc-body {
+    padding: 2px 6px;
+    font-size: 0.7rem;
   }
 
   .swipe-hint-pill {
@@ -4272,7 +4410,7 @@ body {
   }
 
   .creator-card-clone {
-    display: block;
+    display: flex;
   }
 
   .filter-bar {
