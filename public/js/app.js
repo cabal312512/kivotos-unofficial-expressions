@@ -1846,7 +1846,11 @@
       lastTs = ts;
 
       const sheetOpen = els.inspectorPane && els.inspectorPane.classList.contains("sheet-open");
-      const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
+      const modalOpen =
+        (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
+        (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
+        (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
+        (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"));
       if (
         marqueeVisible &&
         ts >= scrollingPageUntil &&
@@ -3896,7 +3900,7 @@
     const count = 24;
     const haloCount = 5;
     let lastDraw = 0;
-    const frameInterval = 32; // Smooth ~30fps cap saves 50-78% Canvas work on 60-144Hz monitors
+    const frameInterval = 42; // Smooth ~24fps cap reduces background canvas work without visible stutter
     let particleRaf = 0;
     let resizeRaf = 0;
 
@@ -3965,7 +3969,11 @@
       particleRaf = 0;
       if (!shouldRunParticles()) return;
 
-      const modalOpen = els.creditsModal && !els.creditsModal.classList.contains("hidden");
+      const modalOpen =
+        (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
+        (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
+        (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
+        (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"));
       const elapsed = lastDraw ? ts - lastDraw : frameInterval;
       if (!modalOpen && elapsed >= frameInterval) {
         const dtScale = Math.min(2.5, elapsed / 16.67);
