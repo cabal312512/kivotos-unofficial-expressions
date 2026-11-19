@@ -1276,12 +1276,8 @@
       : "";
     const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68073;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
-    const barPct = Math.min(100, Math.max(10, (c.spriteCount / totalAll) * 100)).toFixed(1);
     const vipShareHtml = isVipGold
-      ? `<div class="creator-vip-share">
-          <span class="creator-vip-share-text">${t("vipShareLine").replace("{pct}", String(sharePct))}</span>
-          <span class="creator-vip-share-track" aria-hidden="true"><span class="creator-vip-share-fill" style="width:${barPct}%"></span></span>
-        </div>`
+      ? `<div class="creator-vip-share">${t("vipShareLine").replace("{pct}", String(sharePct))}</div>`
       : "";
     return `
       <article class="creator-card ${active} ${goldCls} ${cloneCls}" data-cfid="${c.id}" style="animation-delay:${Math.min(idx * 24, 240)}ms" tabindex="${isClone ? "-1" : "0"}" role="button" aria-pressed="${Boolean(active)}" ${isClone ? 'aria-hidden="true"' : ""}>
