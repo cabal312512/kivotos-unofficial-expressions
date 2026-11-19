@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261119-6" />
+  <link rel="stylesheet" href="css/style.css?v=20261119-7" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -171,6 +171,17 @@
 
     <!-- Creator Spotlight Wall -->
     <section class="spotlight-section" aria-labelledby="spotlight-heading">
+      <!-- Subtle Mobile In-App Browser Notice -->
+      <div class="mobile-inapp-tip" id="mobile-inapp-tip" role="note">
+        <span class="mobile-tip-badge" data-i18n="tipBadgeLabel">TIP</span>
+        <p class="mobile-tip-text" data-i18n="spotlightMobileTip">
+          In-app browsers (X / Twitter, WeChat, etc.) may restrict saving files. Tap ⋯ → Open in Safari / Chrome for effortless downloads!
+        </p>
+        <button type="button" class="mobile-tip-copy-btn" id="spotlight-copy-url-btn">
+          <span data-i18n="copyLinkShort">Copy URL</span>
+        </button>
+      </div>
+
       <div class="section-header">
         <div class="section-title-wrap">
           <span class="accent-bar"></span>
@@ -187,17 +198,6 @@
         <div class="creator-strip" id="creator-strip">
           <!-- Populated by app.js -->
         </div>
-      </div>
-
-      <!-- Subtle Mobile In-App Browser Notice -->
-      <div class="mobile-inapp-tip" id="mobile-inapp-tip" role="note">
-        <span class="mobile-tip-badge" data-i18n="tipBadgeLabel">TIP</span>
-        <p class="mobile-tip-text" data-i18n="spotlightMobileTip">
-          In-app browsers (X / Twitter, WeChat, etc.) may restrict saving files. Tap ⋯ → Open in Safari / Chrome for effortless downloads!
-        </p>
-        <button type="button" class="mobile-tip-copy-btn" id="spotlight-copy-url-btn">
-          <span data-i18n="copyLinkShort">Copy URL</span>
-        </button>
       </div>
     </section>
 
@@ -538,6 +538,6 @@
   </div>
 
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261119-6"></script>
+  <script src="js/app.js?v=20261119-7"></script>
 </body>
 </html>

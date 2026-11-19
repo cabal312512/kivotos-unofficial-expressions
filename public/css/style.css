@@ -1215,29 +1215,29 @@ body {
   background: rgba(18, 138, 250, 0.09);
 }
 
-/* Mobile-only Refined In-App Download Notice under Creator Spotlight */
+/* Mobile-only Refined In-App Download Notice above Creator Spotlight */
 .mobile-inapp-tip {
   display: none;
 }
 
 @media (max-width: 1024px) {
   .mobile-inapp-tip {
-    margin-top: 9px;
+    margin: 0 0 10px;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 9px 11px;
     border-radius: 12px;
-    background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
-    border: 1.5px solid #ef4444;
-    box-shadow: 0 3px 10px rgba(239, 68, 68, 0.16);
+    background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+    border: 1.5px solid #f97316;
+    box-shadow: 0 3px 10px rgba(249, 115, 22, 0.16);
   }
 
   .mobile-tip-badge {
     flex-shrink: 0;
     padding: 2px 7px;
     border-radius: 999px;
-    background: #dc2626;
+    background: #ea580c;
     color: #ffffff;
     font-size: 0.63rem;
     font-weight: 800;
@@ -1251,14 +1251,14 @@ body {
     font-size: 0.72rem;
     line-height: 1.44;
     font-weight: 700;
-    color: #7f1d1d;
+    color: #9a3412;
   }
 
   .mobile-tip-copy-btn {
     flex-shrink: 0;
-    border: 1px solid rgba(220, 38, 38, 0.45);
+    border: 1px solid rgba(234, 88, 12, 0.42);
     background: #ffffff;
-    color: #b91c1c;
+    color: #c2410c;
     border-radius: 8px;
     padding: 4px 9px;
     font-family: inherit;
@@ -4333,15 +4333,31 @@ body {
   }
 
   .hero-noncommercial-note {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     flex-wrap: nowrap;
     align-items: stretch;
-    margin-top: 8px;
+    margin: 9px auto 0;
     border-radius: 999px;
     overflow: hidden;
     padding: 0;
     gap: 0;
     max-width: 100%;
+  }
+
+  .upstream-links {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+  }
+
+  .ext-chip {
+    justify-content: center;
+    padding: 5px 4px;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    min-width: 0;
   }
 
   .hero-nc-stamp {
@@ -4730,6 +4746,15 @@ body {
 
   .roster-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .upstream-links {
+    gap: 4px;
+  }
+
+  .ext-chip {
+    padding: 4.5px 2px;
+    font-size: 0.63rem;
   }
 
   .basket-dock,
