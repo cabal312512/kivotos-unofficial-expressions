@@ -1021,11 +1021,10 @@
   }
 
   const R2_CUSTOM_BASE = "https://ba-cdn.somethingnicehere.com";
-  const R2_PUBLIC_BASE = "https://pub-dd7c68047288490aaed41bf7e8b16858.r2.dev";
   const JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/ggg555ttt/MoeTalk@main/GameData/BLDA/CharFace";
   const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ggg555ttt/MoeTalk/main/GameData/BLDA/CharFace";
   const CDN_PROBE_REL = "CFID_6/CharID_104/0.webp";
-  const AUTO_CDN_TIERS = ["r2_cdn", "r2", "jsdelivr", "github"];
+  const AUTO_CDN_TIERS = ["r2_cdn", "jsdelivr", "github"];
   const tierProbeInFlight = new Map();
   const tierLastOkAt = new Map();
   const tierErrBurst = new Map();
@@ -1039,14 +1038,7 @@
 
   function getUrlForTier(tier, rel) {
     if (tier === "local") return `/sprites/${rel}`;
-    if (tier === "r2_cdn") return `${R2_CUSTOM_BASE}/${rel}`;
-    if (tier === "r2") {
-      const r2Base =
-        typeof window.R2_PUBLIC_URL === "string" && window.R2_PUBLIC_URL
-          ? window.R2_PUBLIC_URL.replace(/\/$/, "")
-          : R2_PUBLIC_BASE;
-      return `${r2Base}/${rel}`;
-    }
+    if (tier === "r2_cdn" || tier === "r2") return `${R2_CUSTOM_BASE}/${rel}`;
     if (tier === "github") return `${GITHUB_RAW_BASE}/${rel}`;
     return `${JSDELIVR_BASE}/${rel}`;
   }
