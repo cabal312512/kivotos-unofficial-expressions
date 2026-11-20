@@ -96,15 +96,18 @@ check("latest entry red marker", src.includes("bringing the archive to 68,670.\"
 check("renderer red class", src.includes('class="is-new-sprites"'), true);
 check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
 
-check("css double glow", css.includes("changelogGlowPulse"), true);
-check("css glow runs twice", css.includes("0.4s 2 normal both"), true);
-check("css dot blink", css.includes("changelogDotBlink"), true);
+check("css whole-pill flash", css.includes("changelogPillFlash"), true);
+check("css glow runs twice", css.includes("0.35s 2 normal both"), true);
+check("css dot blink fast", css.includes("changelogDotBlink 0.26s"), true);
+check("css dot is amber", css.includes("background: #f59e0b"), true);
+check("css pill body keeps its color", !css.includes("linear-gradient(160deg, rgba(255, 253, 244"), true);
+check("css no left-only radial glow", !css.includes("62% 130% at 30% 50%"), true);
 check("css red line", css.includes(".changelog-items li.is-new-sprites"), true);
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
-check("css animates opacity/transform only", /@keyframes changelogGlowPulse \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
+check("css animates opacity/transform only", /@keyframes changelogPillFlash \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
 check("html fallback date", html.includes('<span class="hero-mini-ver">11.21</span>'), true);
-check("html cache version", html.includes("app.js?v=20261121-04") && html.includes("style.css?v=20261121-04"), true);
+check("html cache version", html.includes("app.js?v=20261121-05") && html.includes("style.css?v=20261121-05"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
