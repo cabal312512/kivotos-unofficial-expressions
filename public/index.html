@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261120-01" />
+  <link rel="stylesheet" href="css/style.css?v=20261120-05" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -133,7 +133,7 @@
                 <span data-i18n="changelogBtn">Changelog</span>
                 <span class="hero-mini-ver">11.19</span>
               </button>
-              <div class="hero-mini-chip is-downloads" id="hero-downloads-pill" title="0">
+              <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 3v12"/>
                   <path d="m7 10 5 5 5-5"/>
@@ -141,7 +141,7 @@
                 </svg>
                 <span class="hero-dl-label" data-i18n="heroDownloadsLabel">Downloads</span>
                 <strong class="hero-dl-num" id="hero-download-count">--</strong>
-              </div>
+              </button>
               <a class="hero-mini-chip is-author" id="hero-author-link" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
                 <svg class="hero-mini-twitter" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
@@ -175,15 +175,15 @@
           <p class="upstream-note" data-i18n="upstreamNote">
             All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:
           </p>
-          <p class="upstream-future-note" data-i18n="upstreamFuture">
-            ✦ Continuously Updated: Additional fan-made sprite packs from other artists &amp; community sources will also be collected here over time.
-          </p>
           <div class="upstream-links">
             <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip">GitHub ↗</a>
             <a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip">GitLab ↗</a>
             <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer" class="ext-chip ext-bili">Bilibili ↗</a>
             <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer" class="ext-chip ext-tieba">Tieba ↗</a>
           </div>
+          <p class="upstream-future-note" data-i18n="upstreamFuture">
+            ✦ Continuously Updated: Additional fan-made sprite packs from other artists &amp; community sources will also be collected here over time.
+          </p>
         </aside>
       </div>
     </section>
@@ -201,10 +201,32 @@
         </button>
       </div>
 
+      <!-- Calm Flat Kivotos Creator Respect & Attribution Notice -->
+      <div class="spotlight-respect-banner" role="note">
+        <span class="respect-accent-line" aria-hidden="true"></span>
+        <span class="respect-icon" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20.6C6.8 16.4 3.5 13.1 3.5 9.1 3.5 6.4 5.6 4.4 8.2 4.4c1.6 0 3.1.8 3.8 2 .7-1.2 2.2-2 3.8-2 2.6 0 4.7 2 4.7 4.7 0 4-3.3 7.3-8.5 11.5z"/>
+          </svg>
+        </span>
+        <p class="respect-text">
+          <span class="respect-clause-main" data-i18n="spotlightRespectNotice">Every sprite here represents dedicated time and effort by its creator. Please respect the artists' hard work, refrain from baseless speculation or disparagement, and strictly avoid any unlawful use.</span>
+          <span class="respect-credit-line"><span class="respect-divider" aria-hidden="true">✦</span><span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.</span></span>
+        </p>
+        <svg class="respect-filigree" width="38" height="20" viewBox="0 0 38 20" fill="none" aria-hidden="true">
+          <path d="M29 2.5L30.2 5.8L33.5 7L30.2 8.2L29 11.5L27.8 8.2L24.5 7L27.8 5.8L29 2.5Z" fill="currentColor" opacity="0.55"/>
+          <path d="M17 9.5L17.8 11.7L20 12.5L17.8 13.3L17 15.5L16.2 13.3L14 12.5L16.2 11.7L17 9.5Z" fill="currentColor" opacity="0.38"/>
+          <circle cx="8" cy="6.5" r="1.3" fill="currentColor" opacity="0.32"/>
+          <circle cx="34.5" cy="15" r="1.1" fill="currentColor" opacity="0.4"/>
+        </svg>
+      </div>
+
       <div class="section-header">
         <div class="section-title-wrap">
-          <span class="accent-bar"></span>
-          <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight · 11 Community Artists</h2>
+          <div class="section-heading-row">
+            <span class="accent-bar" aria-hidden="true"></span>
+            <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight · 11 Community Artists</h2>
+          </div>
           <span class="section-hint" data-i18n="spotlightHint">Click a creator card to filter their students · Visit homepages to support them</span>
           <span class="swipe-hint-pill" data-i18n="swipeHint">⇄ Auto / Swipe</span>
         </div>
@@ -382,6 +404,12 @@
               <div class="sprite-meta">
                 <span class="sprite-index-badge" id="active-sprite-idx">#000</span>
                 <span class="sprite-label-text" id="active-sprite-label">Sprite 000</span>
+                <button type="button" class="sprite-like-btn" id="sprite-like-btn" aria-pressed="false" title="0">
+                  <svg class="sprite-heart-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                  <span class="sprite-like-count" id="sprite-like-count">0</span>
+                </button>
               </div>
               <div class="sprite-btns">
                 <button type="button" class="action-pill" id="select-current-btn">
@@ -583,8 +611,30 @@
     </div>
   </div>
 
+  <!-- Anchored Exact Cumulative Downloads Popover -->
+  <div class="downloads-popover hidden" id="downloads-popover" role="dialog" aria-modal="false" aria-labelledby="downloads-modal-title">
+    <div class="dl-pop-caret" aria-hidden="true"></div>
+    <div class="dl-pop-head">
+      <div class="dl-pop-title-row">
+        <span class="dl-pop-led" aria-hidden="true"></span>
+        <h2 id="downloads-modal-title" data-i18n="downloadsModalTitle">Cumulative Exports</h2>
+      </div>
+      <button type="button" class="dl-pop-close" id="close-downloads-modal-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="dl-pop-readout">
+      <div class="dl-pop-num-line">
+        <strong class="dl-exact-num" id="downloads-exact-num">0</strong>
+        <span class="dl-exact-unit" data-i18n="downloadsUnitLabel">exports</span>
+      </div>
+      <span class="dl-exact-sub hidden" id="downloads-exact-sub"></span>
+    </div>
+    <p class="dl-pop-desc" data-i18n="downloadsModalDesc">
+      Tracks single PNG/WebP downloads alongside sprites bundled inside batch exports and ZIP packs across all visitors.
+    </p>
+  </div>
+
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261120-01"></script>
+  <script src="js/app.js?v=20261120-05"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -21,6 +21,12 @@
       changelogSourceGlobal: "Global",
       changelogSourceLocal: "Local",
       changelogSourcePending: "D1 Pending",
+      downloadsModalTitle: "Cumulative Exports",
+      downloadsUnitLabel: "exports",
+      downloadsModalDesc:
+        "Tracks single PNG/WebP downloads alongside sprites bundled inside batch saves and ZIP packs across all visitors.",
+      downloadsApproxPrefix: "Badge display",
+      likeTooltipPrefix: "Likes",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
       upstreamBased: "Based on Raun0129/MolluTalk",
       upstreamNote:
@@ -28,6 +34,10 @@
       upstreamFuture:
         "✦ Continuously Updated: Additional fan-made sprite packs from other artists & community sources will also be collected here over time.",
       spotlightTitle: "Creator Spotlight · 11 Community Artists",
+      spotlightRespectNotice:
+        "Every sprite here reflects dedicated time and effort from its creator. Please respect the artists' work, refrain from baseless speculation or disparagement, and strictly avoid any unlawful use.",
+      spotlightCreditNotice:
+        "When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.",
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
       swipeHint: "⇄ Auto / Swipe",
       scrollCue: "Swipe / ‹ ›",
@@ -148,6 +158,12 @@
       changelogSourceGlobal: "全体集計",
       changelogSourceLocal: "ローカル集計",
       changelogSourcePending: "D1未接続",
+      downloadsModalTitle: "累計エクスポート数",
+      downloadsUnitLabel: "回",
+      downloadsModalDesc:
+        "全ユーザーの単体PNG/WebP保存および一括保存・ZIP書き出しに含まれた差分の累計総数です。",
+      downloadsApproxPrefix: "バッジ略称",
+      likeTooltipPrefix: "いいね",
       upstreamLabel: "元のオープンソースプロジェクト",
       upstreamBased: "Raun0129/MolluTalk 派生",
       upstreamNote:
@@ -155,6 +171,10 @@
       upstreamFuture:
         "✦ 継続アップデート予定：今後も他の制作者やコミュニティからの非公式差分を順次追加予定です。",
       spotlightTitle: "制作者スポットライト · 11名のコミュニティ作家",
+      spotlightRespectNotice:
+        "ここに掲載されているすべての作品には制作者の多大な時間と心血が注がれています。クリエイターの努力を尊重し、根拠のない憶測や価値を下げる言動、ならびに違法な用途への使用は固くお控えください。",
+      spotlightCreditNotice:
+        "また、公開投稿（MMT動画・同人作品・改変作品など）に使用する際は、概要欄または固定コメントにて該当する作者様を明記してください。",
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
       swipeHint: "⇄ 自動・スワイプ可",
       scrollCue: "左右スクロール ‹ ›",
@@ -275,12 +295,22 @@
       changelogSourceGlobal: "전체 집계",
       changelogSourceLocal: "로컬 집계",
       changelogSourcePending: "D1 미연결",
+      downloadsModalTitle: "누적 다운로드 수",
+      downloadsUnitLabel: "회",
+      downloadsModalDesc:
+        "모든 방문자의 단일 PNG/WebP 저장 및 일괄·ZIP 내보내기에 포함된 차분 총횟수를 합산합니다.",
+      downloadsApproxPrefix: "배지 축약 표시",
+      likeTooltipPrefix: "좋아요",
       upstreamLabel: "원본 오픈소스 프로젝트",
       upstreamBased: "Raun0129/MolluTalk 기반",
       upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
       upstreamFuture:
         "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
       spotlightTitle: "크리에이터 스포트라이트 · 11명의 제작자",
+      spotlightRespectNotice:
+        "이곳의 모든 작품에는 창작자들의 많은 시간과 정성이 담겨 있습니다. 일러스트레이터의 노력을 존중해 주시고, 근거 없는 추측이나 창작 가치를 폄하하는 언행 및 불법적인 용도의 사용을 엄격히 금지합니다.",
+      spotlightCreditNotice:
+        "공개 게시물(MMT 영상, 2차 창작 글·그림, 2차 수정 등)에 차분을 활용할 때는 설명란 또는 고정 댓글에 해당 원작자 출처를 반드시 표기해 주세요.",
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
       swipeHint: "⇄ 자동 · 스와이프",
       scrollCue: "좌우 스크롤 ‹ ›",
@@ -401,12 +431,22 @@
       changelogSourceGlobal: "全站统计",
       changelogSourceLocal: "本地统计",
       changelogSourcePending: "待绑定 D1",
+      downloadsModalTitle: "累计下载次数",
+      downloadsUnitLabel: "次",
+      downloadsModalDesc:
+        "统计全站所有单张 PNG/WebP 导出以及批量下载、ZIP 打包中包含的立绘总张数。",
+      downloadsApproxPrefix: "首页胶囊缩写",
+      likeTooltipPrefix: "获赞",
       upstreamLabel: "上游开源项目致谢",
       upstreamBased: "基于 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
       upstreamFuture:
         "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
       spotlightTitle: "11 位原作者荣誉墙 · Creator Spotlight",
+      spotlightRespectNotice:
+        "这里每一份作品都凝聚着创作者大量的时间与心血，请大家尊重画师们的劳动成果，切勿无端猜测或贬低创作价值，严禁将作品用于任何非法用途。",
+      spotlightCreditNotice:
+        "如果将这些差分用于公开投稿（如 MMT 视频、同人图文、二次整改等）时，请在简介或评论区置顶注明对应的作者来源。",
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
       swipeHint: "⇄ 自动轮播 · 可左右划动",
       scrollCue: "可左右滑动 ‹ ›",
@@ -527,12 +567,22 @@
       changelogSourceGlobal: "全站統計",
       changelogSourceLocal: "本地統計",
       changelogSourcePending: "待綁定 D1",
+      downloadsModalTitle: "累計下載次數",
+      downloadsUnitLabel: "次",
+      downloadsModalDesc:
+        "統計全站所有單張 PNG/WebP 匯出以及批次下載、ZIP 打包中包含的立繪總張數。",
+      downloadsApproxPrefix: "首頁膠囊縮寫",
+      likeTooltipPrefix: "獲讚",
       upstreamLabel: "上游開源專案致謝",
       upstreamBased: "基於 Raun0129/MolluTalk 衍生",
       upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
       upstreamFuture:
         "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
       spotlightTitle: "11 位社群原作者榮譽牆 · Creator Spotlight",
+      spotlightRespectNotice:
+        "這裡每一份作品都凝聚著創作者大量的時間與心血，請大家尊重畫師們的勞動成果，切勿無端猜測或貶低創作價值，嚴禁將作品用於任何非法用途。",
+      spotlightCreditNotice:
+        "如果將這些差分用於公開投稿（如 MMT 影片、同人圖文、二次修改等）時，請在簡介或留言區置頂註明對應的作者來源。",
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
       swipeHint: "⇄ 自動輪播 · 可左右滑動",
       scrollCue: "可左右滑動 ‹ ›",
@@ -712,6 +762,11 @@
     totalDownloads: 0,
     downloadsSource: "init",
     downloadsPersisted: false,
+    spriteLikesCache: new Map(),
+    likedSpritesThisLoad: new Set(),
+    likeBurstTimer: 0,
+    likeFetchTimer: 0,
+    likeClickTimestamps: [],
   };
 
   const els = {};
@@ -1141,7 +1196,7 @@
   const MIRROR_JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/cabal312512/kivotos-expressions-mirror@main";
   const MIRROR_GITHUB_RAW_BASE = "https://raw.githubusercontent.com/cabal312512/kivotos-expressions-mirror/main";
   const CDN_PROBE_REL = "CFID_6/CharID_104/0.webp";
-  const AUTO_CDN_TIERS = ["r2_cdn", "r2", "jsdelivr", "github", "mirror_jsdelivr", "mirror_github"];
+  const AUTO_CDN_TIERS = ["r2_cdn", "r2", "mirror_jsdelivr", "mirror_github", "jsdelivr", "github"];
   const tierProbeInFlight = new Map();
   const tierLastOkAt = new Map();
   const tierErrBurst = new Map();
@@ -1214,48 +1269,14 @@
         kr: "엣지 캐시 가속이 없어 지역 간 지연 시간이 길며, 모든 이미지 요청이 월간 R2 Class B 무료 한도에서 직접 차감됩니다.",
       },
     },
-    jsdelivr: {
-      name: "MoeTalk · jsDelivr",
-      why: {
-        zh_cn: "借助 jsDelivr 公共多网 CDN 代理上游开源项目 MoeTalk 的 GitHub 仓库。当自有源站受限时，优先由公共 CDN 分担访问流量。",
-        zh_tw: "借助 jsDelivr 公共多網 CDN 代理上游開源專案 MoeTalk 的 GitHub 倉庫。當自有源站受限時，優先由公共 CDN 分擔流量。",
-        en: "Routes through jsDelivr multi-CDN over the upstream MoeTalk GitHub repository so public CDN infrastructure absorbs failovers first.",
-        jp: "本家 MoeTalk GitHub リポジトリを jsDelivr マルチCDN経由で配信し、一次系統障害時のトラフィックを公共ネットワーク側で受け止めます。",
-        kr: "상위 오픈소스 MoeTalk GitHub 저장소를 jsDelivr 멀티 CDN으로 중계하여, 자체 회선 제한 시 외부 공용 대역폭이 우선 처리합니다.",
-      },
-      risk: {
-        zh_cn: "依赖上游目录结构；若站内后续收录上游未同步的新增差分，该节点将无法命中（单图会自动回退至后置自有镜像补齐）。",
-        zh_tw: "依賴上游目錄結構；若站內後續收錄上游未同步的新增差分，該節點將無法命中（單圖會自動回退至後置自有鏡像補齊）。",
-        en: "Coupled to upstream repository structure; any future archive-exclusive sprites will 404 here before falling back to the self-owned mirror.",
-        jp: "本家リポジトリ構造に依存するため、本サイト独自に追加された新規差分は取得できません（個別フォールバックでミラー層から補完されます）。",
-        kr: "원 저장소 구조에 의존하므로 본 아카이브에만 추가된 신규 차분은 누락될 수 있습니다(개별 폴백으로 후순위 미러에서 자동 복구).",
-      },
-    },
-    github: {
-      name: "MoeTalk · GitHub",
-      why: {
-        zh_cn: "直连上游 MoeTalk 的 GitHub Raw 源文件接口，用于在 jsDelivr 公共缓存异常或区域性调度失效时直接获取原始图库文件。",
-        zh_tw: "直連上游 MoeTalk 的 GitHub Raw 源檔介面，用於在 jsDelivr 公共快取異常或區域排程失效時直接取得原始檔案。",
-        en: "Direct raw.githubusercontent.com fallback targeting upstream MoeTalk, bypassing jsDelivr in case third-party edge nodes become unreachable.",
-        jp: "jsDelivr 側のキャッシュ不整合や経路障害時に、本家 MoeTalk の GitHub Raw へ直接接続して元ファイルをフェッチします。",
-        kr: "jsDelivr 엣지 장애 또는 캐시 지연 시, 중계 CDN을 거치지 않고 원작자 MoeTalk GitHub Raw 엔드포인트에서 직접 파일을 수신합니다.",
-      },
-      risk: {
-        zh_cn: "响应延迟高于边缘 CDN，中国大陆等部分网络环境下连通性受限，且同样不包含站点后续独享补充的资源。",
-        zh_tw: "回應延遲高於邊緣 CDN，部分網路環境下連通性受限，且同樣不包含站點後續獨享補充的資源。",
-        en: "Higher origin latency than edge CDNs, frequently throttled or blocked in mainland China, and lacks future archive-exclusive sprites.",
-        jp: "CDN と比較して応答が遅く、中国本土など一部地域では接続が不安定になるほか、本サイト独自追加差分には対応しません。",
-        kr: "CDN 대비 응답 지연이 크고 중국 본토 등 일부 망 환경에서는 접속이 차단·제한될 수 있으며, 아카이브 독점 차분은 포함되지 않습니다.",
-      },
-    },
     mirror_jsdelivr: {
       name: "Backup · jsDelivr",
       why: {
-        zh_cn: "经由 jsDelivr 分发独立维护的 68,073 张全量同步镜像图库。资源完全自主可控，可在上游变更或删档时提供完整覆盖。",
-        zh_tw: "經由 jsDelivr 分發獨立維護的 68,073 張全量同步鏡像圖庫。資源完全自主可控，可在上游變更或刪檔時提供完整覆蓋。",
-        en: "Serves the self-owned 68,073-sprite GitHub mirror via jsDelivr — remains complete and immune to upstream edits or deletions.",
-        jp: "独自に保有する全68,073枚の完全ミラー倉庫を jsDelivr 経由で配信します。本家の削除・構成変更に左右されず全差分を保持します。",
-        kr: "독립 유지 중인 68,073장 전체 미러 저장소를 jsDelivr로 가속 배포합니다. 원본 삭제·변경 시에도 모든 차분을 온전히 제공합니다.",
+        zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
+        zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
+        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,073-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+        jp: "独自に保有する全68,073枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+        kr: "자체 유지 중인 68,073장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
       },
       risk: {
         zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
@@ -1268,18 +1289,52 @@
     mirror_github: {
       name: "Backup · GitHub",
       why: {
-        zh_cn: "终极容灾兜底线路，直连独立维护的全量 GitHub 镜像仓库源地址，不依赖任何中间 CDN 层，确保极端情况下仍可完整访问。",
-        zh_tw: "終極容災備援鏈路，直連獨立維護的全量 GitHub 鏡像倉庫源位址，不依賴任何中間 CDN 層，確保極端情況下仍可存取。",
-        en: "Final fallback routed directly to the self-owned GitHub mirror origin without intermediate CDN dependencies.",
-        jp: "最終フォールバック経路として、仲介 CDN を介さず自前ミラーの GitHub Raw へ直接接続し、広域障害時でも閲覧・保存を維持します。",
-        kr: "최종 예비 경로로서 중간 CDN 의존 없이 자체 미러 GitHub Raw 원본에 직접 접속해 광범위 장애 시에도 접근성을 유지합니다.",
+        zh_cn: "直连独立维护的全量 GitHub 镜像仓库 Raw 源地址，在自有 CDN 与 jsDelivr 均不可达时优先使用本站同步图库，不依赖上游仓库稳定性。",
+        zh_tw: "直連獨立維護的全量 GitHub 鏡像倉庫 Raw 源位址，在自有 CDN 與 jsDelivr 均不可達時優先使用本站同步圖庫，不依賴上游倉庫穩定性。",
+        en: "Direct raw.githubusercontent.com fallback to the self-owned mirror repository, keeping archive-consistent sprites online even without intermediate CDNs.",
+        jp: "仲介 CDN が利用できない場合に自前ミラーの GitHub Raw へ直接接続し、本家リポジトリの状態に左右されず同一差分を取得します。",
+        kr: "중계 CDN 장애 시 원 저장소 상태와 무관하게 자체 미러의 GitHub Raw 원본으로 직접 연결하여 동일한 차분을 수신합니다.",
       },
       risk: {
-        zh_cn: "单文件下载耗时较高，部分网络区域可能出现直连超时；高频连续请求时可能受 GitHub Raw 端频次策略限制。",
-        zh_tw: "單檔下載耗時較高，部分網路區域可能出現直連逾時；高頻連續請求時可能受 GitHub Raw 端頻次策略限制。",
-        en: "Slowest single-asset transfer rate, prone to regional blocking in mainland China, and subject to GitHub Raw request rate limits.",
+        zh_cn: "单文件下载耗时较高，中国大陆等部分网络环境直连可能受限；高频连续请求时可能受 GitHub Raw 频次限制。",
+        zh_tw: "單檔下載耗時較高，部分網路環境直連可能受限；高頻連續請求時可能受 GitHub Raw 頻次限制。",
+        en: "Slower single-asset transfer rate, prone to regional throttling in mainland China, and subject to GitHub Raw request rate limits.",
         jp: "単体取得速度が他経路より低く、地域制限によるタイムアウトや高頻度アクセス時の GitHub 側レート制限を受ける恐れがあります。",
-        kr: "전송 속도가 가장 느리며 일부 지역에서 타임아웃이 발생할 수 있고, 연속 대량 요청 시 GitHub Raw 속도 제한에 걸릴 수 있습니다.",
+        kr: "단일 파일 전송 속도가 느리고 일부 지역에서 접속이 제한될 수 있으며, 대량 요청 시 GitHub Raw 속도 제한에 걸릴 수 있습니다.",
+      },
+    },
+    jsdelivr: {
+      name: "MoeTalk · jsDelivr",
+      why: {
+        zh_cn: "借助 jsDelivr 公共多网 CDN 代理上游开源项目 MoeTalk 的 GitHub 仓库，作为自有主源与自有镜像均失效后的外部兜底节点。",
+        zh_tw: "借助 jsDelivr 公共多網 CDN 代理上游開源專案 MoeTalk 的 GitHub 倉庫，作為自有主源與自有鏡像均失效後的外部備援節點。",
+        en: "Secondary external fallback serving upstream MoeTalk via jsDelivr multi-CDN if all self-hosted R2 and mirror routes become unreachable.",
+        jp: "自前 R2・独自ミラーの全系統が不通になった際の外部フェイルオーバーとして、本家 MoeTalk を jsDelivr 経由で配信します。",
+        kr: "자체 R2 및 자체 미러 회선이 모두 불안정할 경우, 상위 오픈소스 MoeTalk 저장소를 jsDelivr 멀티 CDN으로 중계하는 외부 예비 경로입니다.",
+      },
+      risk: {
+        zh_cn: "强依赖上游仓库目录结构；若上游删改或本站后续独家扩充/水印版本与上游不同步，可能存在版本或缺图差异。",
+        zh_tw: "強依賴上游倉庫目錄結構；若上游刪改或本站後續獨家擴充/浮水印版本與上游不同步，可能存在版本或缺圖差異。",
+        en: "Coupled to upstream MoeTalk structure; archive-exclusive packs, watermarked builds, or upstream restructures may cause mismatches.",
+        jp: "本家リポジトリ構成に依存するため、本家側の変更や本サイト独自追加分・透かし版とは差分が生じる場合があります。",
+        kr: "상위 저장소 구조에 의존하므로 원본 변경이나 본 아카이브 독점·워터마크 버전과는 차이가 발생할 수 있습니다.",
+      },
+    },
+    github: {
+      name: "MoeTalk · GitHub",
+      why: {
+        zh_cn: "终极容灾兜底线路，直连上游 MoeTalk 的 GitHub Raw 源文件接口，确保极端情况下仍可调取原始公网底库。",
+        zh_tw: "終極容災備援鏈路，直連上游 MoeTalk 的 GitHub Raw 源檔介面，確保極端情況下仍可調取原始公網底庫。",
+        en: "Final last-resort fallback connecting directly to upstream MoeTalk's GitHub Raw endpoint when every prior CDN and mirror fails.",
+        jp: "全 CDN・ミラー経路が到達不能な極限状態向けの最終バックアップとして、本家 MoeTalk の GitHub Raw へ直接接続します。",
+        kr: "앞선 모든 CDN과 자체 미러가 차단된 극단적 상황에서 원작자 MoeTalk GitHub Raw 원본에 직접 접속하는 최종 비상 경로입니다.",
+      },
+      risk: {
+        zh_cn: "响应延迟最高、中国大陆网络直连受限，且同样受上游结构变动与独占差异同步影响。",
+        zh_tw: "回應延遲最高、部分網路環境直連受限，且同樣受上游結構變動與獨占差異同步影響。",
+        en: "Highest latency, frequently throttled or blocked in mainland China, and subject to upstream structural differences.",
+        jp: "応答速度が最も遅く地域制限を受けやすいほか、本家リポジトリ側の構成変更による影響を受けます。",
+        kr: "응답 지연이 가장 크며 일부 지역에서 차단될 수 있고, 상위 저장소 구조 변동에 따른 차이를 겪을 수 있습니다.",
       },
     },
   };
@@ -1451,8 +1506,8 @@
     state.lastModalProbeAt = now;
     const primaryOk = await probeTierHealth("r2_cdn");
     const targets = primaryOk
-      ? ["jsdelivr", "github", "mirror_jsdelivr", "mirror_github"]
-      : ["r2", "jsdelivr", "github", "mirror_jsdelivr", "mirror_github"];
+      ? ["mirror_jsdelivr", "mirror_github", "jsdelivr", "github"]
+      : ["r2", "mirror_jsdelivr", "mirror_github", "jsdelivr", "github"];
     await Promise.allSettled(targets.map((tier) => probeTierHealth(tier)));
     if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
       renderCdnModal();
@@ -1638,6 +1693,7 @@
     updateActiveCreatorChip();
     refreshCdnUi();
     updateChangelogStatsUI();
+    updateActiveSpriteLikeUI();
     if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) {
       renderChangelogModal();
     }
@@ -1850,6 +1906,7 @@
         (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
         (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
         (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
+        (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
         (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"));
       if (
         marqueeVisible &&
@@ -2632,6 +2689,7 @@
     }
     els.activeSpriteLabel.textContent = labelText;
     els.activeSpriteLabel.title = rawLabel || labelText;
+    syncActiveSpriteLike(rel);
 
     const cached = preloadCache.get(url);
     const alreadyShown = els.stageImg.src === url && els.stageImg.complete && els.stageImg.naturalWidth > 0;
@@ -3791,12 +3849,206 @@
 
   function updateChangelogStatsUI() {
     const val = Math.max(0, Number(state.totalDownloads) || 0);
+    const compact = formatCompactDownloadCount(val, state.lang || "en");
+    const exactStr = val.toLocaleString();
     if (els.heroDownloadCount) {
-      els.heroDownloadCount.textContent = formatCompactDownloadCount(val, state.lang || "en");
+      els.heroDownloadCount.textContent = compact;
     }
     if (els.heroDownloadsPill) {
-      els.heroDownloadsPill.title = `${t("changelogTotalDownloads")}: ${val.toLocaleString()}`;
+      els.heroDownloadsPill.title = `${t("changelogTotalDownloads")}: ${exactStr}`;
     }
+    if (els.downloadsExactNum) {
+      els.downloadsExactNum.textContent = exactStr;
+    }
+    if (els.downloadsExactSub) {
+      if (compact !== exactStr) {
+        els.downloadsExactSub.textContent = `${t("downloadsApproxPrefix")}: ${compact}`;
+        els.downloadsExactSub.classList.remove("hidden");
+      } else {
+        els.downloadsExactSub.textContent = "";
+        els.downloadsExactSub.classList.add("hidden");
+      }
+    }
+  }
+
+  function positionDownloadsPopover() {
+    const pop = els.downloadsPopover;
+    const anchor = els.heroDownloadsPill;
+    if (!pop || !anchor || pop.classList.contains("hidden")) return;
+
+    const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    const rect = anchor.getBoundingClientRect();
+
+    // Hide cleanly if the anchor pill scrolled completely out of the viewport
+    if (rect.bottom < -12 || rect.top > vh + 12) {
+      closeDownloadsPopover();
+      return;
+    }
+
+    const popW = pop.offsetWidth || Math.min(264, vw - 20);
+    const popH = pop.offsetHeight || 148;
+    const anchorCenter = rect.left + rect.width / 2;
+
+    let left = anchorCenter - popW / 2;
+    left = Math.max(10, Math.min(vw - popW - 10, left));
+
+    let isAbove = false;
+    let top = rect.bottom + 9;
+    if (top + popH > vh - 12 && rect.top - popH - 9 > 12) {
+      top = rect.top - popH - 9;
+      isAbove = true;
+    }
+
+    const caretX = Math.max(18, Math.min(popW - 18, anchorCenter - left));
+    pop.classList.toggle("is-above", isAbove);
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+  }
+
+  function openDownloadsPopover() {
+    if (!els.downloadsPopover) return;
+    updateChangelogStatsUI();
+    els.downloadsPopover.classList.remove("hidden");
+    if (els.heroDownloadsPill) els.heroDownloadsPill.setAttribute("aria-expanded", "true");
+    positionDownloadsPopover();
+    fetchDownloadCount();
+  }
+
+  function closeDownloadsPopover() {
+    if (!els.downloadsPopover) return;
+    els.downloadsPopover.classList.add("hidden");
+    if (els.heroDownloadsPill) els.heroDownloadsPill.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleDownloadsPopover() {
+    if (!els.downloadsPopover) return;
+    if (els.downloadsPopover.classList.contains("hidden")) {
+      openDownloadsPopover();
+    } else {
+      closeDownloadsPopover();
+    }
+  }
+
+  /* ==================== Per-Sprite Heart Likes (Session-Once + Rate-Guarded) ==================== */
+  function getCurrentSpriteRel() {
+    const set = getActiveSet();
+    if (!set) return "";
+    return getSpriteRel(set.cfid, set.folder, state.activeSpriteIdx);
+  }
+
+  function updateActiveSpriteLikeUI(rel = getCurrentSpriteRel()) {
+    if (!els.spriteLikeBtn || !els.spriteLikeCount) return;
+    const likes = Math.max(0, Number(state.spriteLikesCache.get(rel)) || 0);
+    const liked = Boolean(rel && state.likedSpritesThisLoad.has(rel));
+    els.spriteLikeBtn.classList.toggle("is-liked", liked);
+    els.spriteLikeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+    els.spriteLikeCount.textContent = formatCompactDownloadCount(likes, state.lang || "en");
+    els.spriteLikeBtn.title = `${t("likeTooltipPrefix")}: ${likes.toLocaleString()}`;
+  }
+
+  function syncActiveSpriteLike(rel) {
+    updateActiveSpriteLikeUI(rel);
+    if (!rel) return;
+    if (state.likeFetchTimer) clearTimeout(state.likeFetchTimer);
+    if (state.spriteLikesCache.has(rel)) return;
+    state.likeFetchTimer = setTimeout(() => {
+      state.likeFetchTimer = 0;
+      fetchSpriteLikes(rel);
+    }, 260);
+  }
+
+  async function fetchSpriteLikes(rel) {
+    if (!rel) return;
+    try {
+      const resp = await fetch(`/api/likes?path=${encodeURIComponent(rel)}`, { cache: "no-store" });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data && typeof data.likes === "number") {
+        const cur = Number(state.spriteLikesCache.get(rel)) || 0;
+        state.spriteLikesCache.set(rel, Math.max(cur, data.likes));
+        if (rel === getCurrentSpriteRel()) {
+          updateActiveSpriteLikeUI(rel);
+        }
+      }
+    } catch {
+      // Offline / dev fallback
+    }
+  }
+
+  function spawnLikeBurstParticles(anchorEl) {
+    if (!anchorEl || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    anchorEl.classList.remove("is-popping");
+    void anchorEl.offsetWidth;
+    anchorEl.classList.add("is-popping");
+    if (state.likeBurstTimer) clearTimeout(state.likeBurstTimer);
+    state.likeBurstTimer = setTimeout(() => {
+      anchorEl.classList.remove("is-popping");
+    }, 540);
+
+    const colors = ["#fb7185", "#f43f5e", "#fda4af", "#fbbf24", "#38bdf8", "#f472b6"];
+    const vectors = [
+      [-16, -20],
+      [-5, -26],
+      [9, -24],
+      [18, -14],
+      [-18, -6],
+      [14, 12],
+    ];
+    vectors.forEach(([dx, dy], i) => {
+      const dot = document.createElement("span");
+      dot.className = "like-spark";
+      dot.style.setProperty("--sx", `${dx}px`);
+      dot.style.setProperty("--sy", `${dy}px`);
+      dot.style.setProperty("--spark-color", colors[i % colors.length]);
+      anchorEl.appendChild(dot);
+      setTimeout(() => dot.remove(), 620);
+    });
+  }
+
+  function handleSpriteLikeClick() {
+    const rel = getCurrentSpriteRel();
+    if (!rel || !els.spriteLikeBtn) return;
+
+    // Allowed once per sprite per page load; refreshing resets in-memory Set
+    if (state.likedSpritesThisLoad.has(rel)) {
+      spawnLikeBurstParticles(els.spriteLikeBtn);
+      return;
+    }
+
+    // Client burst quota guard: max 15 likes within 15s to prevent rapid hammering
+    const now = Date.now();
+    state.likeClickTimestamps = state.likeClickTimestamps.filter((ts) => now - ts < 15000);
+    if (state.likeClickTimestamps.length >= 15) {
+      spawnLikeBurstParticles(els.spriteLikeBtn);
+      return;
+    }
+    state.likeClickTimestamps.push(now);
+
+    state.likedSpritesThisLoad.add(rel);
+    const nextLikes = (Number(state.spriteLikesCache.get(rel)) || 0) + 1;
+    state.spriteLikesCache.set(rel, nextLikes);
+    updateActiveSpriteLikeUI(rel);
+    spawnLikeBurstParticles(els.spriteLikeBtn);
+
+    fetch("/api/likes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: rel }),
+      keepalive: true,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && data.persisted && typeof data.likes === "number") {
+          const base = Number(state.spriteLikesCache.get(rel)) || 0;
+          state.spriteLikesCache.set(rel, Math.max(base, data.likes));
+          if (rel === getCurrentSpriteRel()) {
+            updateActiveSpriteLikeUI(rel);
+          }
+        }
+      })
+      .catch(() => {});
   }
 
   function renderChangelogModal() {
@@ -3973,6 +4225,7 @@
         (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
         (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
         (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
+        (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
         (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"));
       const elapsed = lastDraw ? ts - lastDraw : frameInterval;
       if (!modalOpen && elapsed >= frameInterval) {
@@ -4764,11 +5017,36 @@
         if (e.target === els.changelogModal) closeChangelogModal();
       });
     }
+    if (els.heroDownloadsPill) {
+      els.heroDownloadsPill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleDownloadsPopover();
+      });
+    }
+    if (els.closeDownloadsModalBtn) {
+      els.closeDownloadsModalBtn.addEventListener("click", closeDownloadsPopover);
+    }
+    document.addEventListener("click", (e) => {
+      if (!els.downloadsPopover || els.downloadsPopover.classList.contains("hidden")) return;
+      if (
+        els.downloadsPopover.contains(e.target) ||
+        (els.heroDownloadsPill && els.heroDownloadsPill.contains(e.target))
+      ) {
+        return;
+      }
+      closeDownloadsPopover();
+    });
+    window.addEventListener("resize", positionDownloadsPopover, { passive: true });
+    window.addEventListener("scroll", positionDownloadsPopover, { passive: true });
+    if (els.spriteLikeBtn) {
+      els.spriteLikeBtn.addEventListener("click", handleSpriteLikeClick);
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
         else if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) closeChangelogModal();
+        else if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) closeDownloadsPopover();
         else if (!els.creditsModal.classList.contains("hidden")) closeModal();
         else closeMobileSheet();
         return;
@@ -4803,6 +5081,10 @@
       heroDesc: $("hero-desc"),
       heroDownloadsPill: $("hero-downloads-pill"),
       heroDownloadCount: $("hero-download-count"),
+      downloadsPopover: $("downloads-popover"),
+      closeDownloadsModalBtn: $("close-downloads-modal-btn"),
+      downloadsExactNum: $("downloads-exact-num"),
+      downloadsExactSub: $("downloads-exact-sub"),
       openChangelogBtn: $("open-changelog-btn"),
       changelogModal: $("changelog-modal"),
       closeChangelogModalBtn: $("close-changelog-modal-btn"),
@@ -4878,6 +5160,8 @@
       nextSpriteBtn: $("next-sprite-btn"),
       activeSpriteIdx: $("active-sprite-idx"),
       activeSpriteLabel: $("active-sprite-label"),
+      spriteLikeBtn: $("sprite-like-btn"),
+      spriteLikeCount: $("sprite-like-count"),
       selectCurrentBtn: $("select-current-btn"),
       copyPngBtn: $("copy-png-btn"),
       downloadSingleBtn: $("download-single-btn"),

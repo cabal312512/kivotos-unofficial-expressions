@@ -13,7 +13,40 @@ PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 FACES_ROOT = os.environ.get("MOETALK_FACES_DIR", r"F:\TEST\MoeTalk_BA_Faces")
 INDEX_CSV = os.path.join(FACES_ROOT, "索引.csv")
 DOWNLOADS_CACHE_FILE = os.path.join(ROOT_DIR, ".cache", "local_downloads.json")
+LIKES_CACHE_FILE = os.path.join(ROOT_DIR, ".cache", "local_likes.json")
 DOWNLOADS_LOCK = threading.Lock()
+LIKES_LOCK = threading.Lock()
+
+
+def read_local_likes(rel_path):
+    with LIKES_LOCK:
+        try:
+            if os.path.isfile(LIKES_CACHE_FILE):
+                with open(LIKES_CACHE_FILE, "r", encoding="utf-8") as f:
+                    data = json.load(f)
+                    return max(0, int(data.get(rel_path, 0)))
+        except Exception:
+            pass
+        return 0
+
+
+def add_local_like(rel_path):
+    with LIKES_LOCK:
+        data = {}
+        try:
+            if os.path.isfile(LIKES_CACHE_FILE):
+                with open(LIKES_CACHE_FILE, "r", encoding="utf-8") as f:
+                    loaded = json.load(f)
+                    if isinstance(loaded, dict):
+                        data = loaded
+        except Exception:
+            data = {}
+        nxt = max(0, int(data.get(rel_path, 0))) + 1
+        data[rel_path] = nxt
+        os.makedirs(os.path.dirname(LIKES_CACHE_FILE), exist_ok=True)
+        with open(LIKES_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+        return nxt
 
 
 def read_local_downloads():
@@ -116,6 +149,28 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(payload)
             return
+        if req_path == "/api/likes":
+            rel_path = ""
+            try:
+                length = int(self.headers.get("Content-Length", "0") or 0)
+                if 0 < length <= 4096:
+                    raw = self.rfile.read(length).decode("utf-8")
+                    body = json.loads(raw)
+                    rel_path = str(body.get("path", "")).lstrip("/")
+            except Exception:
+                rel_path = ""
+            if not rel_path:
+                self.send_error(400, "Missing path")
+                return
+            likes = add_local_like(rel_path)
+            payload = json.dumps({"ok": True, "likes": likes, "persisted": True, "source": "local-dev"}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(payload)
+            return
         self.send_error(405, "Method not allowed")
 
     def send_file(self, path, send_body=True, cache_max_age=86400):
@@ -147,6 +202,20 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
                 "local": bool(self.sprite_map),
                 "count": len(self.sprite_map),
             }).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(payload)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            if send_body:
+                self.wfile.write(payload)
+            return
+
+        if req_path == "/api/likes":
+            qs = urllib.parse.parse_qs(parsed.query)
+            rel_path = (qs.get("path", [""])[0] or "").lstrip("/")
+            likes = read_local_likes(rel_path) if rel_path else 0
+            payload = json.dumps({"ok": True, "likes": likes, "persisted": True, "source": "local-dev"}).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
             self.send_header("Content-Length", str(len(payload)))
