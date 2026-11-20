@@ -12,7 +12,7 @@
 - **是什么**：《碧蓝档案》非官方**表情差分归档站**。纯静态站 + Cloudflare Pages Functions + D1，6.8 万张 WebP 走 6 层 CDN 容灾；浏览器内无损转透明 PNG、打包 ZIP。
 - **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（Cloudflare Pages 项目 `kivotos-unofficial-expressions`）
 - **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
-- **规模**：68,073 张差分 / 145 名角色 / 355 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
+- **规模**：68,670 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
 - **技术形态**：无构建、无框架、无测试、无 CI。前端 = `public/` 三个大文件；后端 = `functions/api/*.js` 四个边缘接口。
 
 ---
@@ -22,12 +22,12 @@
 | 位置 | 作用 | 备注 |
 |---|---|---|
 | `F:\TEST\Kivotos-Expression-Archive` | 主站仓库（本目录） | 部署源 = `public/` |
-| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,073 个 `.webp`，约 1.13 GB；CFID_5 已于 11-20 删除 |
+| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,670 个 `.webp`，约 1.07 GB（1,143,949,370 B）；CFID_5 已删除；11-21 新增 `CharID_93-350` / `CharID_132-351` |
 | `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`（约 1.08 GB）、`索引.csv`（68,291 行，含 CFID_5） |
 | `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json` |
 | `F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt` | **Cloudflare API Token** | 只读引用，**禁止**写入仓库、日志或回复 |
-| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,073 条已上传 R2 清单）、`tools\node_modules\wrangler`(4.163.0)、本地点赞/下载计数 |
-| `.cache\backup-20261121\` | 2026-11-21 修缮前基线 | README / app.js / index.html / style.css / AGENTS.md 原始副本 + anchor commit `eee3c1c` |
+| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,670 条已上传 R2 清单）、`tools\node_modules\wrangler`(4.163.0)、本地点赞/下载计数、`catalog_backup_*.json` |
+| `.cache\backup-20261121\` | 2026-11-21 修缮前基线 | README / app.js / index.html / style.css / AGENTS.md 原始副本 + anchor commit `eee3c1c`；另有 `backup-20261121-b2\`（灯改前三个前端文件） |
 | `AGENT-WORKLOG.md` | 交接变更流水（每次改动追加一条） | 与 `AGENTS.md` 配套：手册 = 当前状态，worklog = 变更历史 |
 | `public\` | 唯一部署产物 | 183 个文件，约 10.51 MB |
 
@@ -37,8 +37,8 @@
 
 **① 静态前端（`public/`）** —— 看图和导出 100% 不依赖后端
 - `index.html` 690 行：骨架 + 顶栏 4 灯胶囊 + 6 层图床控制台 + 下载/遥测浮层 + 多模态窗
-- `css/style.css` 6,902 行：Schale Daylight Glass 风格、响应式 Bottom Sheet
-- `js/app.js` 5,535 行单文件 IIFE：**5 语言 i18n 内嵌**、虚拟滚动网格、6 层 CDN 自动降级、PNG/ZIP 导出、点赞、更新日志（`CHANGELOG_ENTRIES` 手写数组）
+- `css/style.css` 6,914 行：Schale Daylight Glass 风格、响应式 Bottom Sheet
+- `js/app.js` 5,662 行单文件 IIFE：**5 语言 i18n 内嵌**、虚拟滚动网格、6 层 CDN 自动降级、PNG/ZIP 导出、点赞、更新日志（`CHANGELOG_ENTRIES` 手写数组）
 - `vendor/fflate.min.js`：浏览器端 ZIP（不要升级/替换）
 - `data/catalog.json`：单行 minified JSON，前端唯一数据源
 
@@ -61,22 +61,22 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-21 01:10 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-21 02:10 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-02`、`app.js?v=20261121-02`（**与本地一致**） |
+| 线上 HTML | 200；`style.css?v=20261121-02`、`app.js?v=20261121-02`（**仍是旧部署**；本地已升到 `20261121-03`，未部署） |
 | Pages 最新生产部署 | `2026-11-20T16:27:17Z`（= 00:27 +08，对应 commit `eee3c1c`） |
-| 仓库同步 | `HEAD == origin/main == eee3c1c`，工作树干净，共 39 个 commit |
-| D1 累计导出 | **184,684**（`GET /api/downloads` → `source: d1`） |
+| 仓库同步 | 本地 `main` 已推送修缮与差分同步提交；线上部署仍来自 `eee3c1c` |
+| D1 累计导出 | **187,772**（2026-11-21 02:00，`GET /api/downloads` → `source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
 | 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年，`Age≈62h` |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
-| 图床抽样 | 2026-11-21 02:00 复测：6 层探针全部 200；CFID_0/1/4/6/9/10/11 共 6 张稀有作者样本均 200（§7.2 的 403 已消失） |
-| 镜像仓库 | 68,073 文件 / 1,131,448,416 B；11 个 CFID 目录；工作树干净 |
-| 本地源 | `索引.csv` 68,291 条（68,291 − CFID_5 的 218 = 68,073，与站点自洽） |
+| 图床抽样 | 6 层探针全部 200；CFID_0/1/4/6/9/10/11 样本 200；11-21 新增两组（Kei 321 / Seia 276）已上传 R2 + 镜像仓库并抽查 200 |
+| 镜像仓库 | 68,670 文件 / 1,143,949,370 B；11 个 CFID 目录；11-21 提交已推送 |
+| 本地源 | `_meta/files.json` 68,888 条（含 CFID_5 的 218 → 有效 68,670，与站点自洽）；`索引.csv`/`按角色` 未重建 |
 
 ---
 
@@ -85,7 +85,8 @@
 - `catalog.json` 顶层：`meta` / `creators` / `schools` / `characters`（**不是** students）。
 - 每角色：`cid`、`key`、`names{en,jp,kr,zh_cn,zh_tw,pinyin}`、`schoolId`、`clubNames`、`avatar`、`totalSprites`、`creatorIds`、`sets[]`。
 - 每组：`cfid`、`folder`、`group`（默认/旧版/组N）、`count`、`labels{idx: 表情名}`（仅 CFID_1、CFID_4 有名字）。
-- 自洽校验：`sum(角色 sets[].count) == meta.totalSprites == 68,073`；已实测通过。
+- 自洽校验：`sum(角色 sets[].count) == meta.totalSprites == 68,670`；已实测通过。
+- 增量更新（无新角色时）：改 `_meta/files.json` 后跑 `python scripts/update_catalog.py --apply`（离线、确定性；先不加 --apply 看 diff）。
 - 生成脚本 `scripts/build_catalog.py` 内置 `EXCLUDED_CFIDS = {"CFID_5"}`，并会**联网重下**头像/校徽/字体，属高风险操作（见 §6）。
 - 前端默认打开：`cid=175`、作者页签 `CFID_1`、第 35 张（`init()` 里硬编码）。
 
@@ -136,11 +137,12 @@ Invoke-WebRequest 'https://ba-cdn.somethingnicehere.com/CFID_6/CharID_104/0.webp
 - 会连 GitHub 拉取上游元数据、重下 149 张头像与字体，可能改变 `catalog.json` 内容与素材。
 - 执行前：确认工作树干净、`F:\TEST\MoeTalk_BA_Faces\_meta` 存在；执行后逐项 diff `catalog.json`（单行无法读 diff，用 Python 比对总数/差异项）。
 - `npm run build:data` ≡ `python scripts/build_catalog.py`。
+- **只新增差分、无新角色时**用离线版 `python scripts/update_catalog.py`（dry-run）→ `--apply`；它不联网、不重下素材，已用同一份 `files.json` 验证可逐字节复现现有 catalog（0 diff）。
 
 ### 5.5 R2 增量同步（只在新增差分时需要）
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
-python scripts/sync_r2.py                                # 计划模式（只读）：68,073 / 已上传 68,073 / 待上传 0
+python scripts/sync_r2.py                                # 计划模式（只读）：68,670 / 已上传 68,670 / 待上传 0
 python scripts/sync_r2.py --limit 5 --show-commands 5    # 演练：只打印将要执行的 wrangler 命令
 $env:CLOUDFLARE_API_TOKEN = (Get-Content "F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt" -Raw).Trim()
 python scripts/sync_r2.py --apply --limit 5              # 先小批量真实上传
@@ -148,7 +150,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ```
 - 脚本只用 Python 标准库，直接 `node .cache\tools\node_modules\wrangler\bin\wrangler.js`（绕开 `.cmd` 引号问题）。
 - 安全机制：**默认只读**；只有上传成功后才向 `.cache\r2_done.txt` **追加**一行（中断可续跑）；**永不删除**任何对象/清单；硬性跳过 `CFID_5`；`--check` 有待上传时退出码 1；`--only-file` 用于重试失败清单。
-- 当前真实状态：68,073 张全部已在 R2，`--apply` 是 no-op；**脚本尚未做过真实上传**。首次真实使用先 `--limit 1`，确认对象 `Content-Type: image/webp`、`Cache-Control: public, max-age=31536000, immutable`，再放大批量（建议 ≤200/批）。
+- 当前真实状态：68,670 张全部已在 R2。2026-11-21 完成首次真实上传 597 张（`--limit 2` 验头确认 `image/webp` + immutable 缓存头后放量，失败 0）；期间修复隐藏 bug：`ThreadPoolExecutor` 漏 import（待上传 0 时不会触发，首次 apply 才暴露）。全量后清单曾漏记 1 条，重跑 `--apply` 自动补齐——断点续传按预期工作。
 
 ---
 
@@ -162,7 +164,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 6. **UI 禁忌**（HANDOVER §3.5）：首页不放 `@cabal312512_` 作者胶囊；致谢公告栏不放爱心图标。
 7. **外部写操作**（部署、push、R2/镜像上传、D1 写、删线上文件）默认先说明再执行；用户当次已明确授权则直接做。
 8. **不打印 token**；不把 token 写进命令回显、日志、文档。
-9. 改 `catalog.json` 后必须重新校验 `68,073 / 145 / 355 / 11` 四个总数。
+9. 改 `catalog.json` 后必须重新校验 `68,670 / 145 / 357 / 11` 四个总数。
 
 ---
 
@@ -172,14 +174,15 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 |---|---|---|---|
 | 7.1 | ~~文档漂移：README 写「4-Tier」~~ **已修复 2026-11-21**：README 改为 6 层链路图 + 4 个 Functions + 10.51 MB | — | 已处理（grep 无 `4-Tier`/`four tiers`/`10.32` 残留） |
 | 7.2 | ~~jsDelivr `@main` 快照滞后~~ **已澄清 2026-11-21：是偶发 403，不是结构性问题**。同一 URL 复测 200（带 CORS，`max-age=604800`）；缺失路径正常 404；`data.jsdelivr.com` 同时段也 403 → 判定为解析层临时限流/抖动 | 单文件失败会自动逐层回退（`img.onerror` 与 `fetchSpriteBlob` 均走完 6 层），用户侧基本无感 | **不改代码**；若将来变成常态，再考虑去 `@main` / purge / 固定 commit |
-| 7.3 | ~~R2 批量上传无脚本~~ **已补 2026-11-21**：`scripts/sync_r2.py`（见 §5.5）。当前待上传 = 0，所以脚本尚无真实上传记录 | 首次真实使用要小批量验证 | 新增差分时：`--limit 1` → 校验响应头 → 逐步放量 |
+| 7.3 | ~~R2 批量上传无脚本~~ **已补 2026-11-21**：`scripts/sync_r2.py`（见 §5.5）。已完成首次真实上传（597 张，失败 0） | 新增差分时按 §5.5 小批量起 | 先用 `--limit` 验头 → 再全量；清单漏记会由重跑自动补齐 |
 | 7.4 | `_meta/cf_r2_status.json` 里 `buckets: []` **是假阴性**（该 OAuth scope 不含 r2），不是 bucket 不存在 | 容易误判基础设施 | 判断 R2 一律用 API `/r2/buckets` 或实测 URL |
 | 7.5 | Functions 不支持 HEAD（`/api/*` HEAD → 405） | HEAD 健康检查会误报 | 统一用 GET 探活 |
-| 7.6 | 遥测胶囊里 **CDN / NET 两灯在代码中恒为 OK**（设计：静态图床不受 Functions 配额影响），只有 FNC / DB 真实探测 | 别把 4 灯当 4 个真实健康指标 | 需要真实图床健康时看 6 层链路面板与抽样 |
-| 7.7 | 无构建、无测试、无 CI；`app.js` 单文件 5,535 行 | 回归风险靠人工 | 改动小步化：每次只动一个功能块 + 线上抽样验证 + 更新版本号 |
+| 7.6 | ~~遥测胶囊 CDN / NET 两灯恒为 OK~~ **已修复 2026-11-21**：4 灯全部真实信号（FNC=共享请求结果、DB=persisted/source、CDN=tierHealth、NET=RTT+online），且共用一次请求、弹层 60s 缓存 | 现在可把 4 灯当真实状态用 | 若改探针口径，先跑 `.cache/telemetry.test.js`（18 断言） |
+| 7.7 | 无构建、无测试、无 CI；`app.js` 单文件 5,662 行 | 回归风险靠人工 | 改动小步化：每次只动一个功能块 + 本地/线上抽样验证 + 更新版本号 |
 | 7.8 | 下载计数口径 = 导出次数累计（含 ZIP 内张数），非访客数 | 指标易被误读 | 对外表述统一为「累计导出」 |
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |
-| 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组 | 发版忘记更新会显示旧日志 | 有面向用户的改动时同步加一条（5 语齐全） |
+| 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组（11-21 已补一条） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（5 语齐全） |
+| 7.11 | **上游更新识别口径**：只认 `GameData/BLDA/Version/Version.json`（数据版本）；`MoeData/Version/Version.json`（App 版本）可能长期不变；GitHub 提交信息可能只是一个 `.`；GitLab 已停更；`moetalk.xiyihan.cn` 是旧快照 | 容易误判「上游没更新」 | 先比数据版本 → 再 diff `Char.json` 找新增页 → 按「页面首字段=目录后缀、第二字段+1=张数」定位目录与数量 |
 
 ---
 
@@ -195,6 +198,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-21 02:10 · 批次 3：真实信号指示灯 + 新增 597 张差分（代码/镜像已推送，**未部署**）
+- **灯**：4 颗全部改为真实信号——FNC = 主页唯一一次 `GET /api/downloads` 的结果；DB = 同响应 `persisted/source`；CDN = 现有 `tierHealth`（真实图片加载 + 层级探针）；NET = 同请求 RTT + `navigator.onLine`。合并了 init 里两次重复请求（每页省 1 次 Functions 调用 + 1 次 D1 读）；弹层 60s 缓存、仅「测速」强制请求；非 200/断网时 DB 灯不再卡绿。`TELEMETRY_PURE` 纯函数 14 个逻辑断言 + 4 个静态断言，共 18/18 通过。
+- **数据**：上游 11-21 00:55 提交（数据版本 `261121.005503`）新增 Kei `CharID_93-350`（321 张）与 Seia `CharID_132-351`（276 张）。下载校验 0 失败 → 镜像仓库提交并 push → R2 上传（2 张验头 + 595 张全量，失败 0；清单漏记 1 条后重跑补齐）→ `files.json`/`Char.json` 更新 → `update_catalog.py --apply` → 68,073→68,670 张、355→357 组、CFID_6 61,100→61,697。
+- **站内数字**：`index.html` 版本号升 `20261121-03`；5 语 hero/credits/图床说明与 `CHANGELOG_ENTRIES` 全部更新为 68,670；README 同步。
+- **未部署**：线上仍是 `20261121-02` 旧部署（本轮只 push 代码与镜像，未跑 wrangler deploy）。
+- 回滚：见 §10。
 
 ### 2026-11-21 02:05 · 批次 2：线上全面体检 + 工作记录机制 + 首次本地提交
 - 线上全面只读体检：9 个静态文件（index.html/style.css/app.js/catalog.json/fflate/favicon/校徽/音频/字体）SHA256 与本地**完全一致**；`/api/geo`、`/api/downloads`、`/api/likes`、`/api/download` 全正常；OPTIONS 预检 204；6 层图床探针全部 200；`_headers` 缓存策略生效（css/js/data must-revalidate、assets 30 天）；Pages 部署列表无新增。
@@ -219,37 +229,40 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 - 发现并记录 §7 十项（文档 4→6 层、jsDelivr `@main` 403、R2 无同步脚本、cf_r2_status 假阴性等）。
 - 本次仅新建本 `AGENTS.md`，**未修改任何其他文件**、未部署、未提交。
 
-### 待用户确认的候选动作
-1. ~~更正 README 4-Tier → 6 层~~ ✅ 2026-11-21 已完成并随批次 2 本地提交（未 push）。
-2. ~~修 jsDelivr `@main`~~ ❌ 已撤销：复测为偶发故障，不改代码（见 §7.2）。
-3. ~~补 R2 增量同步脚本~~ ✅ 2026-11-21 已完成并随批次 2 本地提交（未 push）。
-4. 待定：本地 commit 是否 push 到 GitHub；**部署上线需单独批准**（push 与部署是两件事）。
-5. 可选：在 `HANDOVER.md` 中补一条指向 §5.5 的 R2 上传流程说明。
+### 后续可选动作
+1. ~~更正 README 4-Tier → 6 层~~ ✅ 已完成（批次 2）。
+2. ~~修 jsDelivr `@main`~~ ❌ 已撤销：偶发故障，不改代码（见 §7.2）。
+3. ~~补 R2 增量同步脚本~~ ✅ 已完成（批次 2 建立、批次 3 首次真实使用）。
+4. ~~在 HANDOVER 补数据更新流程~~ ✅ 已完成（批次 3）。
+5. **待用户批准**：部署上线。当前本地已 ready（`20261121-03` + 68,670 张），线上仍是 `20261121-02`。
 
 ---
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：**已本地提交**（最新本地 commit 的父节点 = `eee3c1c`），**未 push、未部署**；线上版本仍 `20261121-02`。
+当前状态：批次 1–3 已提交并 push 到 GitHub，**未部署**；线上版本仍 `20261121-02`。
 
-| 文件 | 状态 | 说明 |
-|---|---|---|
-| `README.md` | M（已提交） | 纯文档更正（6 层图、项目结构、体积、部署说明） |
-| `scripts/sync_r2.py` | 新增（已提交） | R2 同步脚本；**未执行过真实上传**（当前待上传 0） |
-| `AGENTS.md` | 新增（已提交） | 状态手册 |
-| `AGENT-WORKLOG.md` | 新增（已提交） | 变更流水 |
+| 变更 | 回滚方式 |
+|---|---|
+| 前端三件套 + catalog（`app.js` / `style.css` / `index.html` / `catalog.json`） | `git revert <commit>` 或 `git reset --hard <上一个提交>`；catalog 另有 `.cache\catalog_backup_*.json` |
+| 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
+| R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
+| 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
+| 线上部署回滚 | 目前未部署；若将来部署后出问题，用 Pages 面板/API 回滚到旧 deployment |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
 
-# 撤销本地提交，改动保留在工作区
+# 撤销最近一次提交（保留改动）或回到任意提交
 git reset --soft HEAD~1
-# 或：彻底丢弃本地提交与改动，回到接手基线
-git reset --hard eee3c1c
+git log --oneline -5          # 找到要回到的提交
+git reset --hard <commit>
 
-# 只还原某个文件到基线
-git restore --source=eee3c1c -- README.md
+# 只还原某个文件
+git restore --source=<commit> -- public/js/app.js
+
+# catalog 从备份还原
+Copy-Item .cache\catalog_backup_<ts>.json public\data\catalog.json -Force
 ```
-- 基线锚点：`eee3c1c`；备份目录 `.cache\backup-20261121\`（含 5 个原始文件与线上版本快照）。
-- 线上零影响：未部署、未 push；线上 HTML 仍 `20261121-02`。
-- R2 若出错：脚本只**新增** key、不覆盖不删除；按 `.cache\r2_sync_failed.txt` 重试，必要时用 `wrangler r2 object delete kivotos-expressions/<key> --remote` 删除新增对象（本批次未使用该命令）。
+- 基线锚点：`eee3c1c`；备份目录 `.cache\backup-20261121\` 与 `.cache\backup-20261121-b2\`。
+- 线上零影响：未部署、未 push 部署触发（Pages 项目无 Git 自动部署，部署一律手动 wrangler）。

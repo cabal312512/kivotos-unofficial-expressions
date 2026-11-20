@@ -9,18 +9,28 @@
 ## 进度索引（需要时手动更新）
 
 - 线上版本：`style.css?v=20261121-02` / `app.js?v=20261121-02`（Cloudflare Pages 生产环境）
+- 本地已准备版本：`style.css/app.js?v=20261121-03`（**未部署**）
 - 最近一次线上部署：`2026-11-20T16:27:17Z`（对应 commit `eee3c1c`）
-- 最新本地提交：见 `git log --oneline -1`（**未 push**，除非此处另行注明）
-- 线上与本地部署产物是否一致：**是**（2026-11-21 校验，9 个静态文件 SHA256 相同）
+- 最新本地提交：见 `git log --oneline -1`（批次 2 起均已 push；部署状态看上一行）
+- 线上与本地部署产物是否一致：**否**（本地已含 03 版本新前端与 68,670 张差分；线上仍是 02 旧部署）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
 - **文档**：`README.md` 图床章节 4-Tier → 6-Tier；新增 `AGENTS.md`（状态手册）与本文件。
 - **工具**：新增 `scripts/sync_r2.py`（R2 增量同步，默认只读；尚无真实上传记录）。
-- **网站代码**：`public/` 下所有文件**未改动**（index.html / app.js / style.css / catalog.json 哈希均未变）。
+- **网站代码（批次 3 起）**：`app.js`（四灯重写 + 数字更新）、`index.html`（版本号）、`style.css`（standby 灯样式）、`catalog.json`（68,670 张）。
+- **数据**：镜像仓库新增 597 张；R2 新增 597 个对象；`_meta/files.json` / `Char.json` 已更新。
 - **线上**：**零部署**。若以后看到线上与本文档不一致，以线上版本号为准并回查部署记录。
 
 ---
+
+## 2026-11-21 02:10 · 批次 3：四灯改造 + 新增 597 张差分（未部署）
+
+- 动作：修四颗遥测灯（全部真实信号、共享 1 次请求、60s 缓存）；同步上游新差分 Kei 321 + Seia 276；更新全站数字与版本号；本地 commit + push（主站与镜像仓库）。
+- 涉及：`public/js/app.js`、`public/css/style.css`、`public/index.html`、`public/data/catalog.json`、`README.md`、`AGENTS.md`、本文件、`scripts/sync_r2.py`（修 import bug）、新增 `scripts/update_catalog.py`。
+- 验证：灯逻辑单测 18/18；catalog 离线脚本先 0 diff 再应用；新差分 4 条链路抽样 200（ba-cdn / r2.dev / GitHub raw）；R2 pending=0。
+- 提交：主站与镜像仓库均已 push；**未部署**，线上仍是 `20261121-02`。
+- 注意：`update_catalog.py` 只适用于「新增差分、无新角色」；出现新角色仍需联网跑 `build_catalog.py`。jsDelivr 镜像层对新文件有缓存滞后，属正常。
 
 ## 2026-11-21 02:05 · 批次 2：线上全面体检 + 工作记录机制 + 首次本地提交
 

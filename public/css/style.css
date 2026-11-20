@@ -5686,6 +5686,12 @@ body {
   animation: dotFlashFast 0.32s ease-in-out infinite !important;
 }
 
+.hud-dot.is-standby {
+  background: #94a3b8;
+  box-shadow: 0 0 2px rgba(148, 163, 184, 0.55);
+  animation: none;
+}
+
 .hud-dot.is-warn {
   background: #f59e0b !important;
   animation: dotFlashFast 0.45s ease-in-out infinite !important;
@@ -5907,6 +5913,12 @@ body {
   background: rgba(245, 158, 11, 0.12);
   color: #d97706;
   border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.net-card-badge.is-standby {
+  background: rgba(148, 163, 184, 0.14);
+  color: #64748b;
+  border: 1px solid rgba(148, 163, 184, 0.3);
 }
 
 .net-card-badge.is-error {

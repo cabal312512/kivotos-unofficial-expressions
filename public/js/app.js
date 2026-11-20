@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,073 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Free fan archive · No resale / paid use",
       changelogBtn: "Changelog",
@@ -31,9 +31,9 @@
       telemetryFncDesc: "Likes & stats counters",
       telemetryDbTitle: "Cloud D1",
       telemetryDbDesc: "Database storage",
-      telemetryCdnTitle: "CDN Storage",
+      telemetryCdnTitle: "Sprite CDN",
       telemetryCdnDesc: "68k sprites · No limits",
-      telemetryEdgeTitle: "Edge Network",
+      telemetryEdgeTitle: "Edge Latency",
       telemetryEdgeDesc: "330+ global PoPs",
       telemetryNote: "✦ Sprite browsing & export always online",
       telemetryRecheckBtn: "Ping",
@@ -160,7 +160,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,073点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファン企画 · 販売や有料配布禁止",
       changelogBtn: "更新履歴",
@@ -182,9 +182,9 @@
       telemetryFncDesc: "いいね・集計処理",
       telemetryDbTitle: "クラウド D1",
       telemetryDbDesc: "データベース同期",
-      telemetryCdnTitle: "CDN 配信",
+      telemetryCdnTitle: "スプライト CDN",
       telemetryCdnDesc: "全6.8万枚 · 制限なし",
-      telemetryEdgeTitle: "エッジ網",
+      telemetryEdgeTitle: "エッジ遅延",
       telemetryEdgeDesc: "330+ 拠点高速配信",
       telemetryNote: "✦ 差分閲覧・保存は常時利用可能",
       telemetryRecheckBtn: "測定",
@@ -311,7 +311,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,073개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 판매 및 유료 공유 금지",
       changelogBtn: "업데이트 로그",
@@ -333,9 +333,9 @@
       telemetryFncDesc: "좋아요 및 집계",
       telemetryDbTitle: "클라우드 D1",
       telemetryDbDesc: "데이터베이스 동기화",
-      telemetryCdnTitle: "CDN 전송망",
+      telemetryCdnTitle: "스프라이트 CDN",
       telemetryCdnDesc: "6.8만 장 · 무제한",
-      telemetryEdgeTitle: "엣지 네트워크",
+      telemetryEdgeTitle: "엣지 지연",
       telemetryEdgeDesc: "330+ 글로벌 노드",
       telemetryNote: "✦ 표정 열람 및 내보내기 상시 정상 작동",
       telemetryRecheckBtn: "측정",
@@ -461,7 +461,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,073 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非盈利同人归档 · 严禁售卖与商业用途",
       changelogBtn: "更新日志",
@@ -483,9 +483,9 @@
       telemetryFncDesc: "点赞与导出统计",
       telemetryDbTitle: "云端 D1",
       telemetryDbDesc: "数据库读写",
-      telemetryCdnTitle: "CDN 图床",
+      telemetryCdnTitle: "图床链路",
       telemetryCdnDesc: "6.8万立绘 无限额",
-      telemetryEdgeTitle: "边缘节点",
+      telemetryEdgeTitle: "边缘延迟",
       telemetryEdgeDesc: "330+ 节点全球直连",
       telemetryNote: "✦ 立绘浏览与导出永不受限",
       telemetryRecheckBtn: "测速",
@@ -611,7 +611,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,073 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 嚴禁販售與商業用途",
       changelogBtn: "更新日誌",
@@ -633,9 +633,9 @@
       telemetryFncDesc: "點讚與匯出統計",
       telemetryDbTitle: "雲端 D1",
       telemetryDbDesc: "資料庫讀寫",
-      telemetryCdnTitle: "CDN 圖床",
+      telemetryCdnTitle: "圖床鏈路",
       telemetryCdnDesc: "6.8萬立繪 無限額",
-      telemetryEdgeTitle: "邊緣節點",
+      telemetryEdgeTitle: "邊緣延遲",
       telemetryEdgeDesc: "330+ 節點全球直連",
       telemetryNote: "✦ 立繪瀏覽與匯出永不受限",
       telemetryRecheckBtn: "測速",
@@ -837,6 +837,7 @@
     likeBurstTimer: 0,
     likeFetchTimer: 0,
     likeClickTimestamps: [],
+    telemetrySnapshot: null,
   };
 
   const els = {};
@@ -1362,9 +1363,9 @@
       why: {
         zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
         zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
-        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,073-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
-        jp: "独自に保有する全68,073枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
-        kr: "자체 유지 중인 68,073장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,670-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+        jp: "独自に保有する全68,670枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+        kr: "자체 유지 중인 68,670장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
       },
       risk: {
         zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
@@ -1558,6 +1559,7 @@
     if (tierHealth.get(tier) === status) return;
     tierHealth.set(tier, status);
     refreshCdnUi();
+    renderTelemetryLights();
   }
 
   async function probeTierHealth(tier) {
@@ -1756,7 +1758,7 @@
 
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
-    return escaped.replace(/(^|[^\w,])(68,073|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>');
+    return escaped.replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>');
   }
 
   /* ==================== Language & Static Text Sync ==================== */
@@ -1852,7 +1854,7 @@
           <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
-    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68073;
+    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68670;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
       ? `<div class="creator-vip-share">${t("vipShareLine").replace("{pct}", String(sharePct))}</div>`
@@ -3700,7 +3702,7 @@
       en: `
         <div class="modal-section">
           <h3>1. Community Creators' Rights &amp; Attribution</h3>
-          <p>All 68,073 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
+          <p>All 68,670 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
           <ul>
             <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
             <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
@@ -3729,7 +3731,7 @@
       zh: `
         <div class="modal-section">
           <h3>1. 同人二创作者署名与使用规范</h3>
-          <p>本站展示的 68,073 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
+          <p>本站展示的 68,670 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
           <ul>
             <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
             <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
@@ -3758,7 +3760,7 @@
       jp: `
         <div class="modal-section">
           <h3>1. 制作者の権利とクレジット表記について</h3>
-          <p>収録されている 68,073 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
+          <p>収録されている 68,670 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
           <ul>
             <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
             <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
@@ -3787,7 +3789,7 @@
       kr: `
         <div class="modal-section">
           <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-          <p>본 아카이브에 수록된 68,073점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+          <p>본 아카이브에 수록된 68,670점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
           <ul>
             <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
             <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
@@ -3827,6 +3829,38 @@
   const LOCAL_DOWNLOADS_KEY = "kea_local_downloads_v1";
 
   const CHANGELOG_ENTRIES = [
+    {
+      date: "2026-11-21",
+      title: {
+        zh_cn: "凯伊与圣娅新增差分、链路指示灯升级",
+        zh_tw: "凱伊與聖婭新增差分、鏈路指示燈升級",
+        en: "New Kei & Seia Sets + Live Telemetry Lights",
+        jp: "ケイ・セイア新規差分とリンク表示灯の刷新",
+        kr: "케이·세이아 신규 차분 및 상태 표시등 개선",
+      },
+      items: {
+        zh_cn: [
+          "新增朽神「凯伊(泳装)」321 张与「圣娅」276 张差分，差分总数 68,670。",
+          "四颗链路指示灯改为真实信号（接口 / D1 / 图床 / 边缘延迟），打开仪表弹层不再重复请求，节省函数与 D1 额度。",
+        ],
+        zh_tw: [
+          "新增朽神「凱伊(泳裝)」321 張與「聖婭」276 張差分，差分總數 68,670。",
+          "四顆鏈路指示燈改為真實訊號（介面 / D1 / 圖床 / 邊緣延遲），開啟儀表彈層不再重複請求，節省函式與 D1 額度。",
+        ],
+        en: [
+          "Added 321 new Kei (swimsuit) sprites and 276 new Seia sprites, bringing the archive to 68,670.",
+          "All four telemetry lights now reflect real signals (API / D1 / sprite CDN / edge latency) and share one cached probe, saving Functions and D1 quota.",
+        ],
+        jp: [
+          "ケイ（水着）321 枚・セイア 276 枚の差分を追加し、総数 68,670 枚に。",
+          "4 つのリンク表示灯を実信号（API / D1 / 画像 CDN / エッジ遅延）に刷新し、計測の重複リクエストを廃止して Functions・D1 の枠を節約。",
+        ],
+        kr: [
+          "케이(수영복) 321장·세이아 276장 차분을 추가하여 총 68,670장이 되었습니다.",
+          "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거해 Functions·D1 한도를 절약합니다.",
+        ],
+      },
+    },
     {
       date: "2026-11-20",
       title: {
@@ -4088,76 +4122,194 @@
     pop.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
   }
 
-  function setQuadrantHealth(component, status) {
-    const cell = document.getElementById(`hud-cell-${component}`);
-    const badge = document.getElementById(`telem-badge-${component}`);
-    if (cell) {
-      cell.classList.remove("is-ok", "is-standby", "is-warn", "is-error");
-      cell.classList.add(`is-${status}`);
+  /* ---- 4-light system telemetry: every light is real, sharing one cached probe ---- */
+  const TELEMETRY_TTL_MS = 60000;
+  const TELEMETRY_RTT_OK_MS = 800;
+  const TELEMETRY_RTT_WARN_MS = 2500;
+
+  /* TELEMETRY_PURE_START */
+  function computeTelemetryLights(snapshot, client, thresholds) {
+    const rttOk = (thresholds && thresholds.rttOk) || 800;
+    const rttWarn = (thresholds && thresholds.rttWarn) || 2500;
+    const online = !client || client.online !== false;
+    const tierStatus = (client && client.tierStatus) || "unknown";
+    const fallbackActive = Boolean(client && client.fallbackActive);
+    const result = {
+      fnc: { status: "standby", badge: "..." },
+      db: { status: "standby", badge: "..." },
+      cdn: { status: "standby", badge: "..." },
+      net: { status: "standby", badge: "..." },
+    };
+
+    if (snapshot) {
+      const status = Number(snapshot.status) || 0;
+      if (snapshot.error) {
+        result.fnc = { status: "error", badge: "DOWN" };
+        result.db = { status: "error", badge: "DOWN" };
+      } else if (status === 200 && snapshot.ok) {
+        result.fnc = { status: "ok", badge: "OK" };
+        result.db = snapshot.persisted && snapshot.source === "d1"
+          ? { status: "ok", badge: "D1" }
+          : { status: "warn", badge: "NO-D1" };
+      } else if (status === 429) {
+        result.fnc = { status: "warn", badge: "429" };
+        result.db = { status: "warn", badge: "STANDBY" };
+      } else {
+        result.fnc = { status: "warn", badge: status ? "HTTP " + status : "ERR" };
+        result.db = { status: status >= 500 ? "error" : "warn", badge: "ERR" };
+      }
     }
-    if (badge) {
-      badge.classList.remove("is-ok", "is-warn", "is-error");
-      badge.classList.add(status === "error" ? "is-error" : (status === "warn" ? "is-warn" : "is-ok"));
+
+    if (tierStatus === "ok") {
+      result.cdn = fallbackActive
+        ? { status: "warn", badge: "FALLBACK" }
+        : { status: "ok", badge: "OK" };
+    } else if (tierStatus === "down") {
+      result.cdn = { status: "error", badge: "DOWN" };
+    }
+
+    if (!online) {
+      result.net = { status: "error", badge: "OFFLINE" };
+    } else if (snapshot && !snapshot.error) {
+      const rtt = Math.max(0, Math.round(Number(snapshot.rtt) || 0));
+      if (rtt <= rttOk) result.net = { status: "ok", badge: rtt + "ms" };
+      else if (rtt <= rttWarn) result.net = { status: "warn", badge: "SLOW" };
+      else result.net = { status: "error", badge: "SLOW" };
+    } else if (snapshot) {
+      result.net = { status: "error", badge: "DOWN" };
+    }
+    return result;
+  }
+  /* TELEMETRY_PURE_END */
+
+  function applyTelemetryLights(lights) {
+    ["fnc", "db", "cdn", "net"].forEach((key) => {
+      const light = (lights && lights[key]) || { status: "standby", badge: "..." };
+      const cell = document.getElementById("hud-cell-" + key);
+      const badge = document.getElementById("telem-badge-" + key);
+      if (cell) {
+        cell.classList.remove("is-ok", "is-standby", "is-warn", "is-error");
+        cell.classList.add("is-" + light.status);
+      }
+      if (badge) {
+        badge.classList.remove("is-ok", "is-standby", "is-warn", "is-error");
+        badge.classList.add("is-" + light.status);
+        if (badge.textContent !== light.badge) badge.textContent = light.badge;
+      }
+    });
+  }
+
+  function collectTelemetryClientSignals() {
+    const effectiveTier = getActiveEffectiveTier();
+    return {
+      online: typeof navigator === "undefined" ? true : navigator.onLine !== false,
+      tierStatus: getTierHealth(effectiveTier),
+      fallbackActive: state.cdnMode === "auto" ? state.autoTierIdx > 0 : true,
+    };
+  }
+
+  function renderTelemetryLights() {
+    applyTelemetryLights(
+      computeTelemetryLights(
+        state.telemetrySnapshot || null,
+        collectTelemetryClientSignals(),
+        { rttOk: TELEMETRY_RTT_OK_MS, rttWarn: TELEMETRY_RTT_WARN_MS }
+      )
+    );
+  }
+
+  function updateTelemetryPingBadge(snapshot) {
+    const badge = els.telemetryPingBadge;
+    if (!badge) return;
+    badge.classList.remove("is-warn", "is-error");
+    if (!snapshot) {
+      badge.textContent = "-- ms";
+      return;
+    }
+    if (snapshot.error) {
+      badge.textContent = "OFFLINE";
+      badge.classList.add("is-error");
+    } else if (snapshot.status === 429) {
+      badge.textContent = "429";
+      badge.classList.add("is-warn");
+    } else if (snapshot.status !== 200 || !snapshot.ok) {
+      badge.textContent = snapshot.status ? "ERR " + snapshot.status : "ERR";
+      badge.classList.add("is-warn");
+    } else {
+      badge.textContent = snapshot.rtt + " ms";
     }
   }
 
-  async function probeTelemetryStatus() {
-    const pingBadge = els.telemetryPingBadge;
-    if (pingBadge) {
-      pingBadge.textContent = "...";
-      pingBadge.classList.remove("is-warn", "is-error");
+  async function refreshDownloadsAndTelemetry(force) {
+    const cached = state.telemetrySnapshot;
+    if (!force && cached && Date.now() - cached.at < TELEMETRY_TTL_MS) {
+      updateTelemetryPingBadge(cached);
+      renderTelemetryLights();
+      return;
     }
-
-    const t0 = performance.now();
+    const nowMs = () =>
+      typeof performance !== "undefined" && performance.now ? performance.now() : Date.now();
+    const startedAt = nowMs();
+    const outcome = { ok: false, status: 0, persisted: false, source: "", rtt: 0, error: "" };
     try {
-      const resp = await fetch("/api/downloads?probe=" + Date.now(), {
-        method: "GET",
+      const resp = await fetch("/api/downloads", {
         cache: "no-store",
-        headers: { "Accept": "application/json" }
+        headers: { Accept: "application/json" },
       });
-      const t1 = performance.now();
-      const latency = Math.round(t1 - t0);
-
+      outcome.status = resp.status;
+      outcome.ok = Boolean(resp.ok);
+      outcome.rtt = Math.round(nowMs() - startedAt);
       if (resp.ok) {
-        if (pingBadge) {
-          pingBadge.textContent = `${latency} ms`;
-          pingBadge.classList.remove("is-warn", "is-error");
+        try {
+          const data = await resp.json();
+          outcome.persisted = Boolean(data && data.persisted);
+          outcome.source = (data && data.source) || "";
+          if (data && data.persisted && typeof data.total === "number") {
+            state.totalDownloads = Math.max(state.totalDownloads, data.total);
+            state.downloadsSource = data.source || "d1";
+            state.downloadsPersisted = true;
+          } else if (data && data.source) {
+            state.downloadsSource = data.source;
+          }
+        } catch {
+          outcome.error = "bad-json";
+          outcome.ok = false;
         }
-        setQuadrantHealth("fnc", "ok");
-        setQuadrantHealth("db", "ok");
-        if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "ONLINE";
-        if (els.telemBadgeDb) els.telemBadgeDb.textContent = "CONNECTED";
-      } else if (resp.status === 429) {
-        if (pingBadge) {
-          pingBadge.textContent = "429 RATE LIMITED";
-          pingBadge.classList.add("is-warn");
-        }
-        setQuadrantHealth("fnc", "warn");
-        setQuadrantHealth("db", "warn");
-        if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "EXHAUSTED";
-        if (els.telemBadgeDb) els.telemBadgeDb.textContent = "STANDBY";
-      } else {
-        if (pingBadge) {
-          pingBadge.textContent = `ERR ${resp.status}`;
-          pingBadge.classList.add("is-warn");
-        }
-        setQuadrantHealth("fnc", "warn");
-        if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "DEGRADED";
       }
-    } catch (_err) {
-      if (pingBadge) {
-        pingBadge.textContent = "OFFLINE";
-        pingBadge.classList.add("is-error");
-      }
-      setQuadrantHealth("fnc", "error");
-      if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "UNREACHABLE";
+    } catch {
+      outcome.error = "network";
+      outcome.rtt = Math.round(nowMs() - startedAt);
     }
+    state.telemetrySnapshot = {
+      at: Date.now(),
+      ok: outcome.ok,
+      status: Number(outcome.status) || 0,
+      persisted: Boolean(outcome.persisted),
+      source: outcome.source || "",
+      rtt: Math.max(0, Math.round(Number(outcome.rtt) || 0)),
+      error: outcome.error || "",
+    };
+    if (!state.telemetrySnapshot.persisted) {
+      let localFallback = 0;
+      try {
+        localFallback = Math.max(0, parseInt(localStorage.getItem(LOCAL_DOWNLOADS_KEY) || "0", 10) || 0);
+      } catch {
+        localFallback = 0;
+      }
+      state.totalDownloads = Math.max(state.totalDownloads, localFallback);
+      state.downloadsPersisted = false;
+    }
+    updateChangelogStatsUI();
+    updateTelemetryPingBadge(state.telemetrySnapshot);
+    renderTelemetryLights();
+  }
 
-    // 6-Tier CDN Line & Global Edge Network are ALWAYS independent and 100% operational
-    setQuadrantHealth("cdn", "ok");
-    setQuadrantHealth("net", "ok");
-    if (els.telemBadgeCdn) els.telemBadgeCdn.textContent = "UNLIMITED";
-    if (els.telemBadgeNet) els.telemBadgeNet.textContent = "330+ PoPs";
+  function probeTelemetryStatus(force) {
+    return refreshDownloadsAndTelemetry(force === true);
+  }
+
+  function fetchDownloadCount() {
+    return refreshDownloadsAndTelemetry(false);
   }
 
   function openNetStatusPopover() {
@@ -4165,7 +4317,7 @@
     els.netStatusPopover.classList.remove("hidden");
     if (els.netStatusBtn) els.netStatusBtn.setAttribute("aria-expanded", "true");
     positionNetStatusPopover();
-    probeTelemetryStatus();
+    probeTelemetryStatus(false);
   }
 
   function closeNetStatusPopover() {
@@ -4335,34 +4487,6 @@
   function closeChangelogModal() {
     if (!els.changelogModal) return;
     els.changelogModal.classList.add("hidden");
-  }
-
-  async function fetchDownloadCount() {
-    let localFallback = 0;
-    try {
-      localFallback = Math.max(0, parseInt(localStorage.getItem(LOCAL_DOWNLOADS_KEY) || "0", 10) || 0);
-    } catch {
-      localFallback = 0;
-    }
-    try {
-      const resp = await fetch("/api/downloads");
-      if (resp.ok) {
-        const data = await resp.json();
-        if (data && data.persisted && typeof data.total === "number") {
-          state.totalDownloads = Math.max(state.totalDownloads, data.total);
-          state.downloadsSource = data.source || "d1";
-          state.downloadsPersisted = true;
-          updateChangelogStatsUI();
-          return;
-        }
-        state.downloadsSource = (data && data.source) || "unconfigured";
-      }
-    } catch {
-      // Static offline fallback
-    }
-    state.totalDownloads = Math.max(state.totalDownloads, localFallback);
-    state.downloadsPersisted = false;
-    updateChangelogStatsUI();
   }
 
   function trackDownloadCount(delta = 1) {
@@ -5292,8 +5416,12 @@
     if (els.telemetryRecheckBtn) {
       els.telemetryRecheckBtn.addEventListener("click", (e) => {
         e.stopPropagation();
-        probeTelemetryStatus();
+        probeTelemetryStatus(true);
       });
+    }
+    if (typeof window !== "undefined" && window.addEventListener) {
+      window.addEventListener("online", renderTelemetryLights);
+      window.addEventListener("offline", renderTelemetryLights);
     }
     document.addEventListener("click", (e) => {
       if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) {
@@ -5527,8 +5655,7 @@
     initCreatorMarquee();
     refreshAllScrollAffordances();
     triggerLangAttention();
-    fetchDownloadCount();
-    probeTelemetryStatus();
+    refreshDownloadsAndTelemetry(false);
   }
 
   document.addEventListener("DOMContentLoaded", init);

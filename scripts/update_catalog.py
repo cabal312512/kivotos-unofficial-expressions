@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Rebuild `public/data/catalog.json` from local metadata only (no network).
+
+`scripts/build_catalog.py` is the original generator, but it fetches upstream
+metadata and re-downloads avatars/fonts, so it cannot be used when the network
+is unreliable or when only a few new sprite folders were added.
+
+This helper is the deterministic, offline counterpart:
+
+- Reads `_meta/files.json` (authoritative sprite path list) and
+  `_meta/CharFaceInfo.json` (named mood labels), plus the existing
+  `public/data/catalog.json` for character / creator / school metadata.
+- Recomputes per-character sets, totals, creator counts and `meta` numbers with
+  exactly the same rules as `build_catalog.py` (CFID_5 excluded, folder suffix
+  -> "默认 / 旧版 / 组N", sets ordered by creator rank then folder name,
+  characters ordered by `-totalSprites` then `cid`).
+- Writes nothing unless `--apply` is passed. `--check` (default) prints the diff.
+
+Usage:
+
+    python scripts/update_catalog.py            # dry-run: show what would change
+    python scripts/update_catalog.py --apply    # write catalog.json (backs up first)
+    python scripts/update_catalog.py --check    # exit 1 if catalog is out of date
+"""
+
+import argparse
+import collections
+import json
+import os
+import re
+import shutil
+import sys
+import time
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
+CATALOG_PATH = os.path.join(PUBLIC_DIR, "data", "catalog.json")
+META_DIR = os.environ.get("MOETALK_META_DIR", r"F:\TEST\MoeTalk_BA_Faces\_meta")
+BACKUP_DIR = os.path.join(ROOT_DIR, ".cache")
+EXCLUDED_CFIDS = {"CFID_5"}
+
+
+def load_json(path):
+    with open(path, encoding="utf-8-sig") as f:
+        return json.load(f)
+
+
+def build_sets(files_json, labels_json, creator_rank):
+    """Group sprite paths into (cid -> sets) using the same rules as build_catalog.py."""
+    folder_counts = collections.Counter()
+    for item in files_json:
+        rel = item["path"] if isinstance(item, dict) else item
+        parts = rel.split("/")
+        if len(parts) < 3:
+            continue
+        folder_counts[(parts[0], parts[1])] += 1
+
+    folder_labels = collections.defaultdict(dict)
+    for key, label in labels_json.items():
+        parts = key.split("/", 2)
+        if len(parts) == 3:
+            folder_labels[(parts[0], parts[1])][parts[2]] = label
+
+    char_sets = collections.defaultdict(list)
+    for (cfid, folder), count in sorted(folder_counts.items()):
+        if cfid in EXCLUDED_CFIDS:
+            continue
+        m = re.match(r"^CharID_(\d+)(.*)$", folder)
+        if not m:
+            continue
+        cid = int(m.group(1))
+        suffix = m.group(2)
+        if suffix == "":
+            group = "默认"
+        elif suffix == "_OLD":
+            group = "旧版"
+        else:
+            group = "组" + suffix.lstrip("_-")
+        char_sets[cid].append(
+            {
+                "cfid": cfid,
+                "folder": folder,
+                "group": group,
+                "count": count,
+                "labels": folder_labels.get((cfid, folder), {}),
+            }
+        )
+    for cid, sets in char_sets.items():
+        sets.sort(key=lambda s: (creator_rank.get(s["cfid"], 99), s["folder"]))
+    return char_sets
+
+
+def rebuild(catalog, files_json, labels_json):
+    creators = catalog["creators"]
+    creator_rank = {c["id"]: i for i, c in enumerate(creators)}
+    char_sets = build_sets(files_json, labels_json, creator_rank)
+
+    characters = catalog["characters"]
+    catalog_cids = {c["cid"] for c in characters}
+    missing = sorted(set(char_sets) - catalog_cids)
+    if missing:
+        raise SystemExit(
+            f"[fatal] files.json contains character(s) missing from catalog: {missing}\n"
+            "Run scripts/build_catalog.py once with network access to add brand-new characters."
+        )
+
+    by_creator_sprites = collections.Counter()
+    by_creator_chars = collections.defaultdict(set)
+    new_characters = []
+    for ch in characters:
+        sets = char_sets.get(ch["cid"], [])
+        by_creator = collections.Counter()
+        for s in sets:
+            by_creator[s["cfid"]] += s["count"]
+            by_creator_sprites[s["cfid"]] += s["count"]
+            by_creator_chars[s["cfid"]].add(ch["cid"])
+        total_sprites = sum(s["count"] for s in sets)
+        creator_ids = [cfid for cfid, _ in by_creator.most_common()]
+        item = dict(ch)
+        item["sets"] = sets
+        item["totalSprites"] = total_sprites
+        item["creatorIds"] = creator_ids
+        new_characters.append(item)
+
+    new_characters.sort(key=lambda c: (-c["totalSprites"], c["cid"]))
+
+    new_creators = []
+    for c in creators:
+        item = dict(c)
+        item["spriteCount"] = by_creator_sprites.get(c["id"], 0)
+        item["charCount"] = len(by_creator_chars.get(c["id"], ()))
+        new_creators.append(item)
+
+    meta = dict(catalog["meta"])
+    meta["totalSprites"] = sum(c["totalSprites"] for c in new_characters)
+    meta["totalCharacters"] = len(new_characters)
+    meta["totalSets"] = sum(len(c["sets"]) for c in new_characters)
+    meta["totalCreators"] = len(new_creators)
+
+    result = dict(catalog)
+    result["meta"] = meta
+    result["creators"] = new_creators
+    result["characters"] = new_characters
+    return result
+
+
+def summarize(old, new):
+    print(f"meta: sprites {old['meta']['totalSprites']:,} -> {new['meta']['totalSprites']:,}"
+          f" | sets {old['meta']['totalSets']} -> {new['meta']['totalSets']}"
+          f" | chars {old['meta']['totalCharacters']} -> {new['meta']['totalCharacters']}"
+          f" | creators {old['meta']['totalCreators']} -> {new['meta']['totalCreators']}")
+    changed_chars = 0
+    old_by_cid = {c["cid"]: c for c in old["characters"]}
+    for ch in new["characters"]:
+        prev = old_by_cid.get(ch["cid"])
+        if not prev:
+            print(f"CHAR + cid={ch['cid']} {ch['names'].get('zh_cn')} (new)")
+            changed_chars += 1
+            continue
+        if prev["totalSprites"] != ch["totalSprites"] or len(prev["sets"]) != len(ch["sets"]):
+            print(
+                f"CHAR cid={ch['cid']} {ch['names'].get('zh_cn')}: "
+                f"{prev['totalSprites']} -> {ch['totalSprites']} sprites, "
+                f"{len(prev['sets'])} -> {len(ch['sets'])} sets"
+            )
+            changed_chars += 1
+        added = [s["folder"] for s in ch["sets"] if s["folder"] not in {p["folder"] for p in prev["sets"]}]
+        if added:
+            print(f"      new folders: {added}")
+    print(f"changed characters: {changed_chars}")
+    old_creators = {c["id"]: c for c in old["creators"]}
+    for c in new["creators"]:
+        prev = old_creators.get(c["id"])
+        if prev and (prev["spriteCount"] != c["spriteCount"] or prev["charCount"] != c["charCount"]):
+            print(f"CREATOR {c['id']}: {prev['spriteCount']} -> {c['spriteCount']} sprites")
+    if old["meta"] == new["meta"] and old["creators"] == new["creators"] and old["characters"] == new["characters"]:
+        print("catalog is already up to date")
+        return True
+    return False
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Offline catalog.json updater (no network).")
+    ap.add_argument("--apply", action="store_true", help="write catalog.json (default: dry-run)")
+    ap.add_argument("--check", action="store_true", help="exit 1 when catalog is out of date")
+    ap.add_argument("--meta-dir", default=META_DIR, help="directory containing files.json / CharFaceInfo.json")
+    args = ap.parse_args()
+
+    files_path = os.path.join(args.meta_dir, "files.json")
+    labels_path = os.path.join(args.meta_dir, "CharFaceInfo.json")
+    for p in (files_path, labels_path):
+        if not os.path.isfile(p):
+            raise SystemExit(f"[fatal] missing metadata file: {p}")
+    if not os.path.isfile(CATALOG_PATH):
+        raise SystemExit(f"[fatal] missing catalog: {CATALOG_PATH}")
+
+    catalog = load_json(CATALOG_PATH)
+    files_json = load_json(files_path)
+    labels_json = load_json(labels_path)
+
+    print(f"[info] catalog : {CATALOG_PATH}")
+    print(f"[info] meta dir: {args.meta_dir}")
+    print(f"[info] files   : {len(files_json):,} sprite paths")
+    new = rebuild(catalog, files_json, labels_json)
+
+    # invariants
+    if sum(len(c["sets"]) for c in new["characters"]) != new["meta"]["totalSets"]:
+        raise SystemExit("[fatal] invariant failed: totalSets")
+    if sum(c["totalSprites"] for c in new["characters"]) != new["meta"]["totalSprites"]:
+        raise SystemExit("[fatal] invariant failed: totalSprites")
+    for c in new["characters"]:
+        if c["totalSprites"] != sum(s["count"] for s in c["sets"]):
+            raise SystemExit(f"[fatal] invariant failed: character {c['cid']} total")
+    print()
+
+    up_to_date = summarize(catalog, new)
+    print()
+
+    if up_to_date:
+        print("[ok] nothing to write")
+        return
+
+    if not args.apply:
+        print("[plan] dry-run only; re-run with --apply to write")
+        sys.exit(1 if args.check else 0)
+
+    os.makedirs(BACKUP_DIR, exist_ok=True)
+    backup = os.path.join(BACKUP_DIR, f"catalog_backup_{time.strftime('%Y%m%d_%H%M%S')}.json")
+    shutil.copy2(CATALOG_PATH, backup)
+    payload = json.dumps(new, ensure_ascii=False, separators=(",", ":"))
+    with open(CATALOG_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(payload)
+    size = os.path.getsize(CATALOG_PATH)
+    print(f"[ok] wrote {CATALOG_PATH} ({size:,} bytes); backup: {backup}")
+    print(f"[ok] totals: {new['meta']['totalSprites']:,} sprites / {new['meta']['totalCharacters']} chars"
+          f" / {new['meta']['totalSets']} sets / {new['meta']['totalCreators']} creators")
+
+
+if __name__ == "__main__":
+    main()
