@@ -64,9 +64,19 @@
           <span>MoeTalk</span>
         </a>
 
-        <div class="seg-control nav-fmt" role="group" aria-label="Export Format">
-          <button type="button" class="seg-btn active" data-format="png" id="fmt-png">PNG</button>
-          <button type="button" class="seg-btn" data-format="webp" id="fmt-webp">WebP</button>
+        <div class="nav-fmt-group">
+          <div class="seg-control nav-fmt" role="group" aria-label="Export Format">
+            <button type="button" class="seg-btn active" data-format="png" id="fmt-png">PNG</button>
+            <button type="button" class="seg-btn" data-format="webp" id="fmt-webp">WebP</button>
+          </div>
+          <button type="button" class="net-status-pill" id="net-status-btn" aria-haspopup="dialog" aria-expanded="false" title="系统链路 · System Telemetry">
+            <span class="hud-dots-col" aria-hidden="true">
+              <span class="hud-dot is-fnc is-ok" id="hud-cell-fnc" title="API"></span>
+              <span class="hud-dot is-db is-ok" id="hud-cell-db" title="Database"></span>
+              <span class="hud-dot is-cdn is-ok" id="hud-cell-cdn" title="CDN"></span>
+              <span class="hud-dot is-net is-ok" id="hud-cell-net" title="Edge"></span>
+            </span>
+          </button>
         </div>
 
         <button type="button" class="cdn-trigger-btn nav-cdn tier-r2_cdn" id="cdn-trigger-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Sprite Route">
@@ -142,14 +152,6 @@
                 <span class="hero-dl-label" data-i18n="heroDownloadsLabel">Downloads</span>
                 <strong class="hero-dl-num" id="hero-download-count">--</strong>
               </button>
-              <a class="hero-mini-chip is-author" id="hero-author-link" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-                <svg class="hero-mini-twitter" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
-                </svg>
-                <span data-i18n="siteAuthorLabel">Site Author</span>
-                <strong class="hero-author-handle">@cabal312512_</strong>
-                <span class="hero-mini-ext" aria-hidden="true">↗</span>
-              </a>
             </div>
             <a class="hero-mini-chip is-feedback" id="hero-feedback-link" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
               <svg class="hero-feedback-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -204,11 +206,6 @@
       <!-- Calm Flat Kivotos Creator Respect & Attribution Notice -->
       <div class="spotlight-respect-banner" role="note">
         <span class="respect-accent-line" aria-hidden="true"></span>
-        <span class="respect-icon" aria-hidden="true">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 20.6C6.8 16.4 3.5 13.1 3.5 9.1 3.5 6.4 5.6 4.4 8.2 4.4c1.6 0 3.1.8 3.8 2 .7-1.2 2.2-2 3.8-2 2.6 0 4.7 2 4.7 4.7 0 4-3.3 7.3-8.5 11.5z"/>
-          </svg>
-        </span>
         <p class="respect-text">
           <span class="respect-clause-main"><span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span><span class="respect-text-body" data-i18n="spotlightRespectNotice">Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.</span></span>
           <span class="respect-credit-line"><span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.</span><span class="respect-divider" aria-hidden="true">✦</span><span class="respect-clause-illegal" data-i18n="spotlightIllegalNotice">Strictly prohibited for any unlawful use.</span></span>
@@ -633,6 +630,61 @@
     </p>
   </div>
 
+  <!-- Anchored System Telemetry & Circuit Health Popover (Sharp HUD, Ultra-Compact) -->
+  <div class="net-status-popover hidden" id="net-status-popover" role="dialog" aria-modal="false" aria-labelledby="telemetry-pop-title">
+    <div class="net-pop-caret" aria-hidden="true"></div>
+    <div class="net-pop-head">
+      <div class="net-pop-title-row">
+        <span class="net-pop-pulse-dot" aria-hidden="true"></span>
+        <h2 id="telemetry-pop-title" data-i18n="telemetryTitle">系统链路</h2>
+        <span class="net-pop-ping" id="telemetry-ping-badge">-- ms</span>
+      </div>
+      <button type="button" class="net-pop-close" id="close-net-status-btn" aria-label="Close">✕</button>
+    </div>
+    <div class="net-pop-rows">
+      <div class="net-pop-row" id="telem-card-fnc">
+        <div class="net-row-left">
+          <strong class="net-row-name" data-i18n="telemetryFncTitle">动态接口</strong>
+          <span class="net-row-desc" data-i18n="telemetryFncDesc">点赞与下载计数</span>
+        </div>
+        <span class="net-card-badge is-ok" id="telem-badge-fnc">ONLINE</span>
+      </div>
+
+      <div class="net-pop-row" id="telem-card-db">
+        <div class="net-row-left">
+          <strong class="net-row-name" data-i18n="telemetryDbTitle">数据库</strong>
+          <span class="net-row-desc" data-i18n="telemetryDbDesc">存储计数数据</span>
+        </div>
+        <span class="net-card-badge is-ok" id="telem-badge-db">CONNECTED</span>
+      </div>
+
+      <div class="net-pop-row" id="telem-card-cdn">
+        <div class="net-row-left">
+          <strong class="net-row-name" data-i18n="telemetryCdnTitle">静态图床</strong>
+          <span class="net-row-desc" data-i18n="telemetryCdnDesc">分发立绘与图片</span>
+        </div>
+        <span class="net-card-badge is-ok" id="telem-badge-cdn">ONLINE</span>
+      </div>
+
+      <div class="net-pop-row" id="telem-card-net">
+        <div class="net-row-left">
+          <strong class="net-row-name" data-i18n="telemetryEdgeTitle">网络节点</strong>
+          <span class="net-row-desc" data-i18n="telemetryEdgeDesc">前端缓存与加速</span>
+        </div>
+        <span class="net-card-badge is-ok" id="telem-badge-net">ONLINE</span>
+      </div>
+    </div>
+    <div class="net-pop-footer">
+      <button type="button" class="net-recheck-btn" id="telemetry-recheck-btn" title="Recheck Ping">
+        <svg class="net-recheck-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <polyline points="1 20 1 14 7 14"></polyline>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        <span data-i18n="telemetryRecheckBtn">测速</span>
+      </button>
+    </div>
+  </div>
   <script src="vendor/fflate.min.js"></script>
   <script src="js/app.js?v=20261120-10"></script>
   <!-- Cloudflare Web Analytics -->

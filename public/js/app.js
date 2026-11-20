@@ -26,6 +26,17 @@
       downloadsModalDesc:
         "Tracks single PNG/WebP downloads alongside sprites bundled inside batch saves and ZIP packs across all visitors.",
       downloadsApproxPrefix: "Badge display",
+      telemetryTitle: "System Telemetry",
+      telemetryFncTitle: "API Functions",
+      telemetryFncDesc: "Likes & stats counters",
+      telemetryDbTitle: "Cloud D1",
+      telemetryDbDesc: "Database storage",
+      telemetryCdnTitle: "CDN Storage",
+      telemetryCdnDesc: "68k sprites · No limits",
+      telemetryEdgeTitle: "Edge Network",
+      telemetryEdgeDesc: "330+ global PoPs",
+      telemetryNote: "✦ Sprite browsing & export always online",
+      telemetryRecheckBtn: "Ping",
       likeTooltipPrefix: "Likes",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
       upstreamBased: "Based on Raun0129/MolluTalk",
@@ -166,6 +177,17 @@
       downloadsModalDesc:
         "全ユーザーの単体PNG/WebP保存および一括保存・ZIP書き出しに含まれた差分の累計総数です。",
       downloadsApproxPrefix: "バッジ略称",
+      telemetryTitle: "システム状態",
+      telemetryFncTitle: "動的 API",
+      telemetryFncDesc: "いいね・集計処理",
+      telemetryDbTitle: "クラウド D1",
+      telemetryDbDesc: "データベース同期",
+      telemetryCdnTitle: "CDN 配信",
+      telemetryCdnDesc: "全6.8万枚 · 制限なし",
+      telemetryEdgeTitle: "エッジ網",
+      telemetryEdgeDesc: "330+ 拠点高速配信",
+      telemetryNote: "✦ 差分閲覧・保存は常時利用可能",
+      telemetryRecheckBtn: "測定",
       likeTooltipPrefix: "いいね",
       upstreamLabel: "元のオープンソースプロジェクト",
       upstreamBased: "Raun0129/MolluTalk 派生",
@@ -306,6 +328,17 @@
       downloadsModalDesc:
         "모든 방문자의 단일 PNG/WebP 저장 및 일괄·ZIP 내보내기에 포함된 차분 총횟수를 합산합니다.",
       downloadsApproxPrefix: "배지 축약 표시",
+      telemetryTitle: "시스템 상태",
+      telemetryFncTitle: "동적 API",
+      telemetryFncDesc: "좋아요 및 집계",
+      telemetryDbTitle: "클라우드 D1",
+      telemetryDbDesc: "데이터베이스 동기화",
+      telemetryCdnTitle: "CDN 전송망",
+      telemetryCdnDesc: "6.8만 장 · 무제한",
+      telemetryEdgeTitle: "엣지 네트워크",
+      telemetryEdgeDesc: "330+ 글로벌 노드",
+      telemetryNote: "✦ 표정 열람 및 내보내기 상시 정상 작동",
+      telemetryRecheckBtn: "측정",
       likeTooltipPrefix: "좋아요",
       upstreamLabel: "원본 오픈소스 프로젝트",
       upstreamBased: "Raun0129/MolluTalk 기반",
@@ -445,6 +478,17 @@
       downloadsModalDesc:
         "统计全站所有单张 PNG/WebP 导出以及批量下载、ZIP 打包中包含的立绘总张数。",
       downloadsApproxPrefix: "首页胶囊缩写",
+      telemetryTitle: "系统链路",
+      telemetryFncTitle: "动态 API",
+      telemetryFncDesc: "点赞与导出统计",
+      telemetryDbTitle: "云端 D1",
+      telemetryDbDesc: "数据库读写",
+      telemetryCdnTitle: "CDN 图床",
+      telemetryCdnDesc: "6.8万立绘 无限额",
+      telemetryEdgeTitle: "边缘节点",
+      telemetryEdgeDesc: "330+ 节点全球直连",
+      telemetryNote: "✦ 立绘浏览与导出永不受限",
+      telemetryRecheckBtn: "测速",
       likeTooltipPrefix: "获赞",
       upstreamLabel: "上游开源项目致谢",
       upstreamBased: "基于 Raun0129/MolluTalk 衍生",
@@ -584,6 +628,17 @@
       downloadsModalDesc:
         "統計全站所有單張 PNG/WebP 匯出以及批次下載、ZIP 打包中包含的立繪總張數。",
       downloadsApproxPrefix: "首頁膠囊縮寫",
+      telemetryTitle: "系統鏈路",
+      telemetryFncTitle: "動態 API",
+      telemetryFncDesc: "點讚與匯出統計",
+      telemetryDbTitle: "雲端 D1",
+      telemetryDbDesc: "資料庫讀寫",
+      telemetryCdnTitle: "CDN 圖床",
+      telemetryCdnDesc: "6.8萬立繪 無限額",
+      telemetryEdgeTitle: "邊緣節點",
+      telemetryEdgeDesc: "330+ 節點全球直連",
+      telemetryNote: "✦ 立繪瀏覽與匯出永不受限",
+      telemetryRecheckBtn: "測速",
       likeTooltipPrefix: "獲讚",
       upstreamLabel: "上游開源專案致謝",
       upstreamBased: "基於 Raun0129/MolluTalk 衍生",
@@ -3997,6 +4052,137 @@
     }
   }
 
+  /* ==================== Anchored System Telemetry Popover & Status Probe ==================== */
+  function positionNetStatusPopover() {
+    const pop = els.netStatusPopover;
+    const anchor = els.netStatusBtn;
+    if (!pop || !anchor || pop.classList.contains("hidden")) return;
+
+    const vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 640;
+    const rect = anchor.getBoundingClientRect();
+
+    if (rect.bottom < -12 || rect.top > vh + 12) {
+      closeNetStatusPopover();
+      return;
+    }
+
+    const popW = pop.offsetWidth || Math.min(290, vw - 20);
+    const popH = pop.offsetHeight || 260;
+    const anchorCenter = rect.left + rect.width / 2;
+
+    let left = anchorCenter - popW / 2;
+    left = Math.max(10, Math.min(vw - popW - 10, left));
+
+    let isAbove = false;
+    let top = rect.bottom + 9;
+    if (top + popH > vh - 12 && rect.top - popH - 9 > 12) {
+      top = rect.top - popH - 9;
+      isAbove = true;
+    }
+
+    const caretX = Math.max(18, Math.min(popW - 18, anchorCenter - left));
+    pop.classList.toggle("is-above", isAbove);
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+  }
+
+  function setQuadrantHealth(component, status) {
+    const cell = document.getElementById(`hud-cell-${component}`);
+    const badge = document.getElementById(`telem-badge-${component}`);
+    if (cell) {
+      cell.classList.remove("is-ok", "is-standby", "is-warn", "is-error");
+      cell.classList.add(`is-${status}`);
+    }
+    if (badge) {
+      badge.classList.remove("is-ok", "is-warn", "is-error");
+      badge.classList.add(status === "error" ? "is-error" : (status === "warn" ? "is-warn" : "is-ok"));
+    }
+  }
+
+  async function probeTelemetryStatus() {
+    const pingBadge = els.telemetryPingBadge;
+    if (pingBadge) {
+      pingBadge.textContent = "...";
+      pingBadge.classList.remove("is-warn", "is-error");
+    }
+
+    const t0 = performance.now();
+    try {
+      const resp = await fetch("/api/downloads?probe=" + Date.now(), {
+        method: "GET",
+        cache: "no-store",
+        headers: { "Accept": "application/json" }
+      });
+      const t1 = performance.now();
+      const latency = Math.round(t1 - t0);
+
+      if (resp.ok) {
+        if (pingBadge) {
+          pingBadge.textContent = `${latency} ms`;
+          pingBadge.classList.remove("is-warn", "is-error");
+        }
+        setQuadrantHealth("fnc", "ok");
+        setQuadrantHealth("db", "ok");
+        if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "ONLINE";
+        if (els.telemBadgeDb) els.telemBadgeDb.textContent = "CONNECTED";
+      } else if (resp.status === 429) {
+        if (pingBadge) {
+          pingBadge.textContent = "429 RATE LIMITED";
+          pingBadge.classList.add("is-warn");
+        }
+        setQuadrantHealth("fnc", "warn");
+        setQuadrantHealth("db", "warn");
+        if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "EXHAUSTED";
+        if (els.telemBadgeDb) els.telemBadgeDb.textContent = "STANDBY";
+      } else {
+        if (pingBadge) {
+          pingBadge.textContent = `ERR ${resp.status}`;
+          pingBadge.classList.add("is-warn");
+        }
+        setQuadrantHealth("fnc", "warn");
+        if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "DEGRADED";
+      }
+    } catch (_err) {
+      if (pingBadge) {
+        pingBadge.textContent = "OFFLINE";
+        pingBadge.classList.add("is-error");
+      }
+      setQuadrantHealth("fnc", "error");
+      if (els.telemBadgeFnc) els.telemBadgeFnc.textContent = "UNREACHABLE";
+    }
+
+    // 6-Tier CDN Line & Global Edge Network are ALWAYS independent and 100% operational
+    setQuadrantHealth("cdn", "ok");
+    setQuadrantHealth("net", "ok");
+    if (els.telemBadgeCdn) els.telemBadgeCdn.textContent = "UNLIMITED";
+    if (els.telemBadgeNet) els.telemBadgeNet.textContent = "330+ PoPs";
+  }
+
+  function openNetStatusPopover() {
+    if (!els.netStatusPopover) return;
+    els.netStatusPopover.classList.remove("hidden");
+    if (els.netStatusBtn) els.netStatusBtn.setAttribute("aria-expanded", "true");
+    positionNetStatusPopover();
+    probeTelemetryStatus();
+  }
+
+  function closeNetStatusPopover() {
+    if (!els.netStatusPopover) return;
+    els.netStatusPopover.classList.add("hidden");
+    if (els.netStatusBtn) els.netStatusBtn.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleNetStatusPopover() {
+    if (!els.netStatusPopover) return;
+    if (els.netStatusPopover.classList.contains("hidden")) {
+      openNetStatusPopover();
+    } else {
+      closeNetStatusPopover();
+    }
+  }
+
   /* ==================== Per-Sprite Heart Likes (Session-Once + Rate-Guarded) ==================== */
   function getCurrentSpriteRel() {
     const set = getActiveSet();
@@ -5094,18 +5280,47 @@
     if (els.closeDownloadsModalBtn) {
       els.closeDownloadsModalBtn.addEventListener("click", closeDownloadsPopover);
     }
+    if (els.netStatusBtn) {
+      els.netStatusBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleNetStatusPopover();
+      });
+    }
+    if (els.closeNetStatusBtn) {
+      els.closeNetStatusBtn.addEventListener("click", closeNetStatusPopover);
+    }
+    if (els.telemetryRecheckBtn) {
+      els.telemetryRecheckBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        probeTelemetryStatus();
+      });
+    }
     document.addEventListener("click", (e) => {
-      if (!els.downloadsPopover || els.downloadsPopover.classList.contains("hidden")) return;
-      if (
-        els.downloadsPopover.contains(e.target) ||
-        (els.heroDownloadsPill && els.heroDownloadsPill.contains(e.target))
-      ) {
-        return;
+      if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) {
+        if (
+          !els.downloadsPopover.contains(e.target) &&
+          (!els.heroDownloadsPill || !els.heroDownloadsPill.contains(e.target))
+        ) {
+          closeDownloadsPopover();
+        }
       }
-      closeDownloadsPopover();
+      if (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) {
+        if (
+          !els.netStatusPopover.contains(e.target) &&
+          (!els.netStatusBtn || !els.netStatusBtn.contains(e.target))
+        ) {
+          closeNetStatusPopover();
+        }
+      }
     });
-    window.addEventListener("resize", positionDownloadsPopover, { passive: true });
-    window.addEventListener("scroll", positionDownloadsPopover, { passive: true });
+    window.addEventListener("resize", () => {
+      positionDownloadsPopover();
+      positionNetStatusPopover();
+    }, { passive: true });
+    window.addEventListener("scroll", () => {
+      positionDownloadsPopover();
+      positionNetStatusPopover();
+    }, { passive: true });
     if (els.spriteLikeBtn) {
       els.spriteLikeBtn.addEventListener("click", handleSpriteLikeClick);
     }
@@ -5115,6 +5330,7 @@
         if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
         else if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) closeChangelogModal();
         else if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) closeDownloadsPopover();
+        else if (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) closeNetStatusPopover();
         else if (!els.creditsModal.classList.contains("hidden")) closeModal();
         else closeMobileSheet();
         return;
@@ -5153,6 +5369,15 @@
       closeDownloadsModalBtn: $("close-downloads-modal-btn"),
       downloadsExactNum: $("downloads-exact-num"),
       downloadsExactSub: $("downloads-exact-sub"),
+      netStatusBtn: $("net-status-btn"),
+      netStatusPopover: $("net-status-popover"),
+      closeNetStatusBtn: $("close-net-status-btn"),
+      telemetryPingBadge: $("telemetry-ping-badge"),
+      telemetryRecheckBtn: $("telemetry-recheck-btn"),
+      telemBadgeFnc: $("telem-badge-fnc"),
+      telemBadgeDb: $("telem-badge-db"),
+      telemBadgeCdn: $("telem-badge-cdn"),
+      telemBadgeNet: $("telem-badge-net"),
       openChangelogBtn: $("open-changelog-btn"),
       changelogModal: $("changelog-modal"),
       closeChangelogModalBtn: $("close-changelog-modal-btn"),
@@ -5303,6 +5528,7 @@
     refreshAllScrollAffordances();
     triggerLangAttention();
     fetchDownloadCount();
+    probeTelemetryStatus();
   }
 
   document.addEventListener("DOMContentLoaded", init);

@@ -5579,6 +5579,388 @@ body {
   color: var(--ink-secondary);
 }
 
+/* ==================== Navigation Segment & System Telemetry HUD ==================== */
+.nav-fmt-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Rounded slender vertical pill frame: "圆角的风格一致的竖的长条形的框把他们框起来 做精致好看" */
+.net-status-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 32px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(223, 238, 255, 0.78);
+  border: 1px solid rgba(18, 138, 250, 0.28);
+  box-shadow: 0 1px 3px rgba(2, 132, 199, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+  flex-shrink: 0;
+}
+
+.net-status-pill:hover {
+  background: rgba(240, 249, 255, 0.98);
+  border-color: rgba(14, 165, 233, 0.55);
+  box-shadow: 0 2px 6px rgba(14, 165, 233, 0.25), inset 0 1px 0 #ffffff;
+  transform: translateY(-0.5px);
+}
+
+.net-status-pill:active {
+  transform: translateY(0.5px);
+  box-shadow: 0 0 2px rgba(14, 165, 233, 0.2);
+}
+
+/* 4 vertical green dots: "四个绿光点竖着排一排" */
+.hud-dots-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 23px;
+  padding: 1px 0;
+  box-sizing: border-box;
+}
+
+/* Individual LED light dot */
+.hud-dot {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 3px rgba(16, 185, 129, 0.85);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* "光点会自己闪 不同步" - Asynchronous organic breathing/pulsing */
+.hud-dot.is-fnc.is-ok {
+  animation: dotPulse1 1.6s ease-in-out infinite alternate;
+}
+
+.hud-dot.is-db.is-ok {
+  animation: dotPulse2 2.2s ease-in-out infinite alternate;
+  animation-delay: 0.35s;
+}
+
+.hud-dot.is-cdn.is-ok {
+  animation: dotPulse3 1.9s ease-in-out infinite alternate;
+  animation-delay: 0.8s;
+}
+
+.hud-dot.is-net.is-ok {
+  animation: dotPulse4 2.5s ease-in-out infinite alternate;
+  animation-delay: 0.2s;
+}
+
+@keyframes dotPulse1 {
+  0%   { opacity: 0.45; box-shadow: 0 0 1.5px rgba(16, 185, 129, 0.4); }
+  100% { opacity: 1;    box-shadow: 0 0 4.5px rgba(16, 185, 129, 0.95); }
+}
+
+@keyframes dotPulse2 {
+  0%   { opacity: 0.4;  box-shadow: 0 0 1px rgba(16, 185, 129, 0.35); }
+  100% { opacity: 1;    box-shadow: 0 0 4px rgba(16, 185, 129, 0.9); }
+}
+
+@keyframes dotPulse3 {
+  0%   { opacity: 0.5;  box-shadow: 0 0 2px rgba(16, 185, 129, 0.45); }
+  100% { opacity: 1;    box-shadow: 0 0 5px rgba(16, 185, 129, 1); }
+}
+
+@keyframes dotPulse4 {
+  0%   { opacity: 0.35; box-shadow: 0 0 1px rgba(16, 185, 129, 0.3); }
+  100% { opacity: 1;    box-shadow: 0 0 4px rgba(16, 185, 129, 0.88); }
+}
+
+/* "挂了变红 闪的很快" - Rapid alert flashing */
+.hud-dot.is-error {
+  background: #ef4444 !important;
+  animation: dotFlashFast 0.32s ease-in-out infinite !important;
+}
+
+.hud-dot.is-warn {
+  background: #f59e0b !important;
+  animation: dotFlashFast 0.45s ease-in-out infinite !important;
+}
+
+@keyframes dotFlashFast {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 6px rgba(239, 68, 68, 0.95);
+  }
+  50% {
+    opacity: 0.15;
+    box-shadow: none;
+  }
+}
+
+/* ==================== Anchored System Telemetry Popover (Sharp HUD, Ultra-Compact) ==================== */
+/* "把点开的框做成没有圆角的 把字都极其精简 不要任何废话 优化排版 变精致紧凑" */
+.net-status-popover {
+  position: fixed;
+  z-index: 95;
+  width: 236px;
+  max-width: calc(100vw - 20px);
+  padding: 8px 10px 7px;
+  border-radius: 0 !important; /* 彻底去除圆角，利落直角 HUD */
+  border: 1px solid rgba(14, 165, 233, 0.45);
+  background: linear-gradient(170deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 248, 255, 0.95) 100%);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: 0 8px 24px rgba(3, 77, 130, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transform-origin: top left;
+  transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.net-status-popover.is-above {
+  transform-origin: bottom left;
+}
+
+.net-status-popover.hidden {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  pointer-events: none;
+  display: block !important;
+  visibility: hidden;
+}
+
+.net-pop-caret {
+  position: absolute;
+  top: -6px;
+  left: var(--caret-x, 50%);
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-left: 1px solid rgba(14, 165, 233, 0.45);
+  border-top: 1px solid rgba(14, 165, 233, 0.45);
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.net-status-popover.is-above .net-pop-caret {
+  top: auto;
+  bottom: -6px;
+  border-left: none;
+  border-top: none;
+  border-right: 1px solid rgba(14, 165, 233, 0.45);
+  border-bottom: 1px solid rgba(14, 165, 233, 0.45);
+}
+
+.net-pop-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(18, 138, 250, 0.18);
+}
+
+.net-pop-title-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.net-pop-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 5px rgba(16, 185, 129, 0.9);
+  flex-shrink: 0;
+}
+
+.net-pop-head h2 {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #034d82;
+  letter-spacing: -0.01em;
+}
+
+.net-pop-ping {
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 0 !important;
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.net-pop-ping.is-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+  border-color: rgba(245, 158, 11, 0.28);
+}
+
+.net-pop-ping.is-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.28);
+}
+
+.net-pop-close {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 0 !important;
+  border: 1px solid rgba(18, 138, 250, 0.22);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0284c7;
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.net-pop-close:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.net-pop-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+  margin: 5px 0;
+}
+
+.net-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3.5px 6.5px;
+  border-radius: 0 !important;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(18, 138, 250, 0.14);
+  box-shadow: inset 0 1px 0 #ffffff;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.net-pop-row:hover {
+  border-color: rgba(18, 138, 250, 0.3);
+  background: #ffffff;
+}
+
+.net-row-left {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.net-row-name {
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #1e3a5f;
+  white-space: nowrap;
+}
+
+.net-row-desc {
+  font-size: 0.61rem;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.net-card-badge {
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 1px 4.5px;
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.net-card-badge.is-ok {
+  background: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.net-card-badge.is-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.28);
+}
+
+.net-card-badge.is-error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.net-pop-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(18, 138, 250, 0.2);
+}
+
+.net-pop-tip {
+  font-size: 0.61rem;
+  font-weight: 700;
+  color: #0284c7;
+  line-height: 1.25;
+}
+
+.net-recheck-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border-radius: 0 !important;
+  border: 1px solid rgba(18, 138, 250, 0.25);
+  background: rgba(255, 255, 255, 0.9);
+  color: #0369a1;
+  font-size: 0.62rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  flex-shrink: 0;
+}
+
+.net-recheck-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.net-recheck-btn:hover .net-recheck-icon {
+  transform: rotate(180deg);
+}
+
+.net-recheck-icon {
+  transition: transform 0.3s ease;
+}
+
 /* ==================== Tablet & Mobile Responsive Overhaul ==================== */
 @media (max-width: 1024px) {
   /* Mobile GPU Optimization: eliminate full-screen blur/animation repaints while keeping exact frosted daylight look */
@@ -5597,10 +5979,11 @@ body {
     display: none;
   }
 
-  .downloads-popover {
+  .downloads-popover,
+  .net-status-popover {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: linear-gradient(162deg, rgba(255, 255, 255, 0.99) 0%, rgba(238, 253, 248, 0.98) 100%);
+    background: linear-gradient(162deg, rgba(255, 255, 255, 0.99) 0%, rgba(240, 248, 255, 0.98) 100%);
   }
 
   .glass-panel {
@@ -5928,10 +6311,28 @@ body {
     display: none;
   }
 
-  .nav-fmt {
+  .nav-fmt-group {
     grid-column: 1;
     grid-row: 2;
     justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .net-status-pill {
+    width: 13px;
+    height: 30px;
+    border-radius: 999px;
+  }
+
+  .hud-dots-col {
+    height: 21px;
+  }
+
+  .hud-dot {
+    width: 3.5px;
+    height: 3.5px;
   }
 
   .nav-cdn {
