@@ -177,7 +177,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 7.3 | ~~R2 批量上传无脚本~~ **已补 2026-11-21**：`scripts/sync_r2.py`（见 §5.5）。已完成首次真实上传（597 张，失败 0） | 新增差分时按 §5.5 小批量起 | 先用 `--limit` 验头 → 再全量；清单漏记会由重跑自动补齐 |
 | 7.4 | `_meta/cf_r2_status.json` 里 `buckets: []` **是假阴性**（该 OAuth scope 不含 r2），不是 bucket 不存在 | 容易误判基础设施 | 判断 R2 一律用 API `/r2/buckets` 或实测 URL |
 | 7.5 | Functions 不支持 HEAD（`/api/*` HEAD → 405） | HEAD 健康检查会误报 | 统一用 GET 探活 |
-| 7.6 | ~~遥测胶囊 CDN / NET 两灯恒为 OK~~ **已修复 2026-11-21**：4 灯全部真实信号（FNC=共享请求结果、DB=persisted/source、CDN=tierHealth、NET=RTT+online），且共用一次请求、弹层 60s 缓存 | 现在可把 4 灯当真实状态用 | 若改探针口径，先跑 `.cache/telemetry.test.js`（18 断言） |
+| 7.6 | ~~遥测胶囊 CDN / NET 两灯恒为 OK~~ **已修复 2026-11-21**：4 灯全部真实信号（FNC=共享请求结果、DB=persisted/source、CDN=tierHealth、NET=RTT+online），且共用一次请求、弹层 60s 缓存 | 现在可把 4 灯当真实状态用 | 若改探针口径，先跑 `node scripts/telemetry_lights.test.js`（18 断言） |
 | 7.7 | 无构建、无测试、无 CI；`app.js` 单文件 5,662 行 | 回归风险靠人工 | 改动小步化：每次只动一个功能块 + 本地/线上抽样验证 + 更新版本号 |
 | 7.8 | 下载计数口径 = 导出次数累计（含 ZIP 内张数），非访客数 | 指标易被误读 | 对外表述统一为「累计导出」 |
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |

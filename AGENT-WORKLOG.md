@@ -28,7 +28,7 @@
 
 - 动作：修四颗遥测灯（全部真实信号、共享 1 次请求、60s 缓存）；同步上游新差分 Kei 321 + Seia 276；更新全站数字与版本号；本地 commit + push（主站与镜像仓库）。
 - 涉及：`public/js/app.js`、`public/css/style.css`、`public/index.html`、`public/data/catalog.json`、`README.md`、`AGENTS.md`、本文件、`scripts/sync_r2.py`（修 import bug）、新增 `scripts/update_catalog.py`。
-- 验证：灯逻辑单测 18/18；catalog 离线脚本先 0 diff 再应用；新差分 4 条链路抽样 200（ba-cdn / r2.dev / GitHub raw）；R2 pending=0。
+- 验证：灯逻辑回归测试 `node scripts/telemetry_lights.test.js`（18 断言）已入库；catalog 离线脚本先 0 diff 再应用；新差分 6 层链路抽样全部 200（ba-cdn / r2.dev / 自建镜像 ×2 / 上游 ×2）；R2 pending=0。
 - 提交：主站与镜像仓库均已 push；**未部署**，线上仍是 `20261121-02`。
 - 注意：`update_catalog.py` 只适用于「新增差分、无新角色」；出现新角色仍需联网跑 `build_catalog.py`。jsDelivr 镜像层对新文件有缓存滞后，属正常。
 
