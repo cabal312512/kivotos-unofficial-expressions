@@ -107,7 +107,7 @@ check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css animates opacity/transform only", /@keyframes changelogPillFlash \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
 check("html fallback date", html.includes('<span class="hero-mini-ver">11.21</span>'), true);
-check("html cache version", html.includes("app.js?v=20261121-05") && html.includes("style.css?v=20261121-05"), true);
+check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

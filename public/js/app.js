@@ -959,6 +959,15 @@
     els.geoBadge.textContent = "KR";
   }
 
+  /* LANG_HINT_PURE_START */
+  // Auto-dismiss the first-visit language bubble only on phones / compact mobile
+  // viewports (6s). Desktop keeps the old behavior: the bubble stays until the
+  // visitor interacts with it or the language selector.
+  function langHintAutoHideMs(isMobile) {
+    return isMobile ? 6000 : 0;
+  }
+  /* LANG_HINT_PURE_END */
+
   function triggerLangAttention() {
     els.langCluster.classList.remove("lang-flash");
     void els.langCluster.offsetWidth;
@@ -968,7 +977,12 @@
     void els.langHintBubble.offsetWidth;
     els.langHintBubble.classList.add("bubble-flash");
 
+    let autoHideTimer = 0;
     const hideLangBubble = () => {
+      if (autoHideTimer) {
+        clearTimeout(autoHideTimer);
+        autoHideTimer = 0;
+      }
       if (els.langHintBubble.classList.contains("hidden")) return;
       els.langHintBubble.classList.add("fade-out");
       setTimeout(() => els.langHintBubble.classList.add("hidden"), 280);
@@ -985,6 +999,11 @@
     els.langSelect.addEventListener("focus", hideLangBubble, { once: true });
     els.langSelect.addEventListener("change", hideLangBubble, { once: true });
     els.langCluster.addEventListener("click", hideLangBubble, { once: true });
+
+    const autoHideMs = langHintAutoHideMs(isTouchMobile());
+    if (autoHideMs > 0) {
+      autoHideTimer = setTimeout(hideLangBubble, autoHideMs);
+    }
   }
 
   /* ==================== Confetti Cannon & Web Audio Sound Effect ==================== */
