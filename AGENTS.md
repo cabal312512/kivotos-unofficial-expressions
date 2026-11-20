@@ -66,10 +66,10 @@
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-04`、`app.js?v=20261121-04`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-20T18:23:44Z`（= 11-21 02:23 +08，部署 `936ac52a`，版本 `20261121-04`） |
+| 线上 HTML | 200；`style.css?v=20261121-05`、`app.js?v=20261121-05`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-20T18:30:44Z`（= 11-21 02:30 +08，部署 `a8357e9d`，版本 `20261121-05`） |
 | 仓库同步 | 本地 `main` / origin / 线上部署三者一致（部署内容 = 当前提交，index.html 文案小修后已重部署） |
-| D1 累计导出 | **189,020**（2026-11-21 02:24 部署后复核，`source: d1`） |
+| D1 累计导出 | **189,137**（2026-11-21 02:31 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
@@ -201,6 +201,15 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+### 2026-11-21 02:31 · 批次 6：胶囊提醒视觉修订（整体闪 / 更强 / 本体不黄 / 点闪更快）
+- 按反馈调整：黄光**覆盖整个胶囊**（`::after` 改用 `inset:-3px` 全宽金色渐变 + 双层外发光，不再是左侧径向光斑）；双闪更硬更快（0.52s × 2、14% 即满亮，延迟 0.35s）。
+- **胶囊本体恢复原色**（移除琥珀背景/描边/文字色覆盖），只有左侧圆点变琥珀色；点从 6px → 7px，闪烁周期 0.62s → **0.26s**，并带缩放与强光晕，更抢眼。
+- 保持性能与无障碍：动效仍只动 `opacity/transform`，胶囊闪两次后停止；`prefers-reduced-motion` 下关闭闪烁但保留琥珀点。
+- 测试：`changelog_pill.test.js` **34/34**；灯光回归 **18/18**；预发 `e4612ff8` 通过 → 生产 `a8357e9d`。
+- 线上验收：版本 `20261121-05`；`index.html` / `style.css` / `app.js` SHA256 与本地一致；CSS 含全宽闪光/0.26s 点闪/琥珀点且无本体变黄规则；接口正常。
+- 回滚锚点：上一生产部署 `936ac52a-3b23-41c5-8b94-309d138110d7`（版本 04）。
+
+
 ### 2026-11-21 02:24 · 批次 5：更新日志胶囊智能化（日期自动 / 红字差分 / 黄光提醒）
 - 胶囊日期不再硬编码：自动取 `CHANGELOG_ENTRIES` 里**最新日期**（格式 `MM.DD`），当前 `11.21`；`index.html` 静态 fallback 同步为 `11.21`。
 - 新增条目结构约定：新增差分那一行写成 `{ text: "...", red: true }`（本次 5 语各标 1 行），弹窗内该行**红色加粗**。
@@ -259,7 +268,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–5 已提交并 push；**线上已部署** `936ac52a`（版本 `20261121-04`）。上一生产部署 `8271ad77-7a32-430b-bddf-6b23df867dbf` 可作回滚锚点。
+当前状态：批次 1–6 已提交并 push；**线上已部署** `a8357e9d`（版本 `20261121-05`）。上一生产部署 `936ac52a-3b23-41c5-8b94-309d138110d7` 可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -267,7 +276,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/8271ad77-7a32-430b-bddf-6b23df867dbf/rollback`（回到 `20261121-03`）；更早版本可用 `27242bf3-53fd-4a16-a03a-fb779dbdedf5` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/936ac52a-3b23-41c5-8b94-309d138110d7/rollback`（回到 `20261121-04`）；更早可用 `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
