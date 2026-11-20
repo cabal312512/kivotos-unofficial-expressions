@@ -34,8 +34,9 @@
       upstreamFuture:
         "✦ Continuously Updated: Additional fan-made sprite packs from other artists & community sources will also be collected here over time.",
       spotlightTitle: "Creator Spotlight · 11 Community Artists",
+      spotlightRespectTag: "NOTICE",
       spotlightRespectNotice:
-        "Note: Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.",
+        "Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.",
       spotlightIllegalNotice:
         "Strictly prohibited for any unlawful use.",
       spotlightCreditNotice:
@@ -173,8 +174,9 @@
       upstreamFuture:
         "✦ 継続アップデート予定：今後も他の制作者やコミュニティからの非公式差分を順次追加予定です。",
       spotlightTitle: "制作者スポットライト · 11名のコミュニティ作家",
+      spotlightRespectTag: "注意",
       spotlightRespectNotice:
-        "【ご案内】一部の画像には AI 補助（AI 生成の立ち絵素体をベースに手描きで表情差分を制作など）が用いられています。制作手法にかかわらず各作家の熱意と労力が注がれていますので、クリエイターの成果を尊重していただけますようお願いいたします。",
+        "一部の画像には AI 補助（AI 生成の立ち絵素体をベースに手描きで表情差分を制作など）が用いられています。制作手法にかかわらず各作家の熱意と労力が注がれていますので、クリエイターの成果を尊重していただけますようお願いいたします。",
       spotlightIllegalNotice:
         "違法な用途への使用は固く禁止されています。",
       spotlightCreditNotice:
@@ -311,8 +313,9 @@
       upstreamFuture:
         "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
       spotlightTitle: "크리에이터 스포트라이트 · 11명의 제작자",
+      spotlightRespectTag: "안내",
       spotlightRespectNotice:
-        "【안내】 일부 이미지에는 AI 보조 창작(AI 생성 바디에 수작업 표정 차분 결합 등)이 활용되었습니다. 제작 방식과 무관하게 모든 작품에는 작가들의 정성과 노력이 담겨 있으므로 창작자들의 노동 결과를 존중해 주시기 바랍니다.",
+        "일부 이미지에는 AI 보조 창작(AI 생성 바디에 수작업 표정 차분 결합 등)이 활용되었습니다. 제작 방식과 무관하게 모든 작품에는 작가들의 정성과 노력이 담겨 있으므로 창작자들의 노동 결과를 존중해 주시기 바랍니다.",
       spotlightIllegalNotice:
         "어떠한 불법적인 용도로의 사용도 엄격히 금지합니다.",
       spotlightCreditNotice:
@@ -449,8 +452,9 @@
       upstreamFuture:
         "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
       spotlightTitle: "11 位原作者荣誉墙 · Creator Spotlight",
+      spotlightRespectTag: "注意",
       spotlightRespectNotice:
-        "注意：部分图片使用了 AI 辅助创作（例如表情为画师手绘、立绘底稿辅以 AI 生成等）。但不论何种形式，每份作品都凝聚着创作者的大量心血，请大家尊重画师们的劳动成果。",
+        "部分图片使用了 AI 辅助创作（例如表情为画师手绘、立绘底稿辅以 AI 生成等）。但不论何种形式，每份作品都凝聚着创作者的大量心血，请大家尊重画师们的劳动成果。",
       spotlightIllegalNotice:
         "严禁将作品用于任何非法用途。",
       spotlightCreditNotice:
@@ -587,8 +591,9 @@
       upstreamFuture:
         "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
       spotlightTitle: "11 位社群原作者榮譽牆 · Creator Spotlight",
+      spotlightRespectTag: "注意",
       spotlightRespectNotice:
-        "注意：部分圖片使用了 AI 輔助創作（例如表情為畫師手繪、立繪底稿輔以 AI 生成等）。但不論何種形式，每份作品都凝聚著創作者的大量心血，請大家尊重畫師們的勞動成果。",
+        "部分圖片使用了 AI 輔助創作（例如表情為畫師手繪、立繪底稿輔以 AI 生成等）。但不論何種形式，每份作品都凝聚著創作者的大量心血，請大家尊重畫師們的勞動成果。",
       spotlightIllegalNotice:
         "嚴禁將作品用於任何非法用途。",
       spotlightCreditNotice:
