@@ -66,10 +66,10 @@
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-05`、`app.js?v=20261121-05`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-20T18:30:44Z`（= 11-21 02:30 +08，部署 `a8357e9d`，版本 `20261121-05`） |
+| 线上 HTML | 200；`style.css?v=20261121-06`、`app.js?v=20261121-06`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-20T18:45:44Z`（= 11-21 02:45 +08，部署 `0e8c1dc6`，版本 `20261121-06`） |
 | 仓库同步 | 本地 `main` / origin / 线上部署三者一致（部署内容 = 当前提交，index.html 文案小修后已重部署） |
-| D1 累计导出 | **189,137**（2026-11-21 02:31 部署后复核，`source: d1`） |
+| D1 累计导出 | **189,194**（2026-11-21 02:46 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
@@ -201,6 +201,15 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+### 2026-11-21 02:46 · 批次 7：手机端语言气泡 6 秒自动消失（桌面不变）
+- 首访语言提示气泡：**手机 / 紧凑移动视口**下显示 6 秒后自动淡出；桌面端保持原行为（一直显示到用户点击气泡或操作语言选择器）。
+- 实现：新增纯函数 `langHintAutoHideMs(isMobile)`（移动 6000ms / 桌面 0）；`triggerLangAttention()` 里仅当返回值 > 0 才挂 `setTimeout(hideLangBubble, …)`，手动关闭时会 `clearTimeout` 防重复；沿用站点既有 `isTouchMobile()`（≤1024px 或移动 UA）判定。
+- 测试：新增 `scripts/lang_hint.test.js` **11/11** 通过（移动 6s / 桌面 0 / 仅移动端排期 / 手动关闭清理 / 淡出保留）；`changelog_pill` **34/34**、`telemetry_lights` **18/18** 回归通过。
+- 部署：预发 `bfe5ab58` 通过 → 生产 `0e8c1dc6`；版本 `20261121-06`。
+- 线上验收：首页版本 06；`index.html` / `app.js` SHA256 与本地一致；JS 含纯函数/移动端排期/清理逻辑；接口正常。
+- 回滚锚点：上一生产部署 `a8357e9d-4883-4dc9-8501-69dffbf1d8cd`（版本 05）。
+
+
 ### 2026-11-21 02:31 · 批次 6：胶囊提醒视觉修订（整体闪 / 更强 / 本体不黄 / 点闪更快）
 - 按反馈调整：黄光**覆盖整个胶囊**（`::after` 改用 `inset:-3px` 全宽金色渐变 + 双层外发光，不再是左侧径向光斑）；双闪更硬更快（0.52s × 2、14% 即满亮，延迟 0.35s）。
 - **胶囊本体恢复原色**（移除琥珀背景/描边/文字色覆盖），只有左侧圆点变琥珀色；点从 6px → 7px，闪烁周期 0.62s → **0.26s**，并带缩放与强光晕，更抢眼。
@@ -268,7 +277,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–6 已提交并 push；**线上已部署** `a8357e9d`（版本 `20261121-05`）。上一生产部署 `936ac52a-3b23-41c5-8b94-309d138110d7` 可作回滚锚点。
+当前状态：批次 1–7 已提交并 push；**线上已部署** `0e8c1dc6`（版本 `20261121-06`）。上一生产部署 `a8357e9d-4883-4dc9-8501-69dffbf1d8cd` 可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -276,7 +285,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/936ac52a-3b23-41c5-8b94-309d138110d7/rollback`（回到 `20261121-04`）；更早可用 `8271ad77-…` / `27242bf3-…` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/a8357e9d-4883-4dc9-8501-69dffbf1d8cd/rollback`（回到 `20261121-05`）；更早可用 `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive

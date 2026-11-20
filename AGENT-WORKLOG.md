@@ -8,8 +8,8 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261121-05` / `app.js?v=20261121-05`（Cloudflare Pages 生产环境）
-- 最近一次线上部署：`2026-11-20T18:30:44Z`（部署 `a8357e9d`）
+- 线上版本：`style.css?v=20261121-06` / `app.js?v=20261121-06`（Cloudflare Pages 生产环境）
+- 最近一次线上部署：`2026-11-20T18:45:44Z`（部署 `0e8c1dc6`）
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
 - 线上与本地部署产物是否一致：**是**（首页与 css/js/catalog SHA256 逐字节一致，2026-11-21 02:06 复核）
 
@@ -23,6 +23,13 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + **整颗胶囊双闪黄光** + 左侧琥珀点 0.26s 快闪（胶囊本体保持原色）；无红字条目自动复位。
 
 ---
+
+## 2026-11-21 02:46 · 批次 7：手机端语言气泡 6 秒淡出
+
+- 动作：首访语言气泡在手机/紧凑移动视口下 6 秒自动淡出；桌面保持原行为（用户交互前一直显示）。
+- 涉及：`public/js/app.js`（纯函数 `langHintAutoHideMs` + `triggerLangAttention` 排期）、`public/index.html`（版本 06）、新增 `scripts/lang_hint.test.js`、`scripts/changelog_pill.test.js`（版本断言改为通用匹配）。
+- 验证：lang_hint 11/11、changelog 34/34、telemetry 18/18；预发 `bfe5ab58` → 生产 `0e8c1dc6`；线上文件 SHA256 一致、接口正常。
+- 回滚锚点：`a8357e9d-4883-4dc9-8501-69dffbf1d8cd`（版本 05）。
 
 ## 2026-11-21 02:31 · 批次 6：胶囊提醒视觉修订
 
