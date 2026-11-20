@@ -1788,6 +1788,7 @@
       renderChangelogModal();
     }
     refreshAllScrollAffordances();
+    applyChangelogPill();
   }
 
   function updateExportButtonLabels() {
@@ -3840,23 +3841,23 @@
       },
       items: {
         zh_cn: [
-          "新增朽神「凯伊(泳装)」321 张与「圣娅」276 张差分，差分总数 68,670。",
+          { text: "新增朽神「凯伊(泳装)」321 张与「圣娅」276 张差分，差分总数 68,670。", red: true },
           "四颗链路指示灯改为真实信号（接口 / D1 / 图床 / 边缘延迟），打开仪表弹层不再重复请求，节省函数与 D1 额度。",
         ],
         zh_tw: [
-          "新增朽神「凱伊(泳裝)」321 張與「聖婭」276 張差分，差分總數 68,670。",
+          { text: "新增朽神「凱伊(泳裝)」321 張與「聖婭」276 張差分，差分總數 68,670。", red: true },
           "四顆鏈路指示燈改為真實訊號（介面 / D1 / 圖床 / 邊緣延遲），開啟儀表彈層不再重複請求，節省函式與 D1 額度。",
         ],
         en: [
-          "Added 321 new Kei (swimsuit) sprites and 276 new Seia sprites, bringing the archive to 68,670.",
+          { text: "Added 321 new Kei (swimsuit) sprites and 276 new Seia sprites, bringing the archive to 68,670.", red: true },
           "All four telemetry lights now reflect real signals (API / D1 / sprite CDN / edge latency) and share one cached probe, saving Functions and D1 quota.",
         ],
         jp: [
-          "ケイ（水着）321 枚・セイア 276 枚の差分を追加し、総数 68,670 枚に。",
+          { text: "ケイ（水着）321 枚・セイア 276 枚の差分を追加し、総数 68,670 枚に。", red: true },
           "4 つのリンク表示灯を実信号（API / D1 / 画像 CDN / エッジ遅延）に刷新し、計測の重複リクエストを廃止して Functions・D1 の枠を節約。",
         ],
         kr: [
-          "케이(수영복) 321장·세이아 276장 차분을 추가하여 총 68,670장이 되었습니다.",
+          { text: "케이(수영복) 321장·세이아 276장 차분을 추가하여 총 68,670장이 되었습니다.", red: true },
           "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거해 Functions·D1 한도를 절약합니다.",
         ],
       },
@@ -3985,6 +3986,69 @@
       },
     },
   ];
+
+  /* CHANGELOG_PURE_START */
+  // Item convention: a plain string is a neutral line; { text, red: true } marks a
+  // "new sprites added" line. Red lines tint the changelog + trigger the pill alert.
+  function normalizeChangelogItem(item) {
+    if (typeof item === "string") return { text: item, red: false };
+    if (item && typeof item.text === "string") return { text: item.text, red: Boolean(item.red) };
+    return { text: "", red: false };
+  }
+
+  function pickNewestChangelogEntry(entries) {
+    if (!Array.isArray(entries) || !entries.length) return null;
+    return entries.reduce((newest, entry) => {
+      if (!entry || typeof entry.date !== "string") return newest;
+      if (!newest) return entry;
+      return entry.date > newest.date ? entry : newest;
+    }, null);
+  }
+
+  function changelogEntryHasNewSprites(entry) {
+    if (!entry || !entry.items) return false;
+    return Object.keys(entry.items).some((langKey) => {
+      const items = entry.items[langKey];
+      return Array.isArray(items) && items.some((item) => normalizeChangelogItem(item).red);
+    });
+  }
+
+  function formatChangelogPillDate(isoDate) {
+    const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ""));
+    return matched ? matched[2] + "." + matched[3] : "";
+  }
+
+  function computeChangelogPillState(entries) {
+    const latest = pickNewestChangelogEntry(entries);
+    if (!latest) return { iso: "", label: "", hasNewSprites: false };
+    return {
+      iso: latest.date,
+      label: formatChangelogPillDate(latest.date),
+      hasNewSprites: changelogEntryHasNewSprites(latest),
+    };
+  }
+
+  function applyChangelogPillState(state, button) {
+    if (!button || !state) return false;
+    const verEl = typeof button.querySelector === "function" ? button.querySelector(".hero-mini-ver") : null;
+    if (verEl && state.label) verEl.textContent = state.label;
+    if (button.classList && typeof button.classList.toggle === "function") {
+      button.classList.toggle("has-new-sprites", Boolean(state.hasNewSprites));
+    }
+    return Boolean(state.hasNewSprites);
+  }
+  /* CHANGELOG_PURE_END */
+
+  function applyChangelogPill() {
+    const btn = els.openChangelogBtn;
+    if (!btn) return;
+    const state = computeChangelogPillState(CHANGELOG_ENTRIES);
+    applyChangelogPillState(state, btn);
+    if (state.iso) {
+      btn.title = t("changelogBtn") + " · " + state.iso;
+      btn.setAttribute("aria-label", t("changelogBtn") + " " + state.label);
+    }
+  }
 
   function formatCompactDownloadCount(n, lang) {
     const val = Math.max(0, Math.floor(Number(n) || 0));
@@ -4471,7 +4535,10 @@
             <span class="changelog-date">${escapeHtmlText(entry.date)}</span>
           </div>
           <ul class="changelog-items">
-            ${items.map((line) => `<li>${escapeHtmlText(line)}</li>`).join("")}
+            ${items.map((rawItem) => {
+              const item = normalizeChangelogItem(rawItem);
+              return `<li${item.red ? ' class="is-new-sprites"' : ""}>${escapeHtmlText(item.text)}</li>`;
+            }).join("")}
           </ul>
         </article>`;
     }).join("");

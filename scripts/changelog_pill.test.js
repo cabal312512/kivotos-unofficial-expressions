@@ -1,0 +1,110 @@
+const fs = require("fs");
+const path = require("path");
+
+const APP = path.join(__dirname, "..", "public", "js", "app.js");
+const CSS = path.join(__dirname, "..", "public", "css", "style.css");
+const HTML = path.join(__dirname, "..", "public", "index.html");
+
+const src = fs.readFileSync(APP, "utf8");
+const css = fs.readFileSync(CSS, "utf8");
+const html = fs.readFileSync(HTML, "utf8");
+
+const m = src.match(/\/\* CHANGELOG_PURE_START \*\/([\s\S]*?)\/\* CHANGELOG_PURE_END \*\//);
+if (!m) {
+  console.error("FAIL: CHANGELOG_PURE markers not found");
+  process.exit(1);
+}
+const api = new Function(
+  m[1] +
+    "; return { normalizeChangelogItem, pickNewestChangelogEntry, changelogEntryHasNewSprites, formatChangelogPillDate, computeChangelogPillState, applyChangelogPillState };"
+)();
+
+let pass = 0;
+let fail = 0;
+function check(name, actual, expected) {
+  const a = JSON.stringify(actual);
+  const e = JSON.stringify(expected);
+  if (a === e) pass++;
+  else {
+    fail++;
+    console.error(`FAIL ${name}\n  actual   = ${a}\n  expected = ${e}`);
+  }
+}
+
+// ---- pure logic ----
+check("normalize string", api.normalizeChangelogItem("hello"), { text: "hello", red: false });
+check("normalize red object", api.normalizeChangelogItem({ text: "new", red: true }), { text: "new", red: true });
+check("normalize junk", api.normalizeChangelogItem(null), { text: "", red: false });
+
+const entries = [
+  { date: "2026-11-19", items: { en: ["old"] } },
+  { date: "2026-11-21", items: { en: [{ text: "new sprites", red: true }, "telemetry"] } },
+  { date: "2026-11-20", items: { en: ["mid"] } },
+];
+check("newest entry date", api.pickNewestChangelogEntry(entries).date, "2026-11-21");
+check("empty entries", api.pickNewestChangelogEntry([]), null);
+
+check("latest has red", api.changelogEntryHasNewSprites(entries[1]), true);
+check("no red entry", api.changelogEntryHasNewSprites(entries[0]), false);
+check("red in another language", api.changelogEntryHasNewSprites({ items: { zh_cn: ["x"], en: [{ text: "y", red: true }] } }), true);
+
+check("format date", api.formatChangelogPillDate("2026-11-21"), "11.21");
+check("format bad date", api.formatChangelogPillDate("2026/11/21"), "");
+check("format empty", api.formatChangelogPillDate(null), "");
+
+const state = api.computeChangelogPillState(entries);
+check("pill state", state, { iso: "2026-11-21", label: "11.21", hasNewSprites: true });
+
+const oldState = api.computeChangelogPillState([
+  { date: "2026-11-22", items: { en: ["no new sprites here"] } },
+]);
+check("no-new state", oldState, { iso: "2026-11-22", label: "11.22", hasNewSprites: false });
+
+// fake DOM button -> date text + class toggle both directions (auto reset)
+function fakeButton() {
+  const classes = new Set(["hero-mini-chip", "is-changelog"]);
+  const ver = { textContent: "11.20" };
+  return {
+    ver,
+    classes,
+    querySelector: (sel) => (sel === ".hero-mini-ver" ? ver : null),
+    classList: {
+      toggle(name, on) {
+        if (on) classes.add(name);
+        else classes.delete(name);
+      },
+      contains: (name) => classes.has(name),
+    },
+  };
+}
+const btn = fakeButton();
+const returned = api.applyChangelogPillState(state, btn);
+check("apply returns true", returned, true);
+check("apply sets date", btn.ver.textContent, "11.21");
+check("apply adds class", btn.classes.has("has-new-sprites"), true);
+
+api.applyChangelogPillState(oldState, btn);
+check("auto reset removes class", btn.classes.has("has-new-sprites"), false);
+check("auto reset updates date", btn.ver.textContent, "11.22");
+
+check("apply with no button", api.applyChangelogPillState(state, null), false);
+
+// ---- static wiring ----
+const redDataCount = (src.match(/red: true },/g) || []).length;
+check("5 red data lines", redDataCount, 5);
+check("latest entry red marker", src.includes("bringing the archive to 68,670.\", red: true }"), true);
+check("renderer red class", src.includes('class="is-new-sprites"'), true);
+check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
+
+check("css double glow", css.includes("changelogGlowPulse"), true);
+check("css glow runs twice", css.includes("0.4s 2 normal both"), true);
+check("css dot blink", css.includes("changelogDotBlink"), true);
+check("css red line", css.includes(".changelog-items li.is-new-sprites"), true);
+check("css reduced motion", css.includes("prefers-reduced-motion"), true);
+check("css animates opacity/transform only", /@keyframes changelogGlowPulse \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
+
+check("html fallback date", html.includes('<span class="hero-mini-ver">11.21</span>'), true);
+check("html cache version", html.includes("app.js?v=20261121-04") && html.includes("style.css?v=20261121-04"), true);
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
