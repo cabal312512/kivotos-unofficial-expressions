@@ -3749,6 +3749,38 @@
 
   const CHANGELOG_ENTRIES = [
     {
+      date: "2026-11-20",
+      title: {
+        zh_cn: "立绘点赞、下载浮层与创作者提示更新",
+        zh_tw: "立繪點讚、下載浮層與創作者提示更新",
+        en: "Sprite Likes, Download Popover & Creator Notice",
+        jp: "差分いいね・ダウンロード詳細・制作者案内更新",
+        kr: "표정 차분 좋아요 · 다운로드 팝오버 및 제작자 안내 업데이트",
+      },
+      items: {
+        zh_cn: [
+          "新增立绘爱心点赞与动效计数，累计下载支持展开精准数据浮层。",
+          "前置独立镜像容灾链路，更新创作者荣誉墙二创投稿署名与说明横幅。",
+        ],
+        zh_tw: [
+          "新增立繪愛心點讚與動態計數，累計下載支援展開精準數據浮層。",
+          "前置獨立鏡像容災鏈路，更新創作者榮譽牆二創投稿署名與說明橫幅。",
+        ],
+        en: [
+          "Added per-sprite heart likes with counter animation and an anchored exact download popover.",
+          "Prioritized self-hosted mirror in failover routes and updated creator attribution & AI notice banner.",
+        ],
+        jp: [
+          "差分ごとのいいね機能と正確なダウンロード数表示ポップオーバーを追加。",
+          "独自ミラー優先のフェイルオーバー順序を導入し、制作者スポットライト案内文を更新。",
+        ],
+        kr: [
+          "차분별 하트 좋아요 및 애니메이션 카운터, 누적 다운로드 상세 팝오버를 추가했습니다.",
+          "자체 미러 우선 페일오버 순서를 적용하고 제작자 스포트라이트 안내 배너를 갱신했습니다.",
+        ],
+      },
+    },
+    {
       date: "2026-11-19",
       title: {
         zh_cn: "6 阶容灾图床与界面优化",
