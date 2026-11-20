@@ -57,7 +57,7 @@ export async function onRequest(context) {
     "Content-Disposition",
     `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(finalName)}`
   );
-  headers.set("Cache-Control", "public, max-age=86400");
+  headers.set("Cache-Control", "public, max-age=86400, s-maxage=604800");
   headers.set("X-Content-Type-Options", "nosniff");
 
   return new Response(upstream.body, {

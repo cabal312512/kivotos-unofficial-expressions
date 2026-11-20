@@ -846,9 +846,24 @@
     state.langMode = "auto";
     els.langSelect.value = "auto";
 
+    if (!mockCountry) {
+      try {
+        const cachedGeo = sessionStorage.getItem("kea_session_geo");
+        if (cachedGeo) {
+          const mapped = mapCountryToLang(cachedGeo);
+          if (mapped) {
+            state.geoCountry = cachedGeo.toUpperCase();
+            state.lang = mapped;
+            els.geoBadge.textContent = `IP: ${state.geoCountry}`;
+            return;
+          }
+        }
+      } catch {}
+    }
+
     try {
       const geoUrl = mockCountry ? `/api/geo?country=${encodeURIComponent(mockCountry)}` : "/api/geo";
-      const resp = await fetch(geoUrl, { cache: "no-store" });
+      const resp = await fetch(geoUrl);
       if (resp.ok) {
         const data = await resp.json();
         const mapped = data && data.country ? mapCountryToLang(data.country) : null;
@@ -856,6 +871,9 @@
           state.geoCountry = data.country.toUpperCase();
           state.lang = mapped;
           els.geoBadge.textContent = `IP: ${state.geoCountry}`;
+          try {
+            if (!mockCountry) sessionStorage.setItem("kea_session_geo", state.geoCountry);
+          } catch {}
           return;
         }
       }
@@ -2208,6 +2226,7 @@
       state.autoPlayTimer = null;
       els.autoplayBtn.classList.remove("playing");
       els.autoplayBtn.textContent = t("autoPlay");
+      syncActiveSpriteLike(getCurrentSpriteRel());
     }
   }
 
@@ -4000,16 +4019,18 @@
     if (!rel) return;
     if (state.likeFetchTimer) clearTimeout(state.likeFetchTimer);
     if (state.spriteLikesCache.has(rel)) return;
+    // When autoplay is actively cycling sprites, skip network fetches to preserve quota
+    if (state.autoPlayTimer) return;
     state.likeFetchTimer = setTimeout(() => {
       state.likeFetchTimer = 0;
       fetchSpriteLikes(rel);
-    }, 260);
+    }, 350);
   }
 
   async function fetchSpriteLikes(rel) {
     if (!rel) return;
     try {
-      const resp = await fetch(`/api/likes?path=${encodeURIComponent(rel)}`, { cache: "no-store" });
+      const resp = await fetch(`/api/likes?path=${encodeURIComponent(rel)}`);
       if (!resp.ok) return;
       const data = await resp.json();
       if (data && typeof data.likes === "number") {
@@ -4138,7 +4159,7 @@
       localFallback = 0;
     }
     try {
-      const resp = await fetch("/api/downloads", { cache: "no-store" });
+      const resp = await fetch("/api/downloads");
       if (resp.ok) {
         const data = await resp.json();
         if (data && data.persisted && typeof data.total === "number") {

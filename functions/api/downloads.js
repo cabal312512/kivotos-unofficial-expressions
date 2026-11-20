@@ -2,12 +2,12 @@
 const COUNTER_KEY = "downloads";
 const MAX_DELTA_PER_REQUEST = 2000;
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
+      "Cache-Control": cacheControl,
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
@@ -51,7 +51,11 @@ export async function onRequest(context) {
         .bind(COUNTER_KEY)
         .first();
       const total = row && typeof row.total === "number" ? row.total : 0;
-      return jsonResponse({ ok: true, total, persisted: true, source: "d1" });
+      return jsonResponse(
+        { ok: true, total, persisted: true, source: "d1" },
+        200,
+        "public, max-age=30, s-maxage=60, stale-while-revalidate=120"
+      );
     }
 
     if (request.method === "POST") {

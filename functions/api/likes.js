@@ -6,12 +6,12 @@ const MAX_LIKES_PER_IP_WINDOW = 25;
 
 let tableReady = false;
 
-function jsonResponse(data, status = 200) {
+function jsonResponse(data, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
+      "Cache-Control": cacheControl,
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
@@ -98,11 +98,19 @@ export async function onRequest(context) {
         return jsonResponse({ ok: false, error: "Invalid sprite path" }, 400);
       }
       if (!db) {
-        return jsonResponse({ ok: true, likes: 0, persisted: false, source: "unconfigured" });
+        return jsonResponse(
+          { ok: true, likes: 0, persisted: false, source: "unconfigured" },
+          200,
+          "public, max-age=15, s-maxage=60, stale-while-revalidate=120"
+        );
       }
       await ensureLikesTable(db);
       const likes = await readSpriteLikes(db, relPath);
-      return jsonResponse({ ok: true, likes, persisted: true, source: "d1" });
+      return jsonResponse(
+        { ok: true, likes, persisted: true, source: "d1" },
+        200,
+        "public, max-age=15, s-maxage=60, stale-while-revalidate=120"
+      );
     }
 
     if (request.method === "POST") {

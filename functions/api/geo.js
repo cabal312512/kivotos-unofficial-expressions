@@ -35,7 +35,7 @@ export async function onRequest(context) {
       {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "no-store",
+          "Cache-Control": "private, max-age=300, s-maxage=3600",
           "Access-Control-Allow-Origin": "*",
         },
       }
@@ -50,7 +50,7 @@ export async function onRequest(context) {
       {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
-          "Cache-Control": "no-store",
+          "Cache-Control": "private, max-age=300, s-maxage=3600",
           "Access-Control-Allow-Origin": "*",
         },
       }
