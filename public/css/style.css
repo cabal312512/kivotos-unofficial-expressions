@@ -1643,9 +1643,14 @@ body {
   margin-top: 2px;
 }
 
+.respect-clause-illegal {
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
 .respect-divider {
   display: inline-block;
-  margin: 0 5px 0 0;
+  margin: 0 5px;
   font-size: 0.66rem;
   color: #38bdf8;
   vertical-align: 0.04em;

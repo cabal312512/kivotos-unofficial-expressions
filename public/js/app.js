@@ -35,7 +35,9 @@
         "✦ Continuously Updated: Additional fan-made sprite packs from other artists & community sources will also be collected here over time.",
       spotlightTitle: "Creator Spotlight · 11 Community Artists",
       spotlightRespectNotice:
-        "Every sprite here reflects dedicated time and effort from its creator. Please respect the artists' work, refrain from baseless speculation or disparagement, and strictly avoid any unlawful use.",
+        "Note: Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.",
+      spotlightIllegalNotice:
+        "Strictly prohibited for any unlawful use.",
       spotlightCreditNotice:
         "When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.",
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
@@ -172,7 +174,9 @@
         "✦ 継続アップデート予定：今後も他の制作者やコミュニティからの非公式差分を順次追加予定です。",
       spotlightTitle: "制作者スポットライト · 11名のコミュニティ作家",
       spotlightRespectNotice:
-        "ここに掲載されているすべての作品には制作者の多大な時間と心血が注がれています。クリエイターの努力を尊重し、根拠のない憶測や価値を下げる言動、ならびに違法な用途への使用は固くお控えください。",
+        "【ご案内】一部の画像には AI 補助（AI 生成の立ち絵素体をベースに手描きで表情差分を制作など）が用いられています。制作手法にかかわらず各作家の熱意と労力が注がれていますので、クリエイターの成果を尊重していただけますようお願いいたします。",
+      spotlightIllegalNotice:
+        "違法な用途への使用は固く禁止されています。",
       spotlightCreditNotice:
         "また、公開投稿（MMT動画・同人作品・改変作品など）に使用する際は、概要欄または固定コメントにて該当する作者様を明記してください。",
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
@@ -308,7 +312,9 @@
         "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
       spotlightTitle: "크리에이터 스포트라이트 · 11명의 제작자",
       spotlightRespectNotice:
-        "이곳의 모든 작품에는 창작자들의 많은 시간과 정성이 담겨 있습니다. 일러스트레이터의 노력을 존중해 주시고, 근거 없는 추측이나 창작 가치를 폄하하는 언행 및 불법적인 용도의 사용을 엄격히 금지합니다.",
+        "【안내】 일부 이미지에는 AI 보조 창작(AI 생성 바디에 수작업 표정 차분 결합 등)이 활용되었습니다. 제작 방식과 무관하게 모든 작품에는 작가들의 정성과 노력이 담겨 있으므로 창작자들의 노동 결과를 존중해 주시기 바랍니다.",
+      spotlightIllegalNotice:
+        "어떠한 불법적인 용도로의 사용도 엄격히 금지합니다.",
       spotlightCreditNotice:
         "공개 게시물(MMT 영상, 2차 창작 글·그림, 2차 수정 등)에 차분을 활용할 때는 설명란 또는 고정 댓글에 해당 원작자 출처를 반드시 표기해 주세요.",
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
@@ -444,7 +450,9 @@
         "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
       spotlightTitle: "11 位原作者荣誉墙 · Creator Spotlight",
       spotlightRespectNotice:
-        "这里每一份作品都凝聚着创作者大量的时间与心血，请大家尊重画师们的劳动成果，切勿无端猜测或贬低创作价值，严禁将作品用于任何非法用途。",
+        "注意：部分图片使用了 AI 辅助创作（例如表情为画师手绘、立绘底稿辅以 AI 生成等）。但不论何种形式，每份作品都凝聚着创作者的大量心血，请大家尊重画师们的劳动成果。",
+      spotlightIllegalNotice:
+        "严禁将作品用于任何非法用途。",
       spotlightCreditNotice:
         "如果将这些差分用于公开投稿（如 MMT 视频、同人图文、二次整改等）时，请在简介或评论区置顶注明对应的作者来源。",
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
@@ -580,7 +588,9 @@
         "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
       spotlightTitle: "11 位社群原作者榮譽牆 · Creator Spotlight",
       spotlightRespectNotice:
-        "這裡每一份作品都凝聚著創作者大量的時間與心血，請大家尊重畫師們的勞動成果，切勿無端猜測或貶低創作價值，嚴禁將作品用於任何非法用途。",
+        "注意：部分圖片使用了 AI 輔助創作（例如表情為畫師手繪、立繪底稿輔以 AI 生成等）。但不論何種形式，每份作品都凝聚著創作者的大量心血，請大家尊重畫師們的勞動成果。",
+      spotlightIllegalNotice:
+        "嚴禁將作品用於任何非法用途。",
       spotlightCreditNotice:
         "如果將這些差分用於公開投稿（如 MMT 影片、同人圖文、二次修改等）時，請在簡介或留言區置頂註明對應的作者來源。",
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
