@@ -41,6 +41,7 @@
 - `js/app.js` 5,662 行单文件 IIFE：**5 语言 i18n 内嵌**、虚拟滚动网格、6 层 CDN 自动降级、PNG/ZIP 导出、点赞、更新日志（`CHANGELOG_ENTRIES` 手写数组）
 - `vendor/fflate.min.js`：浏览器端 ZIP（不要升级/替换）
 - `data/catalog.json`：单行 minified JSON，前端唯一数据源
+- `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 胶囊双闪黄光 + 左侧琥珀点常闪；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）
 
 **② 边缘后端（`functions/api/`）**
 - `geo.js`：`request.cf.country` → 语言；未知国家默认 `kr`
@@ -65,10 +66,10 @@
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-03`、`app.js?v=20261121-03`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-20T18:05:20Z`（= 11-21 02:05 +08，部署 `8271ad77`，版本 `20261121-03`） |
+| 线上 HTML | 200；`style.css?v=20261121-04`、`app.js?v=20261121-04`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-20T18:23:44Z`（= 11-21 02:23 +08，部署 `936ac52a`，版本 `20261121-04`） |
 | 仓库同步 | 本地 `main` / origin / 线上部署三者一致（部署内容 = 当前提交，index.html 文案小修后已重部署） |
-| D1 累计导出 | **188,577**（2026-11-21 02:06 部署后复核，`source: d1`） |
+| D1 累计导出 | **189,020**（2026-11-21 02:24 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
@@ -200,6 +201,16 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+### 2026-11-21 02:24 · 批次 5：更新日志胶囊智能化（日期自动 / 红字差分 / 黄光提醒）
+- 胶囊日期不再硬编码：自动取 `CHANGELOG_ENTRIES` 里**最新日期**（格式 `MM.DD`），当前 `11.21`；`index.html` 静态 fallback 同步为 `11.21`。
+- 新增条目结构约定：新增差分那一行写成 `{ text: "...", red: true }`（本次 5 语各标 1 行），弹窗内该行**红色加粗**。
+- 若最新条目含红字：胶囊加载时**双闪两下暖黄光**（纯 CSS `opacity/transform`，0.92s × 2，延迟 0.4s，合成层友好），左侧小点变琥珀色并**常驻快速闪烁**；否则自动恢复普通样式（下次日记若无红字即自动复位）。
+- 无障碍/性能：`prefers-reduced-motion` 下关闭闪烁；动效只跑一次不循环（点闪烁为小元素 `opacity/box-shadow`），无 JS 定时器。
+- 测试：`node scripts/changelog_pill.test.js` **31/31** 通过；灯光回归 **18/18** 通过；预发 `9727f27c` 验证通过后生产部署 `936ac52a`。
+- 线上验收：版本 `20261121-04`；四个核心文件 SHA256 与本地一致；胶囊静态 fallback 11.21；JS/CSS 关键标记齐全；geo/downloads/likes/download 接口正常；D1 正常；新差分图床抽样 200。
+- 回滚锚点：上一生产部署 `8271ad77-7a32-430b-bddf-6b23df867dbf`（见 §10）。
+
+
 ### 2026-11-21 02:06 · 批次 4：正式部署（预发测试 → 生产 → 全面验收）
 - 先 `--branch=verify-20261121` 做 **preview 预发部署**（`cf025722`），验证上传/函数/静态产物流程；预发首请求 `/api/geo` 出现一次瞬态 404，复测即 200（传播延迟，非缺陷）。
 - 生产部署两次：`6ad1b15d`（内容版）与 `8271ad77`（修正 `index.html` 静态 fallback 文案 68,073→68,670 后重部署）。**当前线上 = `8271ad77`**。
@@ -248,7 +259,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–4 已提交并 push；**线上已部署** `8271ad77`（版本 `20261121-03`）。上一生产部署 `27242bf3-53fd-4a16-a03a-fb779dbdedf5` 可作回滚锚点。
+当前状态：批次 1–5 已提交并 push；**线上已部署** `936ac52a`（版本 `20261121-04`）。上一生产部署 `8271ad77-7a32-430b-bddf-6b23df867dbf` 可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -256,7 +267,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/27242bf3-53fd-4a16-a03a-fb779dbdedf5/rollback`；或用 `git show eee3c1c:public` 快照重新部署 |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/8271ad77-7a32-430b-bddf-6b23df867dbf/rollback`（回到 `20261121-03`）；更早版本可用 `27242bf3-53fd-4a16-a03a-fb779dbdedf5` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
