@@ -1641,11 +1641,14 @@ body {
 .respect-credit-line {
   display: block;
   margin-top: 2px;
+  color: #0958b3;
+  font-weight: 600;
 }
 
+.respect-clause-credit,
 .respect-clause-illegal {
-  font-weight: 700;
-  color: #1e3a8a;
+  color: inherit;
+  font-weight: inherit;
 }
 
 .respect-divider {
@@ -1654,11 +1657,6 @@ body {
   font-size: 0.66rem;
   color: #38bdf8;
   vertical-align: 0.04em;
-}
-
-.respect-clause-credit {
-  color: #0958b3;
-  font-weight: 600;
 }
 
 .respect-filigree {
