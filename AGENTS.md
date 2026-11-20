@@ -65,16 +65,17 @@
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-02`、`app.js?v=20261121-02`（**仍是旧部署**；本地已升到 `20261121-03`，未部署） |
-| Pages 最新生产部署 | `2026-11-20T16:27:17Z`（= 00:27 +08，对应 commit `eee3c1c`） |
-| 仓库同步 | 本地 `main` 已推送修缮与差分同步提交；线上部署仍来自 `eee3c1c` |
-| D1 累计导出 | **187,772**（2026-11-21 02:00，`GET /api/downloads` → `source: d1`） |
+| 线上 HTML | 200；`style.css?v=20261121-03`、`app.js?v=20261121-03`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-20T18:05:20Z`（= 11-21 02:05 +08，部署 `8271ad77`，版本 `20261121-03`） |
+| 仓库同步 | 本地 `main` / origin / 线上部署三者一致（部署内容 = 当前提交，index.html 文案小修后已重部署） |
+| D1 累计导出 | **188,577**（2026-11-21 02:06 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
 | 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年，`Age≈62h` |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
 | 图床抽样 | 6 层探针全部 200；CFID_0/1/4/6/9/10/11 样本 200；11-21 新增两组（Kei 321 / Seia 276）已上传 R2 + 镜像仓库并抽查 200 |
+| 线上与本地产物 | 首页 + `style.css` + `app.js` + `catalog.json` 的 SHA256 与本地**逐字节一致**（部署后复核） |
 | 镜像仓库 | 68,670 文件 / 1,143,949,370 B；11 个 CFID 目录；11-21 提交已推送 |
 | 本地源 | `_meta/files.json` 68,888 条（含 CFID_5 的 218 → 有效 68,670，与站点自洽）；`索引.csv`/`按角色` 未重建 |
 
@@ -199,6 +200,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+### 2026-11-21 02:06 · 批次 4：正式部署（预发测试 → 生产 → 全面验收）
+- 先 `--branch=verify-20261121` 做 **preview 预发部署**（`cf025722`），验证上传/函数/静态产物流程；预发首请求 `/api/geo` 出现一次瞬态 404，复测即 200（传播延迟，非缺陷）。
+- 生产部署两次：`6ad1b15d`（内容版）与 `8271ad77`（修正 `index.html` 静态 fallback 文案 68,073→68,670 后重部署）。**当前线上 = `8271ad77`**。
+- 验收：首页 `?v=20261121-03`；`index.html` / `style.css` / `app.js` / `catalog.json` 与本地 SHA256 **逐字节一致**；线上 catalog 68,670/145/357/11（Kei 1257 + 组350 321、Seia 869 + 组351 276）；geo/downloads/likes/download 四接口正常；OPTIONS 204、HEAD 405（符合已知行为）；`_headers` 缓存策略生效；新差分 6 层链路全 200；D1 计数正常。
+- 回滚锚点：旧生产部署 `27242bf3-53fd-4a16-a03a-fb779dbdedf5` 仍在（见 §10）。
+
+
 ### 2026-11-21 02:10 · 批次 3：真实信号指示灯 + 新增 597 张差分（代码/镜像已推送，**未部署**）
 - **灯**：4 颗全部改为真实信号——FNC = 主页唯一一次 `GET /api/downloads` 的结果；DB = 同响应 `persisted/source`；CDN = 现有 `tierHealth`（真实图片加载 + 层级探针）；NET = 同请求 RTT + `navigator.onLine`。合并了 init 里两次重复请求（每页省 1 次 Functions 调用 + 1 次 D1 读）；弹层 60s 缓存、仅「测速」强制请求；非 200/断网时 DB 灯不再卡绿。`TELEMETRY_PURE` 纯函数 14 个逻辑断言 + 4 个静态断言，共 18/18 通过。
 - **数据**：上游 11-21 00:55 提交（数据版本 `261121.005503`）新增 Kei `CharID_93-350`（321 张）与 Seia `CharID_132-351`（276 张）。下载校验 0 失败 → 镜像仓库提交并 push → R2 上传（2 张验头 + 595 张全量，失败 0；清单漏记 1 条后重跑补齐）→ `files.json`/`Char.json` 更新 → `update_catalog.py --apply` → 68,073→68,670 张、355→357 组、CFID_6 61,100→61,697。
@@ -240,7 +248,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–3 已提交并 push 到 GitHub，**未部署**；线上版本仍 `20261121-02`。
+当前状态：批次 1–4 已提交并 push；**线上已部署** `8271ad77`（版本 `20261121-03`）。上一生产部署 `27242bf3-53fd-4a16-a03a-fb779dbdedf5` 可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -248,7 +256,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚 | 目前未部署；若将来部署后出问题，用 Pages 面板/API 回滚到旧 deployment |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/27242bf3-53fd-4a16-a03a-fb779dbdedf5/rollback`；或用 `git show eee3c1c:public` 快照重新部署 |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
@@ -265,4 +273,4 @@ git restore --source=<commit> -- public/js/app.js
 Copy-Item .cache\catalog_backup_<ts>.json public\data\catalog.json -Force
 ```
 - 基线锚点：`eee3c1c`；备份目录 `.cache\backup-20261121\` 与 `.cache\backup-20261121-b2\`。
-- 线上零影响：未部署、未 push 部署触发（Pages 项目无 Git 自动部署，部署一律手动 wrangler）。
+- 部署方式：手动 `wrangler pages deploy`；Pages 项目**无 Git 自动部署**，push 不会触发上线（已验证 deployment_trigger=ad_hoc）。
