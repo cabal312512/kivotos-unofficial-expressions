@@ -259,6 +259,10 @@ def main():
         "CFID_6": {
             "name": "人名or朽神RM",
             "formerName": "朽神氵人名",
+            "links": [
+                {"platform": "bilibili", "url": "https://space.bilibili.com/31541520"},
+                {"platform": "x", "url": "https://x.com/RMorXS"},
+            ],
         },
         "CFID_9": {
             "name": "如墨 (@RuRumor999)",

@@ -2639,6 +2639,202 @@ body {
   color: #ffffff;
 }
 
+/* ==================== Creator X Announcement Banner (sharp HUD, centered) ==================== */
+.creator-news-banner {
+  position: relative;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: auto;
+  max-width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 11px 16px 11px 15px;
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(112deg, #ecfdf5 0%, #f2fdf8 48%, #dcfce7 100%);
+  border: 1px solid rgba(16, 185, 129, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 6px 18px -14px rgba(5, 150, 105, 0.5);
+  overflow: hidden;
+}
+
+.creator-news-banner::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+}
+
+/* Sharp corner ticks (static, zero animation cost) */
+.creator-news-banner::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  opacity: 0.5;
+  background:
+    linear-gradient(90deg, #059669, #059669) left top / 9px 1px no-repeat,
+    linear-gradient(180deg, #059669, #059669) left top / 1px 9px no-repeat,
+    linear-gradient(270deg, #059669, #059669) right top / 9px 1px no-repeat,
+    linear-gradient(180deg, #059669, #059669) right top / 1px 9px no-repeat,
+    linear-gradient(90deg, #059669, #059669) left bottom / 9px 1px no-repeat,
+    linear-gradient(0deg, #059669, #059669) left bottom / 1px 9px no-repeat,
+    linear-gradient(270deg, #059669, #059669) right bottom / 9px 1px no-repeat,
+    linear-gradient(0deg, #059669, #059669) right bottom / 1px 9px no-repeat;
+}
+
+.creator-news-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: linear-gradient(140deg, #34d399 0%, #10b981 48%, #059669 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow:
+    0 5px 12px -7px rgba(5, 150, 105, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.creator-news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.creator-news-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.creator-news-badge {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.55;
+  padding: 0 5px;
+  border-radius: 0;
+  text-transform: uppercase;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+}
+
+.creator-news-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #064e3b;
+  letter-spacing: -0.01em;
+  line-height: 1.32;
+}
+
+.creator-news-desc {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #047857;
+  opacity: 0.84;
+  max-width: 560px;
+}
+
+.creator-news-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 13px;
+  border-radius: 0;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 5px 12px -7px rgba(5, 150, 105, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: transform 0.16s var(--spring), box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.creator-news-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 8px 16px -8px rgba(5, 150, 105, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.creator-news-cta:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+.creator-news-arrow {
+  transition: transform 0.18s ease;
+}
+
+.creator-news-cta:hover .creator-news-arrow {
+  transform: translateX(2px);
+}
+
+@media (max-width: 1024px) {
+  .creator-news-banner {
+    width: 100%;
+    gap: 11px;
+    padding: 10px 12px;
+  }
+
+  .creator-news-title {
+    font-size: 0.79rem;
+  }
+}
+
+@media (max-width: 679px) {
+  .creator-news-banner {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 9px 10px;
+    padding: 11px 12px;
+  }
+
+  .creator-news-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .creator-news-body {
+    flex: 1 1 calc(100% - 42px);
+  }
+
+  .creator-news-desc {
+    max-width: none;
+  }
+
+  .creator-news-cta {
+    width: 100%;
+    order: 3;
+    height: 32px;
+  }
+
+  .creator-news-banner::after {
+    display: none;
+  }
+}
+
 /* ==================== Search & School Control Dock ==================== */
 .filter-bar {
   border-radius: var(--radius-xl);

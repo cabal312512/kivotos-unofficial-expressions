@@ -113,7 +113,7 @@ flowchart LR
 
 | CFID | Creator (Live) | Former / Alias | Sprites | Students | Homepages |
 |---|---|---|---:|---:|---|
-| `CFID_6` | **人名or朽神RM** | 朽神氵人名 | 61,697 | 131 | [Bilibili ↗](https://space.bilibili.com/31541520) |
+| `CFID_6` | **人名or朽神RM** | 朽神氵人名 | 61,697 | 131 | [Bilibili ↗](https://space.bilibili.com/31541520) · [X ↗](https://x.com/RMorXS) |
 | `CFID_10` | **MiMi黑巧芭菲电台** | 栗子味面包的TE工坊 | 3,384 | 19 | [Bilibili ↗](https://space.bilibili.com/3546791131745163) |
 | `CFID_1` | **-Velstadt-** | Velstadt- / YunlGo- | 1,917 | 34 | [Bilibili ↗](https://space.bilibili.com/12171325) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.dab25569.tTQcu91BN6o2ExQyQxr5KA) |
 | `CFID_4` | **巴啦啦小凉蛋** | — | 894 | 25 | [Bilibili ↗](https://space.bilibili.com/249137912) |

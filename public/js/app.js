@@ -50,6 +50,10 @@
         "Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.",
       spotlightIllegalNotice:
         "Strictly prohibited for any unlawful use.",
+      creatorNewsTag: "NEW",
+      creatorNewsTitle: "人名or朽神RM is now on X (Twitter)!",
+      creatorNewsDesc: "About {pct}% of the sprites in this archive come from this artist — follow him on X for the latest updates!",
+      creatorNewsCta: "Follow on X",
       spotlightCreditNotice:
         "When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.",
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
@@ -201,6 +205,10 @@
         "一部の画像には AI 補助（AI 生成の立ち絵素体をベースに手描きで表情差分を制作など）が用いられています。制作手法にかかわらず各作家の熱意と労力が注がれていますので、クリエイターの成果を尊重していただけますようお願いいたします。",
       spotlightIllegalNotice:
         "違法な用途への使用は固く禁止されています。",
+      creatorNewsTag: "NEW",
+      creatorNewsTitle: "人名or朽神RM が X（Twitter）を始めました！",
+      creatorNewsDesc: "当サイトの差分の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
+      creatorNewsCta: "X でフォロー",
       spotlightCreditNotice:
         "また、公開投稿（MMT動画・同人作品・改変作品など）に使用する際は、概要欄または固定コメントにて該当する作者様を明記してください。",
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
@@ -351,6 +359,10 @@
         "일부 이미지에는 AI 보조 창작(AI 생성 바디에 수작업 표정 차분 결합 등)이 활용되었습니다. 제작 방식과 무관하게 모든 작품에는 작가들의 정성과 노력이 담겨 있으므로 창작자들의 노동 결과를 존중해 주시기 바랍니다.",
       spotlightIllegalNotice:
         "어떠한 불법적인 용도로의 사용도 엄격히 금지합니다.",
+      creatorNewsTag: "NEW",
+      creatorNewsTitle: "人名or朽神RM 님이 X(트위터)에 오셨습니다!",
+      creatorNewsDesc: "이 아카이브 차분의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
+      creatorNewsCta: "X에서 팔로우",
       spotlightCreditNotice:
         "공개 게시물(MMT 영상, 2차 창작 글·그림, 2차 수정 등)에 차분을 활용할 때는 설명란 또는 고정 댓글에 해당 원작자 출처를 반드시 표기해 주세요.",
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
@@ -501,6 +513,10 @@
         "部分图片使用了 AI 辅助创作（例如表情为画师手绘、立绘底稿辅以 AI 生成等）。但不论何种形式，每份作品都凝聚着创作者的大量心血，请大家尊重画师们的劳动成果。",
       spotlightIllegalNotice:
         "严禁将作品用于任何非法用途。",
+      creatorNewsTag: "NEW",
+      creatorNewsTitle: "人名or朽神RM 开通 X（推特）啦！",
+      creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。",
+      creatorNewsCta: "前往 X 关注",
       spotlightCreditNotice:
         "如果将这些差分用于公开投稿（如 MMT 视频、同人图文、二次整改等）时，请在简介或评论区置顶注明对应的作者来源。",
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
@@ -651,6 +667,10 @@
         "部分圖片使用了 AI 輔助創作（例如表情為畫師手繪、立繪底稿輔以 AI 生成等）。但不論何種形式，每份作品都凝聚著創作者的大量心血，請大家尊重畫師們的勞動成果。",
       spotlightIllegalNotice:
         "嚴禁將作品用於任何非法用途。",
+      creatorNewsTag: "NEW",
+      creatorNewsTitle: "人名or朽神RM 開通 X（推特）啦！",
+      creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去追蹤他，第一時間看到老師的最新動態與差分更新。",
+      creatorNewsCta: "前往 X 追蹤",
       spotlightCreditNotice:
         "如果將這些差分用於公開投稿（如 MMT 影片、同人圖文、二次修改等）時，請在簡介或留言區置頂註明對應的作者來源。",
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
@@ -1781,6 +1801,29 @@
   }
 
   /* ==================== Language & Static Text Sync ==================== */
+  /* CREATOR_NEWS_PURE_START */
+  // Share of archive sprites made by a given creator, rounded to a whole percent.
+  // Used by the "artist is on X" banner copy ({pct} placeholder); 90 is a safe
+  // fallback for first paint / missing catalog data.
+  function computeCreatorSharePct(creators, totalSprites, creatorId, fallback) {
+    const list = Array.isArray(creators) ? creators : [];
+    const total = Number(totalSprites) || 0;
+    const creator = list.find((c) => c && c.id === creatorId);
+    const count = creator ? Number(creator.spriteCount) || 0 : 0;
+    if (!count || !total) return fallback;
+    return Math.round((count / total) * 100);
+  }
+  /* CREATOR_NEWS_PURE_END */
+
+  function updateCreatorNewsBanner() {
+    const descEl = document.getElementById("creator-news-desc");
+    if (!descEl) return;
+    const creators = (state.catalog && state.catalog.creators) || [];
+    const total = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 0;
+    const pct = computeCreatorSharePct(creators, total, "CFID_6", 90);
+    descEl.textContent = t("creatorNewsDesc").replace("{pct}", String(pct));
+  }
+
   function applyI18n() {
     document.documentElement.lang = state.lang.replace("_", "-");
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1808,6 +1851,7 @@
     }
     refreshAllScrollAffordances();
     applyChangelogPill();
+    updateCreatorNewsBanner();
   }
 
   function updateExportButtonLabels() {

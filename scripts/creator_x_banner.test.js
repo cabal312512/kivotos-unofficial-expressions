@@ -1,0 +1,86 @@
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const HTML = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
+const APP = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+const CSS = fs.readFileSync(path.join(ROOT, "public", "css", "style.css"), "utf8");
+const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "data", "catalog.json"), "utf8"));
+const BUILD = fs.readFileSync(path.join(ROOT, "scripts", "build_catalog.py"), "utf8");
+const README = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+
+const X_URL = "https://x.com/RMorXS";
+let pass = 0;
+let fail = 0;
+function check(name, actual, expected) {
+  const a = JSON.stringify(actual);
+  const e = JSON.stringify(expected);
+  if (a === e) pass++;
+  else {
+    fail++;
+    console.error(`FAIL ${name}\n  actual   = ${a}\n  expected = ${e}`);
+  }
+}
+
+// ---- creator data ----
+const cfid6 = CATALOG.creators.find((c) => c.id === "CFID_6");
+check("CFID_6 exists", Boolean(cfid6), true);
+check("CFID_6 keeps bilibili", cfid6.links.some((l) => l.platform === "bilibili" && l.url.includes("space.bilibili.com")), true);
+check("CFID_6 gained X link", cfid6.links.some((l) => l.platform === "x" && l.url === X_URL), true);
+check("CFID_6 primary platform unchanged", cfid6.platform, "bilibili");
+
+// ---- announcement banner markup ----
+check("banner exists", HTML.includes('class="creator-news-banner"'), true);
+check("banner CTA target", HTML.includes(`href="${X_URL}"`), true);
+check("banner i18n keys", ["creatorNewsTag", "creatorNewsTitle", "creatorNewsDesc", "creatorNewsCta"].every((k) => HTML.includes(`data-i18n="${k}"`)), true);
+check("banner sits above spotlight", HTML.indexOf("creator-news-banner") < HTML.indexOf("spotlight-heading"), true);
+check("banner is before creator strip", HTML.indexOf("creator-news-banner") < HTML.indexOf('id="creator-strip"'), true);
+check("desc has id for dynamic pct", HTML.includes('id="creator-news-desc"'), true);
+check("banner has X svg", HTML.includes('<svg viewBox="0 0 24 24"'), true);
+
+// ---- i18n coverage ----
+for (const key of ["creatorNewsTag", "creatorNewsTitle", "creatorNewsDesc", "creatorNewsCta"]) {
+  const count = (APP.match(new RegExp(key + ":", "g")) || []).length;
+  check(`${key} in 5 languages`, count, 5);
+}
+check("zh_cn announcement copy", APP.includes("人名or朽神RM 开通 X（推特）啦！"), true);
+check("en announcement copy", APP.includes("人名or朽神RM is now on X (Twitter)!"), true);
+check("desc uses {pct} placeholder", (APP.match(/creatorNewsDesc: "[^"]*\{pct\}[^"]*"/g) || []).length, 5);
+check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的差分都出自他手"), true);
+
+// ---- pure share helper ----
+const m = APP.match(/\/\* CREATOR_NEWS_PURE_START \*\/([\s\S]*?)\/\* CREATOR_NEWS_PURE_END \*\//);
+check("pure block exists", Boolean(m), true);
+if (m) {
+  const api = new Function(m[1] + "; return { computeCreatorSharePct };")();
+  check("real 61697/68670 rounds to 90", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 61697 }], 68670, "CFID_6", 90), 90);
+  check("synthetic 500/1000 = 50", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 500 }], 1000, "CFID_6", 0), 50);
+  check("rounding 1/3 = 33", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 1 }], 3, "CFID_6", 0), 33);
+  check("missing creator falls back", api.computeCreatorSharePct([], 1000, "CFID_6", 90), 90);
+  check("zero total falls back", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 10 }], 0, "CFID_6", 90), 90);
+}
+check("banner updater wired into i18n", APP.includes("updateCreatorNewsBanner();"), true);
+check("banner update is called after i18n", /applyChangelogPill\(\);\n\s*updateCreatorNewsBanner\(\);/.test(APP.replace(/\r\n/g, "\n")), true);
+
+// ---- styles: centered compact sharp HUD ----
+const bannerBlock = CSS.slice(CSS.indexOf(".creator-news-banner {"), CSS.indexOf(".creator-news-banner::before"));
+check("banner centered", bannerBlock.includes("align-self: center"), true);
+check("banner compact width", bannerBlock.includes("width: auto") && bannerBlock.includes("max-width: min(920px, 100%)"), true);
+check("banner square frame", bannerBlock.includes("border-radius: 0"), true);
+check("banner no old rounded radius", !bannerBlock.includes("border-radius: var(--radius"), true);
+check("corner ticks", CSS.includes(".creator-news-banner::after") && CSS.includes("inset: 4px"), true);
+check("green accent", CSS.includes("#10b981") && CSS.includes("#059669"), true);
+check("CTA square + hover", CSS.includes(".creator-news-cta {") && CSS.includes(".creator-news-cta:hover"), true);
+check("tablet full width", /@media \(max-width: 1024px\)[\s\S]*?\.creator-news-banner \{[\s\S]*?width: 100%/.test(CSS), true);
+check("mobile stacking at 679", /@media \(max-width: 679px\)[\s\S]*?\.creator-news-banner \{[\s\S]*?flex-wrap: wrap/.test(CSS), true);
+check("mobile CTA full width", /@media \(max-width: 679px\)[\s\S]*?\.creator-news-cta \{[\s\S]*?width: 100%/.test(CSS), true);
+
+// ---- rebuild + docs consistency ----
+check("build_catalog keeps X link", BUILD.includes('"platform": "x", "url": "https://x.com/RMorXS"'), true);
+check("README lists X link", README.includes(X_URL), true);
+
+// ---- cache version ----
+check("html version 08", HTML.includes("style.css?v=20261121-08") && HTML.includes("app.js?v=20261121-08"), true);
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
