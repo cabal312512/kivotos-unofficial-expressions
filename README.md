@@ -79,7 +79,7 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
 
 ## 🛡️ Active CDN Edge Caching & Auto-Failover (r2.dev Retired)
 
-The frontend connects to an edge-cached **Cloudflare R2** custom domain first (zero R2 egress fees and edge `HIT` responses do not consume monthly Class B read quotas) and includes a probe-backed client-side circuit breaker across five active tiers. The former direct `r2.dev` tier was retired after the Nov 2026 anti-abuse hardening and is kept as a display-only row in the in-app route console:
+The frontend connects to an edge-cached **Cloudflare R2** custom domain first and includes a probe-backed client-side circuit breaker across five active tiers. The former direct `r2.dev` tier was retired after the Nov 2026 anti-abuse hardening and is kept as a display-only row in the in-app route console:
 
 ```mermaid
 flowchart LR
@@ -98,7 +98,7 @@ flowchart LR
     style T6 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a
 ```
 
-- **Quota Guards**: The retired direct `r2.dev` tier no longer participates in failover, so emergency traffic can never silently consume the monthly R2 Class B read allowance. WAF now blocks query-string cache-busting and hotlinking, and `POST /api/downloads` is same-origin validated + rate limited (60/min/IP).
+- **Integrity Guards**: The retired direct `r2.dev` route no longer participates in failover. WAF blocks cache-busting query strings and hotlinking, and `POST /api/downloads` is same-origin validated + rate limited.
 - **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 68,670-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
 - **Isolated 404 Protection**: A single missing sprite triggers fallback only for that request without falsely switching the entire site; if an entire origin fails the lightweight CORS health probe (`CFID_6/CharID_104/0.webp`), `autoTierIdx` atomically advances across **preview stage**, **virtual grid**, **PNG export**, and **ZIP packaging**.
 - **Offline Safeguard**: Brief client-side offline blips where all active sources fail leave `autoTierIdx` untouched so the app stays on the fastest tier once connectivity returns.
@@ -181,7 +181,7 @@ python scripts/dev_server.py
 ### Deploy to Cloudflare Pages / Static Host
 
 - Publish directly from `public/` (`183` static files, `~10.55 MB` total — no build step required).
-- Deploying from the repository root on Cloudflare Pages also picks up `functions/`: `/api/geo` (edge IP language detection), `/api/likes`, `/api/downloads` and `/api/download` (attachment proxy for in-app WebViews). The `STATS_DB` D1 binding lives in `wrangler.toml`; likes and the cumulative counter degrade gracefully when the Functions/D1 quota is exhausted, while browsing and export keep working.
+- Deploying from the repository root on Cloudflare Pages also picks up `functions/`: `/api/geo` (edge IP language detection), `/api/likes`, `/api/downloads` and `/api/download` (attachment proxy for in-app WebViews). The `STATS_DB` D1 binding lives in `wrangler.toml`; likes and the cumulative counter degrade gracefully if the backend is unavailable, while browsing and export keep working.
 - If a public R2 bucket URL is ever re-enabled, point the retired display-only Tier 2 at it before loading `js/app.js` via `window.R2_PUBLIC_URL = "https://your-r2-domain.example.com"`.
 
 ---

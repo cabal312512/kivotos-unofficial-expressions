@@ -177,7 +177,8 @@ check("downloads POST origin guard", APP.includes("Origin not allowed") === fals
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 27", HTML.includes("style.css?v=20261121-27") && HTML.includes("app.js?v=20261121-27"), true);
+check("version 28", HTML.includes("style.css?v=20261121-28") && HTML.includes("app.js?v=20261121-28"), true);
+check("no quota wording in UI", ["quota", "额度", "額度", "无限额", "無限額", "永不受限", "No limits", "制限なし", "무제한", "1,000 万", "10M/mo"].every((k) => !APP.includes(k)), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

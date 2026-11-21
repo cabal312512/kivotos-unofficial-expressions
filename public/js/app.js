@@ -11,7 +11,7 @@
       heroDesc:
         "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
-      heroNonCommercial: "Free fan archive · No resale / paid use",
+      heroNonCommercial: "Non-commercial fan archive · No resale / paid use",
       changelogBtn: "Changelog",
       heroDownloadsLabel: "Downloads",
       siteAuthorLabel: "Author",
@@ -32,10 +32,8 @@
       telemetryDbTitle: "Cloud D1",
       telemetryDbDesc: "Database storage",
       telemetryCdnTitle: "Sprite CDN",
-      telemetryCdnDesc: "68k sprites · No limits",
       telemetryEdgeTitle: "Edge Latency",
       telemetryEdgeDesc: "330+ global PoPs",
-      telemetryNote: "✦ Sprite browsing & export always online",
       telemetryRecheckBtn: "Ping",
       likeTooltipPrefix: "Likes",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
@@ -152,7 +150,7 @@
       cdnStateReady: "Standby",
       cdnStateLocked: "Protected",
       cdnStateDown: "Unavailable",
-      cdnLockedBanner: "Direct R2 access stays locked while Tier 1 CDN is healthy to preserve the 10M/mo free read quota.",
+      cdnLockedBanner: "This direct R2 route is retired and no longer carries traffic.",
       cdnDownBanner: "Health check failed. This node is unavailable and traffic has automatically fallen back.",
       cdnOkBanner: "Connected via manual fallback route.",
       cdnRetryBtn: "Re-probe",
@@ -187,10 +185,8 @@
       telemetryDbTitle: "クラウド D1",
       telemetryDbDesc: "データベース同期",
       telemetryCdnTitle: "スプライト CDN",
-      telemetryCdnDesc: "全6.8万枚 · 制限なし",
       telemetryEdgeTitle: "エッジ遅延",
       telemetryEdgeDesc: "330+ 拠点高速配信",
-      telemetryNote: "✦ 差分閲覧・保存は常時利用可能",
       telemetryRecheckBtn: "測定",
       likeTooltipPrefix: "いいね",
       upstreamLabel: "元のオープンソースプロジェクト",
@@ -307,7 +303,7 @@
       cdnStateReady: "待機中",
       cdnStateLocked: "保護ロック",
       cdnStateDown: "応答不可",
-      cdnLockedBanner: "第1経路が正常なため、月間1,000万回のR2無料読み取り枠保護として直接接続はロックされています。",
+      cdnLockedBanner: "この R2 直結経路は廃止済みで、現在はトラフィックを処理しません。",
       cdnDownBanner: "疎通確認に失敗したため選択できません。有効な経路へ自動切替済みです。",
       cdnOkBanner: "手動で選択された代替ルートで通信中です。",
       cdnRetryBtn: "再計測",
@@ -342,10 +338,8 @@
       telemetryDbTitle: "클라우드 D1",
       telemetryDbDesc: "데이터베이스 동기화",
       telemetryCdnTitle: "스프라이트 CDN",
-      telemetryCdnDesc: "6.8만 장 · 무제한",
       telemetryEdgeTitle: "엣지 지연",
       telemetryEdgeDesc: "330+ 글로벌 노드",
-      telemetryNote: "✦ 표정 열람 및 내보내기 상시 정상 작동",
       telemetryRecheckBtn: "측정",
       likeTooltipPrefix: "좋아요",
       upstreamLabel: "원본 오픈소스 프로젝트",
@@ -461,7 +455,7 @@
       cdnStateReady: "대기 중",
       cdnStateLocked: "보호 잠금",
       cdnStateDown: "연결 불가",
-      cdnLockedBanner: "주 CDN 경로가 정상이므로 월 1,000만 회 R2 무료 읽기 할당량 보호를 위해 직접 연결이 잠겨 있습니다.",
+      cdnLockedBanner: "이 R2 직접 경로는 종료되어 더 이상 트래픽을 처리하지 않습니다.",
       cdnDownBanner: "상태 확인에 실패하여 선택할 수 없으며, 다음 가용 경로로 자동 전환되었습니다.",
       cdnOkBanner: "수동 지정한 보조 경로로 연결되어 있습니다.",
       cdnRetryBtn: "재측정",
@@ -496,10 +490,8 @@
       telemetryDbTitle: "云端 D1",
       telemetryDbDesc: "数据库读写",
       telemetryCdnTitle: "图床链路",
-      telemetryCdnDesc: "6.8万立绘 无限额",
       telemetryEdgeTitle: "边缘延迟",
       telemetryEdgeDesc: "330+ 节点全球直连",
-      telemetryNote: "✦ 立绘浏览与导出永不受限",
       telemetryRecheckBtn: "测速",
       likeTooltipPrefix: "获赞",
       upstreamLabel: "上游开源项目致谢",
@@ -615,7 +607,7 @@
       cdnStateReady: "待命",
       cdnStateLocked: "保护锁定",
       cdnStateDown: "不可用",
-      cdnLockedBanner: "主链路正常运行时锁定 R2 源站直连，以保护每月 1,000 万次免费读取额度；仅主链路异常时解锁。",
+      cdnLockedBanner: "该 R2 直连线路已停用，不再承接流量。",
       cdnDownBanner: "该节点探测异常，当前不可选择，已自动切换至下一可用节点。",
       cdnOkBanner: "当前正通过手动指定的备用链路加载。",
       cdnRetryBtn: "重新探测",
@@ -650,10 +642,8 @@
       telemetryDbTitle: "雲端 D1",
       telemetryDbDesc: "資料庫讀寫",
       telemetryCdnTitle: "圖床鏈路",
-      telemetryCdnDesc: "6.8萬立繪 無限額",
       telemetryEdgeTitle: "邊緣延遲",
       telemetryEdgeDesc: "330+ 節點全球直連",
-      telemetryNote: "✦ 立繪瀏覽與匯出永不受限",
       telemetryRecheckBtn: "測速",
       likeTooltipPrefix: "獲讚",
       upstreamLabel: "上游開源專案致謝",
@@ -769,7 +759,7 @@
       cdnStateReady: "待命",
       cdnStateLocked: "保護鎖定",
       cdnStateDown: "不可用",
-      cdnLockedBanner: "主鏈路正常時鎖定 R2 源站直連，以保護每月 1,000 萬次免費讀取額度；僅主鏈路異常時解鎖。",
+      cdnLockedBanner: "該 R2 直連線路已停用，不再承接流量。",
       cdnDownBanner: "此節點探測異常，目前無法選取，已自動切換至下一可用節點。",
       cdnOkBanner: "目前正透過手動指定的備用鏈路載入。",
       cdnRetryBtn: "重新探測",
@@ -1376,11 +1366,11 @@
     r2_cdn: {
       name: "Cloudflare CDN",
       why: {
-        zh_cn: "主链路通过 Cloudflare 全球边缘节点缓存分发（命中率 >99%），请求在就近节点响应，兼顾低延迟访问与源站 R2 配额保护。",
-        zh_tw: "主鏈路透過 Cloudflare 全球邊緣節點快取分發（命中率 >99%），請求於就近節點回應，兼顧低延遲存取與源站 R2 配額保護。",
-        en: "Primary global Cloudflare edge cache (>99% hit ratio). Serves assets directly from nearby PoPs with lowest latency and zero origin read consumption.",
-        jp: "Cloudflare グローバルエッジキャッシュ（ヒット率99%超）を優先利用し、低遅延配信と R2 オリジン読み取り枠の保護を両立します。",
-        kr: "Cloudflare 글로벌 엣지 캐시(적중률 99%+)를 최우선으로 사용하여 최소 지연 시간과 R2 원본 읽기 한도 보호를 동시에 달성합니다.",
+        zh_cn: "主链路通过 Cloudflare 全球边缘节点缓存分发，请求在就近节点响应，降低访问延迟。",
+        zh_tw: "主鏈路透過 Cloudflare 全球邊緣節點快取分發，請求於就近節點回應，降低存取延遲。",
+        en: "Primary route served through the Cloudflare global edge cache, answering requests from nearby PoPs with lower latency.",
+        jp: "Cloudflare のグローバルエッジキャッシュ経由で配信し、最寄りの拠点から応答して遅延を抑えます。",
+        kr: "Cloudflare 글로벌 엣지 캐시를 통해 배포하며, 가장 가까운 거점에서 응답해 지연을 줄입니다.",
       },
       risk: {
         zh_cn: "部分冷门节点首次回源耗时略长；异常爬虫标识或第三方盗链来源头（Referer）可能触发 WAF 防护拦截（HTTP 403）。",
@@ -1393,18 +1383,18 @@
     r2: {
       name: "Cloudflare R2",
       why: {
-        zh_cn: "直连自有 R2 存储桶源站地址，绕过自定义域名与 WAF 策略。为防止消耗每月 1,000 万次免费 Class B 读取额度，仅在主链路故障时解锁。",
-        zh_tw: "直連自有 R2 儲存桶源站位址，繞過自訂網域與 WAF 策略。為保護每月 1,000 萬次免費 Class B 讀取額度，僅在主鏈路故障時解鎖。",
-        en: "Direct origin connection to the self-hosted Cloudflare R2 bucket, bypassing custom domain WAF. Locked while Tier 1 works to preserve the 10M/mo read cap.",
-        jp: "独自ドメインや WAF をバイパスして R2 バケットへ直接接続する経路です。月1,000万回の無料読み取り枠保護のため第1経路障害時のみ解禁されます。",
-        kr: "커스텀 도메인 및 WAF를 우회하는 R2 버킷 원본 직결 경로입니다. 월 1,000만 회 무료 읽기 한도 보호를 위해 주 경로 장애 시에만 잠금 해제됩니다.",
+        zh_cn: "预留的 R2 源站直连线路，当前已停用；日常流量始终走前面的边缘缓存链路。",
+        zh_tw: "預留的 R2 源站直連線路，目前已停用；日常流量皆走前面的邊緣快取鏈路。",
+        en: "Reserved direct R2 origin route, now retired; normal traffic always stays on the edge-cache path above.",
+        jp: "予備の R2 オリジン直結経路です。現在は廃止され、通常の配信は上のエッジキャッシュ経路のみを使用します。",
+        kr: "예비 R2 원본 직접 경로로, 현재 종료되었습니다. 일반 트래픽은 항상 위의 엣지 캐시 경로를 사용합니다.",
       },
       risk: {
-        zh_cn: "缺乏全球边缘缓存加速，跨区传输延迟高于 CDN，且每次资源请求均会直接计入 R2 月度免费读取配额。",
-        zh_tw: "缺乏全球邊緣快取加速，跨區傳輸延遲高於 CDN，且每次資源請求均會直接計入 R2 月度免費讀取配額。",
-        en: "No edge caching: higher cross-region latency than Tier 1, and every image request counts directly against monthly R2 Class B operations.",
-        jp: "エッジキャッシュが存在しないため地域間レイテンシが高くなり、全リクエストが月間 R2 読み取り上限に直接加算されます。",
-        kr: "엣지 캐시 가속이 없어 지역 간 지연 시간이 길며, 모든 이미지 요청이 월간 R2 Class B 무료 한도에서 직접 차감됩니다.",
+        zh_cn: "没有边缘缓存加速，跨区访问延迟更高；当前不可用。",
+        zh_tw: "沒有邊緣快取加速，跨區存取延遲更高；目前不可用。",
+        en: "No edge caching, so cross-region latency is higher; currently unavailable.",
+        jp: "エッジキャッシュがないため地域間の遅延が大きくなります。現在は利用できません。",
+        kr: "엣지 캐시가 없어 지역 간 지연이 더 높습니다. 현재 사용할 수 없습니다.",
       },
     },
     mirror_jsdelivr: {
@@ -3915,23 +3905,23 @@
       items: {
         zh_cn: [
           { text: "新增朽神「凯伊(泳装)」321 张与「圣娅」276 张差分，差分总数 68,670。", red: true },
-          "四颗链路指示灯改为真实信号（接口 / D1 / 图床 / 边缘延迟），打开仪表弹层不再重复请求，节省函数与 D1 额度。",
+          "四颗链路指示灯改为真实信号（接口 / D1 / 图床 / 边缘延迟），打开仪表弹层不再重复请求。",
         ],
         zh_tw: [
           { text: "新增朽神「凱伊(泳裝)」321 張與「聖婭」276 張差分，差分總數 68,670。", red: true },
-          "四顆鏈路指示燈改為真實訊號（介面 / D1 / 圖床 / 邊緣延遲），開啟儀表彈層不再重複請求，節省函式與 D1 額度。",
+          "四顆鏈路指示燈改為真實訊號（介面 / D1 / 圖床 / 邊緣延遲），開啟儀表彈層不再重複請求。",
         ],
         en: [
           { text: "Added 321 new Kei (swimsuit) sprites and 276 new Seia sprites, bringing the archive to 68,670.", red: true },
-          "All four telemetry lights now reflect real signals (API / D1 / sprite CDN / edge latency) and share one cached probe, saving Functions and D1 quota.",
+          "All four telemetry lights now reflect real signals (API / D1 / sprite CDN / edge latency) and share one cached probe.",
         ],
         jp: [
           { text: "ケイ（水着）321 枚・セイア 276 枚の差分を追加し、総数 68,670 枚に。", red: true },
-          "4 つのリンク表示灯を実信号（API / D1 / 画像 CDN / エッジ遅延）に刷新し、計測の重複リクエストを廃止して Functions・D1 の枠を節約。",
+          "4 つのリンク表示灯を実信号（API / D1 / 画像 CDN / エッジ遅延）に刷新し、計測の重複リクエストを廃止。",
         ],
         kr: [
           { text: "케이(수영복) 321장·세이아 276장 차분을 추가하여 총 68,670장이 되었습니다.", red: true },
-          "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거해 Functions·D1 한도를 절약합니다.",
+          "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거했습니다.",
         ],
       },
     },
@@ -4493,7 +4483,7 @@
     if (!rel) return;
     if (state.likeFetchTimer) clearTimeout(state.likeFetchTimer);
     if (state.spriteLikesCache.has(rel)) return;
-    // When autoplay is actively cycling sprites, skip network fetches to preserve quota
+    // When autoplay is actively cycling sprites, skip network fetches
     if (state.autoPlayTimer) return;
     state.likeFetchTimer = setTimeout(() => {
       state.likeFetchTimer = 0;
@@ -4559,7 +4549,7 @@
       return;
     }
 
-    // Client burst quota guard: max 15 likes within 15s to prevent rapid hammering
+    // Client burst guard: max 15 likes within 15s to prevent rapid hammering
     const now = Date.now();
     state.likeClickTimestamps = state.likeClickTimestamps.filter((ts) => now - ts < 15000);
     if (state.likeClickTimestamps.length >= 15) {
