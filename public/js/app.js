@@ -1142,7 +1142,7 @@
 
     const colors = ["#00AEEF", "#3AD1FF", "#128AFA", "#FFD166", "#FF6B9D", "#FFFFFF", "#34D399"];
     const buckets = colors.map(() => []);
-    const total = vw < 640 ? 48 : vw <= 1024 ? 64 : 88;
+    const total = vw < 640 ? 36 : vw <= 1024 ? 50 : 88;
     const fadeLine = vh * 0.88;
 
     for (let i = 0; i < total; i++) {
@@ -1164,7 +1164,7 @@
         tilt: Math.random() * Math.PI,
         vtilt: 0.08 + Math.random() * 0.12,
         alpha: 1,
-        star: i % 5 === 0,
+        star: vw > 1024 && i % 5 === 0,
       });
     }
 
@@ -1175,6 +1175,12 @@
     let prevDirtyH = 0;
 
     function step(ts) {
+      // Mobile: cap the burst to ~45fps to reduce CPU/GPU pressure.
+      if (vw <= 1024 && lastTs !== 0 && ts - lastTs < 20) {
+        confettiRaf = requestAnimationFrame(step);
+        return;
+      }
+
       let dtFactor = 1;
       if (lastTs === 0) {
         lastTs = ts;

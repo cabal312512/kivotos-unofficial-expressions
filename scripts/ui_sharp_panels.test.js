@@ -143,19 +143,32 @@ check("normal downloads stay direct", APP.includes("triggerDownload(blob, filena
 check("save sheet only in-app", APP.includes("openSaveSheetModal(entry, { isInApp: true })") && !APP.includes("openSaveSheetModal(state.lastSavedEntry"), true);
 
 const ssStart = CSS.indexOf("/* ==================== In-App Save Sheet (Refined HUD) ====================");
-const ss = ssStart >= 0 ? CSS.slice(ssStart) : "";
+const ssEndMarker = "@media (max-width: 679px) {\n  .credit-toast {";
+const ssEnd = CSS.indexOf(ssEndMarker, ssStart);
+const ss = ssStart >= 0 ? CSS.slice(ssStart, ssEnd > ssStart ? ssEnd : undefined) : "";
 check("save sheet HUD block", ss.length > 1000, true);
 check("save sheet sharp", ss.includes("border-radius: 0 !important") && radiusFree(ss).length === 0, true);
 check("save sheet warning block", ss.includes(".save-sheet-card .save-inapp-banner") && ss.includes("border-left: 3px solid #dc2626"), true);
 check("save sheet square actions", ss.includes(".save-sheet-card .save-sheet-actions .cta-btn") && ss.includes("border-radius: 0 !important"), true);
 check("save sheet mobile full-width actions", ss.includes("@media (max-width: 679px)") && ss.includes("flex: 1 1 100%"), true);
+check("save sheet hud tick removed", CSS.includes(".save-sheet-card.hud-frame::after") && /\.save-sheet-card\.hud-frame::after \{[^}]*display: none/.test(CSS), true);
+check("save sheet warning grid", CSS.includes(".save-sheet-card .save-inapp-banner") && CSS.includes("grid-template-columns: minmax(0, 1fr) auto"), true);
+
+// ---- I2. mobile toast + performance guards ----
+check("mobile toast compact", CSS.includes("width: min(348px, calc(100vw - 20px))") && CSS.includes(".credit-toast .toast-title"), true);
+check("mobile toast tiny-screen fallback", CSS.includes("@media (max-width: 360px)") && CSS.includes(".credit-toast .toast-body"), true);
+check("bubble pulse cheap", CSS.includes("@keyframes bubbleOpacityPulse") && CSS.includes("bubbleOpacityPulse 0.5s ease-in-out 0.06s 2"), true);
+check("bubble heavy flash disabled on mobile", CSS.includes(".control-group-box.hint-flash") && CSS.includes("animation: none"), true);
+check("confetti mobile budget", APP.includes("vw < 640 ? 36 : vw <= 1024 ? 50 : 88"), true);
+check("confetti mobile fps cap", APP.includes("ts - lastTs < 20"), true);
+check("confetti stars desktop only", APP.includes("star: vw > 1024 && i % 5 === 0"), true);
 
 // ---- J. cache version + CSS integrity guard ----
 const braceBalance = (CSS.match(/{/g) || []).length - (CSS.match(/}/g) || []).length;
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 21", HTML.includes("style.css?v=20261121-21") && HTML.includes("app.js?v=20261121-21"), true);
+check("version 22", HTML.includes("style.css?v=20261121-22") && HTML.includes("app.js?v=20261121-22"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
