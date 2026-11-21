@@ -1,4 +1,4 @@
-import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin } from "./cors.js";
+import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin, readBoundedJson } from "./cors.js";
 
 const COUNTER_KEY = "downloads";
 const MAX_DELTA_PER_REQUEST = 2000;
@@ -112,14 +112,10 @@ export async function handleDownloads(request, env) {
     }
 
     let delta = null;
-    try {
-      const body = await request.json();
-      const parsed = Number(body && body.delta);
-      if (Number.isFinite(parsed) && parsed >= 1) {
-        delta = Math.max(1, Math.min(MAX_DELTA_PER_REQUEST, Math.round(parsed)));
-      }
-    } catch {
-      delta = null;
+    const body = await readBoundedJson(request, 1024);
+    const parsed = Number(body && body.delta);
+    if (Number.isFinite(parsed) && parsed >= 1) {
+      delta = Math.max(1, Math.min(MAX_DELTA_PER_REQUEST, Math.round(parsed)));
     }
     if (delta === null) {
       return jsonResponse(request, { ok: false, error: "Invalid delta" }, 400);

@@ -177,7 +177,13 @@ async function main() {
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "POST" }));
   check("geo POST 405", res.status, 405);
 
-  // 6. Worker router
+  // 6. Worker router + strict HTTPS origin & geo Origin guards
+  res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "GET", headers: { Origin: "https://evil.example.com" } }));
+  check("geo foreign Origin 403", res.status, 403);
+  res = await likesMod.handleLikes(postReq({ path: "CFID_6/CharID_104/0.webp" }, { Origin: "http://abc.kivotos-unofficial-expressions.pages.dev" }), { STATS_DB: db });
+  check("likes POST http preview Origin 403", res.status, 403);
+  res = await worker.fetch(new Request(`http://ba-api.somethingnicehere.com/api/downloads`, { method: "GET" }), {}, {});
+  check("worker plain HTTP -> 308 HTTPS upgrade", { status: res.status, loc: res.headers.get("location") }, { status: 308, loc: "https://ba-api.somethingnicehere.com/api/downloads" });
   res = await worker.fetch(new Request(`${API_HOST}/unknown`, { method: "GET" }), {}, {});
   check("worker unknown path 404", res.status, 404);
   res = await worker.fetch(new Request(`${API_HOST}/api/geo`, { method: "GET" }), {}, {});

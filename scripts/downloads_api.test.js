@@ -199,6 +199,12 @@ async function main() {
   data = await res.json();
   check("GET unconfigured", { status: res.status, ok: data.ok, persisted: data.persisted, source: data.source }, { status: 200, ok: true, persisted: false, source: "unconfigured" });
 
+  // http:// non-localhost Origin rejected; oversized body rejected
+  res = await handleDownloads(makeRequest("POST", { delta: 1 }, { Origin: "http://kivotos-unofficial-expressions.pages.dev" }), { STATS_DB: makeDb() });
+  check("POST http pages.dev Origin 403", res.status, 403);
+  res = await handleDownloads(makeRequest("POST", JSON.stringify({ delta: 1, pad: "x".repeat(1200) }), { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
+  check("POST oversized body 400", res.status, 400);
+
   // static wiring: frontend sends delta + simple text/plain content-type via apiUrl()
   const app = fs.readFileSync(path.join(__dirname, "..", "public", "js", "app.js"), "utf8");
   check("frontend sends delta", app.includes("JSON.stringify({ delta: count })"), true);

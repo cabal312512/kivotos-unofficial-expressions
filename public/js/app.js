@@ -3947,6 +3947,33 @@
 
   const CHANGELOG_ENTRIES = [
     {
+      date: "2026-11-22",
+      title: {
+        zh_cn: "站点安全防护与接口稳定性加固",
+        zh_tw: "站點安全防護與介面穩定性加固",
+        en: "Security Hardening & API Stability",
+        jp: "セキュリティ保護と API 安定性の強化",
+        kr: "보안 보호 및 API 안정성 강화",
+      },
+      items: {
+        zh_cn: [
+          "加强边缘防火墙防护、资源路径校验与独立接口网关隔离，提升浏览与批量导出稳定性。",
+        ],
+        zh_tw: [
+          "加強邊緣防火牆防護、資源路徑校驗與獨立介面閘道隔離，提升瀏覽與批次匯出穩定性。",
+        ],
+        en: [
+          "Strengthened edge firewall rules, sprite path validation, and isolated API routing for smoother browsing and batch export.",
+        ],
+        jp: [
+          "エッジファイアウォール防御・画像パス検証・API ルーティング保護を強化し、閲覧と一括保存の安定性を向上。",
+        ],
+        kr: [
+          "엣지 방화벽 보호, 리소스 경로 검증 및 API 게이트웨이 보안을 강화하여 탐색과 일괄 내보내기 안정성을 높였습니다.",
+        ],
+      },
+    },
+    {
       date: "2026-11-21",
       title: {
         zh_cn: "凯伊与圣娅新增差分、链路指示灯升级",

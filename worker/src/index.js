@@ -6,6 +6,16 @@ import { handleGeo } from "./geo.js";
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.protocol === "http:" && url.hostname.toLowerCase() === "ba-api.somethingnicehere.com") {
+      return new Response(null, {
+        status: 308,
+        headers: {
+          Location: `https://${url.host}${url.pathname}${url.search}`,
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+        },
+      });
+    }
     switch (url.pathname) {
       case "/api/downloads":
         return handleDownloads(request, env, ctx);

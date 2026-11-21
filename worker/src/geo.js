@@ -1,4 +1,4 @@
-import { jsonResponse, corsPreflightResponse } from "./cors.js";
+import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin } from "./cors.js";
 
 const COUNTRY_TO_LANG = {
   CN: "zh_cn",
@@ -16,6 +16,10 @@ export async function handleGeo(request) {
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     return jsonResponse(request, { ok: false, error: "Method not allowed" }, 405, "no-store", "GET, HEAD, OPTIONS");
+  }
+
+  if (!isAuthorizedOrigin(request, false)) {
+    return jsonResponse(request, { ok: false, error: "Origin not allowed" }, 403, "no-store", "GET, HEAD, OPTIONS");
   }
 
   try {

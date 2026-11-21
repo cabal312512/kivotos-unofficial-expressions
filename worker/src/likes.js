@@ -1,5 +1,5 @@
 import { isValidSpritePath } from "../../shared/valid_sprites.js";
-import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin } from "./cors.js";
+import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin, readBoundedJson } from "./cors.js";
 
 const COOLDOWN_SEC = 20;
 const IP_WINDOW_SEC = 60;
@@ -139,11 +139,9 @@ export async function handleLikes(request, env) {
       return jsonResponse(request, { ok: false, error: "Invalid query" }, 400);
     }
     let relPath = "";
-    try {
-      const body = await request.json();
-      relPath = String((body && body.path) || "").replace(/^\/+/, "");
-    } catch {
-      relPath = "";
+    const body = await readBoundedJson(request, 1024);
+    if (body && typeof body.path === "string") {
+      relPath = body.path.replace(/^\/+/, "");
     }
     if (!isValidSpritePath(relPath)) {
       return jsonResponse(request, { ok: false, error: "Invalid sprite path" }, 400);
@@ -154,6 +152,17 @@ export async function handleLikes(request, env) {
 
     const throttled = await checkEdgeRateLimit(request, relPath);
     if (throttled) {
+      try {
+        if (typeof caches !== "undefined" && caches.default) {
+          const hit = await caches.default.match(getCacheKey(relPath));
+          if (hit) {
+            const cached = await hit.json();
+            if (cached && typeof cached.likes === "number") {
+              return jsonResponse(request, { ok: true, likes: Math.max(0, cached.likes), persisted: true, throttled: true, source: "cache" });
+            }
+          }
+        }
+      } catch {}
       const likes = await withLikesTable(db, () => readSpriteLikes(db, relPath));
       return jsonResponse(request, { ok: true, likes, persisted: true, throttled: true, source: "d1" });
     }

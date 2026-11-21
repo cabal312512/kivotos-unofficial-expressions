@@ -107,7 +107,8 @@ check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*colo
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
-check("html fallback date", html.includes('<span class="hero-mini-ver">11.21</span>'), true);
+check("html fallback date", html.includes('<span class="hero-mini-ver">11.22</span>'), true);
+check("changelog 2026-11-22 present", src.includes('date: "2026-11-22"'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);

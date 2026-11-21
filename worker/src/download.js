@@ -54,35 +54,42 @@ async function isRateLimited(request) {
   return false;
 }
 
+function errorTextResponse(message, status, extraHeaders = {}) {
+  return new Response(message, {
+    status,
+    headers: Object.assign({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }, extraHeaders),
+  });
+}
+
 export async function handleDownloadProxy(request) {
   if (request.method !== "GET") {
-    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET" } });
+    return errorTextResponse("Method not allowed", 405, { Allow: "GET" });
   }
   if (!isAllowedDownloadCaller(request)) {
-    return new Response("Forbidden", { status: 403 });
+    return errorTextResponse("Forbidden", 403);
   }
 
   const reqUrl = new URL(request.url);
   for (const key of reqUrl.searchParams.keys()) {
     if (key !== "path" && key !== "name") {
-      return new Response("Invalid query", { status: 400 });
+      return errorTextResponse("Invalid query", 400);
     }
   }
   if (reqUrl.searchParams.getAll("path").length > 1 || reqUrl.searchParams.getAll("name").length > 1) {
-    return new Response("Invalid query", { status: 400 });
+    return errorTextResponse("Invalid query", 400);
   }
   const relPath = (reqUrl.searchParams.get("path") || "").replace(/^\/+/, "");
   if (!isValidSpritePath(relPath)) {
-    return new Response("Invalid sprite path", { status: 400 });
+    return errorTextResponse("Invalid sprite path", 400);
   }
 
   const rawName = String(reqUrl.searchParams.get("name") || "").trim();
   if (rawName.length > MAX_FILENAME_LENGTH) {
-    return new Response("Invalid filename", { status: 400 });
+    return errorTextResponse("Invalid filename", 400);
   }
 
   if (await isRateLimited(request)) {
-    return new Response("Too Many Requests", { status: 429, headers: { "Retry-After": String(RATE_WINDOW_SEC) } });
+    return errorTextResponse("Too Many Requests", 429, { "Retry-After": String(RATE_WINDOW_SEC) });
   }
 
   const defaultName = relPath.split("/").pop() || "sprite.webp";
@@ -114,7 +121,7 @@ export async function handleDownloadProxy(request) {
   }
 
   if (!upstream) {
-    return new Response("Sprite not found", { status: 404 });
+    return errorTextResponse("Sprite not found", 404);
   }
 
   const headers = new Headers();

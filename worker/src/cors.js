@@ -1,15 +1,23 @@
 const PREVIEW_HOST_RE = /^[a-z0-9-]+\.kivotos-unofficial-expressions\.pages\.dev$/;
-const ALLOWED_EXACT_HOSTS = new Set([
+const ALLOWED_HTTPS_HOSTS = new Set([
   "kivotos-unofficial-expressions.pages.dev",
   "somethingnicehere.com",
   "www.somethingnicehere.com",
-  "localhost:8080",
-  "127.0.0.1:8080",
 ]);
+const LOCAL_DEV_HOSTS = new Set(["localhost:8080", "127.0.0.1:8080"]);
 
 export function isAllowedHost(host) {
   const h = String(host || "").toLowerCase();
-  return ALLOWED_EXACT_HOSTS.has(h) || PREVIEW_HOST_RE.test(h);
+  return ALLOWED_HTTPS_HOSTS.has(h) || LOCAL_DEV_HOSTS.has(h) || PREVIEW_HOST_RE.test(h);
+}
+
+function isAllowedEndpointUrl(parsed, reqHost) {
+  const host = parsed.host.toLowerCase();
+  const proto = parsed.protocol.toLowerCase();
+  if (LOCAL_DEV_HOSTS.has(host)) {
+    return proto === "http:" || proto === "https:";
+  }
+  return proto === "https:" && (host === reqHost || ALLOWED_HTTPS_HOSTS.has(host) || PREVIEW_HOST_RE.test(host));
 }
 
 export function getAllowedOrigin(request) {
@@ -17,10 +25,8 @@ export function getAllowedOrigin(request) {
   if (!origin) return "";
   try {
     const parsed = new URL(origin);
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
-    const host = parsed.host.toLowerCase();
     const reqHost = new URL(request.url).host.toLowerCase();
-    if (host === reqHost || isAllowedHost(host)) {
+    if (isAllowedEndpointUrl(parsed, reqHost)) {
       return parsed.origin;
     }
   } catch {
@@ -84,10 +90,26 @@ export function isAuthorizedReferer(request) {
   const ref = request.headers.get("Referer");
   if (!ref) return true;
   try {
-    const refHost = new URL(ref).host.toLowerCase();
+    const parsed = new URL(ref);
     const reqHost = new URL(request.url).host.toLowerCase();
-    return refHost === reqHost || isAllowedHost(refHost);
+    return isAllowedEndpointUrl(parsed, reqHost);
   } catch {
     return false;
+  }
+}
+
+export async function readBoundedJson(request, maxBytes = 2048) {
+  const cl = parseInt(request.headers.get("content-length") || "", 10);
+  if (Number.isFinite(cl) && cl > maxBytes) {
+    return null;
+  }
+  const raw = await request.text();
+  if (!raw || raw.length > maxBytes) {
+    return null;
+  }
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
   }
 }
