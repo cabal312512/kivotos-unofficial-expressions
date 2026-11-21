@@ -66,10 +66,10 @@
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-23`、`app.js?v=20261121-23`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-21T11:39:49Z`（= 11-21 19:39 +08，部署 `867ba3ec`，版本 `20261121-23`；预发 `dbfecc39` 先通过） |
-| 仓库同步 | 本地 `main` = origin（`e620a91`）= 线上部署内容（版本 23），核心文件 SHA256 逐字节一致 |
-| D1 累计导出 | **234,903**（2026-11-21 19:39 部署后复核，`source: d1`） |
+| 线上 HTML | 200；`style.css?v=20261121-24`、`app.js?v=20261121-24`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-21T11:44:26Z`（= 11-21 19:44 +08，部署 `a5aba611`，版本 `20261121-24`；预发 `1c0030f7` 先通过） |
+| 仓库同步 | 本地 `main` = origin（`51883bb`）= 线上部署内容（版本 24），核心文件 SHA256 逐字节一致 |
+| D1 累计导出 | **234,955**（2026-11-21 19:44 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
@@ -201,6 +201,12 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+### 2026-11-21 19:44 · 批次 11c：去掉角色面板右上角装饰（版本 24 上线）
+- 移除角色信息面板（`.inspector-pane`）右上角的 HUD 小直角装饰。
+- 部署：预发 `1c0030f7` 通过 → 生产 `a5aba611`；线上版本 24、核心文件 SHA256 与本地一致、接口正常（D1 234,955）。
+- 回滚锚点：上一生产部署 `867ba3ec`（版本 23）。
+
+
 ### 2026-11-21 19:39 · 批次 11b：气泡动效复原（版本 23 上线）
 - 按反馈**撤销批次 11 里的气泡性能改动**：删除「opacity 脉冲替代」与「关闭容器闪烁」的 ≤1024 覆盖，`lang/creator/sets/splitter` 气泡恢复原有的 `bubblePulseFlash` / `splitterBubblePulseFlash` 闪烁与容器 `setsDoubleFlash`。
 - 批次 11 的其余改动**保留**：手机 toast 紧凑化、保存浮层去右上角装饰与警告区重排、礼花粒子/45fps 优化。
@@ -319,7 +325,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–11b 已提交并 push；**线上已部署** `867ba3ec`（版本 `20261121-23`）。上一生产部署 `8d895d04`（版本 22）可作回滚锚点。
+当前状态：批次 1–11c 已提交并 push；**线上已部署** `a5aba611`（版本 `20261121-24`）。上一生产部署 `867ba3ec`（版本 23）可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -327,7 +333,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/8d895d04-21aa-4161-8c21-32ad5d0266c5/rollback`（回到 `20261121-22`）；更早可用 `2a82c982-…` / `18868975-…` / `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/867ba3ec-c513-47a1-95a3-efe47e4e2ba2/rollback`（回到 `20261121-23`）；更早可用 `8d895d04-…` / `2a82c982-…` / `18868975-…` / `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
