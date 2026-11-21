@@ -13,7 +13,7 @@
 - **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（Cloudflare Pages 项目 `kivotos-unofficial-expressions`）
 - **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
 - **规模**：68,670 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
-- **技术形态**：无构建、无框架、无测试、无 CI。前端 = `public/` 三个大文件；后端 = `functions/api/*.js` 四个边缘接口。
+- **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/` 三个大文件；后端 = `functions/api/*.js` 四个边缘接口。
 
 ---
 
@@ -41,10 +41,10 @@
 - `js/app.js` 5,662 行单文件 IIFE：**5 语言 i18n 内嵌**、虚拟滚动网格、6 层 CDN 自动降级、PNG/ZIP 导出、点赞、更新日志（`CHANGELOG_ENTRIES` 手写数组）
 - `vendor/fflate.min.js`：浏览器端 ZIP（不要升级/替换）
 - `data/catalog.json`：单行 minified JSON，前端唯一数据源
-- `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 胶囊双闪黄光 + 左侧琥珀点常闪；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）
+- `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 最新一天该行左侧琥珀圆点 0.26s 快闪，胶囊左侧琥珀点同速闪烁（**不再整颗胶囊双闪**）；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）
 
 **② 边缘后端（`functions/api/`）**
-- `geo.js`：`request.cf.country` → 语言；未知国家默认 `kr`
+- `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**
 - `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）
 - `downloads.js`：全站累计导出计数，D1 `site_counters`，POST 单次上限 2000
 - `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）
@@ -62,14 +62,14 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-21 02:10 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-21 19:26 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-08`、`app.js?v=20261121-08`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-21T03:29:51Z`（= 11-21 11:29 +08，部署 `18868975`，版本 `20261121-08`） |
-| 仓库同步 | 本地 `main` = origin = 线上部署内容（版本 08，含创作者 X 链接与公告横幅）。注意：首次部署尝试遇到一次 `fetch failed` 网络抖动，确认无半成品后重试成功 |
-| D1 累计导出 | **205,018**（2026-11-21 11:30 部署后复核，`source: d1`） |
+| 线上 HTML | 200；`style.css?v=20261121-21`、`app.js?v=20261121-21`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-21T11:26:21Z`（= 11-21 19:26 +08，部署 `2a82c982`，版本 `20261121-21`；预发 `83c4f3b9` 先通过） |
+| 仓库同步 | 本地 `main` = origin（`a8e2838`）= 线上部署内容（版本 21），四个核心文件 SHA256 逐字节一致 |
+| D1 累计导出 | **234,829**（2026-11-21 19:26 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
@@ -180,7 +180,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 7.4 | `_meta/cf_r2_status.json` 里 `buckets: []` **是假阴性**（该 OAuth scope 不含 r2），不是 bucket 不存在 | 容易误判基础设施 | 判断 R2 一律用 API `/r2/buckets` 或实测 URL |
 | 7.5 | Functions 不支持 HEAD（`/api/*` HEAD → 405） | HEAD 健康检查会误报 | 统一用 GET 探活 |
 | 7.6 | ~~遥测胶囊 CDN / NET 两灯恒为 OK~~ **已修复 2026-11-21**：4 灯全部真实信号（FNC=共享请求结果、DB=persisted/source、CDN=tierHealth、NET=RTT+online），且共用一次请求、弹层 60s 缓存 | 现在可把 4 灯当真实状态用 | 若改探针口径，先跑 `node scripts/telemetry_lights.test.js`（18 断言） |
-| 7.7 | 无构建、无测试、无 CI；`app.js` 单文件 5,662 行 | 回归风险靠人工 | 改动小步化：每次只动一个功能块 + 本地/线上抽样验证 + 更新版本号 |
+| 7.7 | 无构建、无 CI；有本地 Node 测试脚本（`scripts/*.test.js`，手动运行，含 UI 直角面板/CSS 完整性守卫）；`app.js` 单文件 5,662 行 | 回归风险靠人工 | 改动小步化：每次只动一个功能块 + 跑测试脚本 + 本地/线上抽样验证 + 更新版本号 |
 | 7.8 | 下载计数口径 = 导出次数累计（含 ZIP 内张数），非访客数 | 指标易被误读 | 对外表述统一为「累计导出」 |
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |
 | 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组（11-21 已补一条） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（5 语齐全） |
@@ -200,6 +200,17 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-21 19:26 · 批次 10：UI 精修 + 内置浏览器助手 + 日语回退（版本 21 上线）
+- **默认语言回退**：IP 检测失败/未知国家时默认 **日语**（`app.js` 初始 lang / 检测失败 / i18n 兜底 + `geo.js` 两条回退 + `<html lang="ja">` + 本地 dev mock）；单元验证 unknown/XX/异常 → jp，DE → en，SG+zh → zh_cn。
+- **更新日志**：胶囊加载时的**双闪黄光已移除**（胶囊左侧琥珀点 0.26s 快闪保留）；日志弹层内**最新一天**的红色“新增差分”行左侧标记改为**琥珀色圆点、同样 0.26s 快闪**。
+- **内置浏览器助手**：橙色提示条改为仅 `isInAppWebView()` 命中时显示；保存相册弹层重做为直角 HUD（红色提示区重排、方角按钮/预览/错误条、手机端按钮整行）；普通手机浏览器的「存入相册」入口与 toast 按钮已移除（普通浏览器保持直接下载）。
+- **精修面板**：更新日志/下载浮层/注意栏/免责声明浮层全部直角化；免责声明语言 Tab 不再被裁切、右上角与绿横幅四角小直角装饰移除；下载浮层去掉冗余内部胶囊并收紧。
+- **平板顶栏**：761–1200px 单行显示（左侧品牌、右侧所有控件紧凑靠右），≤780 隐藏 MoeTalk 文字（仅图标），窄平板换行居中兜底；品牌字标改为 **KIVOTOSUE**（连写、同字距）。
+- 测试：`ui_sharp_panels` **78**、`changelog_pill` **35**、`creator_x_banner` **40**、`lang_hint` **11**、`telemetry_lights` **18** 全部通过；CSS 括号平衡/无粘连。
+- 部署：预发 `83c4f3b9` 通过 → 生产 `2a82c982`；线上版本 21、四个核心文件 SHA256 与本地一致、接口正常（D1 234,829）。
+- 回滚锚点：上一生产部署 `18868975-0fd6-469d-8038-c85f62201be8`（版本 08）。
+
 
 ### 2026-11-21 11:30 · 批次 9：创作者 X 链接 + 绿色公告横幅正式上线（版本 08）
 - 部署：首次 `wrangler pages deploy` 遇 `fetch failed`（网络抖动），核对部署列表确认无半成品后重试成功；生产部署 `18868975-0fd6-469d-8038-c85f62201be8`。
@@ -292,7 +303,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–9 已提交并 push；**线上已部署** `18868975`（版本 `20261121-08`）。上一生产部署 `0e8c1dc6-e20f-4890-8fae-5e856251a3f0` 可作回滚锚点。
+当前状态：批次 1–10 已提交并 push；**线上已部署** `2a82c982`（版本 `20261121-21`）。上一生产部署 `18868975-0fd6-469d-8038-c85f62201be8`（版本 08）可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -300,7 +311,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/0e8c1dc6-e20f-4890-8fae-5e856251a3f0/rollback`（回到 `20261121-06`）；更早可用 `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/18868975-0fd6-469d-8038-c85f62201be8/rollback`（回到 `20261121-08`）；更早可用 `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
