@@ -16,8 +16,8 @@ export async function onRequest(context) {
 
     let lang = null;
     if (!country || country === "XX" || country === "T1") {
-      // Unknown / undetectable IP country defaults to Korean per site preference
-      lang = "kr";
+      // Unknown / undetectable IP country defaults to Japanese per site preference
+      lang = "jp";
     } else if (COUNTRY_TO_LANG[country]) {
       lang = COUNTRY_TO_LANG[country];
     } else if (country === "SG" || country === "MY") {
@@ -44,7 +44,7 @@ export async function onRequest(context) {
     return new Response(
       JSON.stringify({
         country: null,
-        lang: "kr",
+        lang: "jp",
         source: "cloudflare-fallback",
       }),
       {

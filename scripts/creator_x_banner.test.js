@@ -68,7 +68,7 @@ check("banner centered", bannerBlock.includes("align-self: center"), true);
 check("banner compact width", bannerBlock.includes("width: auto") && bannerBlock.includes("max-width: min(920px, 100%)"), true);
 check("banner square frame", bannerBlock.includes("border-radius: 0"), true);
 check("banner no old rounded radius", !bannerBlock.includes("border-radius: var(--radius"), true);
-check("corner ticks", CSS.includes(".creator-news-banner::after") && CSS.includes("inset: 4px"), true);
+check("corner ticks removed", /\.creator-news-banner::after \{[^}]*display: none/.test(CSS), true);
 check("green accent", CSS.includes("#10b981") && CSS.includes("#059669"), true);
 check("CTA square + hover", CSS.includes(".creator-news-cta {") && CSS.includes(".creator-news-cta:hover"), true);
 check("tablet full width", /@media \(max-width: 1024px\)[\s\S]*?\.creator-news-banner \{[\s\S]*?width: 100%/.test(CSS), true);
@@ -80,7 +80,7 @@ check("build_catalog keeps X link", BUILD.includes('"platform": "x", "url": "htt
 check("README lists X link", README.includes(X_URL), true);
 
 // ---- cache version ----
-check("html version 08", HTML.includes("style.css?v=20261121-08") && HTML.includes("app.js?v=20261121-08"), true);
+check("html cache version", HTML.includes("style.css?v=2026") && HTML.includes("app.js?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

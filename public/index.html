@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -23,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/ui/favicon.jpg" />
   <link rel="dns-prefetch" href="https://ba-cdn.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261121-08" />
+  <link rel="stylesheet" href="css/style.css?v=20261121-21" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -47,13 +47,13 @@
   <header class="top-nav glass-panel">
     <div class="nav-top-beam" aria-hidden="true"></div>
     <div class="nav-inner">
-      <a href="#top" class="brand-cluster" aria-label="Kivotos Expression Archive Home">
+      <a href="#top" class="brand-cluster" aria-label="Kivotos Expression Archive UE Home">
         <div class="brand-prism" aria-hidden="true">
           <span class="prism-bar prism-1"></span>
           <span class="prism-bar prism-2"></span>
         </div>
         <div class="brand-wordmark">
-          <span class="brand-title font-ba">KIVOTOS</span>
+          <span class="brand-title font-ba">KIVOTOS<span class="brand-ue">UE</span></span>
           <span class="brand-pill" data-i18n="brandTag">EXPRESSION ARCHIVE</span>
         </div>
       </a>
@@ -525,9 +525,6 @@
       <div class="toast-sub" id="toast-sub">Sprites by 人名or朽神RM (Bilibili) · via MoeTalk</div>
     </div>
     <div class="toast-actions">
-      <button type="button" class="icon-pill-btn toast-save-btn hidden" id="toast-save-sheet-btn">
-        <span data-i18n="toastSavePhoto">Save to Photos</span>
-      </button>
       <button type="button" class="cta-btn btn-sm" id="toast-copy-credit-btn">
         <span data-i18n="copyCreditToast">Copy Credit</span>
       </button>
@@ -537,7 +534,7 @@
 
   <!-- Credits, Creators & 3-Layer Disclaimer Modal -->
   <div class="modal-overlay hidden" id="credits-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card glass-panel hud-frame">
+    <div class="modal-card credits-modal-card glass-panel hud-frame">
       <div class="modal-header">
         <div>
           <span class="modal-eyebrow">TRANSPARENCY &amp; ATTRIBUTION</span>
@@ -641,7 +638,6 @@
         <strong class="dl-exact-num" id="downloads-exact-num">0</strong>
         <span class="dl-exact-unit" data-i18n="downloadsUnitLabel">exports</span>
       </div>
-      <span class="dl-exact-sub hidden" id="downloads-exact-sub"></span>
     </div>
     <p class="dl-pop-desc" data-i18n="downloadsModalDesc">
       Tracks single PNG/WebP downloads alongside sprites bundled inside batch exports and ZIP packs across all visitors.
@@ -700,7 +696,7 @@
     </div>
   </div>
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261121-08"></script>
+  <script src="js/app.js?v=20261121-21"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

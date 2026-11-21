@@ -812,7 +812,7 @@
     creatorById: new Map(),
     schoolById: new Map(),
     charByCid: new Map(),
-    lang: "kr",
+    lang: "jp",
     langMode: "auto",
     geoCountry: null,
     exportFormat: "png",
@@ -847,7 +847,6 @@
     setsBubbleDismissed: false,
     splitterBubbleDismissed: false,
     lastToastCredit: "",
-    lastSavedEntry: null,
     modalTab: "en",
     totalDownloads: 0,
     downloadsSource: "init",
@@ -883,11 +882,11 @@
   }
 
   function t(key) {
-    const dict = I18N[state.lang] || I18N.kr;
+    const dict = I18N[state.lang] || I18N.jp;
     return dict[key] || I18N.en[key] || key;
   }
 
-  /* ==================== Cloudflare IP Geolocation -> Language (KR Default Fallback) ==================== */
+  /* ==================== Cloudflare IP Geolocation -> Language (JP Default Fallback) ==================== */
   function mapCountryToLang(countryCode) {
     const cc = (countryCode || "").toUpperCase();
     if (!cc || cc === "XX" || cc === "T1") return null;
@@ -974,9 +973,9 @@
       // Fallback below
     }
 
-    // Undetected IP or error -> Default to Korean per requirement
-    state.lang = "kr";
-    els.geoBadge.textContent = "KR";
+    // Undetected IP or error -> Default to Japanese per site preference
+    state.lang = "jp";
+    els.geoBadge.textContent = "JP";
   }
 
   /* LANG_HINT_PURE_START */
@@ -3156,6 +3155,14 @@
     return window.innerWidth <= 1024 || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
   }
 
+  // The orange "in-app browser" notice is only meaningful inside WebViews,
+  // exactly like the save helper sheet. Normal mobile/desktop browsers hide it.
+  function syncMobileInAppTip() {
+    const tip = els.mobileInappTip;
+    if (!tip) return;
+    tip.classList.toggle("hidden", !isInAppWebView());
+  }
+
   async function copyTextSafely(text) {
     if (!text) return false;
     try {
@@ -3387,15 +3394,12 @@
     return `${cname}_${aname}_${grp}_${padIndex(idx)}${tag}.${ext}`;
   }
 
-  function showCreditToast(titleText, ch, creator, showSavePhoto = false) {
+  function showCreditToast(titleText, ch, creator) {
     els.toastTitle.textContent = titleText;
     els.toastSub.textContent = creator
       ? `Sprites by ${creator.name} (${PLAT_LABELS[creator.platform] || creator.platform}) · via MoeTalk`
       : "Curated via ggg555ttt/MoeTalk";
     state.lastToastCredit = buildCreditSnippet(ch, creator);
-    if (els.toastSaveSheetBtn) {
-      els.toastSaveSheetBtn.classList.toggle("hidden", !(showSavePhoto && state.lastSavedEntry));
-    }
     els.creditToast.classList.remove("hidden");
   }
 
@@ -3415,7 +3419,6 @@
       const rel = getSpriteRel(set.cfid, set.folder, idx);
       const httpsUrl = getUrlForTier(getActiveEffectiveTier(), rel);
       const entry = { blob, filename, mime, rel, httpsUrl, dataUrl: null, ch, creator };
-      state.lastSavedEntry = entry;
 
       if (isInAppWebView()) {
         // In-app WebViews (X/Twitter, WeChat, etc.) silently drop <a download="blob:...">
@@ -3429,7 +3432,7 @@
       triggerDownload(blob, filename);
       trackDownloadCount(1);
       celebrateDownload();
-      showCreditToast(`Saved ${filename}`, ch, creator, isTouchMobile());
+      showCreditToast(`Saved ${filename}`, ch, creator);
     } catch (err) {
       alert(`Download failed: ${err.message}`);
     } finally {
@@ -3649,12 +3652,9 @@
         }
       }
 
-      if (prepared.length === 1) {
-        state.lastSavedEntry = prepared[0];
-      }
       trackDownloadCount(prepared.length);
       celebrateDownload();
-      showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr, prepared.length === 1 && isTouchMobile());
+      showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr);
     } catch (err) {
       alert(`Batch download failed: ${err.message}`);
     } finally {
@@ -4142,15 +4142,6 @@
     if (els.downloadsExactNum) {
       els.downloadsExactNum.textContent = exactStr;
     }
-    if (els.downloadsExactSub) {
-      if (compact !== exactStr) {
-        els.downloadsExactSub.textContent = `${t("downloadsApproxPrefix")}: ${compact}`;
-        els.downloadsExactSub.classList.remove("hidden");
-      } else {
-        els.downloadsExactSub.textContent = "";
-        els.downloadsExactSub.classList.add("hidden");
-      }
-    }
   }
 
   function positionDownloadsPopover() {
@@ -4588,21 +4579,30 @@
     updateChangelogStatsUI();
     if (!els.changelogList) return;
     const lang = state.lang || "en";
+    const latestIso = (pickNewestChangelogEntry(CHANGELOG_ENTRIES) || {}).date || "";
     els.changelogList.innerHTML = CHANGELOG_ENTRIES.map((entry) => {
       const title = entry.title[lang] || entry.title.en;
       const items = entry.items[lang] || entry.items.en;
+      const parts = String(entry.date || "").split("-");
+      const monthDay = parts.length === 3 ? `${parts[1]}.${parts[2]}` : entry.date;
+      const latestCls = entry.date === latestIso ? " is-latest" : "";
       return `
-        <article class="changelog-entry">
-          <div class="changelog-entry-head">
-            <strong class="changelog-entry-title">${escapeHtmlText(title)}</strong>
-            <span class="changelog-date">${escapeHtmlText(entry.date)}</span>
+        <article class="changelog-entry${latestCls}">
+          <div class="changelog-date" aria-hidden="true">
+            <span class="cd-md">${escapeHtmlText(monthDay)}</span>
+            <span class="cd-y">${escapeHtmlText(parts[0] || "")}</span>
           </div>
-          <ul class="changelog-items">
-            ${items.map((rawItem) => {
-              const item = normalizeChangelogItem(rawItem);
-              return `<li${item.red ? ' class="is-new-sprites"' : ""}>${escapeHtmlText(item.text)}</li>`;
-            }).join("")}
-          </ul>
+          <div class="changelog-body">
+            <div class="changelog-entry-head">
+              <strong class="changelog-entry-title">${escapeHtmlText(title)}</strong>
+            </div>
+            <ul class="changelog-items">
+              ${items.map((rawItem) => {
+                const item = normalizeChangelogItem(rawItem);
+                return `<li${item.red ? ' class="is-new-sprites"' : ""}>${escapeHtmlText(item.text)}</li>`;
+              }).join("")}
+            </ul>
+          </div>
         </article>`;
     }).join("");
   }
@@ -5283,12 +5283,6 @@
       span.textContent = t("copied");
       setTimeout(() => (span.textContent = t("copyCreditToast")), 1400);
     });
-    if (els.toastSaveSheetBtn) {
-      els.toastSaveSheetBtn.addEventListener("click", () => {
-        if (!state.lastSavedEntry) return;
-        openSaveSheetModal(state.lastSavedEntry, { isInApp: isInAppWebView() });
-      });
-    }
     els.toastCloseBtn.addEventListener("click", () => els.creditToast.classList.add("hidden"));
 
     if (els.closeSaveSheetBtn) {
@@ -5368,7 +5362,7 @@
           celebrateDownload();
           const first = entries[0];
           const label = entries.length === 1 ? `Saved ${first.filename}` : `Shared ${entries.length} files`;
-          showCreditToast(label, first.ch, first.creator, entries.length === 1);
+          showCreditToast(label, first.ch, first.creator);
         } catch (err) {
           if (err && err.name === "AbortError") return;
           const reason = err && (err.message || err.name) ? ` (${err.name || "Error"}: ${err.message || "Blocked"})` : "";
@@ -5626,8 +5620,7 @@
       downloadsPopover: $("downloads-popover"),
       closeDownloadsModalBtn: $("close-downloads-modal-btn"),
       downloadsExactNum: $("downloads-exact-num"),
-      downloadsExactSub: $("downloads-exact-sub"),
-      netStatusBtn: $("net-status-btn"),
+        netStatusBtn: $("net-status-btn"),
       netStatusPopover: $("net-status-popover"),
       closeNetStatusBtn: $("close-net-status-btn"),
       telemetryPingBadge: $("telemetry-ping-badge"),
@@ -5731,9 +5724,9 @@
       basketZipBtn: $("basket-zip-btn"),
       basketZipLabel: $("basket-zip-label"),
       creditToast: $("credit-toast"),
+      mobileInappTip: $("mobile-inapp-tip"),
       toastTitle: $("toast-title"),
       toastSub: $("toast-sub"),
-      toastSaveSheetBtn: $("toast-save-sheet-btn"),
       toastCopyCreditBtn: $("toast-copy-credit-btn"),
       toastCloseBtn: $("toast-close-btn"),
       saveSheetModal: $("save-sheet-modal"),
@@ -5772,6 +5765,7 @@
     }
 
     bindEvents();
+    syncMobileInAppTip();
     initStageSplitter();
     initHScrollAffordances();
     applyI18n();

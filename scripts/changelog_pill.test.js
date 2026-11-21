@@ -96,15 +96,16 @@ check("latest entry red marker", src.includes("bringing the archive to 68,670.\"
 check("renderer red class", src.includes('class="is-new-sprites"'), true);
 check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
 
-check("css whole-pill flash", css.includes("changelogPillFlash"), true);
-check("css glow runs twice", css.includes("0.35s 2 normal both"), true);
+check("css pill flash removed", !css.includes("changelogPillFlash") && !css.includes(".has-new-sprites::after"), true);
 check("css dot blink fast", css.includes("changelogDotBlink 0.26s"), true);
 check("css dot is amber", css.includes("background: #f59e0b"), true);
 check("css pill body keeps its color", !css.includes("linear-gradient(160deg, rgba(255, 253, 244"), true);
 check("css no left-only radial glow", !css.includes("62% 130% at 30% 50%"), true);
 check("css red line", css.includes(".changelog-items li.is-new-sprites"), true);
+check("css modal latest amber dot", css.includes(".changelog-entry.is-latest .changelog-items li.is-new-sprites::before") && css.includes("animation: changelogNewDotBlink 0.26s"), true);
+check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*color: #dc2626/.test(css), true);
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
-check("css animates opacity/transform only", /@keyframes changelogPillFlash \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
+check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
 check("html fallback date", html.includes('<span class="hero-mini-ver">11.21</span>'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);

@@ -1,0 +1,161 @@
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const HTML = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
+const APP = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+const CSS = fs.readFileSync(path.join(ROOT, "public", "css", "style.css"), "utf8");
+const GEO = fs.readFileSync(path.join(ROOT, "functions", "api", "geo.js"), "utf8");
+
+let pass = 0;
+let fail = 0;
+function check(name, actual, expected) {
+  const a = JSON.stringify(actual);
+  const e = JSON.stringify(expected);
+  if (a === e) pass++;
+  else {
+    fail++;
+    console.error(`FAIL ${name}\n  actual   = ${a}\n  expected = ${e}`);
+  }
+}
+
+function slice(source, startMarker, endMarker) {
+  const start = source.indexOf(startMarker);
+  const end = source.indexOf(endMarker, start + 1);
+  return start >= 0 && end > start ? source.slice(start, end) : "";
+}
+function radiusValues(block) {
+  return [...block.matchAll(/border-radius:\s*([^;]+);/g)].map((m) => m[1].trim());
+}
+function radiusFree(block) {
+  return radiusValues(block).filter((v) => {
+    if (/^50%$/.test(v)) return false; // circular status dots are intentional
+    return !/^0(?:px|%|r?em)?\s*(?:!important)?$/.test(v);
+  });
+}
+
+// ---- A. default language fallback = Japanese ----
+check("html lang is ja", HTML.includes('<html lang="ja">'), true);
+check("state default lang jp", /lang: "jp",\s+langMode: "auto",/.test(APP), true);
+check("detect fallback jp", APP.includes('state.lang = "jp";') && APP.includes('els.geoBadge.textContent = "JP";'), true);
+check("old KR fallback comment gone", !APP.includes("Default to Korean per requirement"), true);
+check("i18n dict fallback jp", APP.includes("const dict = I18N[state.lang] || I18N.jp;"), true);
+check("geo.js unknown fallback jp", GEO.includes('// Unknown / undetectable IP country defaults to Japanese'), true);
+check("geo.js both fallbacks jp", (GEO.match(/lang\s*[:=]\s*"jp"/g) || []).length >= 2, true);
+check("geo.js no kr fallback", !GEO.includes('lang = "kr"') && !GEO.includes('lang: "kr"'), true);
+
+// ---- B. changelog modal refit ----
+const cl = slice(CSS, ".changelog-modal-card {", "/* ==================== Anchored Exact Cumulative Downloads Popover");
+check("changelog block found", cl.length > 500, true);
+check("changelog sharp frame", cl.includes("border-radius: 0 !important"), true);
+check("changelog no rounded leftovers", radiusFree(cl).length, 0);
+check("changelog date rail grid", cl.includes("grid-template-columns: 56px minmax(0, 1fr)"), true);
+check("changelog latest accent", cl.includes(".changelog-entry.is-latest::before"), true);
+check("changelog custom bullets", cl.includes(".changelog-items li::before"), true);
+check("changelog close square", cl.includes(".changelog-modal-card .close-modal-btn") && cl.includes("border-radius: 0 !important"), true);
+check("changelog mobile tweak", cl.includes("@media (max-width: 679px)"), true);
+
+const renderBlock = slice(APP, "    const latestIso =", "  function openChangelogModal()");
+check("renderer date rail", renderBlock.includes('class="cd-md"') && renderBlock.includes('class="cd-y"'), true);
+check("renderer latest class", renderBlock.includes("is-latest"), true);
+check("renderer body wrapper", renderBlock.includes('class="changelog-body"'), true);
+
+// ---- C. downloads popover refit ----
+const dl = slice(CSS, ".downloads-popover {", "/* ==================== Navigation Segment & System Telemetry HUD");
+check("downloads block found", dl.length > 500, true);
+check("downloads compact width", dl.includes("width: 246px"), true);
+check("downloads sharp frame", dl.includes("border-radius: 0 !important"), true);
+check("downloads no rounded leftovers", radiusFree(dl).length, 0);
+check("downloads inner pill removed (hidden only)", dl.includes(".dl-exact-sub {") && dl.includes("display: none !important"), true);
+check("downloads readout is flat", dl.includes(".dl-pop-readout {") && dl.includes("border-top: 1px solid"), true);
+check("downloads square close", dl.includes(".dl-pop-close {") && dl.includes("border-radius: 0 !important"), true);
+check("downloads number size reduced", dl.includes("font-size: 1.34rem"), true);
+check("exact-sub removed from html", !HTML.includes("downloads-exact-sub"), true);
+check("exact-sub removed from js", !APP.includes("downloadsExactSub"), true);
+
+// ---- D. respect banner tidy + sharp ----
+const rb = slice(CSS, ".spotlight-respect-banner {", ".section-title-wrap {");
+check("respect block found", rb.length > 400, true);
+check("respect sharp frame", rb.includes("border-radius: 0 !important"), true);
+check("respect no rounded leftovers", radiusFree(rb).length, 0);
+check("respect tag square", rb.includes(".respect-tag {") && rb.includes("border-radius: 0 !important"), true);
+check("respect credit line separated", rb.includes(".respect-credit-line {") && rb.includes("border-top: 1px solid"), true);
+check("respect filigree hidden", rb.includes(".respect-filigree {") && rb.includes("display: none"), true);
+check("respect grid layout", rb.includes("grid-template-columns: 3px minmax(0, 1fr)"), true);
+
+// ---- E. credits / disclaimer modal refit ----
+const cmBlock = slice(CSS, "/* ==================== Credits / Disclaimer Modal (Sharp HUD) ====================", "/* ==================== Compact Mobile Spotlight Header ====================");
+check("credits block found", cmBlock.length > 1000, true);
+check("credits html class", HTML.includes("modal-card credits-modal-card"), true);
+check("credits sharp frame", cmBlock.includes("border-radius: 0 !important"), true);
+check("credits no rounded leftovers", radiusFree(cmBlock).length, 0);
+check("credits square tabs", cmBlock.includes(".credits-modal-card .modal-tab") && cmBlock.includes("border-bottom: 2px solid transparent"), true);
+check("credits tabs not clipped", cmBlock.includes(".credits-modal-card .modal-tabs") && cmBlock.includes("flex-shrink: 0") && cmBlock.includes("min-height: 38px"), true);
+check("credits tab inline-flex", cmBlock.includes(".credits-modal-card .modal-tab {") && cmBlock.includes("display: inline-flex"), true);
+check("credits body scrolls only", cmBlock.includes(".credits-modal-card .modal-body {") && cmBlock.includes("flex: 1 1 auto") && cmBlock.includes("min-height: 0"), true);
+check("credits hud tick removed", cmBlock.includes(".credits-modal-card.hud-frame::after {") && cmBlock.includes("display: none"), true);
+check("credits maintainer square", cmBlock.includes(".credits-modal-card .maintainer-avatar") && cmBlock.includes("border-radius: 0 !important"), true);
+check("credits mobile overrides", cmBlock.includes("@media (max-width: 679px)"), true);
+
+// ---- E2. green banner corner ticks removed ----
+check("banner corner ticks removed", CSS.includes(".creator-news-banner::after {") && /\.creator-news-banner::after \{[^}]*display: none/.test(CSS), true);
+
+// ---- E3. compact mobile spotlight header ----
+const compactHeader = slice(CSS, "/* ==================== Compact Mobile Spotlight Header ====================", "__END__");
+check("compact header block", compactHeader.length > 300 || CSS.includes(".spotlight-actions .text-btn"), true);
+check("compact header gap", CSS.includes(".section-header {\n    align-items: flex-start;") || CSS.includes(".section-header {\r\n    align-items: flex-start;"), true);
+check("compact actions row", CSS.includes(".spotlight-actions {\r\n    width: 100%;") || CSS.includes(".spotlight-actions {\n    width: 100%;"), true);
+
+// ---- F. respect banner mobile ergonomics ----
+let rbMediaStart = -1;
+for (let idx = CSS.indexOf("@media (max-width: 768px) {"); idx !== -1; idx = CSS.indexOf("@media (max-width: 768px) {", idx + 1)) {
+  if (CSS.slice(idx, idx + 320).includes(".spotlight-respect-banner")) {
+    rbMediaStart = idx;
+    break;
+  }
+}
+const rbMobile = rbMediaStart >= 0 ? CSS.slice(rbMediaStart, CSS.indexOf(".section-title-wrap {", rbMediaStart)) : "";
+check("mobile respect block found", rbMobile.length > 100, true);
+check("mobile tag on own line", rbMobile.includes(".respect-tag {") && rbMobile.includes("display: flex") && rbMobile.includes("width: fit-content"), true);
+check("mobile illegal stays inline", rbMobile.includes(".respect-clause-illegal {") && rbMobile.includes("display: inline"), true);
+check("mobile divider hidden", rbMobile.includes(".respect-divider {") && rbMobile.includes("display: none"), true);
+check("mobile credit separation", rbMobile.includes(".respect-credit-line {") && rbMobile.includes("padding-top: 5px"), true);
+
+// ---- G. brand UE (attached, normal letter spacing) ----
+check("brand UE attached in html", HTML.includes('KIVOTOS<span class="brand-ue">UE</span>'), true);
+check("brand UE has no special spacing css", !CSS.includes(".brand-ue {"), true);
+check("tablet uses desktop nav (no tablet block)", !CSS.includes("Tablet Top Bar Polish"), true);
+
+// ---- H. single-row tablet nav ----
+const srStart = CSS.indexOf("/* ==================== Single-Row Nav (761px - 1200px) ====================");
+const sr = srStart >= 0 ? CSS.slice(srStart) : "";
+check("single-row nav block", sr.length > 500, true);
+check("nav one line", sr.includes("flex-wrap: nowrap") && sr.includes("justify-content: flex-end"), true);
+check("nav no stretching", !sr.includes("justify-content: space-between"), true);
+check("nav compact sizing", sr.includes(".brand-title {") && sr.includes("font-size: 1.22rem") && sr.includes(".seg-btn {"), true);
+check("nav icon-only below 900", sr.includes("@media (min-width: 761px) and (max-width: 900px)") && sr.includes(".nav-upstream span {"), true);
+
+// ---- I. in-app only helpers + refined save sheet ----
+check("mobile tip gated by in-app", APP.includes("function syncMobileInAppTip()") && APP.includes('tip.classList.toggle("hidden", !isInAppWebView())'), true);
+check("mobile tip sync called", APP.includes("syncMobileInAppTip();"), true);
+check("toast save button removed", !HTML.includes("toast-save-sheet-btn") && !APP.includes("toastSaveSheetBtn"), true);
+check("normal downloads stay direct", APP.includes("triggerDownload(blob, filename);"), true);
+check("save sheet only in-app", APP.includes("openSaveSheetModal(entry, { isInApp: true })") && !APP.includes("openSaveSheetModal(state.lastSavedEntry"), true);
+
+const ssStart = CSS.indexOf("/* ==================== In-App Save Sheet (Refined HUD) ====================");
+const ss = ssStart >= 0 ? CSS.slice(ssStart) : "";
+check("save sheet HUD block", ss.length > 1000, true);
+check("save sheet sharp", ss.includes("border-radius: 0 !important") && radiusFree(ss).length === 0, true);
+check("save sheet warning block", ss.includes(".save-sheet-card .save-inapp-banner") && ss.includes("border-left: 3px solid #dc2626"), true);
+check("save sheet square actions", ss.includes(".save-sheet-card .save-sheet-actions .cta-btn") && ss.includes("border-radius: 0 !important"), true);
+check("save sheet mobile full-width actions", ss.includes("@media (max-width: 679px)") && ss.includes("flex: 1 1 100%"), true);
+
+// ---- J. cache version + CSS integrity guard ----
+const braceBalance = (CSS.match(/{/g) || []).length - (CSS.match(/}/g) || []).length;
+check("css braces balanced", braceBalance, 0);
+check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
+check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
+check("version 21", HTML.includes("style.css?v=20261121-21") && HTML.includes("app.js?v=20261121-21"), true);
+
+console.log(`\n${pass} passed, ${fail} failed`);
+process.exit(fail ? 1 : 0);
