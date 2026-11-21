@@ -109,6 +109,14 @@ async function main() {
   });
   check("POST foreign origin status", res.status, 403);
 
+  // POST cross-site browser request rejected
+  globalThis.caches = makeCaches(null);
+  res = await onRequest({
+    request: makeRequest("POST", { delta: 1 }, { "Sec-Fetch-Site": "cross-site" }),
+    env: { STATS_DB: makeDb() },
+  });
+  check("POST cross-site status", res.status, 403);
+
   // POST invalid / empty body
   globalThis.caches = makeCaches(null);
   res = await onRequest({ request: makeRequest("POST", undefined), env: { STATS_DB: makeDb() } });

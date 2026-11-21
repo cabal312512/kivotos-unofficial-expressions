@@ -13,9 +13,30 @@ function jsonResponse(data, status = 200, cacheControl = "no-store") {
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }
+function isCrossSiteRequest(request) {
+  const fetchSite = String(request.headers.get("sec-fetch-site") || "").toLowerCase();
+  if (fetchSite === "cross-site") return true;
+  const origin = request.headers.get("origin");
+  if (!origin) return false;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = new URL(request.url).host.toLowerCase();
+    return !(
+      originHost === requestHost ||
+      originHost === "localhost:8080" ||
+      originHost === "127.0.0.1:8080" ||
+      originHost === "kivotos-unofficial-expressions.pages.dev" ||
+      originHost.endsWith(".kivotos-unofficial-expressions.pages.dev")
+    );
+  } catch {
+    return true;
+  }
+}
+
 
 async function ensureCounterTable(db) {
   await db
@@ -108,7 +129,7 @@ export async function onRequest(context) {
     }
 
     if (request.method === "POST") {
-      if (!isAllowedOrigin(request)) {
+      if (!isAllowedOrigin(request) || isCrossSiteRequest(request)) {
         return jsonResponse({ ok: false, error: "Origin not allowed" }, 403);
       }
       let delta = null;
@@ -144,6 +165,6 @@ export async function onRequest(context) {
 
     return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
   } catch (err) {
-    return jsonResponse({ ok: false, total: 0, persisted: false, error: String(err && err.message ? err.message : err) }, 500);
+    return jsonResponse({ ok: false, total: 0, persisted: false, error: "internal" }, 500);
   }
 }
