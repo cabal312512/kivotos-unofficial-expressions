@@ -1,0 +1,14 @@
+name = "kivotos-archive-api"
+main = "src/index.js"
+compatibility_date = "2025-10-01"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "ba-api.somethingnicehere.com", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "STATS_DB"
+database_name = "kivotos-archive-stats"
+database_id = "f9dcf2c7-b91d-41c4-9f15-833959eb1c86"

@@ -797,6 +797,14 @@
     wiki: "Kivo.wiki",
   };
 
+  const API_BASE = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "")
+    ? ""
+    : "https://ba-api.somethingnicehere.com";
+
+  function apiUrl(path) {
+    return `${API_BASE}${path}`;
+  }
+
   const state = {
     catalog: null,
     creatorById: new Map(),
@@ -970,7 +978,7 @@
     }
 
     try {
-      const resp = await fetch("/api/geo");
+      const resp = await fetch(apiUrl("/api/geo"));
       if (resp.ok) {
         const data = await resp.json();
         const mapped = data && data.country ? mapCountryToLang(data.country) : null;
@@ -4423,8 +4431,8 @@
     const startedAt = nowMs();
     const outcome = { ok: false, status: 0, persisted: false, source: "", rtt: 0, error: "" };
     try {
-      const resp = await fetch("/api/downloads", {
-        cache: "no-store",
+      const resp = await fetch(apiUrl("/api/downloads"), {
+        cache: force ? "no-store" : "default",
         headers: { Accept: "application/json" },
       });
       outcome.status = resp.status;
@@ -4533,13 +4541,13 @@
     state.likeFetchTimer = setTimeout(() => {
       state.likeFetchTimer = 0;
       fetchSpriteLikes(rel);
-    }, 350);
+    }, 500);
   }
 
   async function fetchSpriteLikes(rel) {
     if (!rel) return;
     try {
-      const resp = await fetch(`/api/likes?path=${encodeURIComponent(rel)}`);
+      const resp = await fetch(apiUrl(`/api/likes?path=${encodeURIComponent(rel)}`));
       if (!resp.ok) return;
       const data = await resp.json();
       if (data && typeof data.likes === "number") {
@@ -4609,9 +4617,9 @@
     updateActiveSpriteLikeUI(rel);
     spawnLikeBurstParticles(els.spriteLikeBtn);
 
-    fetch("/api/likes", {
+    fetch(apiUrl("/api/likes"), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ path: rel }),
       keepalive: true,
     })
@@ -4681,9 +4689,9 @@
     } catch {}
     updateChangelogStatsUI();
 
-    fetch("/api/downloads", {
+    fetch(apiUrl("/api/downloads"), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ delta: count }),
       keepalive: true,
     })
@@ -5467,7 +5475,7 @@
               const item = activeSaveModalEntries[i];
               if (!item || !item.rel) continue;
               const webpName = item.filename.replace(/\.png$/i, ".webp");
-              const dlHref = `/api/download?path=${encodeURIComponent(item.rel)}&name=${encodeURIComponent(webpName)}`;
+              const dlHref = apiUrl(`/api/download?path=${encodeURIComponent(item.rel)}&name=${encodeURIComponent(webpName)}`);
               const a = document.createElement("a");
               a.href = dlHref;
               a.download = webpName;

@@ -5,7 +5,8 @@ const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
 const APP = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
 const CSS = fs.readFileSync(path.join(ROOT, "public", "css", "style.css"), "utf8");
-const GEO = fs.readFileSync(path.join(ROOT, "functions", "api", "geo.js"), "utf8");
+const GEO = fs.readFileSync(path.join(ROOT, "worker", "src", "geo.js"), "utf8");
+const WORKER_TOML = fs.readFileSync(path.join(ROOT, "worker", "wrangler.toml"), "utf8");
 
 let pass = 0;
 let fail = 0;
@@ -173,15 +174,18 @@ check("footer gap tightened", CSS.includes("padding: 18px 22px 24px;") && CSS.in
 check("telemetry rtt thresholds tightened", APP.includes("TELEMETRY_RTT_OK_MS = 250") && APP.includes("TELEMETRY_RTT_WARN_MS = 800"), true);
 check("cdn hard-down wiring", APP.includes("cdnChainDown: Boolean(state.cdnChainDown)") && APP.includes("allTiersDown: tierStates.every"), true);
 check("retired tier not manually selectable", APP.includes("const retired = RETIRED_CDN_TIERS.has(tier);") && APP.includes("if (isDown || retired)"), true);
-check("downloads POST origin guard", APP.includes("Origin not allowed") === false && (function(){ const fs=require("fs"); const d=fs.readFileSync(require("path").join(__dirname,"..","functions","api","downloads.js"),"utf8").replace(/\r\n/g,"\n"); return d.includes("function isAllowedOrigin(request)") && d.includes("function isPostRateLimited(request)") && d.includes("MAX_POSTS_PER_IP_WINDOW = 60") && d.includes('"Invalid delta"'); })(), true);
+check("downloads POST origin guard", APP.includes("Origin not allowed") === false && (function(){ const d=fs.readFileSync(path.join(ROOT,"worker","src","downloads.js"),"utf8").replace(/\r\n/g,"\n"); const c=fs.readFileSync(path.join(ROOT,"worker","src","cors.js"),"utf8").replace(/\r\n/g,"\n"); return c.includes("export function isAuthorizedOrigin") && d.includes("function isPostRateLimited(request)") && d.includes("MAX_POSTS_PER_IP_WINDOW = 60") && d.includes('"Invalid delta"'); })(), true);
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 20261122-01", HTML.includes("style.css?v=20261122-01") && HTML.includes("app.js?v=20261122-01"), true);
+check("version 20261122-02", HTML.includes("style.css?v=20261122-02") && HTML.includes("app.js?v=20261122-02"), true);
 check("no quota wording in UI", ["quota", "额度", "額度", "无限额", "無限額", "永不受限", "No limits", "制限なし", "무제한", "1,000 万", "10M/mo"].every((k) => !APP.includes(k)), true);
-check("prod prefers free /cdn-cgi/trace before /api/geo", APP.indexOf('fetch("/cdn-cgi/trace"') < APP.indexOf('fetch("/api/geo")'), true);
+check("prod prefers free /cdn-cgi/trace before /api/geo", APP.indexOf('fetch("/cdn-cgi/trace"') < APP.indexOf('apiUrl("/api/geo")'), true);
 check("429 rate-limit does not condemn tier", APP.includes("err.status !== 429") && APP.includes("resp.status !== 429"), true);
 check("batch ZIP pacer wired", APP.includes("function createBatchPacer(") && APP.includes("await paceBatchFetch();"), true);
+check("frontend points prod API to ba-api custom domain", APP.includes('https://ba-api.somethingnicehere.com') && APP.includes("function apiUrl(path)"), true);
+check("worker disables workers.dev & previews", WORKER_TOML.includes("workers_dev = false") && WORKER_TOML.includes("preview_urls = false") && WORKER_TOML.includes("ba-api.somethingnicehere.com"), true);
+check("pages functions dir removed for pure static", !fs.existsSync(path.join(ROOT, "functions")), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

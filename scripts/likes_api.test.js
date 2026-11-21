@@ -23,6 +23,9 @@ function makeCaches(matchFn) {
       async put() {
         return undefined;
       },
+      async delete() {
+        return true;
+      },
     },
   };
 }
@@ -56,19 +59,25 @@ function makeLikesDb() {
   return db;
 }
 
-const ORIGIN = "https://kivotos-unofficial-expressions.pages.dev";
+const API_HOST = "https://ba-api.somethingnicehere.com";
+const SITE_ORIGIN = "https://kivotos-unofficial-expressions.pages.dev";
 
 function getReq(query, headers = {}) {
-  return new Request(`${ORIGIN}/api/likes${query}`, {
+  return new Request(`${API_HOST}/api/likes${query}`, {
     method: "GET",
-    headers: Object.assign({ "CF-Connecting-IP": "203.0.113.10" }, headers),
+    headers: Object.assign({ "CF-Connecting-IP": "203.0.113.10", Origin: SITE_ORIGIN }, headers),
   });
 }
 
 function postReq(body, headers = {}, query = "") {
-  return new Request(`${ORIGIN}/api/likes${query}`, {
+  const merged = Object.assign(
+    { "CF-Connecting-IP": "203.0.113.10", Origin: SITE_ORIGIN, "Content-Type": "text/plain;charset=UTF-8" },
+    headers
+  );
+  if (merged.Origin === null) delete merged.Origin;
+  return new Request(`${API_HOST}/api/likes${query}`, {
     method: "POST",
-    headers: Object.assign({ "CF-Connecting-IP": "203.0.113.10", Origin: ORIGIN, "Content-Type": "application/json" }, headers),
+    headers: merged,
     body: body === undefined ? undefined : JSON.stringify(body),
   });
 }
@@ -76,8 +85,10 @@ function postReq(body, headers = {}, query = "") {
 async function main() {
   const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "public", "data", "catalog.json"), "utf8"));
   const whitelistMod = await import(pathToFileURL(path.join(__dirname, "..", "shared", "valid_sprites.js")).href);
-  const likesMod = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "likes.js")).href);
-  const geoMod = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "geo.js")).href);
+  const likesMod = await import(pathToFileURL(path.join(__dirname, "..", "worker", "src", "likes.js")).href);
+  const geoMod = await import(pathToFileURL(path.join(__dirname, "..", "worker", "src", "geo.js")).href);
+  const workerMod = await import(pathToFileURL(path.join(__dirname, "..", "worker", "src", "index.js")).href);
+  const worker = workerMod.default;
 
   // 1. Whitelist parity against catalog.json
   check("whitelist set count", whitelistMod.VALID_SPRITE_SET_COUNT, catalog.meta.totalSets);
@@ -93,41 +104,46 @@ async function main() {
   // 2. likes.js whitelist + query guards (0 D1 hits on invalid paths)
   globalThis.caches = makeCaches(null);
   const db = makeLikesDb();
-  let res = await likesMod.onRequest({ request: getReq("?path=CFID_999/fake/0.webp"), env: { STATS_DB: db } });
+  let res = await likesMod.handleLikes(getReq("?path=CFID_999/fake/0.webp"), { STATS_DB: db });
   check("GET fake path 400", res.status, 400);
-  res = await likesMod.onRequest({ request: postReq({ path: "CFID_999/fake/0.webp" }), env: { STATS_DB: db } });
+  res = await likesMod.handleLikes(postReq({ path: "CFID_999/fake/0.webp" }), { STATS_DB: db });
   check("POST fake path 400", res.status, 400);
-  res = await likesMod.onRequest({ request: getReq("?path=CFID_6/CharID_104/0.webp&rand=123"), env: { STATS_DB: db } });
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_104/0.webp&rand=123"), { STATS_DB: db });
   check("GET extra query 400", res.status, 400);
-  res = await likesMod.onRequest({ request: getReq("?path=CFID_6/CharID_104/0.webp&path=CFID_6/CharID_104/1.webp"), env: { STATS_DB: db } });
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_104/0.webp&path=CFID_6/CharID_104/1.webp"), { STATS_DB: db });
   check("GET duplicate path 400", res.status, 400);
-  res = await likesMod.onRequest({ request: postReq({ path: "CFID_6/CharID_104/0.webp" }, {}, "?x=1"), env: { STATS_DB: db } });
+  res = await likesMod.handleLikes(postReq({ path: "CFID_6/CharID_104/0.webp" }, {}, "?x=1"), { STATS_DB: db });
   check("POST query 400", res.status, 400);
   check("0 D1 queries for rejected calls", db.sqls.length, 0);
 
-  // 3. Valid likes GET/POST + lazy table + cross-site guard + rate limit
-  res = await likesMod.onRequest({ request: postReq({ path: "CFID_6/CharID_104/0.webp" }), env: { STATS_DB: db } });
+  // 3. Valid cross-domain likes GET/POST + CORS headers + Origin guard + rate limit
+  res = await likesMod.handleLikes(
+    postReq({ path: "CFID_6/CharID_104/0.webp" }, { "Sec-Fetch-Site": "cross-site" }),
+    { STATS_DB: db }
+  );
   let data = await res.json();
-  check("POST valid like status", res.status, 200);
+  check("POST valid like cross-domain status", res.status, 200);
+  check("POST CORS allow-origin", res.headers.get("access-control-allow-origin"), SITE_ORIGIN);
   check("POST valid like count", data.likes, 1);
   check("lazy DDL skips CREATE TABLE on normal POST", db.sqls.some((s) => /CREATE TABLE/i.test(s)), false);
 
-  res = await likesMod.onRequest({ request: getReq("?path=CFID_6/CharID_104/0.webp"), env: { STATS_DB: db } });
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_104/0.webp"), { STATS_DB: db });
   data = await res.json();
   check("GET valid like count", { status: res.status, likes: data.likes }, { status: 200, likes: 1 });
 
-  res = await likesMod.onRequest({
-    request: postReq({ path: "CFID_6/CharID_104/0.webp" }, { "Sec-Fetch-Site": "cross-site" }),
-    env: { STATS_DB: db },
-  });
-  check("POST cross-site 403", res.status, 403);
+  res = await likesMod.handleLikes(postReq({ path: "CFID_6/CharID_104/0.webp" }, { Origin: "https://evil.example.com" }), { STATS_DB: db });
+  check("POST foreign Origin 403", res.status, 403);
+
+  res = await likesMod.handleLikes(postReq({ path: "CFID_6/CharID_104/0.webp" }, { Origin: null }), { STATS_DB: db });
+  check("POST missing Origin 403", res.status, 403);
 
   globalThis.caches = makeCaches(new Response("1"));
-  res = await likesMod.onRequest({ request: postReq({ path: "CFID_6/CharID_104/0.webp" }), env: { STATS_DB: db } });
+  res = await likesMod.handleLikes(postReq({ path: "CFID_6/CharID_104/0.webp" }), { STATS_DB: db });
   data = await res.json();
   check("POST throttled keeps existing likes", { status: res.status, throttled: data.throttled, likes: data.likes }, { status: 200, throttled: true, likes: 1 });
 
   // 4. Cold no-such-table bootstrap
+  globalThis.caches = makeCaches(null);
   let missing = true;
   const coldSqls = [];
   const coldDb = {
@@ -144,22 +160,28 @@ async function main() {
       };
     },
   };
-  const coldLikes = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "likes.js")).href + "?cold=1");
-  res = await coldLikes.onRequest({ request: getReq("?path=CFID_6/CharID_104/0.webp"), env: { STATS_DB: coldDb } });
+  const coldLikes = await import(pathToFileURL(path.join(__dirname, "..", "worker", "src", "likes.js")).href + "?cold=1");
+  res = await coldLikes.handleLikes(getReq("?path=CFID_6/CharID_104/0.webp"), { STATS_DB: coldDb });
   check("cold table bootstrap 200", res.status, 200);
   check("cold table issued CREATE TABLE", coldSqls.some((s) => /CREATE TABLE/i.test(s)), true);
 
   // 5. geo.js method & query guards
-  res = await geoMod.onRequest({ request: new Request(`${ORIGIN}/api/geo`, { method: "GET" }) });
+  res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "GET" }));
   check("geo GET 200", res.status, 200);
-  res = await geoMod.onRequest({ request: new Request(`${ORIGIN}/api/geo`, { method: "HEAD" }) });
+  res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "HEAD" }));
   check("geo HEAD 200", res.status, 200);
-  res = await geoMod.onRequest({ request: new Request(`${ORIGIN}/api/geo?country=JP`, { method: "GET" }) });
+  res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo?country=JP`, { method: "GET" }));
   check("geo ?country=JP 200", res.status, 200);
-  res = await geoMod.onRequest({ request: new Request(`${ORIGIN}/api/geo?junk=1`, { method: "GET" }) });
+  res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo?junk=1`, { method: "GET" }));
   check("geo extra query 400", res.status, 400);
-  res = await geoMod.onRequest({ request: new Request(`${ORIGIN}/api/geo`, { method: "POST" }) });
+  res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "POST" }));
   check("geo POST 405", res.status, 405);
+
+  // 6. Worker router
+  res = await worker.fetch(new Request(`${API_HOST}/unknown`, { method: "GET" }), {}, {});
+  check("worker unknown path 404", res.status, 404);
+  res = await worker.fetch(new Request(`${API_HOST}/api/geo`, { method: "GET" }), {}, {});
+  check("worker /api/geo routed 200", res.status, 200);
 
   delete globalThis.caches;
   console.log(`\n${pass} passed, ${fail} failed`);

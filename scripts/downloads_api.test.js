@@ -1,4 +1,5 @@
 const path = require("path");
+const fs = require("fs");
 const { pathToFileURL } = require("url");
 
 let pass = 0;
@@ -49,112 +50,111 @@ function makeCaches(count) {
       async put() {
         return undefined;
       },
+      async delete() {
+        return true;
+      },
     },
   };
 }
 
+const API_HOST = "https://ba-api.somethingnicehere.com";
+const SITE_ORIGIN = "https://kivotos-unofficial-expressions.pages.dev";
+
 function makeRequest(method, body, headers = {}) {
-  return new Request("https://kivotos-unofficial-expressions.pages.dev/api/downloads", {
+  return new Request(`${API_HOST}/api/downloads`, {
     method,
-    headers: Object.assign({ "CF-Connecting-IP": "203.0.113.9", "Content-Type": "application/json" }, headers),
+    headers: Object.assign({ "CF-Connecting-IP": "203.0.113.9", "Content-Type": "text/plain;charset=UTF-8" }, headers),
     body: body === undefined ? undefined : typeof body === "string" ? body : JSON.stringify(body),
   });
 }
 
-const ORIGIN = "https://kivotos-unofficial-expressions.pages.dev";
-
 async function main() {
-  const mod = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "downloads.js")).href);
-  const onRequest = mod.onRequest;
+  const mod = await import(pathToFileURL(path.join(__dirname, "..", "worker", "src", "downloads.js")).href);
+  const handleDownloads = mod.handleDownloads;
 
-  // GET
+  // GET with allowed Origin
   globalThis.caches = makeCaches(null);
-  let res = await onRequest({ request: makeRequest("GET"), env: { STATS_DB: makeDb() } });
+  let res = await handleDownloads(makeRequest("GET", undefined, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   let data = await res.json();
   check("GET status", res.status, 200);
+  check("GET CORS allow-origin exact", res.headers.get("access-control-allow-origin"), SITE_ORIGIN);
   check("GET payload", { ok: data.ok, total: data.total, persisted: data.persisted, source: data.source }, { ok: true, total: 123, persisted: true, source: "d1" });
 
-  // OPTIONS
-  res = await onRequest({ request: makeRequest("OPTIONS"), env: {} });
-  check("OPTIONS status", res.status, 204);
+  // GET with foreign Origin -> 403
+  res = await handleDownloads(makeRequest("GET", undefined, { Origin: "https://evil.example.com" }), { STATS_DB: makeDb() });
+  check("GET foreign origin rejected", res.status, 403);
 
-  // POST valid same-origin
+  // OPTIONS with allowed & disallowed origin
+  res = await handleDownloads(makeRequest("OPTIONS", undefined, { Origin: SITE_ORIGIN }), {});
+  check("OPTIONS status", res.status, 204);
+  check("OPTIONS max-age 86400", res.headers.get("access-control-max-age"), "86400");
+  check("OPTIONS allow-origin", res.headers.get("access-control-allow-origin"), SITE_ORIGIN);
+  res = await handleDownloads(makeRequest("OPTIONS", undefined, { Origin: "https://evil.example.com" }), {});
+  check("OPTIONS foreign origin 403", res.status, 403);
+
+  // POST valid cross-origin from site (with Sec-Fetch-Site: cross-site just like real browsers!)
   globalThis.caches = makeCaches(null);
-  res = await onRequest({
-    request: makeRequest("POST", { delta: 5 }, { Origin: ORIGIN }),
-    env: { STATS_DB: makeDb() },
-  });
+  res = await handleDownloads(
+    makeRequest("POST", { delta: 5 }, { Origin: SITE_ORIGIN, "Sec-Fetch-Site": "cross-site" }),
+    { STATS_DB: makeDb() }
+  );
   data = await res.json();
-  check("POST same-origin status", res.status, 200);
-  check("POST same-origin total", data.total, 128);
+  check("POST allowed cross-domain origin status", res.status, 200);
+  check("POST allowed origin total", data.total, 128);
 
   // POST preview deployment origin
   globalThis.caches = makeCaches(null);
-  res = await onRequest({
-    request: makeRequest("POST", { delta: 2 }, { Origin: "https://493c7538.kivotos-unofficial-expressions.pages.dev" }),
-    env: { STATS_DB: makeDb() },
-  });
+  res = await handleDownloads(
+    makeRequest("POST", { delta: 2 }, { Origin: "https://493c7538.kivotos-unofficial-expressions.pages.dev" }),
+    { STATS_DB: makeDb() }
+  );
   check("POST preview origin status", res.status, 200);
 
-  // POST without Origin (in-app webview / non-browser)
+  // POST without Origin rejected (blocked on standalone cross-origin Worker)
   globalThis.caches = makeCaches(null);
-  res = await onRequest({ request: makeRequest("POST", { delta: 1 }), env: { STATS_DB: makeDb() } });
-  check("POST no-origin status", res.status, 200);
+  res = await handleDownloads(makeRequest("POST", { delta: 1 }), { STATS_DB: makeDb() });
+  check("POST missing origin status", res.status, 403);
 
   // POST foreign origin rejected
   globalThis.caches = makeCaches(null);
-  res = await onRequest({
-    request: makeRequest("POST", { delta: 1 }, { Origin: "https://evil.example.com" }),
-    env: { STATS_DB: makeDb() },
-  });
+  res = await handleDownloads(makeRequest("POST", { delta: 1 }, { Origin: "https://evil.example.com" }), { STATS_DB: makeDb() });
   check("POST foreign origin status", res.status, 403);
-
-  // POST cross-site browser request rejected
-  globalThis.caches = makeCaches(null);
-  res = await onRequest({
-    request: makeRequest("POST", { delta: 1 }, { "Sec-Fetch-Site": "cross-site" }),
-    env: { STATS_DB: makeDb() },
-  });
-  check("POST cross-site status", res.status, 403);
 
   // POST invalid / empty body
   globalThis.caches = makeCaches(null);
-  res = await onRequest({ request: makeRequest("POST", undefined), env: { STATS_DB: makeDb() } });
+  res = await handleDownloads(makeRequest("POST", undefined, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   check("POST empty body status", res.status, 400);
 
   globalThis.caches = makeCaches(null);
-  res = await onRequest({ request: makeRequest("POST", { delta: "abc" }), env: { STATS_DB: makeDb() } });
+  res = await handleDownloads(makeRequest("POST", { delta: "abc" }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   check("POST bad delta status", res.status, 400);
 
   // POST delta clamp
   globalThis.caches = makeCaches(null);
-  res = await onRequest({ request: makeRequest("POST", { delta: 999999 }), env: { STATS_DB: makeDb() } });
+  res = await handleDownloads(makeRequest("POST", { delta: 999999 }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   data = await res.json();
   check("POST delta clamp", data.total, 123 + 2000);
 
   // POST rate limited
   globalThis.caches = makeCaches(60);
-  res = await onRequest({ request: makeRequest("POST", { delta: 1 }), env: { STATS_DB: makeDb() } });
+  res = await handleDownloads(makeRequest("POST", { delta: 1 }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   data = await res.json();
   check("POST rate-limit status", res.status, 200);
   check("POST rate-limit payload", { persisted: data.persisted, throttled: data.throttled, total: data.total }, { persisted: false, throttled: true, total: 0 });
 
   // GET & POST query rejection
   globalThis.caches = makeCaches(null);
-  res = await onRequest({
-    request: new Request("https://kivotos-unofficial-expressions.pages.dev/api/downloads?x=123", { method: "GET" }),
-    env: { STATS_DB: makeDb() },
-  });
+  res = await handleDownloads(new Request(`${API_HOST}/api/downloads?x=123`, { method: "GET" }), { STATS_DB: makeDb() });
   check("GET extra query rejected", res.status, 400);
 
-  res = await onRequest({
-    request: new Request("https://kivotos-unofficial-expressions.pages.dev/api/downloads?x=123", {
+  res = await handleDownloads(
+    new Request(`${API_HOST}/api/downloads?x=123`, {
       method: "POST",
-      headers: { Origin: ORIGIN, "Content-Type": "application/json" },
+      headers: { Origin: SITE_ORIGIN, "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify({ delta: 1 }),
     }),
-    env: { STATS_DB: makeDb() },
-  });
+    { STATS_DB: makeDb() }
+  );
   check("POST extra query rejected", res.status, 400);
 
   // Lazy table creation avoids running CREATE TABLE on every request
@@ -170,7 +170,7 @@ async function main() {
       };
     },
   };
-  res = await onRequest({ request: makeRequest("GET"), env: { STATS_DB: countingDb } });
+  res = await handleDownloads(makeRequest("GET"), { STATS_DB: countingDb });
   check("lazy DDL skips CREATE TABLE on normal GET", executedSqls.length === 1 && !executedSqls.some((s) => /CREATE TABLE/i.test(s)), true);
 
   let missingOnce = true;
@@ -189,22 +189,20 @@ async function main() {
       };
     },
   };
-  // Use a separate module import via cache-busting query or reset? tableReady may be true above, so also verify cold module behavior
-  const freshMod = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "downloads.js")).href + "?cold=1");
-  res = await freshMod.onRequest({ request: makeRequest("GET"), env: { STATS_DB: coldEmptyDb } });
+  const freshMod = await import(pathToFileURL(path.join(__dirname, "..", "worker", "src", "downloads.js")).href + "?cold=1");
+  res = await freshMod.handleDownloads(makeRequest("GET"), { STATS_DB: coldEmptyDb });
   data = await res.json();
   check("cold no-such-table recovers cleanly", { status: res.status, total: data.total, created: bootstrapSqls.some((s) => /CREATE TABLE/i.test(s)) }, { status: 200, total: 0, created: true });
 
   // unconfigured DB fallback
-  res = await onRequest({ request: makeRequest("GET"), env: {} });
+  res = await handleDownloads(makeRequest("GET"), {});
   data = await res.json();
   check("GET unconfigured", { status: res.status, ok: data.ok, persisted: data.persisted, source: data.source }, { status: 200, ok: true, persisted: false, source: "unconfigured" });
 
-  // static wiring: frontend still sends delta + JSON
-  const fs = require("fs");
+  // static wiring: frontend sends delta + simple text/plain content-type via apiUrl()
   const app = fs.readFileSync(path.join(__dirname, "..", "public", "js", "app.js"), "utf8");
-  check("frontend sends delta", app.includes('JSON.stringify({ delta: count })'), true);
-  check("frontend sends JSON content-type", app.includes('headers: { "Content-Type": "application/json" }'), true);
+  check("frontend sends delta", app.includes("JSON.stringify({ delta: count })"), true);
+  check("frontend uses text/plain zero-preflight POST", app.includes('headers: { "Content-Type": "text/plain;charset=UTF-8" }'), true);
 
   delete globalThis.caches;
   console.log(`\n${pass} passed, ${fail} failed`);

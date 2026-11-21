@@ -1,5 +1,5 @@
-// Cloudflare Pages Function — Safe Read-Only Sprite Attachment Proxy for In-App WebViews
 import { isValidSpritePath } from "../../shared/valid_sprites.js";
+import { isAuthorizedOrigin, isAuthorizedReferer } from "./cors.js";
 
 const UPSTREAM_BASES = [
   "https://ba-cdn.somethingnicehere.com",
@@ -21,26 +21,17 @@ function sanitizeDownloadName(rawName, fallbackName) {
   return base.toLowerCase().endsWith(".webp") ? base : `${base}.webp`;
 }
 
-// Cross-site browser requests are rejected; requests without Sec-Fetch-Site
-// (some in-app WebViews) are still allowed for compatibility.
-function isCrossSiteRequest(request) {
+function isAllowedDownloadCaller(request) {
+  if (!isAuthorizedOrigin(request, false)) return false;
+  if (!isAuthorizedReferer(request)) return false;
+  const fetchMode = String(request.headers.get("sec-fetch-mode") || "").toLowerCase();
   const fetchSite = String(request.headers.get("sec-fetch-site") || "").toLowerCase();
-  if (fetchSite === "cross-site") return true;
-  const origin = request.headers.get("origin");
-  if (!origin) return false;
-  try {
-    const originHost = new URL(origin).host.toLowerCase();
-    const requestHost = new URL(request.url).host.toLowerCase();
-    return !(
-      originHost === requestHost ||
-      originHost === "localhost:8080" ||
-      originHost === "127.0.0.1:8080" ||
-      originHost === "kivotos-unofficial-expressions.pages.dev" ||
-      originHost.endsWith(".kivotos-unofficial-expressions.pages.dev")
-    );
-  } catch {
-    return true;
+  const hasOriginOrReferer = Boolean(request.headers.get("Origin") || request.headers.get("Referer"));
+  // Block cross-site subresource embedding (e.g. <img referrerpolicy="no-referrer">)
+  if (!hasOriginOrReferer && fetchSite === "cross-site" && fetchMode !== "navigate") {
+    return false;
   }
+  return true;
 }
 
 async function isRateLimited(request) {
@@ -51,7 +42,7 @@ async function isRateLimited(request) {
     const bucket = Math.floor(Date.now() / (RATE_WINDOW_SEC * 1000));
     const key = new Request(`https://rate.local/dl-proxy/${encodeURIComponent(ip)}/${bucket}`);
     const hit = await cache.match(key);
-    let count = hit ? parseInt(await hit.text(), 10) || 0 : 0;
+    const count = hit ? parseInt(await hit.text(), 10) || 0 : 0;
     if (count >= MAX_REQUESTS_PER_IP_WINDOW) return true;
     await cache.put(
       key,
@@ -63,12 +54,11 @@ async function isRateLimited(request) {
   return false;
 }
 
-export async function onRequest(context) {
-  const { request } = context;
+export async function handleDownloadProxy(request) {
   if (request.method !== "GET") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET" } });
   }
-  if (isCrossSiteRequest(request)) {
+  if (!isAllowedDownloadCaller(request)) {
     return new Response("Forbidden", { status: 403 });
   }
 
@@ -109,6 +99,7 @@ export async function onRequest(context) {
           "User-Agent": "KivotosArchive-DownloadProxy/1.0 (+https://kivotos-unofficial-expressions.pages.dev)",
           Referer: "https://kivotos-unofficial-expressions.pages.dev/",
         },
+        cf: { cacheEverything: true, cacheTtl: 604800 },
         signal: ctrl ? ctrl.signal : undefined,
       });
       if (resp.ok) {
