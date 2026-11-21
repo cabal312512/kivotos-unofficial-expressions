@@ -45,9 +45,9 @@
 
 **② 边缘后端（`functions/api/`）**
 - `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**
-- `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）
-- `downloads.js`：全站累计导出计数，D1 `site_counters`；POST 单次 delta 上限 2000，**同源 Origin 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**
-- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）
+- `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；**POST 拒绝跨站请求（Sec-Fetch-Site/Origin）**，500 不再回传内部错误
+- `downloads.js`：全站累计导出计数，D1 `site_counters`；POST 单次 delta 上限 2000，**同源 Origin / Sec-Fetch-Site 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**
+- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）；**仅允许 GET、拒绝跨站请求、600 次/分/IP 边缘限流、8s 上游超时、文件名限长、已移除 r2.dev**
 - ⚠️ HEAD 行为因接口而异：`/api/geo`、`/api/download` 返回 200；`/api/likes`、`/api/downloads` 返回 405。健康检查一律用 GET
 
 **③ 图床链路（`app.js` 中 `AUTO_CDN_TIERS`，实为 6 层）**
@@ -62,18 +62,18 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 01:18 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-22 01:38 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-28`、`app.js?v=20261121-28`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-21T17:18:12Z`（= 11-22 01:18 +08，部署 `b3be5803`，版本 `20261121-28`；预发 `99ca1c38` 先通过） |
-| 仓库同步 | 线上部署内容对应代码提交 `1647c81`（版本 28），核心文件 SHA256 与本地逐字节一致；本地 `main` 随后含文档提交 |
-| D1 累计导出 | **243,870**（2026-11-22 01:18 部署后复核，`source: d1`） |
+| 线上 HTML | 200；`style.css?v=20261121-28`、`app.js?v=20261121-28`（**已部署，与本地一致**；本批次只更新 Functions/`_headers`，未改静态版本） |
+| Pages 最新生产部署 | `2026-11-21T17:38:21Z`（= 11-22 01:38 +08，部署 `d22152b6`，版本 `20261121-28`，Functions/`_headers` 安全加固；预发 `695606cd` 先通过） |
+| 仓库同步 | 线上部署内容对应代码提交 `7d1bb9d`（版本 28 + Functions/`_headers` 加固），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 随后含文档提交 |
+| D1 累计导出 | **244,056**（2026-11-22 01:38 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 11） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭**（2026-11-21 防刷加固） |
-| 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年，`Age≈62h` |
+| 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年；WAF 防盗链已改为精确/`ends_with` 匹配，伪装 Referer 实测 403 |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
 | 图床抽样 | **自动链路 5 层全部 200**（r2_cdn / mirror_jsdelivr / mirror_github / 上游 jsdelivr / 上游 github）；`r2.dev` 401（已关闭，预期）；CFID_0/1/4/6/9/10/11 样本 200；Kei/Seia 新组在 5 个可用层均 200 |
 | 线上与本地产物 | 首页 + `style.css` + `app.js` + `catalog.json` 的 SHA256 与本地**逐字节一致**（部署后复核） |
@@ -201,6 +201,17 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-22 01:38 · 批次 16：API / WAF / 旧预览安全加固（版本 28，Functions/`_headers` 更新）
+- `/api/download`：仅 GET；拒绝跨站（Sec-Fetch-Site/Origin）；600 次/分/IP 边缘限流；上游 8s 超时；文件名限 200 字符；移除失效的 r2.dev。
+- `/api/likes`、`/api/downloads`：POST 增加跨站拒绝；JSON 响应加 nosniff；500 不再回传内部错误。
+- WAF：防盗链 Referer 从 `contains` 改为精确/`ends_with`，伪装后缀与恶意 query 实测 403；空 Referer（直接打开/部分 WebView）仍放行。
+- `_headers` 增加 HSTS、`X-Frame-Options: DENY`、Permissions-Policy；线上首页实测生效。
+- 清理 **11 个旧 preview 部署**（保留最新干净预览 `695606cd` 与全部 production 回滚部署）；旧别名 `verify-20261121*` 已 404。
+- 测试：UI 97、四灯 20、downloads 17、download proxy 18、横幅 40、日志 35、气泡 11 全绿。
+- 部署：预发 `695606cd` → 生产 `d22152b6`；静态版本仍 28，核心静态文件 SHA256 未变；API/图床/WAF 复核正常。
+- 回滚锚点：上一生产部署 `b3be5803`（版本 28 的静态+旧 Functions）。
+
 
 ### 2026-11-22 01:18 · 批次 15：清理网站“额度 / 无限下载”文案（版本 28 上线）
 - 移除网站 5 语言里所有免费读取额度、Class B 配额、`10M` / `1,000 万`、`No limits` / `无限额` / `永不受限` 等表述。
@@ -362,7 +373,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–15 已提交并 push；**线上已部署** `b3be5803`（版本 `20261121-28`）。上一生产部署 `36698ca4`（版本 27）可作回滚锚点。
+当前状态：批次 1–16 已提交并 push；**线上已部署** `d22152b6`（版本 `20261121-28`，Functions/`_headers` 加固）。上一生产部署 `b3be5803`（版本 28 旧 Functions）可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -370,7 +381,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/36698ca4-b1a3-41f4-9816-ad913c0644f8/rollback`（回到 `20261121-27`）；更早可用 `36b948e4-…` / `a5aba611-…` / `867ba3ec-…` / `8d895d04-…` / `2a82c982-…` / `18868975-…` / `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/b3be5803-acc0-410f-af9c-6e4daab9bd03/rollback`（回到版本 28 旧 Functions）；更早可用 `36698ca4-…` / `36b948e4-…` / `a5aba611-…` / `867ba3ec-…` / `8d895d04-…` / `2a82c982-…` / `18868975-…` / `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive

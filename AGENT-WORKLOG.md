@@ -9,9 +9,9 @@
 ## 进度索引（需要时手动更新）
 
 - 线上版本：`style.css?v=20261121-28` / `app.js?v=20261121-28`（Cloudflare Pages 生产环境）
-- 最近一次线上部署：`2026-11-21T17:18:12Z`（部署 `b3be5803`）
+- 最近一次线上部署：`2026-11-21T17:38:21Z`（部署 `d22152b6`）
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 28；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 01:18 复核）
+- 线上与本地部署产物是否一致：**是**（版本 28；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 01:38 复核；仅 Functions/`_headers` 更新）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -19,11 +19,19 @@
 - **工具**：新增 `scripts/sync_r2.py`（R2 增量同步，默认只读；尚无真实上传记录）。
 - **网站代码（批次 3 起）**：`app.js`（四灯重写 + 数字更新）、`index.html`（版本号）、`style.css`（standby 灯样式）、`catalog.json`（68,670 张）。
 - **数据**：镜像仓库新增 597 张；R2 新增 597 个对象；`_meta/files.json` / `Char.json` 已更新。
-- **线上**：已部署（批次 15，`b3be5803`，版本 `20261121-28`）。
+- **线上**：已部署（批次 16，`d22152b6`，版本 `20261121-28`，Functions/`_headers` 加固）。
 - **批次 10 精修**：更新日志/下载/注意/免责声明/保存弹层统一直角 HUD；内置浏览器提示与保存弹层仅在 in-app 出现（普通手机浏览器直接下载、无「存入相册」）；IP 失败默认日语；平板顶栏 761–1200 单行；品牌 KIVOTOSUE 连写。
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-22 01:38 · 批次 16：API / WAF / 旧预览安全加固（版本 28）
+
+- 动作：`/api/download` 加 GET-only、跨站拒绝、600/min/IP 限流、8s 超时、文件名限长、移除 r2.dev；downloads/likes POST 加跨站拒绝、nosniff、通用 500；WAF 防盗链改精确/`ends_with`；`_headers` 加 HSTS/XFO/Permissions-Policy；删除 11 个旧 preview 部署/别名。
+- 涉及：`functions/api/download.js`、`likes.js`、`downloads.js`、`public/_headers`、`scripts/downloads_api.test.js`、新增 `scripts/download_proxy_api.test.js`；提交 `7d1bb9d`。
+- 验证：download proxy 18/18、downloads 17/17、UI 97、四灯 20、其余 40/35/11；线上伪装 Referer 403、正常 Referer 200、空 Referer 仍 200；旧别名 404。
+- 部署：预发 `695606cd` → 生产 `d22152b6`；静态版本 28 不变。
+- 回滚锚点：`b3be5803-acc0-410f-af9c-6e4daab9bd03`（版本 28 旧 Functions）。
 
 ## 2026-11-22 01:18 · 批次 15：清理“额度 / 无限下载”文案（版本 28）
 
