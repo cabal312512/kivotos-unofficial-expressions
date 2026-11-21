@@ -1,6 +1,8 @@
 // Cloudflare Pages Function — Atomic Global Download Counter (D1-backed when bound)
 const COUNTER_KEY = "downloads";
 const MAX_DELTA_PER_REQUEST = 2000;
+const RATE_WINDOW_SEC = 60;
+const MAX_POSTS_PER_IP_WINDOW = 60;
 
 function jsonResponse(data, status = 200, cacheControl = "no-store") {
   return new Response(JSON.stringify(data), {
@@ -21,6 +23,53 @@ async function ensureCounterTable(db) {
       "CREATE TABLE IF NOT EXISTS site_counters (key TEXT PRIMARY KEY, total INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT (datetime('now')))"
     )
     .run();
+}
+
+// Edge-cache based anti-abuse guard. The counter page itself is public, but the
+// POST endpoint was previously unauthenticated and unlimited. This caps write
+// bursts per IP without touching normal usage (30+ export actions / minute is
+// far above any real user's pace).
+async function isPostRateLimited(request) {
+  try {
+    if (typeof caches === "undefined" || !caches.default) return false;
+    const cache = caches.default;
+    const ip = request.headers.get("CF-Connecting-IP") || "anon";
+    const bucket = Math.floor(Date.now() / (RATE_WINDOW_SEC * 1000));
+    const key = new Request(`https://rate.local/dl-win/${encodeURIComponent(ip)}/${bucket}`);
+    const hit = await cache.match(key);
+    let count = hit ? parseInt(await hit.text(), 10) || 0 : 0;
+    if (count >= MAX_POSTS_PER_IP_WINDOW) return true;
+    await cache.put(
+      key,
+      new Response(String(count + 1), { headers: { "Cache-Control": `public, max-age=${RATE_WINDOW_SEC}` } })
+    );
+  } catch {
+    // Graceful pass if edge cache API is unavailable
+  }
+  return false;
+}
+
+// Browser-side POSTs are same-origin. Requests without Origin (some in-app
+// WebViews / non-browser clients) stay allowed for compatibility; a foreign
+// Origin is rejected.
+function isAllowedOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true;
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = new URL(request.url).host.toLowerCase();
+    if (originHost === requestHost) return true;
+    if (originHost === "localhost:8080" || originHost === "127.0.0.1:8080") return true;
+    if (
+      originHost === "kivotos-unofficial-expressions.pages.dev" ||
+      originHost.endsWith(".kivotos-unofficial-expressions.pages.dev")
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
 }
 
 export async function onRequest(context) {
@@ -59,15 +108,28 @@ export async function onRequest(context) {
     }
 
     if (request.method === "POST") {
-      let delta = 1;
+      if (!isAllowedOrigin(request)) {
+        return jsonResponse({ ok: false, error: "Origin not allowed" }, 403);
+      }
+      let delta = null;
       try {
         const body = await request.json();
         const parsed = Number(body && body.delta);
-        if (Number.isFinite(parsed)) {
+        if (Number.isFinite(parsed) && parsed >= 1) {
           delta = Math.max(1, Math.min(MAX_DELTA_PER_REQUEST, Math.round(parsed)));
         }
       } catch {
-        delta = 1;
+        delta = null;
+      }
+      if (delta === null) {
+        return jsonResponse({ ok: false, error: "Invalid delta" }, 400);
+      }
+      if (await isPostRateLimited(request)) {
+        return jsonResponse(
+          { ok: true, total: 0, persisted: false, throttled: true, source: "rate-limited" },
+          200,
+          "no-store"
+        );
       }
 
       const row = await db

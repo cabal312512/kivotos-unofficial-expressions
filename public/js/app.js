@@ -1330,6 +1330,10 @@
   const MIRROR_GITHUB_RAW_BASE = "https://raw.githubusercontent.com/cabal312512/kivotos-expressions-mirror/main";
   const CDN_PROBE_REL = "CFID_6/CharID_104/0.webp";
   const AUTO_CDN_TIERS = ["r2_cdn", "r2", "mirror_jsdelivr", "mirror_github", "jsdelivr", "github"];
+  // r2.dev 公共访问已于 2026-11-21 关闭（防刷加固）。该层仍保留在 CDN 控制台
+  // 展示（外观不变），但不再参与任何自动降级/回退链路。
+  const RETIRED_CDN_TIERS = new Set(["r2"]);
+  const AUTO_FALLBACK_TIERS = AUTO_CDN_TIERS.filter((tier) => !RETIRED_CDN_TIERS.has(tier));
   const tierProbeInFlight = new Map();
   const tierLastOkAt = new Map();
   const tierErrBurst = new Map();
@@ -1358,7 +1362,7 @@
 
   function getActiveEffectiveTier() {
     if (state.cdnMode !== "auto") return state.cdnMode;
-    return AUTO_CDN_TIERS[Math.min(state.autoTierIdx, AUTO_CDN_TIERS.length - 1)];
+    return AUTO_FALLBACK_TIERS[Math.min(state.autoTierIdx, AUTO_FALLBACK_TIERS.length - 1)];
   }
 
   function getSpriteUrl(cfid, folder, idx) {
@@ -1667,9 +1671,10 @@
     if (!CDN_TIER_META[tier]) return;
     const isDown = getTierHealth(tier) === "down";
     const locked = tier === "r2" && isR2Locked();
+    const retired = RETIRED_CDN_TIERS.has(tier);
     state.cdnInspectedTier = tier;
 
-    if (isDown || locked) {
+    if (isDown || locked || retired) {
       renderCdnModal();
       const targetRow = els.cdnTierList && els.cdnTierList.querySelector(`[data-tier="${tier}"]`);
       if (targetRow) {
@@ -1701,8 +1706,8 @@
     if (state.cdnMode !== "auto") return Promise.resolve(false);
     if (getActiveEffectiveTier() !== failedTier) return Promise.resolve(true);
 
-    const failedIdx = AUTO_CDN_TIERS.indexOf(failedTier);
-    if (failedIdx < 0 || failedIdx >= AUTO_CDN_TIERS.length - 1) return Promise.resolve(false);
+    const failedIdx = AUTO_FALLBACK_TIERS.indexOf(failedTier);
+    if (failedIdx < 0 || failedIdx >= AUTO_FALLBACK_TIERS.length - 1) return Promise.resolve(false);
 
     if (tierProbeInFlight.has(failedTier)) return tierProbeInFlight.get(failedTier);
 
@@ -1722,8 +1727,8 @@
         if (state.cdnMode !== "auto" || getActiveEffectiveTier() !== failedTier) {
           return false;
         }
-        for (let nextIdx = failedIdx + 1; nextIdx < AUTO_CDN_TIERS.length; nextIdx++) {
-          const cand = AUTO_CDN_TIERS[nextIdx];
+        for (let nextIdx = failedIdx + 1; nextIdx < AUTO_FALLBACK_TIERS.length; nextIdx++) {
+          const cand = AUTO_FALLBACK_TIERS[nextIdx];
           if (await probeTierHealth(cand)) {
             if (state.cdnMode === "auto" && state.autoTierIdx < nextIdx) {
               state.autoTierIdx = nextIdx;
@@ -2863,7 +2868,7 @@
     }
     els.stageImg.dataset.rel = rel;
     els.stageImg.dataset.tier = activeTier;
-    els.stageImg.dataset.fbIdx = String(Math.max(0, AUTO_CDN_TIERS.indexOf(activeTier)));
+    els.stageImg.dataset.fbIdx = String(Math.max(0, AUTO_FALLBACK_TIERS.indexOf(activeTier)));
     els.stageImg.src = url;
     els.stageImg.alt = `${getCharName(ch)} ${labelText}`;
 
@@ -3040,11 +3045,11 @@
           }
           const rel = imgEl.dataset.rel;
           probeAndAdvanceTier(failedTier);
-          const startIdx = AUTO_CDN_TIERS.indexOf(failedTier);
+          const startIdx = Math.max(0, AUTO_FALLBACK_TIERS.indexOf(failedTier));
           const step = imgEl.dataset.fbIdx !== undefined ? Number(imgEl.dataset.fbIdx) : startIdx;
           const nextIdx = step + 1;
-          if (nextIdx >= 0 && nextIdx < AUTO_CDN_TIERS.length && rel) {
-            const nextTier = AUTO_CDN_TIERS[nextIdx];
+          if (nextIdx >= 0 && nextIdx < AUTO_FALLBACK_TIERS.length && rel) {
+            const nextTier = AUTO_FALLBACK_TIERS[nextIdx];
             imgEl.dataset.fbIdx = String(nextIdx);
             imgEl.dataset.tier = nextTier;
             imgEl.src = getUrlForTier(nextTier, rel);
@@ -3101,10 +3106,10 @@
       return await fetchBlob(getUrlForTier(activeTier, rel));
     }
 
-    const startIdx = Math.max(0, AUTO_CDN_TIERS.indexOf(activeTier));
+    const startIdx = Math.max(0, AUTO_FALLBACK_TIERS.indexOf(activeTier));
     let lastErr = null;
-    for (let i = startIdx; i < AUTO_CDN_TIERS.length; i++) {
-      const tier = AUTO_CDN_TIERS[i];
+    for (let i = startIdx; i < AUTO_FALLBACK_TIERS.length; i++) {
+      const tier = AUTO_FALLBACK_TIERS[i];
       try {
         return await fetchBlob(getUrlForTier(tier, rel));
       } catch (err) {
@@ -5137,8 +5142,8 @@
       probeAndAdvanceTier(failedTier);
       const step = Number(els.stageImg.dataset.fbIdx);
       const nextIdx = Number.isFinite(step) ? step + 1 : -1;
-      if (nextIdx > 0 && nextIdx < AUTO_CDN_TIERS.length) {
-        const nextTier = AUTO_CDN_TIERS[nextIdx];
+      if (nextIdx > 0 && nextIdx < AUTO_FALLBACK_TIERS.length) {
+        const nextTier = AUTO_FALLBACK_TIERS[nextIdx];
         els.stageImg.dataset.fbIdx = String(nextIdx);
         els.stageImg.dataset.tier = nextTier;
         els.stageImg.src = getUrlForTier(nextTier, imgRel);
