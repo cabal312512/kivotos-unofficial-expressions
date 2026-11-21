@@ -9,10 +9,50 @@ const COUNTRY_TO_LANG = {
 };
 
 export async function onRequest(context) {
+  const { request } = context;
+
+  if (request.method === "OPTIONS") {
+    return new Response(null, {
+      status: 204,
+      headers: {
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type",
+      },
+    });
+  }
+
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response(JSON.stringify({ ok: false, error: "Method not allowed" }), {
+      status: 405,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+        "Allow": "GET, HEAD, OPTIONS",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
   try {
-    const cf = context.request.cf || {};
+    const reqUrl = new URL(request.url);
+    for (const key of reqUrl.searchParams.keys()) {
+      if (key !== "country") {
+        return new Response(JSON.stringify({ ok: false, error: "Invalid query" }), {
+          status: 400,
+          headers: {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "no-store",
+            "Access-Control-Allow-Origin": "*",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      }
+    }
+
+    const cf = request.cf || {};
     const country = (cf.country || "").toUpperCase();
-    const acceptLang = (context.request.headers.get("accept-language") || "").toLowerCase();
+    const acceptLang = (request.headers.get("accept-language") || "").toLowerCase();
 
     let lang = null;
     if (!country || country === "XX" || country === "T1") {
@@ -37,6 +77,7 @@ export async function onRequest(context) {
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "private, max-age=300, s-maxage=3600",
           "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
         },
       }
     );
@@ -52,6 +93,7 @@ export async function onRequest(context) {
           "Content-Type": "application/json; charset=utf-8",
           "Cache-Control": "private, max-age=300, s-maxage=3600",
           "Access-Control-Allow-Origin": "*",
+          "X-Content-Type-Options": "nosniff",
         },
       }
     );

@@ -139,6 +139,62 @@ async function main() {
   check("POST rate-limit status", res.status, 200);
   check("POST rate-limit payload", { persisted: data.persisted, throttled: data.throttled, total: data.total }, { persisted: false, throttled: true, total: 0 });
 
+  // GET & POST query rejection
+  globalThis.caches = makeCaches(null);
+  res = await onRequest({
+    request: new Request("https://kivotos-unofficial-expressions.pages.dev/api/downloads?x=123", { method: "GET" }),
+    env: { STATS_DB: makeDb() },
+  });
+  check("GET extra query rejected", res.status, 400);
+
+  res = await onRequest({
+    request: new Request("https://kivotos-unofficial-expressions.pages.dev/api/downloads?x=123", {
+      method: "POST",
+      headers: { Origin: ORIGIN, "Content-Type": "application/json" },
+      body: JSON.stringify({ delta: 1 }),
+    }),
+    env: { STATS_DB: makeDb() },
+  });
+  check("POST extra query rejected", res.status, 400);
+
+  // Lazy table creation avoids running CREATE TABLE on every request
+  const executedSqls = [];
+  const countingDb = {
+    prepare(sql) {
+      executedSqls.push(sql);
+      return {
+        args: [],
+        bind(...args) { this.args = args; return this; },
+        async run() { return {}; },
+        async first() { return { total: 42 }; },
+      };
+    },
+  };
+  res = await onRequest({ request: makeRequest("GET"), env: { STATS_DB: countingDb } });
+  check("lazy DDL skips CREATE TABLE on normal GET", executedSqls.length === 1 && !executedSqls.some((s) => /CREATE TABLE/i.test(s)), true);
+
+  let missingOnce = true;
+  const bootstrapSqls = [];
+  const coldEmptyDb = {
+    prepare(sql) {
+      bootstrapSqls.push(sql);
+      return {
+        args: [],
+        bind(...args) { this.args = args; return this; },
+        async run() { missingOnce = false; return {}; },
+        async first() {
+          if (missingOnce && /SELECT/i.test(sql)) throw new Error("D1_ERROR: no such table: site_counters");
+          return { total: 0 };
+        },
+      };
+    },
+  };
+  // Use a separate module import via cache-busting query or reset? tableReady may be true above, so also verify cold module behavior
+  const freshMod = await import(pathToFileURL(path.join(__dirname, "..", "functions", "api", "downloads.js")).href + "?cold=1");
+  res = await freshMod.onRequest({ request: makeRequest("GET"), env: { STATS_DB: coldEmptyDb } });
+  data = await res.json();
+  check("cold no-such-table recovers cleanly", { status: res.status, total: data.total, created: bootstrapSqls.some((s) => /CREATE TABLE/i.test(s)) }, { status: 200, total: 0, created: true });
+
   // unconfigured DB fallback
   res = await onRequest({ request: makeRequest("GET"), env: {} });
   data = await res.json();

@@ -1,5 +1,6 @@
 // Cloudflare Pages Function — Safe Read-Only Sprite Attachment Proxy for In-App WebViews
-const SAFE_PATH_RE = /^CFID_\d+\/[A-Za-z0-9_-]+\/\d+\.webp$/;
+import { isValidSpritePath } from "../../shared/valid_sprites.js";
+
 const UPSTREAM_BASES = [
   "https://ba-cdn.somethingnicehere.com",
   "https://cdn.jsdelivr.net/gh/cabal312512/kivotos-expressions-mirror@main",
@@ -72,8 +73,16 @@ export async function onRequest(context) {
   }
 
   const reqUrl = new URL(request.url);
+  for (const key of reqUrl.searchParams.keys()) {
+    if (key !== "path" && key !== "name") {
+      return new Response("Invalid query", { status: 400 });
+    }
+  }
+  if (reqUrl.searchParams.getAll("path").length > 1 || reqUrl.searchParams.getAll("name").length > 1) {
+    return new Response("Invalid query", { status: 400 });
+  }
   const relPath = (reqUrl.searchParams.get("path") || "").replace(/^\/+/, "");
-  if (!SAFE_PATH_RE.test(relPath)) {
+  if (!isValidSpritePath(relPath)) {
     return new Response("Invalid sprite path", { status: 400 });
   }
 

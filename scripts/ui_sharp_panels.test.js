@@ -177,8 +177,11 @@ check("downloads POST origin guard", APP.includes("Origin not allowed") === fals
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 28", HTML.includes("style.css?v=20261121-28") && HTML.includes("app.js?v=20261121-28"), true);
+check("version 20261122-01", HTML.includes("style.css?v=20261122-01") && HTML.includes("app.js?v=20261122-01"), true);
 check("no quota wording in UI", ["quota", "额度", "額度", "无限额", "無限額", "永不受限", "No limits", "制限なし", "무제한", "1,000 万", "10M/mo"].every((k) => !APP.includes(k)), true);
+check("prod prefers free /cdn-cgi/trace before /api/geo", APP.indexOf('fetch("/cdn-cgi/trace"') < APP.indexOf('fetch("/api/geo")'), true);
+check("429 rate-limit does not condemn tier", APP.includes("err.status !== 429") && APP.includes("resp.status !== 429"), true);
+check("batch ZIP pacer wired", APP.includes("function createBatchPacer(") && APP.includes("await paceBatchFetch();"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

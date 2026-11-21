@@ -38,12 +38,31 @@ function isCrossSiteRequest(request) {
 }
 
 
+let tableReady = false;
+
 async function ensureCounterTable(db) {
+  if (tableReady) return;
   await db
     .prepare(
       "CREATE TABLE IF NOT EXISTS site_counters (key TEXT PRIMARY KEY, total INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL DEFAULT (datetime('now')))"
     )
     .run();
+  tableReady = true;
+}
+
+async function withCounterTable(db, fn) {
+  try {
+    const res = await fn();
+    tableReady = true;
+    return res;
+  } catch (err) {
+    const msg = String((err && err.message) || err || "");
+    if (!tableReady && /no such table/i.test(msg)) {
+      await ensureCounterTable(db);
+      return await fn();
+    }
+    throw err;
+  }
 }
 
 // Edge-cache based anti-abuse guard. The counter page itself is public, but the
@@ -107,19 +126,24 @@ export async function onRequest(context) {
     });
   }
 
+  const reqUrl = new URL(request.url);
+  if (reqUrl.search) {
+    return jsonResponse({ ok: false, error: "Invalid query" }, 400);
+  }
+
   const db = env && env.STATS_DB;
   if (!db) {
     return jsonResponse({ ok: true, total: 0, persisted: false, source: "unconfigured" });
   }
 
   try {
-    await ensureCounterTable(db);
-
     if (request.method === "GET") {
-      const row = await db
-        .prepare("SELECT total FROM site_counters WHERE key = ?1")
-        .bind(COUNTER_KEY)
-        .first();
+      const row = await withCounterTable(db, () =>
+        db
+          .prepare("SELECT total FROM site_counters WHERE key = ?1")
+          .bind(COUNTER_KEY)
+          .first()
+      );
       const total = row && typeof row.total === "number" ? row.total : 0;
       return jsonResponse(
         { ok: true, total, persisted: true, source: "d1" },
@@ -153,12 +177,14 @@ export async function onRequest(context) {
         );
       }
 
-      const row = await db
-        .prepare(
-          "INSERT INTO site_counters (key, total, updated_at) VALUES (?1, ?2, datetime('now')) ON CONFLICT(key) DO UPDATE SET total = site_counters.total + excluded.total, updated_at = datetime('now') RETURNING total"
-        )
-        .bind(COUNTER_KEY, delta)
-        .first();
+      const row = await withCounterTable(db, () =>
+        db
+          .prepare(
+            "INSERT INTO site_counters (key, total, updated_at) VALUES (?1, ?2, datetime('now')) ON CONFLICT(key) DO UPDATE SET total = site_counters.total + excluded.total, updated_at = datetime('now') RETURNING total"
+          )
+          .bind(COUNTER_KEY, delta)
+          .first()
+      );
       const total = row && typeof row.total === "number" ? row.total : delta;
       return jsonResponse({ ok: true, total, persisted: true, source: "d1" });
     }

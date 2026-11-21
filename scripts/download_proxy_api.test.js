@@ -73,10 +73,28 @@ async function main() {
   res = await onRequest({ request: makeRequest("OPTIONS", VALID) });
   check("OPTIONS status", res.status, 405);
 
-  // Input validation
+  // Input & whitelist validation (0 upstream fetches on invalid/nonexistent paths)
+  let badFetchCalls = 0;
+  globalThis.fetch = async () => {
+    badFetchCalls++;
+    return new Response("unexpected", { status: 200 });
+  };
   globalThis.caches = makeCaches(null);
   res = await onRequest({ request: makeRequest("GET", "?path=../../etc/passwd") });
   check("traversal status", res.status, 400);
+  res = await onRequest({ request: makeRequest("GET", "?path=CFID_999/fake/0.webp") });
+  check("nonexistent CFID rejected", res.status, 400);
+  res = await onRequest({ request: makeRequest("GET", "?path=CFID_5/CharID_104/0.webp") });
+  check("excluded CFID_5 rejected", res.status, 400);
+  res = await onRequest({ request: makeRequest("GET", "?path=CFID_6/CharID_104/99999.webp") });
+  check("out-of-bounds sprite idx rejected", res.status, 400);
+  res = await onRequest({ request: makeRequest("GET", "?path=CFID_6/CharID_104/00.webp") });
+  check("leading-zero idx rejected", res.status, 400);
+  res = await onRequest({ request: makeRequest("GET", VALID + "&extra=1") });
+  check("extra query param rejected", res.status, 400);
+  res = await onRequest({ request: makeRequest("GET", VALID + "&path=CFID_6/CharID_104/1.webp") });
+  check("duplicate path param rejected", res.status, 400);
+  check("0 upstream fetches for rejected paths", badFetchCalls, 0);
   res = await onRequest({ request: makeRequest("GET", "?path=CFID_6/CharID_104/0.webp&name=" + "A".repeat(201)) });
   check("long name status", res.status, 400);
 

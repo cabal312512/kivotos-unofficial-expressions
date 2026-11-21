@@ -912,24 +912,65 @@
     state.langMode = "auto";
     els.langSelect.value = "auto";
 
-    if (!mockCountry) {
-      try {
-        const cachedGeo = sessionStorage.getItem("kea_session_geo");
-        if (cachedGeo) {
-          const mapped = mapCountryToLang(cachedGeo);
-          if (mapped) {
-            state.geoCountry = cachedGeo.toUpperCase();
-            state.lang = mapped;
-            els.geoBadge.textContent = `IP: ${state.geoCountry}`;
-            return;
-          }
-        }
-      } catch {}
+    if (mockCountry) {
+      const cc = mockCountry.toUpperCase();
+      const mapped = mapCountryToLang(cc);
+      if (mapped) {
+        state.geoCountry = cc;
+        state.lang = mapped;
+        els.geoBadge.textContent = `IP: ${cc}`;
+      } else {
+        state.lang = "jp";
+        els.geoBadge.textContent = "JP";
+      }
+      return;
     }
 
     try {
-      const geoUrl = mockCountry ? `/api/geo?country=${encodeURIComponent(mockCountry)}` : "/api/geo";
-      const resp = await fetch(geoUrl);
+      const cachedGeo = sessionStorage.getItem("kea_session_geo");
+      if (cachedGeo) {
+        const mapped = mapCountryToLang(cachedGeo);
+        if (mapped) {
+          state.geoCountry = cachedGeo.toUpperCase();
+          state.lang = mapped;
+          els.geoBadge.textContent = `IP: ${state.geoCountry}`;
+          return;
+        }
+      }
+    } catch {}
+
+    const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
+
+    // Production uses Cloudflare's built-in /cdn-cgi/trace first (0 Function invocations).
+    if (!isLocalHost) {
+      try {
+        const traceResp = await fetch("/cdn-cgi/trace", { cache: "no-store" });
+        if (traceResp.ok) {
+          const txt = await traceResp.text();
+          const m = txt.match(/^loc=([A-Z]{2})/m);
+          const cc = m && m[1] ? m[1].toUpperCase() : "";
+          const mapped = mapCountryToLang(cc);
+          if (mapped) {
+            state.geoCountry = cc;
+            state.lang = mapped;
+            els.geoBadge.textContent = `IP: ${cc}`;
+            try {
+              sessionStorage.setItem("kea_session_geo", cc);
+            } catch {}
+            return;
+          }
+          // Cloudflare trace succeeded but country is XX/T1/unknown -> default to jp directly
+          state.lang = "jp";
+          els.geoBadge.textContent = "JP";
+          return;
+        }
+      } catch {
+        // Fallback to /api/geo below only when /cdn-cgi/trace is unreachable
+      }
+    }
+
+    try {
+      const resp = await fetch("/api/geo");
       if (resp.ok) {
         const data = await resp.json();
         const mapped = data && data.country ? mapCountryToLang(data.country) : null;
@@ -938,25 +979,8 @@
           state.lang = mapped;
           els.geoBadge.textContent = `IP: ${state.geoCountry}`;
           try {
-            if (!mockCountry) sessionStorage.setItem("kea_session_geo", state.geoCountry);
+            sessionStorage.setItem("kea_session_geo", state.geoCountry);
           } catch {}
-          return;
-        }
-      }
-    } catch {
-      // Fallback below
-    }
-
-    try {
-      const traceResp = await fetch("/cdn-cgi/trace", { cache: "no-store" });
-      if (traceResp.ok) {
-        const txt = await traceResp.text();
-        const m = txt.match(/^loc=([A-Z]{2})/m);
-        const mapped = m && m[1] ? mapCountryToLang(m[1]) : null;
-        if (mapped) {
-          state.geoCountry = m[1];
-          state.lang = mapped;
-          els.geoBadge.textContent = `IP: ${state.geoCountry}`;
           return;
         }
       }
@@ -1606,7 +1630,8 @@
         signal: ctrl ? ctrl.signal : undefined,
       });
       if (!resp.ok) {
-        markTierHealth(tier, "down");
+        // HTTP 429 indicates temporary per-IP rate limiting rather than an origin outage
+        if (resp.status !== 429) markTierHealth(tier, "down");
         return false;
       }
       if (resp.body && typeof resp.body.cancel === "function") {
@@ -3078,11 +3103,26 @@
     const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : 0;
     try {
       const resp = await fetch(url, { mode: "cors", signal: ctrl ? ctrl.signal : undefined });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      if (!resp.ok) {
+        const err = new Error(`HTTP ${resp.status}`);
+        err.status = resp.status;
+        throw err;
+      }
       return await resp.blob();
     } finally {
       if (timer) clearTimeout(timer);
     }
+  }
+
+  function createBatchPacer(totalItems, minGapMs = 22) {
+    let nextDispatchAt = 0;
+    return async function paceBatchFetch() {
+      if (totalItems <= 120 || getActiveEffectiveTier() !== "r2_cdn") return;
+      const now = Date.now();
+      const wait = Math.max(0, nextDispatchAt - now);
+      nextDispatchAt = Math.max(now, nextDispatchAt) + minGapMs;
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    };
   }
 
   async function fetchSpriteBlob(cfid, folder, idx) {
@@ -3102,7 +3142,8 @@
         return blob;
       } catch (err) {
         lastErr = err;
-        if (i === startIdx) {
+        // On 429 rate-limit burst, fall back cleanly for this file without condemning r2_cdn
+        if (i === startIdx && (!err || err.status !== 429)) {
           await probeAndAdvanceTier(tier, true);
         }
       }
@@ -3471,7 +3512,8 @@
     const filesObj = {};
     const usedCreators = new Map();
     let done = 0;
-    const concurrency = 6;
+    const concurrency = 4;
+    const paceBatchFetch = createBatchPacer(items.length);
     let cursor = 0;
 
     async function worker() {
@@ -3481,6 +3523,7 @@
         const set = item.set;
         const cr = state.creatorById.get(set.cfid);
         if (cr) usedCreators.set(cr.id, cr);
+        await paceBatchFetch();
         const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
         const buf = new Uint8Array(await blob.arrayBuffer());
         const folderName = sanitizeFilename(ch.names.en || `CharID_${ch.cid}`);
@@ -3618,6 +3661,7 @@
       const prepared = [];
       let done = 0;
       const concurrency = 4;
+      const paceBatchFetch = createBatchPacer(items.length);
       let cursor = 0;
 
       async function fetchWorker() {
@@ -3626,6 +3670,7 @@
           const item = items[i];
           const ch = state.charByCid.get(item.cid);
           const set = item.set;
+          await paceBatchFetch();
           const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
           const rel = getSpriteRel(set.cfid, set.folder, item.index);
           const httpsUrl = getUrlForTier(getActiveEffectiveTier(), rel);

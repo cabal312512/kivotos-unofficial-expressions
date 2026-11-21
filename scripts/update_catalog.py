@@ -235,6 +235,12 @@ def main():
     print(f"[ok] totals: {new['meta']['totalSprites']:,} sprites / {new['meta']['totalCharacters']} chars"
           f" / {new['meta']['totalSets']} sets / {new['meta']['totalCreators']} creators")
 
+    try:
+        from gen_valid_sprites import sync_valid_sprites
+        sync_valid_sprites(check_only=False)
+    except Exception as exc:
+        raise SystemExit(f"[fatal] failed to update valid_sprites.js: {exc}")
+
 
 if __name__ == "__main__":
     main()

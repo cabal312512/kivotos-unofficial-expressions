@@ -1,5 +1,6 @@
 // Cloudflare Pages Function — Per-Sprite Heart Likes Counter (D1-backed + Edge Cache Rate Guard)
-const SAFE_PATH_RE = /^CFID_\d+\/[A-Za-z0-9_-]+\/\d+\.webp$/;
+import { isValidSpritePath } from "../../shared/valid_sprites.js";
+
 const COOLDOWN_SEC = 20;
 const IP_WINDOW_SEC = 60;
 const MAX_LIKES_PER_IP_WINDOW = 25;
@@ -48,6 +49,21 @@ async function ensureLikesTable(db) {
     )
     .run();
   tableReady = true;
+}
+
+async function withLikesTable(db, fn) {
+  try {
+    const res = await fn();
+    tableReady = true;
+    return res;
+  } catch (err) {
+    const msg = String((err && err.message) || err || "");
+    if (!tableReady && /no such table/i.test(msg)) {
+      await ensureLikesTable(db);
+      return await fn();
+    }
+    throw err;
+  }
 }
 
 async function readSpriteLikes(db, relPath) {
@@ -112,10 +128,19 @@ export async function onRequest(context) {
   const db = env && env.STATS_DB;
 
   try {
+    const reqUrl = new URL(request.url);
+
     if (request.method === "GET") {
-      const reqUrl = new URL(request.url);
+      for (const key of reqUrl.searchParams.keys()) {
+        if (key !== "path") {
+          return jsonResponse({ ok: false, error: "Invalid query" }, 400);
+        }
+      }
+      if (reqUrl.searchParams.getAll("path").length > 1) {
+        return jsonResponse({ ok: false, error: "Invalid query" }, 400);
+      }
       const relPath = (reqUrl.searchParams.get("path") || "").replace(/^\/+/, "");
-      if (!SAFE_PATH_RE.test(relPath)) {
+      if (!isValidSpritePath(relPath)) {
         return jsonResponse({ ok: false, error: "Invalid sprite path" }, 400);
       }
       if (!db) {
@@ -125,8 +150,7 @@ export async function onRequest(context) {
           "public, max-age=15, s-maxage=60, stale-while-revalidate=120"
         );
       }
-      await ensureLikesTable(db);
-      const likes = await readSpriteLikes(db, relPath);
+      const likes = await withLikesTable(db, () => readSpriteLikes(db, relPath));
       return jsonResponse(
         { ok: true, likes, persisted: true, source: "d1" },
         200,
@@ -138,6 +162,9 @@ export async function onRequest(context) {
       if (isCrossSiteRequest(request)) {
         return jsonResponse({ ok: false, error: "Forbidden" }, 403);
       }
+      if (reqUrl.search) {
+        return jsonResponse({ ok: false, error: "Invalid query" }, 400);
+      }
       let relPath = "";
       try {
         const body = await request.json();
@@ -145,26 +172,27 @@ export async function onRequest(context) {
       } catch {
         relPath = "";
       }
-      if (!SAFE_PATH_RE.test(relPath)) {
+      if (!isValidSpritePath(relPath)) {
         return jsonResponse({ ok: false, error: "Invalid sprite path" }, 400);
       }
       if (!db) {
         return jsonResponse({ ok: true, likes: 1, persisted: false, source: "unconfigured" });
       }
-      await ensureLikesTable(db);
 
       const throttled = await checkEdgeRateLimit(request, relPath);
       if (throttled) {
-        const likes = await readSpriteLikes(db, relPath);
+        const likes = await withLikesTable(db, () => readSpriteLikes(db, relPath));
         return jsonResponse({ ok: true, likes, persisted: true, throttled: true, source: "d1" });
       }
 
-      const row = await db
-        .prepare(
-          "INSERT INTO sprite_likes (key, likes, updated_at) VALUES (?1, 1, datetime('now')) ON CONFLICT(key) DO UPDATE SET likes = sprite_likes.likes + 1, updated_at = datetime('now') RETURNING likes"
-        )
-        .bind(relPath)
-        .first();
+      const row = await withLikesTable(db, () =>
+        db
+          .prepare(
+            "INSERT INTO sprite_likes (key, likes, updated_at) VALUES (?1, 1, datetime('now')) ON CONFLICT(key) DO UPDATE SET likes = sprite_likes.likes + 1, updated_at = datetime('now') RETURNING likes"
+          )
+          .bind(relPath)
+          .first()
+      );
       const likes = row && typeof row.likes === "number" ? Math.max(0, row.likes) : 1;
       return jsonResponse({ ok: true, likes, persisted: true, source: "d1" });
     }
