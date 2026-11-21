@@ -300,7 +300,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/a8357e9d-4883-4dc9-8501-69dffbf1d8cd/rollback`（回到 `20261121-05`）；更早可用 `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/0e8c1dc6-e20f-4890-8fae-5e856251a3f0/rollback`（回到 `20261121-06`）；更早可用 `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
