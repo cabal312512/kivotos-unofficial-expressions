@@ -152,7 +152,7 @@ kivotos-unofficial-expressions/
 │  ├─ build_catalog.py      # Rebuilds public/data/catalog.json & refreshes UI assets
 │  ├─ sync_r2.py            # Resumable incremental sprite upload to Cloudflare R2 (dry-run by default)
 │  ├─ update_catalog.py     # Offline catalog.json recalculator (no network, dry-run by default)
-│  ├─ telemetry_lights.test.js # Node regression test for the four telemetry lights (18 assertions)
+│  ├─ telemetry_lights.test.js # Node regression test for the four telemetry lights (20 assertions)
 │  └─ dev_server.py         # Zero-dependency local static & sprite proxy server (port 8080)
 └─ public/                  # Deployable static output directory (183 files, ~10.55 MB)
    ├─ _headers              # Cache-Control & security headers for Cloudflare Pages
