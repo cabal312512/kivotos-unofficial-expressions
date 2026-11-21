@@ -66,10 +66,10 @@
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-21`、`app.js?v=20261121-21`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-21T11:26:21Z`（= 11-21 19:26 +08，部署 `2a82c982`，版本 `20261121-21`；预发 `83c4f3b9` 先通过） |
-| 仓库同步 | 本地 `main` = origin（代码提交 `a8e2838`，HEAD `af41d97`）= 线上部署内容（版本 21），四个核心文件 SHA256 逐字节一致 |
-| D1 累计导出 | **234,829**（2026-11-21 19:26 部署后复核，`source: d1`） |
+| 线上 HTML | 200；`style.css?v=20261121-22`、`app.js?v=20261121-22`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-21T11:37:18Z`（= 11-21 19:37 +08，部署 `8d895d04`，版本 `20261121-22`；预发 `493c7538` 先通过） |
+| 仓库同步 | 本地 `main` = origin（`426fc09`）= 线上部署内容（版本 22），四个核心文件 SHA256 逐字节一致 |
+| D1 累计导出 | **234,888**（2026-11-21 19:37 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
@@ -201,6 +201,15 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+### 2026-11-21 19:37 · 批次 11：手机 toast / 保存浮层 / 动效性能（版本 22 上线）
+- **手机保存提示（toast）**：改为右下角紧凑小卡（`width: min(348px, …)`、`env(safe-area-inset-bottom)` 安全区、标题/副标题单行省略、按钮与关闭收紧）；≤360px 窄屏自动换行并让按钮独占一行。
+- **内置浏览器保存浮层**：去掉右上角小直角装饰；红色提示区改为「徽章 + 复制链接」同一行、正文占下一行的网格结构；预览区/按钮/错误条继续收敛，按钮桌面右对齐、手机整行。
+- **动效性能（手机/平板）**：教程气泡闪烁从 `box-shadow` 重绘改为仅 `opacity` 脉冲；容器级 `hint-flash/sets-flash` 闪烁在 ≤1024 关闭；礼花粒子 48/64/88 → **36/50/88**，手机端只画矩形（星星仅桌面），并限制到 ~45fps（帧间隔 20ms）。
+- 测试：`ui_sharp_panels` **87**、`changelog_pill` 35、`creator_x_banner` 40、`lang_hint` 11、`telemetry_lights` 18 全部通过；CSS 括号平衡/无粘连。
+- 部署：预发 `493c7538` 通过 → 生产 `8d895d04`；线上版本 22、四个核心文件 SHA256 与本地一致、接口正常（D1 234,888）。
+- 回滚锚点：上一生产部署 `2a82c982`（版本 21）。
+
+
 ### 2026-11-21 19:26 · 批次 10：UI 精修 + 内置浏览器助手 + 日语回退（版本 21 上线）
 - **默认语言回退**：IP 检测失败/未知国家时默认 **日语**（`app.js` 初始 lang / 检测失败 / i18n 兜底 + `geo.js` 两条回退 + `<html lang="ja">` + 本地 dev mock）；单元验证 unknown/XX/异常 → jp，DE → en，SG+zh → zh_cn。
 - **更新日志**：胶囊加载时的**双闪黄光已移除**（胶囊左侧琥珀点 0.26s 快闪保留）；日志弹层内**最新一天**的红色“新增差分”行左侧标记改为**琥珀色圆点、同样 0.26s 快闪**。
@@ -303,7 +312,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–10 已提交并 push；**线上已部署** `2a82c982`（版本 `20261121-21`）。上一生产部署 `18868975-0fd6-469d-8038-c85f62201be8`（版本 08）可作回滚锚点。
+当前状态：批次 1–11 已提交并 push；**线上已部署** `8d895d04`（版本 `20261121-22`）。上一生产部署 `2a82c982`（版本 21）可作回滚锚点。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -311,7 +320,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/18868975-0fd6-469d-8038-c85f62201be8/rollback`（回到 `20261121-08`）；更早可用 `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
+| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/2a82c982-c8f1-49bf-bbe2-7788a744a35c/rollback`（回到 `20261121-21`）；更早可用 `18868975-…` / `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
