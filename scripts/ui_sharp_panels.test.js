@@ -167,12 +167,17 @@ check("inspector corner tick removed", CSS.includes(".inspector-pane.hud-frame::
 check("r2 retired from fallback", APP.includes('const RETIRED_CDN_TIERS = new Set(["r2"])') && APP.includes("const AUTO_FALLBACK_TIERS = AUTO_CDN_TIERS.filter"), true);
 check("fallback engine uses active list", APP.includes("return AUTO_FALLBACK_TIERS[Math.min(state.autoTierIdx, AUTO_FALLBACK_TIERS.length - 1)];"), true);
 check("cdn console still shows 6 tiers", APP.includes("els.cdnTierList.innerHTML = AUTO_CDN_TIERS.map"), true);
-check("retired tier not manually selectable", APP.includes("const retired = RETIRED_CDN_TIERS.has(tier);") && APP.includes("if (isDown || locked || retired)"), true);
+check("r2 row uses unavailable state", APP.includes("const retired = RETIRED_CDN_TIERS.has(tier);") && APP.includes("const isDown = health === \"down\" || retired;") && !APP.includes("isR2Locked"), true);
+check("r2 never probed by console", APP.includes("// The retired r2.dev tier is intentionally never probed: it stays locked."), true);
+check("footer gap tightened", CSS.includes("padding: 18px 22px 24px;") && CSS.includes("margin: 0 auto 16px;"), true);
+check("telemetry rtt thresholds tightened", APP.includes("TELEMETRY_RTT_OK_MS = 250") && APP.includes("TELEMETRY_RTT_WARN_MS = 800"), true);
+check("cdn hard-down wiring", APP.includes("cdnChainDown: Boolean(state.cdnChainDown)") && APP.includes("allTiersDown: tierStates.every"), true);
+check("retired tier not manually selectable", APP.includes("const retired = RETIRED_CDN_TIERS.has(tier);") && APP.includes("if (isDown || retired)"), true);
 check("downloads POST origin guard", APP.includes("Origin not allowed") === false && (function(){ const fs=require("fs"); const d=fs.readFileSync(require("path").join(__dirname,"..","functions","api","downloads.js"),"utf8").replace(/\r\n/g,"\n"); return d.includes("function isAllowedOrigin(request)") && d.includes("function isPostRateLimited(request)") && d.includes("MAX_POSTS_PER_IP_WINDOW = 60") && d.includes('"Invalid delta"'); })(), true);
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 25", HTML.includes("style.css?v=20261121-25") && HTML.includes("app.js?v=20261121-25"), true);
+check("version 27", HTML.includes("style.css?v=20261121-27") && HTML.includes("app.js?v=20261121-27"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

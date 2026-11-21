@@ -9,7 +9,7 @@ if (!m) {
 }
 const compute = new Function(m[1] + "; return computeTelemetryLights;")();
 
-const TH = { rttOk: 800, rttWarn: 2500 };
+const TH = { rttOk: 250, rttWarn: 800 };
 let pass = 0;
 let fail = 0;
 
@@ -25,9 +25,9 @@ function check(name, actual, expected) {
 }
 
 const clientOk = { online: true, tierStatus: "ok", fallbackActive: false };
-const clientUnknown = { online: true, tierStatus: "unknown", fallbackActive: false };
-const clientDown = { online: true, tierStatus: "down", fallbackActive: false };
-const clientFallback = { online: true, tierStatus: "ok", fallbackActive: true };
+const clientUnknown = { online: true, tierStatus: "unknown", fallbackActive: false, allTiersDown: false, cdnChainDown: false };
+const clientDown = { online: true, tierStatus: "down", fallbackActive: false, allTiersDown: false, cdnChainDown: false };
+const clientFallback = { online: true, tierStatus: "ok", fallbackActive: true, allTiersDown: false, cdnChainDown: false };
 
 // 1. before first probe: nothing real known yet
 check("cold start", compute(null, clientUnknown, TH), {
@@ -66,7 +66,7 @@ check("500", compute({ at: 1, ok: false, status: 500, persisted: false, source: 
   fnc: { status: "warn", badge: "HTTP 500" },
   db: { status: "error", badge: "ERR" },
   cdn: { status: "ok", badge: "OK" },
-  net: { status: "ok", badge: "300ms" },
+  net: { status: "warn", badge: "SLOW" },
 });
 
 // 6. network error -> fnc red, db red, net red
@@ -78,22 +78,24 @@ check("network down", compute({ at: 1, ok: false, status: 0, persisted: false, s
 });
 
 // 7. browser offline overrides everything net-related
-check("browser offline", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 50, error: "" }, { online: false, tierStatus: "ok", fallbackActive: false }, TH), {
+check("browser offline", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 50, error: "" }, { online: false, tierStatus: "ok", fallbackActive: false, allTiersDown: false, cdnChainDown: false }, TH), {
   fnc: { status: "ok", badge: "OK" },
   db: { status: "ok", badge: "D1" },
-  cdn: { status: "ok", badge: "OK" },
+  cdn: { status: "error", badge: "DOWN" },
   net: { status: "error", badge: "OFFLINE" },
 });
 
-// 8. rtt thresholds (800 ok / 801 warn / 2500 warn / 2501 error)
-check("rtt 800", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 800, error: "" }, clientOk, TH).net, { status: "ok", badge: "800ms" });
-check("rtt 801", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 801, error: "" }, clientOk, TH).net, { status: "warn", badge: "SLOW" });
-check("rtt 2500", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 2500, error: "" }, clientOk, TH).net, { status: "warn", badge: "SLOW" });
-check("rtt 2501", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 2501, error: "" }, clientOk, TH).net, { status: "error", badge: "SLOW" });
+// 8. rtt thresholds (250 ok / 251 warn / 800 warn / 801 error)
+check("rtt 250", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 250, error: "" }, clientOk, TH).net, { status: "ok", badge: "250ms" });
+check("rtt 251", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 251, error: "" }, clientOk, TH).net, { status: "warn", badge: "SLOW" });
+check("rtt 800", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 800, error: "" }, clientOk, TH).net, { status: "warn", badge: "SLOW" });
+check("rtt 801", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 801, error: "" }, clientOk, TH).net, { status: "error", badge: "SLOW" });
 
-// 9. CDN light: tier down = red, fallback active = amber
+// 9. CDN light: tier down / chain exhausted / offline = red, fallback active = amber
 check("tier down", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 100, error: "" }, clientDown, TH).cdn, { status: "error", badge: "DOWN" });
 check("fallback", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 100, error: "" }, clientFallback, TH).cdn, { status: "warn", badge: "FALLBACK" });
+check("all tiers down", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 100, error: "" }, { online: true, tierStatus: "unknown", fallbackActive: false, allTiersDown: true, cdnChainDown: false }, TH).cdn, { status: "error", badge: "DOWN" });
+check("chain hard down", compute({ at: 1, ok: true, status: 200, persisted: true, source: "d1", rtt: 100, error: "" }, { online: true, tierStatus: "ok", fallbackActive: true, allTiersDown: false, cdnChainDown: true }, TH).cdn, { status: "error", badge: "DOWN" });
 
 // 10. bad json marks fnc degraded
 check("bad json", compute({ at: 1, ok: false, status: 200, persisted: false, source: "", rtt: 100, error: "bad-json" }, clientOk, TH), {

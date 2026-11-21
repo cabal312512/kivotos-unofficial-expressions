@@ -857,6 +857,7 @@
     likeFetchTimer: 0,
     likeClickTimestamps: [],
     telemetrySnapshot: null,
+    cdnChainDown: false,
   };
 
   const els = {};
@@ -1480,10 +1481,6 @@
     return tierHealth.get(tier) || "unknown";
   }
 
-  function isR2Locked() {
-    return getTierHealth("r2_cdn") !== "down";
-  }
-
   function updateCdnTriggerUI() {
     if (!els.cdnTriggerBtn || !els.cdnTriggerLed || !els.cdnTriggerLabel) return;
     const activeTier = getActiveEffectiveTier();
@@ -1500,7 +1497,6 @@
     if (!els.cdnModal || !els.cdnTierList || !els.cdnDetailPanel) return;
     const activeTier = getActiveEffectiveTier();
     const inspectedTier = CDN_TIER_META[state.cdnInspectedTier] ? state.cdnInspectedTier : activeTier;
-    const r2Locked = isR2Locked();
 
     const downArrowSvg = `<svg width="10" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.5v8"/><path d="M2.8 6.8 6 10l3.2-3.2"/></svg>`;
 
@@ -1509,16 +1505,16 @@
       const health = getTierHealth(tier);
       const isSelected = tier === activeTier;
       const isInspected = tier === inspectedTier;
-      const isDown = health === "down";
-      const locked = tier === "r2" && r2Locked;
+      const retired = RETIRED_CDN_TIERS.has(tier);
+      // Retired tiers use the existing "unavailable" (down) visual state:
+      // LED fully extinguished, grey bezel, unavailable badge.
+      const isDown = health === "down" || retired;
 
       let badgeHtml = "";
       if (isDown) {
         badgeHtml = `<span class="cdn-tier-state state-down">${t("cdnStateDown")}</span>`;
       } else if (isSelected) {
         badgeHtml = `<span class="cdn-tier-state state-active">${t("cdnStateActive")}</span>`;
-      } else if (locked) {
-        badgeHtml = `<span class="cdn-tier-state state-locked" aria-label="${t("cdnStateLocked")}">🔒</span>`;
       }
 
       const ledCls = `cdn-led tier-${tier}${isDown ? " is-down" : isSelected ? " is-selected" : ""}`;
@@ -1527,12 +1523,11 @@
         `tier-${tier}`,
         isSelected ? "is-selected" : "",
         isInspected ? "is-inspected" : "",
-        locked ? "is-locked" : "",
         isDown ? "is-down" : "",
       ].filter(Boolean).join(" ");
 
       const rowHtml = `
-        <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${(isDown || locked) ? 'aria-disabled="true"' : ""}>
+        <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${isDown ? 'aria-disabled="true"' : ""}>
           <span class="cdn-led-bezel${isDown ? " is-down-bezel" : ""}"><span class="${ledCls}" aria-hidden="true"></span></span>
           <span class="cdn-tier-name">${meta.name}</span>
           ${badgeHtml}
@@ -1549,16 +1544,14 @@
     const dMeta = CDN_TIER_META[inspectedTier];
     const dHealth = getTierHealth(inspectedTier);
     const dSelected = inspectedTier === activeTier;
-    const dDown = dHealth === "down";
-    const dLocked = inspectedTier === "r2" && r2Locked;
+    const dRetired = RETIRED_CDN_TIERS.has(inspectedTier);
+    const dDown = dHealth === "down" || dRetired;
 
     let dBadgeHtml = "";
     if (dDown) {
       dBadgeHtml = `<span class="cdn-tier-state state-down">${t("cdnStateDown")}</span>`;
     } else if (dSelected) {
       dBadgeHtml = `<span class="cdn-tier-state state-active">${t("cdnStateActive")}</span>`;
-    } else if (dLocked) {
-      dBadgeHtml = `<span class="cdn-tier-state state-locked">🔒 ${t("cdnStateLocked")}</span>`;
     }
 
     const dLedCls = `cdn-led tier-${inspectedTier}${dDown ? " is-down" : dSelected ? " is-selected" : ""}`;
@@ -1566,10 +1559,10 @@
     const riskText = dMeta.risk[state.lang] || dMeta.risk.en;
 
     let noticeHtml = "";
-    if (dDown) {
-      noticeHtml = `<div class="cdn-detail-notice notice-down"><span>${t("cdnDownBanner")}</span><button type="button" class="cdn-mini-action-btn" data-cdn-action="retry" data-tier="${inspectedTier}">${t("cdnRetryBtn")}</button></div>`;
-    } else if (dLocked) {
+    if (dRetired) {
       noticeHtml = `<div class="cdn-detail-notice notice-locked"><span>${t("cdnLockedBanner")}</span></div>`;
+    } else if (dDown) {
+      noticeHtml = `<div class="cdn-detail-notice notice-down"><span>${t("cdnDownBanner")}</span><button type="button" class="cdn-mini-action-btn" data-cdn-action="retry" data-tier="${inspectedTier}">${t("cdnRetryBtn")}</button></div>`;
     } else if (state.cdnMode !== "auto" && getTierHealth("r2_cdn") !== "down") {
       noticeHtml = `<div class="cdn-detail-notice notice-ok"><span>${t("cdnOkBanner")}</span><button type="button" class="cdn-mini-action-btn" data-cdn-action="restore">${t("cdnRestorePrimaryBtn")}</button></div>`;
     }
@@ -1604,6 +1597,7 @@
 
   function markTierHealth(tier, status) {
     if (!tier || !CDN_TIER_META[tier]) return;
+    if (status === "ok") state.cdnChainDown = false;
     if (tierHealth.get(tier) === status) return;
     tierHealth.set(tier, status);
     refreshCdnUi();
@@ -1642,10 +1636,9 @@
     const now = Date.now();
     if (!force && now - state.lastModalProbeAt < 15000) return;
     state.lastModalProbeAt = now;
-    const primaryOk = await probeTierHealth("r2_cdn");
-    const targets = primaryOk
-      ? ["mirror_jsdelivr", "mirror_github", "jsdelivr", "github"]
-      : ["r2", "mirror_jsdelivr", "mirror_github", "jsdelivr", "github"];
+    await probeTierHealth("r2_cdn");
+    // The retired r2.dev tier is intentionally never probed: it stays locked.
+    const targets = ["mirror_jsdelivr", "mirror_github", "jsdelivr", "github"];
     await Promise.allSettled(targets.map((tier) => probeTierHealth(tier)));
     if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
       renderCdnModal();
@@ -1670,11 +1663,10 @@
   function applyTierSelection(tier, rowEl = null) {
     if (!CDN_TIER_META[tier]) return;
     const isDown = getTierHealth(tier) === "down";
-    const locked = tier === "r2" && isR2Locked();
     const retired = RETIRED_CDN_TIERS.has(tier);
     state.cdnInspectedTier = tier;
 
-    if (isDown || locked || retired) {
+    if (isDown || retired) {
       renderCdnModal();
       const targetRow = els.cdnTierList && els.cdnTierList.querySelector(`[data-tier="${tier}"]`);
       if (targetRow) {
@@ -1730,6 +1722,7 @@
         for (let nextIdx = failedIdx + 1; nextIdx < AUTO_FALLBACK_TIERS.length; nextIdx++) {
           const cand = AUTO_FALLBACK_TIERS[nextIdx];
           if (await probeTierHealth(cand)) {
+            state.cdnChainDown = false;
             if (state.cdnMode === "auto" && state.autoTierIdx < nextIdx) {
               state.autoTierIdx = nextIdx;
               tierErrBurst.clear();
@@ -3028,10 +3021,12 @@
         imgEl.dataset.rel = itemRel;
         imgEl.dataset.tier = activeTier;
         if (imgEl.complete && imgEl.naturalWidth > 0) {
+          state.cdnChainDown = false;
           imgWrap.classList.add("loaded");
           if (imgEl.dataset.tier) markTierHealth(imgEl.dataset.tier, "ok");
         } else {
           imgEl.addEventListener("load", () => {
+            state.cdnChainDown = false;
             imgWrap.classList.add("loaded");
             if (imgEl.dataset.tier) markTierHealth(imgEl.dataset.tier, "ok");
           }, { once: true });
@@ -3054,6 +3049,7 @@
             imgEl.dataset.tier = nextTier;
             imgEl.src = getUrlForTier(nextTier, rel);
           } else {
+            state.cdnChainDown = true;
             imgWrap.classList.add("loaded");
           }
         });
@@ -3111,7 +3107,9 @@
     for (let i = startIdx; i < AUTO_FALLBACK_TIERS.length; i++) {
       const tier = AUTO_FALLBACK_TIERS[i];
       try {
-        return await fetchBlob(getUrlForTier(tier, rel));
+        const blob = await fetchBlob(getUrlForTier(tier, rel));
+        state.cdnChainDown = false;
+        return blob;
       } catch (err) {
         lastErr = err;
         if (i === startIdx) {
@@ -3119,6 +3117,7 @@
         }
       }
     }
+    state.cdnChainDown = true;
     throw lastErr || new Error("Failed to fetch sprite from all CDN tiers");
   }
 
@@ -4253,8 +4252,9 @@
 
   /* ---- 4-light system telemetry: every light is real, sharing one cached probe ---- */
   const TELEMETRY_TTL_MS = 60000;
-  const TELEMETRY_RTT_OK_MS = 800;
-  const TELEMETRY_RTT_WARN_MS = 2500;
+  // Green must really mean fast edge RTT; several hundred ms is a warning.
+  const TELEMETRY_RTT_OK_MS = 250;
+  const TELEMETRY_RTT_WARN_MS = 800;
 
   /* TELEMETRY_PURE_START */
   function computeTelemetryLights(snapshot, client, thresholds) {
@@ -4263,6 +4263,8 @@
     const online = !client || client.online !== false;
     const tierStatus = (client && client.tierStatus) || "unknown";
     const fallbackActive = Boolean(client && client.fallbackActive);
+    const allTiersDown = Boolean(client && client.allTiersDown);
+    const cdnChainDown = Boolean(client && client.cdnChainDown);
     const result = {
       fnc: { status: "standby", badge: "..." },
       db: { status: "standby", badge: "..." },
@@ -4289,7 +4291,9 @@
       }
     }
 
-    if (tierStatus === "ok") {
+    if (!online || cdnChainDown || allTiersDown) {
+      result.cdn = { status: "error", badge: "DOWN" };
+    } else if (tierStatus === "ok") {
       result.cdn = fallbackActive
         ? { status: "warn", badge: "FALLBACK" }
         : { status: "ok", badge: "OK" };
@@ -4330,10 +4334,13 @@
 
   function collectTelemetryClientSignals() {
     const effectiveTier = getActiveEffectiveTier();
+    const tierStates = AUTO_FALLBACK_TIERS.map((tier) => getTierHealth(tier));
     return {
       online: typeof navigator === "undefined" ? true : navigator.onLine !== false,
       tierStatus: getTierHealth(effectiveTier),
       fallbackActive: state.cdnMode === "auto" ? state.autoTierIdx > 0 : true,
+      allTiersDown: tierStates.every((status) => status === "down"),
+      cdnChainDown: Boolean(state.cdnChainDown),
     };
   }
 
@@ -5122,6 +5129,7 @@
     });
 
     els.stageImg.addEventListener("load", () => {
+      state.cdnChainDown = false;
       els.stageSpinner.classList.add("hidden");
       if (els.stageImg.dataset.tier) markTierHealth(els.stageImg.dataset.tier, "ok");
     });
@@ -5148,6 +5156,7 @@
         els.stageImg.dataset.tier = nextTier;
         els.stageImg.src = getUrlForTier(nextTier, imgRel);
       } else {
+        state.cdnChainDown = true;
         els.stageSpinner.classList.add("hidden");
       }
     });
