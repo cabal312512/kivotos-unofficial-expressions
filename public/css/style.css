@@ -8092,38 +8092,3 @@ body {
     justify-content: flex-end;
   }
 }
-
-
-/* Mobile perf: hint bubbles pulse with opacity only (no box-shadow repaint),
-   and the heavy container flash is disabled on phones/tablets. */
-@media (max-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .control-group-box.hint-flash,
-  .sets-control-box.sets-flash {
-    animation: none;
-  }
-
-  .lang-hint-bubble.bubble-flash {
-    animation: bubbleInDown 0.28s var(--spring), bubbleOpacityPulse 0.5s ease-in-out 0.08s 2;
-  }
-
-  .creator-hint-bubble.bubble-flash {
-    animation: bubbleInUp 0.28s var(--spring), bubbleOpacityPulse 0.5s ease-in-out 0.06s 2;
-  }
-
-  .sets-hint-bubble.bubble-flash {
-    animation: bubbleInDown 0.28s var(--spring), bubbleOpacityPulse 0.5s ease-in-out 0.06s 2;
-  }
-
-  .splitter-hint-bubble.bubble-flash {
-    animation: splitterBubbleIn 0.28s var(--spring), bubbleOpacityPulse 0.5s ease-in-out 0.06s 2;
-  }
-}
-
-@keyframes bubbleOpacityPulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}

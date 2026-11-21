@@ -157,8 +157,6 @@ check("save sheet warning grid", CSS.includes(".save-sheet-card .save-inapp-bann
 // ---- I2. mobile toast + performance guards ----
 check("mobile toast compact", CSS.includes("width: min(348px, calc(100vw - 20px))") && CSS.includes(".credit-toast .toast-title"), true);
 check("mobile toast tiny-screen fallback", CSS.includes("@media (max-width: 360px)") && CSS.includes(".credit-toast .toast-body"), true);
-check("bubble pulse cheap", CSS.includes("@keyframes bubbleOpacityPulse") && CSS.includes("bubbleOpacityPulse 0.5s ease-in-out 0.06s 2"), true);
-check("bubble heavy flash disabled on mobile", CSS.includes(".control-group-box.hint-flash") && CSS.includes("animation: none"), true);
 check("confetti mobile budget", APP.includes("vw < 640 ? 36 : vw <= 1024 ? 50 : 88"), true);
 check("confetti mobile fps cap", APP.includes("ts - lastTs < 20"), true);
 check("confetti stars desktop only", APP.includes("star: vw > 1024 && i % 5 === 0"), true);
@@ -168,7 +166,7 @@ const braceBalance = (CSS.match(/{/g) || []).length - (CSS.match(/}/g) || []).le
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 22", HTML.includes("style.css?v=20261121-22") && HTML.includes("app.js?v=20261121-22"), true);
+check("version 23", HTML.includes("style.css?v=20261121-23") && HTML.includes("app.js?v=20261121-23"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
