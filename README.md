@@ -68,7 +68,7 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
       <h3>🌍 5-Language Edge IP Detection</h3>
       <ul>
         <li>Supports <code>English</code>, <code>日本語</code>, <code>한국어</code>, <code>简体中文</code>, and <code>繁體中文</code> across UI, school tabs, search keywords, mood tags, and copyright modals.</li>
-        <li>Cloudflare Pages Edge Function (<code>functions/api/geo.js</code>) detects <code>request.cf.country</code> automatically (defaulting to Korean <code>kr</code> when undetected).</li>
+        <li>Primary language detection uses Cloudflare's zero-cost <code>/cdn-cgi/trace</code> with fallback to the standalone Worker edge API (<code>worker/src/geo.js</code>), defaulting to Korean <code>kr</code> in legacy config or Japanese <code>jp</code> when undetected.</li>
         <li>Every download displays a 1-click English attribution snippet with links back to the original creator.</li>
       </ul>
     </td>
@@ -142,11 +142,16 @@ kivotos-unofficial-expressions/
 ├─ package.json             # NPM convenience scripts & project metadata
 ├─ wrangler.toml            # Cloudflare Pages config + D1 binding (STATS_DB)
 ├─ .gitignore               # Excludes local caches, wrangler state, logs & token files
-├─ functions/
-│  └─ api/
+├─ shared/
+│  └─ valid_sprites.js     # Generated 357-set / 68,670-sprite whitelist (imported by Worker & tests)
+├─ worker/                  # Standalone Cloudflare Worker (ba-api.somethingnicehere.com)
+│  ├─ wrangler.toml         # Worker config (workers_dev=false, preview_urls=false, D1 binding)
+│  └─ src/
+│     ├─ index.js           # Unified router (/api/geo, /api/likes, /api/downloads, /api/download)
+│     ├─ cors.js            # Strict Origin/Referer/CORS allowlist & JSON response helper
 │     ├─ geo.js             # Edge IP country -> EN / JP / KR / ZH_CN / ZH_TW
-│     ├─ likes.js           # Per-sprite likes (D1 + edge-cache rate guard)
-│     ├─ downloads.js       # Global cumulative export counter (D1, same-origin + edge-cache rate guard)
+│     ├─ likes.js           # Per-sprite likes (D1 + edge cache + rate guard)
+│     ├─ downloads.js       # Global cumulative export counter (D1 + edge cache + rate guard)
 │     └─ download.js        # Attachment proxy for in-app WebViews
 ├─ scripts/
 │  ├─ build_catalog.py      # Rebuilds public/data/catalog.json & refreshes UI assets
@@ -181,7 +186,8 @@ python scripts/dev_server.py
 ### Deploy to Cloudflare Pages / Static Host
 
 - Publish directly from `public/` (`183` static files, `~10.55 MB` total — no build step required).
-- Deploying from the repository root on Cloudflare Pages also picks up `functions/`: `/api/geo` (edge IP language detection), `/api/likes`, `/api/downloads` and `/api/download` (attachment proxy for in-app WebViews). The `STATS_DB` D1 binding lives in `wrangler.toml`; likes and the cumulative counter degrade gracefully if the backend is unavailable, while browsing and export keep working.
+- Publish `public/` as a **100% pure-static Cloudflare Pages site** (`183` static files, `~10.55 MB` total — no build step and no `functions/` bundle required).
+- Dynamic APIs (`/api/geo`, `/api/likes`, `/api/downloads`, `/api/download`) run separately from `worker/` as a standalone Cloudflare Worker (`kivotos-archive-api` on `https://ba-api.somethingnicehere.com`, behind Zone WAF with `workers_dev = false` and `STATS_DB` D1 binding). Likes and the cumulative counter degrade gracefully if the API Worker is unavailable, while browsing and export keep working.
 - If a public R2 bucket URL is ever re-enabled, point the retired display-only Tier 2 at it before loading `js/app.js` via `window.R2_PUBLIC_URL = "https://your-r2-domain.example.com"`.
 
 ---

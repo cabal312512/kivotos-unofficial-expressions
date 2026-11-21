@@ -9,11 +9,11 @@
 
 ## 0. 一分钟速览
 
-- **是什么**：《碧蓝档案》非官方**表情差分归档站**。纯静态站 + Cloudflare Pages Functions + D1，6.8 万张 WebP 走多级 CDN 容灾（r2.dev 层已于 2026-11-21 退役，实际自动链路 5 层）；浏览器内无损转透明 PNG、打包 ZIP。
-- **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（Cloudflare Pages 项目 `kivotos-unofficial-expressions`）
-- **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
+- **是什么**：《碧蓝档案》非官方**表情差分归档站**。100% 纯静态 Pages 前端 + 独立 WAF 保护 API Worker（`ba-api.somethingnicehere.com`）+ D1，6.8 万张 WebP 走多级 CDN 容灾（r2.dev 层已于 2026-11-21 退役，实际自动链路 5 层）；浏览器内无损转透明 PNG、打包 ZIP。
+- **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（纯静态 Cloudflare Pages `kivotos-unofficial-expressions`，`uses_functions=false`）+ API <https://ba-api.somethingnicehere.com>（Worker `kivotos-archive-api`，`workers_dev`/`preview_urls` 已关）
+- **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录，**已设为 private**），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
 - **规模**：68,670 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
-- **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/` 三个大文件；后端 = `functions/api/*.js` 四个边缘接口。
+- **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/`（纯静态）；后端 = `worker/src/*.js` 独立 API Worker + `shared/valid_sprites.js` 白名单（原 `functions/` 已删除）。
 
 ---
 
@@ -29,7 +29,8 @@
 | `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,670 条已上传 R2 清单）、`tools\node_modules\wrangler`(4.163.0)、本地点赞/下载计数、`catalog_backup_*.json` |
 | `.cache\backup-20261121\` | 2026-11-21 修缮前基线 | README / app.js / index.html / style.css / AGENTS.md 原始副本 + anchor commit `eee3c1c`；另有 `backup-20261121-b2\`（灯改前三个前端文件） |
 | `AGENT-WORKLOG.md` | 交接变更流水（每次改动追加一条） | 与 `AGENTS.md` 配套：手册 = 当前状态，worklog = 变更历史 |
-| `public\` | 唯一部署产物 | 183 个文件，约 10.55 MB |
+| `public\` | 唯一 Pages 纯静态产物 | 183 个文件，约 10.55 MB（含 `_headers`，零 Functions） |
+| `worker\` | 独立 API Worker（`kivotos-archive-api`） | `wrangler.toml` + `src/{index,cors,downloads,likes,download,geo}.js`；绑定 `ba-api.somethingnicehere.com` |
 
 ---
 
@@ -43,13 +44,16 @@
 - `data/catalog.json`：单行 minified JSON，前端唯一数据源
 - `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 最新一天该行左侧琥珀圆点 0.26s 快闪，胶囊左侧琥珀点同速闪烁（**不再整颗胶囊双闪**）；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）
 
-**② 边缘后端（`functions/api/` + `shared/valid_sprites.js`）**
-- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成，放 `functions/` 外避免暴露为路由）：精确到 `CFID_x/folder -> count` 的 **357 组 / 68,670 路径白名单**（含前导零拒绝，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
-- `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**；仅允许 GET/HEAD/OPTIONS 与可选 `?country=`。**生产前端默认先调零成本的 `/cdn-cgi/trace`**，仅当 trace 不可用或本地调试才回退 `/api/geo`。
-- `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；GET/POST 均走白名单 `isValidSpritePath` 校验、严格 query 校验与惰性建表（仅 `no such table` 时才执行 DDL）；**POST 拒绝跨站请求（Sec-Fetch-Site/Origin）**，500 不再回传内部错误
-- `downloads.js`：全站累计导出计数，D1 `site_counters`；POST 单次 delta 上限 2000，**同源 Origin / Sec-Fetch-Site 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**；GET/POST 均拒绝多余 query 参数且改为惰性建表（不再每次请求跑 `CREATE TABLE IF NOT EXISTS`）
-- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）；**白名单校验前置（假路径 0 次出站 fetch 直接 400）+ 严格 query 参数（仅 `path`/`name`）+ 仅允许 GET、拒绝跨站、600 次/分/IP 边缘限流、8s 上游超时、文件名限长、已移除 r2.dev**
+**② 边缘后端（`worker/src/*.js` + `shared/valid_sprites.js`，自定义域 `ba-api.somethingnicehere.com`）**
+- `worker/wrangler.toml`：`name = "kivotos-archive-api"`、`workers_dev = false`、`preview_urls = false`、自定义域 `ba-api.somethingnicehere.com`、绑定 D1 `STATS_DB`。原 `functions/` 目录已删除，使 `*.pages.dev` 100% 纯静态。
+- `worker/src/cors.js`：精确 Origin / Referer 校验（主站 + `*.kivotos-unofficial-expressions.pages.dev` + localhost dev）、CORS 动态回显与零预检 `text/plain` POST 支持（前端 `app.js` 经 `API_BASE` / `apiUrl()` 在本地走相对 `/api/*`，线上直连 `https://ba-api.somethingnicehere.com`）。
+- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count` 的 **357 组 / 68,670 路径白名单**（含前导零拒绝，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
+- `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**；仅允许 GET/HEAD/OPTIONS 与可选 `?country=`。**生产前端默认先调零成本的 `pages.dev/cdn-cgi/trace`**，仅当 trace 不可用或本地调试才回退 `API_BASE/api/geo`。
+- `likes.js`：单差分点赞，D1 `sprite_likes` + Edge Cache API（GET 20s 缓存、POST 自动 purge）+ 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；GET/POST 均走白名单 `isValidSpritePath` 校验、严格 query 校验与惰性建表；**POST 强制允许 Origin 校验，拒绝空 Origin / 跨站请求**；前端另有 500ms 防抖。
+- `downloads.js`：全站累计导出计数，D1 `site_counters` + Edge Cache API（GET 15s 缓存、POST 自动 purge）；POST 单次 delta 上限 2000，**允许 Origin 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**；GET/POST 均拒绝多余 query 参数且惰性建表。
+- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）；**白名单校验前置（假路径 0 次出站 fetch 直接 400）+ 严格 query 参数（仅 `path`/`name`）+ 仅允许 GET、拒绝跨站、放行 `navigate` 链接跳转、600 次/分/IP 边缘限流、8s 上游超时、文件名限长、已移除 r2.dev**
 - ⚠️ HEAD 行为因接口而异：`/api/geo`、`/api/download` 返回 200；`/api/likes`、`/api/downloads` 返回 405。健康检查一律用 GET
+- ℹ️ Cloudflare 免费版 Cache Rules **不会在 Worker Custom Domain 之前执行**（实测无 `CF-Cache-Status`），因此由 Worker 内部 `caches.default` 保护 D1 读配额，由 Zone WAF 规则 4–5 在入口层先于 Worker 拦截恶意请求。
 
 **③ 图床链路（`app.js` 中 `AUTO_CDN_TIERS`，实为 6 层）**
 1. `r2_cdn`：`ba-cdn.somethingnicehere.com`（R2 + 自定义域 + 边缘缓存）← 默认主链路
@@ -63,23 +67,25 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 02:22 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-22 02:49 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261122-01`、`app.js?v=20261122-01`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-21T18:21:47Z`（= 11-22 02:21 +08，部署 `c9effbbc`，版本 `20261122-01`；预发 `ed075b17` 验后已删） |
-| 仓库同步 | 线上部署内容对应代码提交 `d86e922`（批次 1 加固），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 随后含文档提交 |
-| D1 累计导出 | **245,637**（2026-11-22 02:22 部署后复核，`source: d1`） |
-| 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 11）；假路径/越界/多余 query 均 400；D1 `sprite_likes` 433 行 0 非法键 |
-| /api/geo & trace | GET/HEAD 200（`?junk=1` 400、POST 405）；生产前端优先 `/cdn-cgi/trace` 200 |
-| R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭**（2026-11-21 防刷加固） |
-| 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年；WAF 防盗链精确/`ends_with`；**`ba-cdn` 限速规则已从 200 调至 600 req/10s** 以保护大批量 ZIP 导出 |
+| 线上 HTML | 200；`style.css?v=20261122-02`、`app.js?v=20261122-02`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-21T18:48:27Z`（= 11-22 02:48 +08，部署 `4ef420b1`，`uses_functions=False` 纯静态，版本 `20261122-02`；预发 `2e7c3b72` 验后已删 404；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗） |
+| 独立 API Worker | `kivotos-archive-api`（Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`），绑定自定义域 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 已全部关闭；D1 `STATS_DB` 正常绑定 |
+| Zone WAF（5/5 满配） | `somethingnicehere.com`：规则 1–3 护 `ba-cdn`（脚本/空 UA、盗链、query 拦截）；规则 4–5 护 `ba-api`（脚本/空 UA、伪造 Referer、未知路径、非 GET/POST/OPTIONS 及无/跨域 Origin 的 POST → 直接 WAF 403，零 Worker 计数）；`ba-cdn` 限速 600 req/10s |
+| 仓库同步 | 线上部署代码提交 `6c14deb`（批次 18 / 第二批加固），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| D1 累计导出 | **245,772**（2026-11-22 02:49 via `ba-api/api/downloads` 实测，`source: d1`） |
+| 点赞接口 | 200（`ba-api` 样例 `CFID_6/CharID_104/0.webp` = 11）；假路径/越界/多余 query 均 400；无/跨站 Origin POST 403 |
+| /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（`?junk=1` 400、POST 405） |
+| R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
+| 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年；WAF 防盗链精确/`ends_with`；**`ba-cdn` 限速 600 req/10s** |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
-| 图床抽样 | **自动链路 5 层全部 200**（r2_cdn / mirror_jsdelivr / mirror_github / 上游 jsdelivr / 上游 github）；`r2.dev` 401（已关闭，预期）；CFID_0/1/4/6/9/10/11 样本 200；Kei/Seia 新组在 5 个可用层均 200 |
+| 图床抽样 | `ba-cdn` 样图 `CFID_6/CharID_104/0.webp` 200；伪造 Referer 403；`r2.dev` 401（已关闭） |
 | 线上与本地产物 | 首页 + `style.css` + `app.js` + `catalog.json` 的 SHA256 与本地**逐字节一致**（部署后复核） |
-| 镜像仓库 | 68,670 文件 / 1,143,949,370 B；11 个 CFID 目录；11-21 提交已推送 |
-| 本地源 | `_meta/files.json` 68,888 条（含 CFID_5 的 218 → 有效 68,670，与站点自洽）；`索引.csv`/`按角色` 未重建 |
+| 镜像仓库 | 68,670 文件 / 1,143,949,370 B；11 个 CFID 目录 |
+| 本地源 | `_meta/files.json` 68,888 条（含 CFID_5 的 218 → 有效 68,670，与站点自洽） |
 
 ---
 
@@ -108,33 +114,42 @@ node --check public/js/app.js         # 改过 app.js 必跑
 - 提交沿用英文祈使句风格：`git add <精确文件>` → `git commit -m "Add ... / Fix ..."` → `git push`。
 - **不要** `git add .`（`public/data` 与素材改动要单独确认）。
 
-### 5.2 部署（手动，不要只依赖 GitHub 自动部署）
+### 5.2 部署（手动，纯静态 Pages 与独立 Worker 分别部署）
 ```powershell
 $env:CLOUDFLARE_API_TOKEN = (Get-Content "F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt" -Raw).Trim()
 $env:CLOUDFLARE_ACCOUNT_ID = "170b42945c8a27a953e493f6ede010f7"   # 若提示缺 account
 $env:PATH = "F:\TEST\Kivotos-Expression-Archive\.cache\tools\node_modules\.bin;$env:PATH"
+
+# A) 部署纯静态 Pages（不含 functions）
 cd F:\TEST\Kivotos-Expression-Archive
-wrangler pages deploy public --project-name=kivotos-unofficial-expressions --branch=main
+wrangler pages deploy public --project-name=kivotos-unofficial-expressions --branch=main --commit-dirty=false
+
+# B) 如改动 worker/ 或 shared/valid_sprites.js，部署独立 API Worker（ba-api.somethingnicehere.com）
+cd F:\TEST\Kivotos-Expression-Archive\worker
+wrangler deploy --dry-run
+wrangler deploy
 ```
 - `.cache\tools` 里已装好 **wrangler 4.163.0**（优先用，避免 `npx` 拉到未知新版）；若被清空：`npm i --prefix .cache\tools wrangler@4`。
-- **cwd 必须是仓库根**，`functions/` 才会被一起部署；`wrangler.toml` 提供 `STATS_DB` 绑定。
+- `functions/` 已删除，Pages 不再编译任何 Functions；API 与 `STATS_DB` 绑定由 `worker/wrangler.toml` 独立管理。
 - 部署前必须已 push，保证线上可回溯到 commit。
 
 ### 5.3 部署后验收（必做）
 ```powershell
-# 1) 版本号是否生效（带 UA 防拦截）
+# 1) 版本号与 Pages 纯静态回退是否生效（带 UA 防拦截）
 $r = Invoke-WebRequest -Uri 'https://kivotos-unofficial-expressions.pages.dev/' -UserAgent 'Mozilla/5.0' -UseBasicParsing
 [regex]::Matches($r.Content, '(style\.css|app\.js)\?v=([0-9A-Za-z_-]+)') | ForEach-Object { $_.Value }
+(Invoke-WebRequest 'https://kivotos-unofficial-expressions.pages.dev/api/downloads' -UserAgent 'Mozilla/5.0' -UseBasicParsing).Headers['Content-Type']
 
-# 2) 三个动态接口（GET）
-Invoke-RestMethod 'https://kivotos-unofficial-expressions.pages.dev/api/downloads' -UserAgent 'Mozilla/5.0'
-Invoke-RestMethod 'https://kivotos-unofficial-expressions.pages.dev/api/likes?path=CFID_6/CharID_104/0.webp' -UserAgent 'Mozilla/5.0'
-Invoke-RestMethod 'https://kivotos-unofficial-expressions.pages.dev/api/geo' -UserAgent 'Mozilla/5.0'
+# 2) 独立 Worker 动态接口（GET，需带合法 Origin/Referer）
+$apiHeaders = @{ 'Origin' = 'https://kivotos-unofficial-expressions.pages.dev'; 'Referer' = 'https://kivotos-unofficial-expressions.pages.dev/' }
+Invoke-RestMethod 'https://ba-api.somethingnicehere.com/api/downloads' -UserAgent 'Mozilla/5.0' -Headers $apiHeaders
+Invoke-RestMethod 'https://ba-api.somethingnicehere.com/api/likes?path=CFID_6/CharID_104/0.webp' -UserAgent 'Mozilla/5.0' -Headers $apiHeaders
+Invoke-RestMethod 'https://ba-api.somethingnicehere.com/api/geo' -UserAgent 'Mozilla/5.0' -Headers $apiHeaders
 
 # 3) 主图床抽样
-Invoke-WebRequest 'https://ba-cdn.somethingnicehere.com/CFID_6/CharID_104/0.webp' -UserAgent 'Mozilla/5.0' -Method Head
+Invoke-WebRequest 'https://ba-cdn.somethingnicehere.com/CFID_6/CharID_104/0.webp' -UserAgent 'Mozilla/5.0' -Headers @{ 'Referer' = 'https://kivotos-unofficial-expressions.pages.dev/' } -Method Head
 ```
-- 失败回滚：Pages 控制台/API 可把旧 deployment 重新发布（`GET /accounts/{acc}/pages/projects/kivotos-unofficial-expressions/deployments`）。
+- 失败回滚：Pages 可通过控制台/API 回滚旧 deployment（注意若需恢复旧同源 API 才选带 Functions 的旧版）；Worker 可通过 `wrangler rollback` 或重新部署旧 commit 回滚。
 
 ### 5.4 重建 catalog（高风险，默认不做）
 - 会连 GitHub 拉取上游元数据、重下 149 张头像与字体，可能改变 `catalog.json` 内容与素材。
@@ -186,7 +201,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |
 | 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组（11-21 已补一条） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（5 语齐全） |
 | 7.11 | **上游更新识别口径**：只认 `GameData/BLDA/Version/Version.json`（数据版本）；`MoeData/Version/Version.json`（App 版本）可能长期不变；GitHub 提交信息可能只是一个 `.`；GitLab 已停更；`moetalk.xiyihan.cn` 是旧快照 | 容易误判「上游没更新」 | 先比数据版本 → 再 diff `Char.json` 找新增页 → 按「页面首字段=目录后缀、第二字段+1=张数」定位目录与数量 |
-| 7.12 | **R2 防刷加固（2026-11-21 已落地，2026-11-22 限速调至 600 req/10s）**：zone `somethingnicehere.com` 现有 3 条 WAF 规则（空/脚本 UA 拦截、第三方 Referer 防盗链、**图片 URL 带 query string 一律 Block**）+ 1 条限速规则（ba-cdn 每 IP **600 次/10 秒**，防大批量 ZIP 导出误杀）；`r2.dev` 公共访问已关闭；免费 zone 上限 5 条自定义规则/1 条限速。预算提醒（$1）Cloudflare 无公开 API，需在 Dashboard → Billing → Billable Usage → Budget alerts 手动创建（**待办**）。**后续第二批建议**：把剩余有状态 API 迁至独立 Worker 自定义域（关闭 `workers_dev`/`preview_urls`）+ Cache Rules 缓存 GET，并从 Pages 移除 `functions/` 使 `.pages.dev` 纯静态化。 | 防 cache-busting 刷 R2 账单、防盗链、防脚本扫图、降回免费套餐后保可用 | **图片 URL 以后绝对不能加 query 参数**，否则会被 WAF 403；r2.dev 关闭后不要在前端新增 r2.dev 直链；改规则前先备份 `.cache/zone-security-backup/` |
+| 7.12 | **R2 + API 全链路防刷架构（2026-11-22 第二批已落地）**：zone `somethingnicehere.com` 现已用满 **5/5 条免费自定义 WAF 规则**（规则 1–3 护 `ba-cdn`：脚本/空 UA、盗链、query 拦截；规则 4–5 护 `ba-api`：脚本/空 UA、伪造 Referer、未知路径、非 GET/POST/OPTIONS 及无/跨域 Origin 的 POST）+ 1 条限速（`ba-cdn` 每 IP 600 req/10s）；`r2.dev` 公共访问与 Worker `workers.dev`/`preview_urls` 均已关闭；Pages 已移除 `functions/` 实现 **100% 纯静态**。Cloudflare 免费 Zone Cache Rules 不会在 Worker Custom Domain 前生效，GET 由 Worker 内 `caches.default` 缓冲。预算提醒（$1）Cloudflare 无公开 API，仍需在 Dashboard → Billing → Billable Usage → Budget alerts 手动创建（**唯一未完成的手动待办**）。 | 防 `pages.dev` 裸奔刷配额、防 cache-busting 刷 R2 账单、防盗链、防脚本扫图与伪造请求 | **图片 URL 以后绝对不能加 query 参数**，否则会被 WAF 403；`r2.dev` 与 `workers.dev` 保持关闭；改 WAF 规则前先看 `.cache/zone-security-backup/*_waf_batch2_final.json`（已占满 5/5 配额，新增规则须合并旧规则） |
 
 ---
 
@@ -202,6 +217,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-22 02:49 · 批次 18（第二批加固）：API 迁至 WAF 保护的独立 Worker + Pages 纯静态化（版本 `20261122-02` 上线）
+- **独立 API Worker（`worker/`）**：新建独立 Worker `kivotos-archive-api` 绑定自定义域 `https://ba-api.somethingnicehere.com`，**关闭 `workers_dev` 与 `preview_urls`**（实测 `workers.dev` 返回 `404` 不可绕过），挂载生产 D1 `STATS_DB`。统一路由 `/api/downloads`、`/api/likes`、`/api/download`、`/api/geo`；新增 `worker/src/cors.js`（仅放行主站、`*.kivotos-unofficial-expressions.pages.dev`、`localhost`；`/api/download` 兼容内置浏览器 `navigate` 空 Referer 跳链而拦截 cross-site 非导航子资源请求）。
+- **Zone WAF 5/5 与缓存结论**：在 `somethingnicehere.com` 新增 WAF 规则 4–5（备份 `.cache/zone-security-backup/20261122_024714_waf_batch2_final.json`），入口直接 403 拦截脚本/空 UA、伪造 Referer、未知路径、非 GET/POST/OPTIONS 及无/跨域 Origin 的 POST。实测验证 Cloudflare Zone Cache Rules 不会在 Workers Custom Domain 前运行（无 `CF-Cache-Status`），已清空实验规则并改用 Worker 内部 `caches.default`（GET 缓存 15–20s、POST 自动 purge）保护 D1 读。
+- **前端与纯静态 Pages**：`public/js/app.js` 经 `API_BASE`（本地 `""` / 线上 `https://ba-api.somethingnicehere.com`）分流，所有 POST 改为 `Content-Type: text/plain;charset=UTF-8` 零预检简单请求，`syncActiveSpriteLike` 防抖提至 `500ms`，`/api/downloads` GET 平时走 `cache: "default"`；`index.html` 加 `ba-api` preconnect 并升至 `v=20261122-02`；**彻底移除 `functions/` 目录**，使 `*.pages.dev` 100% 纯静态（`uses_functions=false`，访问 `/api/downloads` 回退 SPA HTML）。
+- **测试**：8 套本地脚本 **292/292** 全绿，`gen_valid_sprites.py --check` 通过，`worker` `--dry-run` 通过，`dev_server.py` 冒烟通过。
+- **部署**：Worker Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`；Pages 预发 `2e7c3b72` 验毕已删（404）→ 生产 `4ef420b1`（`uses_functions=false`，对应代码提交 `6c14deb`）；线上 SHA256 与本地逐字节一致，D1 245,772，`ba-api` 全量功能/WAF 403/400/200/204 与 `ba-cdn` 校验 0 失败。
+- **回滚锚点**：Pages 上一生产部署 `c9effbbc`（含旧 Functions，版本 `20261122-01`）；Worker Version `63fa8e10`；WAF 全量备份 `.cache/zone-security-backup/*_waf_batch2_final.json`。
 
 ### 2026-11-22 02:22 · 批次 17（第一批加固）：路径白名单 / query 校验 / 砍 geo 与 DDL 浪费 / 批量 ZIP 保护（版本 `20261122-01` 上线）
 - **路径白名单**（`scripts/gen_valid_sprites.py` → `shared/valid_sprites.js`，放 `functions/` 外避免暴露路由）：按 `CFID_x/folder -> count` 精确校验 **357 组 / 68,670 张**（消除 26 个跨作者同名目录冲突，拒绝前导零），写入 `likes.js`（GET/POST）和 `download.js`（假路径 0 次出站 fetch 直接 400）；`update_catalog.py --apply` 自动联动重建；已核实线上 D1 `sprite_likes` 433 行全部合法。
@@ -381,17 +404,18 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ---
 
-## 10. 回滚手册（2026-11-21 修缮批次）
+## 10. 回滚手册（2026-11-22 第二批加固后）
 
-当前状态：批次 1–17 已提交并 push；**线上已部署** `c9effbbc`（版本 `20261122-01`）。上一生产部署 `d22152b6`（版本 `20261121-28`）可作回滚锚点；Cloudflare Rate Limit 规则改前备份在 `.cache/zone-security-backup/*_rate_before.json`。
+当前状态：批次 1–18 已提交并 push；**线上 Pages 已部署** `4ef420b1`（纯静态，版本 `20261122-02`），**独立 Worker 已部署** `kivotos-archive-api`（Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`）。Pages 上一生产部署 `c9effbbc`（含旧 Functions，版本 `20261122-01`）可作回滚锚点；Cloudflare Rate Limit 与 WAF 备份均在 `.cache/zone-security-backup/`。
 
 | 变更 | 回滚方式 |
 |---|---|
 | 前端三件套 + catalog（`app.js` / `style.css` / `index.html` / `catalog.json`） | `git revert <commit>` 或 `git reset --hard <上一个提交>`；catalog 另有 `.cache\catalog_backup_*.json` |
-| 新增脚本（`sync_r2.py` / `update_catalog.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
+| 独立 API Worker（`worker/`）与 WAF 规则 4–5 | 回滚代码后执行 `wrangler rollback` 或重新部署；WAF 用 `.cache/zone-security-backup/*_waf_before.json` 或 `*_rate_before.json` PUT 还原 |
+| 新增脚本（`sync_r2.py` / `update_catalog.py` / `gen_valid_sprites.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上部署回滚（已部署） | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/b3be5803-acc0-410f-af9c-6e4daab9bd03/rollback`（回到版本 28 旧 Functions）；更早可用 `36698ca4-…` / `36b948e4-…` / `a5aba611-…` / `867ba3ec-…` / `8d895d04-…` / `2a82c982-…` / `18868975-…` / `0e8c1dc6-…` / `a8357e9d-…` / `936ac52a-…` / `8271ad77-…` / `27242bf3-…` |
+| 线上 Pages 部署回滚 | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/c9effbbc-5e51-4e7e-8be5-4650eabb188e/rollback`（回到第一批含 Functions 版本 `20261122-01`）；更早可用 `d22152b6` / `b3be5803` / `36698ca4` / `36b948e4` / `a5aba611` |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive

@@ -15,7 +15,7 @@
   - 本地表情源数据：`F:\TEST\MoeTalk_BA_Faces`
 - **技术栈**：
   - **前端**：纯静态 HTML / CSS / Vanilla JS（`public/` 目录），无构建打包步骤；使用 `vendor/fflate.min.js` 在浏览器端完成 PNG 转换与 ZIP 打包下载。
-  - **后端**：Cloudflare Pages Functions（`functions/` 目录）+ Cloudflare D1 数据库（仅用于点赞与全站累计下载量统计）。
+  - **后端**：独立 Cloudflare Worker `kivotos-archive-api`（`worker/` 目录，绑定自定义域 `https://ba-api.somethingnicehere.com`，位于 `somethingnicehere.com` Zone WAF 之后，`workers_dev = false`、`preview_urls = false`）+ Cloudflare D1 数据库（仅用于点赞与全站累计下载量统计）；Cloudflare Pages 已保持 **100% 纯静态**（已移除 `functions/`）。
   - **静态资源与图床**：6.8 万+ 表情立绘走多重独立 CDN 镜像分发（不消耗 Cloudflare Workers/Functions 额度）。
 
 ---
@@ -28,21 +28,30 @@
 - **Cloudflare API Token**：`F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt`
 
 ### 2.2 部署命令（PowerShell）
-每次修改前端或 Functions 后，**务必先更新 `public/index.html` 中 `style.css?v=...` 和 `app.js?v=...` 的版本号**以破除浏览器和 CDN 缓存，然后执行：
+每次修改前端或 Worker 后，如改过静态前端 **务必先更新 `public/index.html` 中 `style.css?v=...` 和 `app.js?v=...` 的版本号**以破除浏览器和 CDN 缓存，然后按需部署：
 
 ```powershell
-# 1. 语法检查
-node --check Kivotos-Expression-Archive/public/js/app.js
+# 1. 语法检查与本地回归测试
+cd F:\TEST\Kivotos-Expression-Archive
+node --check public/js/app.js
+Get-ChildItem scripts\*.test.js | ForEach-Object { node $_.FullName; if ($LASTEXITCODE -ne 0) { exit 1 } }
 
 # 2. 提交并推送到 GitHub
-cd F:\TEST\Kivotos-Expression-Archive
-git add public/index.html public/css/style.css public/js/app.js
+git add <精确修改的文件>
 git commit -m "描述你的改动"
 git push
 
-# 3. 使用 Token 手动部署到 Cloudflare Pages
+# 3. 加载 Token 并分别部署纯静态 Pages / 独立 API Worker
 $env:CLOUDFLARE_API_TOKEN = (Get-Content "F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt" -Raw).Trim()
-npx wrangler pages deploy public --project-name=kivotos-unofficial-expressions --branch=main
+$env:CLOUDFLARE_ACCOUNT_ID = "170b42945c8a27a953e493f6ede010f7"
+
+# 3a. 部署纯静态前端到 Cloudflare Pages（不含 functions）
+& ".\.cache\tools\node_modules\.bin\wrangler.cmd" pages deploy public --project-name=kivotos-unofficial-expressions --branch=main --commit-dirty=false
+
+# 3b. 如改动 worker/ 或 shared/valid_sprites.js，单独部署独立 Worker
+Push-Location worker
+& "..\.cache\tools\node_modules\.bin\wrangler.cmd" deploy
+Pop-Location
 ```
 
 ### 2.3 部署后必做线上验证
@@ -65,8 +74,8 @@ python scripts/dev_server.py
    - 严禁使用 PowerShell 的 `Get-Content ... | Set-Content ...` 修改包含中文/日文/韩文的 UTF-8 文件（如 `public/index.html`、`public/js/app.js`），否则会导致多字节字符变成乱码（mojibake）。
    - 修改代码请使用编辑器工具或明确指定 `encoding='utf-8'` 的 Python 脚本。
 3. **动态接口额度与静态资源隔离**：
-   - 网站核心功能（浏览角色、预览表情、浏览器端转 PNG、批量导出 ZIP）全部为静态资源 + 客户端计算，**完全不依赖 Functions 和 D1**。
-   - 即使 Cloudflare 免费套餐的 Functions / D1 每日限额耗尽，受影响的也仅是“点赞”与“全站累计导出计数”，看图和下载功能 100% 正常运行。
+   - 网站核心功能（浏览角色、预览表情、浏览器端转 PNG、批量导出 ZIP）全部为静态资源 + 客户端计算，**Pages 前端完全纯静态、零 Worker 消耗**。
+   - 即使 `ba-api.somethingnicehere.com` 独立 Worker 或 D1 的免费每日限额耗尽，受影响的也仅是“点赞”、“全站累计导出计数”和内置浏览器代理下载，看图和浏览导出功能 100% 正常运行。
 4. **顶部系统状态指示器（4 绿光点胶囊）**：
    - 位置：桌面端位于顶栏 `WebP` 按钮右侧，移动端同样紧邻 `WebP` 按钮右侧（`.nav-fmt-group` -> `#net-status-btn.net-status-pill`）。
    - 状态表现：正常时 4 颗绿光点各自异步呼吸闪烁；异常/超限时对应光点变红并快速闪烁。
@@ -88,5 +97,6 @@ python scripts/dev_server.py
 | `public/css/style.css` | 全局样式、`.net-status-pill` 胶囊灯、`.net-status-popover` 直角浮层与响应式规则 |
 | `public/js/app.js` | 核心交互逻辑、5 国语言 i18n 字典、状态探针 `probeTelemetryStatus()`、弹窗定位 `positionNetStatusPopover()` |
 | `public/data/catalog.json` | 全站角色、画师（11 位）与差分索引数据 |
-| `functions/` | Cloudflare Pages Functions 后端接口（`/api/downloads`、点赞等） |
-| `scripts/dev_server.py` | 本地静态 + API 预览服务器 |
+| `worker/` | 独立 API Worker（`ba-api.somethingnicehere.com`，含 `downloads`/`likes`/`download`/`geo` 与严格 CORS/Origin 防护） |
+| `shared/valid_sprites.js` | 从 `catalog.json` 生成的 357 组 / 68,670 路径白名单（被 Worker 与测试共同导入） |
+| `scripts/dev_server.py` | 本地静态 + 同源 API 预览服务器（`localhost` 下前端自动走相对 `/api/*`） |

@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261122-01` / `app.js?v=20261122-01`（Cloudflare Pages 生产环境）
-- 最近一次线上部署：`2026-11-21T18:21:47Z`（部署 `c9effbbc`）
+- 线上版本：`style.css?v=20261122-02` / `app.js?v=20261122-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `2026-11-21T18:48:27Z`（部署 `4ef420b1`，`uses_functions=false`）；Worker `2026-11-21T18:28:45Z`（Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`）
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261122-01`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 02:22 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261122-02`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 02:49 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,13 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-22 02:49 · 批次 18（第二批加固）：API 迁至 WAF 保护的独立 Worker + Pages 纯静态化（版本 `20261122-02`）
+
+- 动作：新建独立 Worker `kivotos-archive-api`（`worker/`，绑定自定义域 `ba-api.somethingnicehere.com`，关闭 `workers_dev`/`preview_urls`，挂载 D1 `STATS_DB`），启用 `caches.default` 缓存在 Edge 屏蔽 D1 读（实测 Zone Cache Rules 不在 Worker Custom Domain 前生效，已清空实验规则）；在 zone `somethingnicehere.com` 新增 WAF 规则 4–5（总 5/5 满配，拦截脚本/空 UA、伪造 Referer、未知路径、非法方法及无/跨域 Origin 的 POST，备份于 `.cache/zone-security-backup/*_waf_batch2_final.json`）；前端改走 `API_BASE`、`text/plain` 零预检 POST、`cache:"default"` 与 500ms 点赞防抖；彻底移除 `functions/` 使 Pages 纯静态。
+- 涉及：`worker/{wrangler.toml,src/*.js}`、删除 `functions/`、`public/js/app.js`、`public/index.html`、`scripts/*_api.test.js`、`scripts/ui_sharp_panels.test.js`、docs；代码提交 `6c14deb`。
+- 验证：8 套脚本 292/292 全绿、`gen_valid_sprites.py --check` 通过、Worker `--dry-run` 通过、`dev_server.py` 冒烟通过；预发 `2e7c3b72`（已删除 404）→ 生产 Pages `4ef420b1`（`uses_functions=false`、SHA256 逐字节一致、`/api/downloads` 回退 HTML）；`ba-api` 15 项线上功能与 WAF 403/400/200/204 校验 0 失败、`workers.dev` 404。
+- 部署：Worker `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`；Pages 生产 `4ef420b1`；回滚锚点：Pages `c9effbbc`（含旧 Functions，版本 `20261122-01`）。
 
 ## 2026-11-22 02:22 · 批次 17（第一批加固）：路径白名单 / query 校验 / `/cdn-cgi/trace` / 批量 ZIP 保护（版本 `20261122-01`）
 
