@@ -25,6 +25,14 @@
 
 ---
 
+## 2026-11-21 20:35 · 批次 12：Cloudflare 防刷加固（无代码变更）
+
+- 动作：WAF 新增"图片带 query string 一律 Block"；限速 1000 → 200 req/10s per IP；关闭 r2.dev 公共访问；预算提醒因无 API 需手动建。
+- 验证：正常图片 200（页面/预览/X/微信 UA/空 Referer）、第三方 Referer 403、空 UA 403、query 403、r2.dev 401、pages.dev/API 200；前端降级逻辑复核无需改。
+- 备份：`.cache/zone-security-backup/20261121_203132_*.json`；回滚可 PUT 回原 ruleset、重新启用 r2.dev。
+- 待办：Dashboard → Billing → Billable Usage → Budget alerts 创建 $1 提醒。
+- 无代码提交、无部署。
+
 ## 2026-11-21 19:44 · 批次 11c：去掉角色面板右上角装饰（版本 24）
 
 - 动作：`.inspector-pane.hud-frame::after` 设为 `display: none`，移除角色信息面板右上角 HUD 直角装饰。

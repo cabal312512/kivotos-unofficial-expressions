@@ -52,7 +52,7 @@
 
 **③ 图床链路（`app.js` 中 `AUTO_CDN_TIERS`，实为 6 层）**
 1. `r2_cdn`：`ba-cdn.somethingnicehere.com`（R2 + 自定义域 + 边缘缓存）← 默认主链路
-2. `r2`：`pub-dd7c68047288490aaed41bf7e8b16858.r2.dev`（直连 R2，主链路健康时锁定，保读配额）
+2. `r2`：`pub-…r2.dev`（直连 R2，主链路健康时锁定；**2026-11-21 防刷加固起 r2.dev 公共访问已关闭**，该层在自动模式下会快速失败并被跳过，控制台仍保留显示）
 3. `mirror_jsdelivr`：自建镜像走 jsDelivr
 4. `mirror_github`：自建镜像走 GitHub Raw
 5. `jsdelivr`：上游 MoeTalk 走 jsDelivr
@@ -72,7 +72,7 @@
 | D1 累计导出 | **234,955**（2026-11-21 19:44 部署后复核，`source: d1`） |
 | 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 2） |
 | /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
-| R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 已启用 |
+| R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭**（2026-11-21 防刷加固） |
 | 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年，`Age≈62h` |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
 | 图床抽样 | 6 层探针全部 200；CFID_0/1/4/6/9/10/11 样本 200；11-21 新增两组（Kei 321 / Seia 276）已上传 R2 + 镜像仓库并抽查 200 |
@@ -185,6 +185,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |
 | 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组（11-21 已补一条） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（5 语齐全） |
 | 7.11 | **上游更新识别口径**：只认 `GameData/BLDA/Version/Version.json`（数据版本）；`MoeData/Version/Version.json`（App 版本）可能长期不变；GitHub 提交信息可能只是一个 `.`；GitLab 已停更；`moetalk.xiyihan.cn` 是旧快照 | 容易误判「上游没更新」 | 先比数据版本 → 再 diff `Char.json` 找新增页 → 按「页面首字段=目录后缀、第二字段+1=张数」定位目录与数量 |
+| 7.12 | **R2 防刷加固（2026-11-21 已落地，非代码变更）**：zone `somethingnicehere.com` 现有 3 条 WAF 规则（空/脚本 UA 拦截、第三方 Referer 防盗链、**图片 URL 带 query string 一律 Block**）+ 1 条限速规则（ba-cdn 每 IP 200 次/10 秒）；`r2.dev` 公共访问已关闭；免费 zone 上限 5 条自定义规则/1 条限速。预算提醒（$1）Cloudflare 无公开 API，需在 Dashboard → Billing → Billable Usage → Budget alerts 手动创建（**待办**）。 | 防 cache-busting 刷 R2 账单、防盗链、防脚本扫图 | **图片 URL 以后绝对不能加 query 参数**，否则会被 WAF 403；r2.dev 关闭后不要在前端新增 r2.dev 直链；改规则前先备份 `.cache/zone-security-backup/` |
 
 ---
 
@@ -200,6 +201,15 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-21 20:35 · 批次 12：Cloudflare 防刷加固（无代码变更、无需部署）
+- **WAF 自定义规则（现 3/5 条）**：新增 `ba-cdn` 上「URL 带 query string 一律 Block」，专门拦 cache-busting 刷 R2；原空/脚本 UA、第三方 Referer 防盗链规则保留。
+- **限速**：ba-cdn 每 IP 从 1000 次/10s 收紧到 **200 次/10s**（超限封 10s；免费 zone 仅 1 条限速规则）。
+- **r2.dev 公共访问已关闭**；自定义域 `ba-cdn.somethingnicehere.com` 正常。前端防线逻辑复核后**无需改动**（`r2` 层在主链路健康时本就锁定、选中已被 `applyTierSelection` 拒绝；自动降级会快速跳过失效层；图片 URL 无 query 不会被误伤）。
+- 兼容性实测：正常图片 200（页面/预览域/X/微信 UA/空 Referer）、第三方 Referer 403、空 UA 403、query 403、r2.dev 401、pages.dev 首页与 API 200。
+- 备份：`.cache/zone-security-backup/<ts>_{waf_rules,rate_rules,r2_bucket,verify_after}.json`（回滚：PUT 回 ruleset / 重新启用 r2.dev）。
+- **待办（需人工）**：Dashboard → Billing → Billable Usage → Budget alerts 建一个 $1 提醒（Cloudflare 无公开 API，脚本 404）。
+
 
 ### 2026-11-21 19:44 · 批次 11c：去掉角色面板右上角装饰（版本 24 上线）
 - 移除角色信息面板（`.inspector-pane`）右上角的 HUD 小直角装饰。
