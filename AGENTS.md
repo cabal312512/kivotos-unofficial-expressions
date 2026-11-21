@@ -48,7 +48,7 @@
 - `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）
 - `downloads.js`：全站累计导出计数，D1 `site_counters`；POST 单次 delta 上限 2000，**同源 Origin 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**
 - `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）
-- ⚠️ 这四个接口**不支持 HEAD**（返回 405），健康检查一律用 GET
+- ⚠️ HEAD 行为因接口而异：`/api/geo`、`/api/download` 返回 200；`/api/likes`、`/api/downloads` 返回 405。健康检查一律用 GET
 
 **③ 图床链路（`app.js` 中 `AUTO_CDN_TIERS`，实为 6 层）**
 1. `r2_cdn`：`ba-cdn.somethingnicehere.com`（R2 + 自定义域 + 边缘缓存）← 默认主链路
