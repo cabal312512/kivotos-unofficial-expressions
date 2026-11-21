@@ -163,10 +163,11 @@ check("confetti stars desktop only", APP.includes("star: vw > 1024 && i % 5 === 
 
 // ---- J. cache version + CSS integrity guard ----
 const braceBalance = (CSS.match(/{/g) || []).length - (CSS.match(/}/g) || []).length;
+check("inspector corner tick removed", CSS.includes(".inspector-pane.hud-frame::after") && /\.inspector-pane\.hud-frame::after \{[^}]*display: none/.test(CSS), true);
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 23", HTML.includes("style.css?v=20261121-23") && HTML.includes("app.js?v=20261121-23"), true);
+check("version 24", HTML.includes("style.css?v=20261121-24") && HTML.includes("app.js?v=20261121-24"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

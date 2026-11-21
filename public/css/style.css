@@ -8092,3 +8092,9 @@ body {
     justify-content: flex-end;
   }
 }
+
+
+/* Inspector pane: remove the top-right corner tick decoration. */
+.inspector-pane.hud-frame::after {
+  display: none;
+}
