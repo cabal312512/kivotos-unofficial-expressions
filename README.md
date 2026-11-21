@@ -77,31 +77,31 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
 
 ---
 
-## 🛡️ 6-Tier CDN Edge Caching & Auto-Failover
+## 🛡️ Active CDN Edge Caching & Auto-Failover (r2.dev Retired)
 
-The frontend connects to an edge-cached **Cloudflare R2** custom domain first (zero R2 egress fees and edge `HIT` responses do not consume monthly Class B read quotas) and includes a probe-backed client-side circuit breaker across six tiers:
+The frontend connects to an edge-cached **Cloudflare R2** custom domain first (zero R2 egress fees and edge `HIT` responses do not consume monthly Class B read quotas) and includes a probe-backed client-side circuit breaker across five active tiers. The former direct `r2.dev` tier was retired after the Nov 2026 anti-abuse hardening and is kept as a display-only row in the in-app route console:
 
 ```mermaid
 flowchart LR
     U["🌐 Visitor Browser\n(CDN: Auto)"] -->|"Tier 1 · Edge Cached (HIT)"| T1["⚡ Custom R2 Edge CDN\nCloudflare Cache-Backed Origin"]
-    T1 -.->|"Health Probe Fails\n(Domain Expired / 5xx)"| T2["☁️ pub-...r2.dev\nTier 2 · Direct R2 Public Bucket"]
-    T2 -.->|"Probe Fails\n(Quota / 429)"| T3["📦 Self-Hosted Mirror\nTier 3 · jsDelivr"]
+    T1 -.->|"Health Probe Fails\n(Domain Expired / 5xx)"| T3["📦 Self-Hosted Mirror\nTier 3 · jsDelivr"]
     T3 -.->|"Probe Fails"| T4["🐙 Self-Hosted Mirror\nTier 4 · GitHub Raw"]
     T4 -.->|"Probe Fails"| T5["📦 Upstream MoeTalk\nTier 5 · jsDelivr"]
     T5 -.->|"Probe Fails"| T6["🐙 Upstream MoeTalk\nTier 6 · GitHub Raw"]
+    T2["🚫 pub-...r2.dev · Tier 2 (retired, display-only)"]
 
     style T1 fill:#e0f4ff,stroke:#00aeef,stroke-width:2px,color:#0b2545
-    style T2 fill:#eef6ff,stroke:#128afa,stroke-width:1.5px,color:#0b2545
+    style T2 fill:#f1f5f9,stroke:#cbd5e1,stroke-width:1.5px,color:#64748b
     style T3 fill:#f3f9ff,stroke:#3ad1ff,stroke-width:1.5px,color:#0b2545
     style T4 fill:#f8fafc,stroke:#64748b,stroke-width:1.5px,color:#0f172a
     style T5 fill:#f8fafc,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a
     style T6 fill:#f1f5f9,stroke:#94a3b8,stroke-width:1.5px,color:#0f172a
 ```
 
-- **Quota Guards**: Tier 2 (direct R2 origin) stays locked while Tier 1 is healthy, so only emergency traffic consumes the monthly R2 Class B read allowance.
+- **Quota Guards**: The retired direct `r2.dev` tier no longer participates in failover, so emergency traffic can never silently consume the monthly R2 Class B read allowance. WAF now blocks query-string cache-busting and hotlinking, and `POST /api/downloads` is same-origin validated + rate limited (60/min/IP).
 - **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 68,670-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
 - **Isolated 404 Protection**: A single missing sprite triggers fallback only for that request without falsely switching the entire site; if an entire origin fails the lightweight CORS health probe (`CFID_6/CharID_104/0.webp`), `autoTierIdx` atomically advances across **preview stage**, **virtual grid**, **PNG export**, and **ZIP packaging**.
-- **Offline Safeguard**: Brief client-side offline blips where all 6 sources fail leave `autoTierIdx` untouched so the app stays on the fastest tier once connectivity returns.
+- **Offline Safeguard**: Brief client-side offline blips where all active sources fail leave `autoTierIdx` untouched so the app stays on the fastest tier once connectivity returns.
 
 ---
 
@@ -146,7 +146,7 @@ kivotos-unofficial-expressions/
 │  └─ api/
 │     ├─ geo.js             # Edge IP country -> EN / JP / KR / ZH_CN / ZH_TW
 │     ├─ likes.js           # Per-sprite likes (D1 + edge-cache rate guard)
-│     ├─ downloads.js       # Global cumulative export counter (D1)
+│     ├─ downloads.js       # Global cumulative export counter (D1, same-origin + edge-cache rate guard)
 │     └─ download.js        # Attachment proxy for in-app WebViews
 ├─ scripts/
 │  ├─ build_catalog.py      # Rebuilds public/data/catalog.json & refreshes UI assets
@@ -154,11 +154,11 @@ kivotos-unofficial-expressions/
 │  ├─ update_catalog.py     # Offline catalog.json recalculator (no network, dry-run by default)
 │  ├─ telemetry_lights.test.js # Node regression test for the four telemetry lights (18 assertions)
 │  └─ dev_server.py         # Zero-dependency local static & sprite proxy server (port 8080)
-└─ public/                  # Deployable static output directory (183 files, ~10.51 MB)
+└─ public/                  # Deployable static output directory (183 files, ~10.55 MB)
    ├─ _headers              # Cache-Control & security headers for Cloudflare Pages
    ├─ index.html            # Single-page daylight UI shell
    ├─ css/style.css         # Schale Daylight Glass styling & responsive Bottom Sheet layouts
-   ├─ js/app.js             # Virtual grid, 6-tier CDN failover, PNG/ZIP exporter & i18n
+   ├─ js/app.js             # Virtual grid, 5-tier active CDN failover, PNG/ZIP exporter & i18n
    ├─ vendor/fflate.min.js  # In-browser zero-overhead ZIP builder
    ├─ data/catalog.json     # Indexed metadata for 145 students, 357 sets & 68,670 sprites
    └─ assets/               # Blueaka.woff2, school icons, creator & student avatars, audio
@@ -180,9 +180,9 @@ python scripts/dev_server.py
 
 ### Deploy to Cloudflare Pages / Static Host
 
-- Publish directly from `public/` (`183` static files, `~10.51 MB` total — no build step required).
+- Publish directly from `public/` (`183` static files, `~10.55 MB` total — no build step required).
 - Deploying from the repository root on Cloudflare Pages also picks up `functions/`: `/api/geo` (edge IP language detection), `/api/likes`, `/api/downloads` and `/api/download` (attachment proxy for in-app WebViews). The `STATS_DB` D1 binding lives in `wrangler.toml`; likes and the cumulative counter degrade gracefully when the Functions/D1 quota is exhausted, while browsing and export keep working.
-- Override the fallback R2 bucket endpoint cleanly before loading `js/app.js` by defining `window.R2_PUBLIC_URL = "https://your-r2-domain.example.com"`.
+- If a public R2 bucket URL is ever re-enabled, point the retired display-only Tier 2 at it before loading `js/app.js` via `window.R2_PUBLIC_URL = "https://your-r2-domain.example.com"`.
 
 ---
 
