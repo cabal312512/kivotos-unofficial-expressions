@@ -76,7 +76,7 @@ python scripts/dev_server.py
    - 首页致谢公告栏左侧不展示心形图标（`.respect-icon` 已移除）。
 6. **数据更新识别与增量流程**：
    - 上游是否更新只看 `GameData/BLDA/Version/Version.json`（**数据版本**）；`MoeData/Version/Version.json` 是 App 版本，可能长期不变；提交信息也可能只是一个 `.`。
-   - 增量顺序：镜像仓库加文件 → `python scripts/sync_r2.py --apply`（先 plan/limit）→ `python scripts/update_catalog.py --apply` → 本地预览 → 升 `index.html` 两处 `?v=` → push → 手动 wrangler 部署 → 线上验收。详见 `AGENTS.md` §5.5/§5.4。
+   - **增量顺序**：镜像仓库加文件 → `python scripts/sync_r2.py --apply`（先 plan/limit）→ `python scripts/update_catalog.py --apply`（会自动同步更新 `shared/valid_sprites.js` 白名单，也可用 `python scripts/gen_valid_sprites.py --check` 单独校验）→ 本地预览 → 升 `index.html` 两处 `?v=` → push → 手动 wrangler 部署 → 线上验收。详见 `AGENTS.md` §5.5/§5.4。
 
 ---
 

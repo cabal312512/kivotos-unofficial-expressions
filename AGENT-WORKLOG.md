@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261121-28` / `app.js?v=20261121-28`（Cloudflare Pages 生产环境）
-- 最近一次线上部署：`2026-11-21T17:38:21Z`（部署 `d22152b6`）
+- 线上版本：`style.css?v=20261122-01` / `app.js?v=20261122-01`（Cloudflare Pages 生产环境）
+- 最近一次线上部署：`2026-11-21T18:21:47Z`（部署 `c9effbbc`）
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 28；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 01:38 复核；仅 Functions/`_headers` 更新）
+- 线上与本地部署产物是否一致：**是**（版本 `20261122-01`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 02:22 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,14 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-22 02:22 · 批次 17（第一批加固）：路径白名单 / query 校验 / `/cdn-cgi/trace` / 批量 ZIP 保护（版本 `20261122-01`）
+
+- 动作：生成 `shared/valid_sprites.js`（357 组 / 68,670 路径，按 `CFID_x/folder` 建表并挂接 `update_catalog.py`）接入 `likes.js`/`download.js`；四接口加严格 query 白名单与 `downloads.js`/`likes.js` 惰性建表；前端优先 `/cdn-cgi/trace`、加 429 防误杀、`buildZipBlob`/`downloadBasketDirect` 并发 4 + 大包 22ms 派发节奏控制；`ba-cdn` 限速调至 600 req/10s。
+- 涉及：`shared/valid_sprites.js`、`scripts/gen_valid_sprites.py`、`scripts/update_catalog.py`、`scripts/likes_api.test.js`、`scripts/*_api.test.js`、`scripts/ui_sharp_panels.test.js`、`functions/api/*.js`、`public/js/app.js`、`public/index.html`；代码提交 `d86e922`。
+- 验证：8 套脚本 280/280 全绿、`gen_valid_sprites.py --check` 通过、预发 `ed075b17` 21 项全绿（已删除）、生产 `c9effbbc` 4 核心文件 SHA256 一致、所有接口/D1/图床复核正常。
+- 部署：生产 `c9effbbc-5e51-4e7e-8be5-4650eabb188e`。
+- 回滚锚点：`d22152b6`（版本 `20261121-28`）；限速规则备份于 `.cache/zone-security-backup/*_rate_before.json`。
 
 ## 2026-11-22 01:38 · 批次 16：API / WAF / 旧预览安全加固（版本 28）
 

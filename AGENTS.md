@@ -43,11 +43,12 @@
 - `data/catalog.json`：单行 minified JSON，前端唯一数据源
 - `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 最新一天该行左侧琥珀圆点 0.26s 快闪，胶囊左侧琥珀点同速闪烁（**不再整颗胶囊双闪**）；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）
 
-**② 边缘后端（`functions/api/`）**
-- `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**
-- `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；**POST 拒绝跨站请求（Sec-Fetch-Site/Origin）**，500 不再回传内部错误
-- `downloads.js`：全站累计导出计数，D1 `site_counters`；POST 单次 delta 上限 2000，**同源 Origin / Sec-Fetch-Site 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**
-- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）；**仅允许 GET、拒绝跨站请求、600 次/分/IP 边缘限流、8s 上游超时、文件名限长、已移除 r2.dev**
+**② 边缘后端（`functions/api/` + `shared/valid_sprites.js`）**
+- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成，放 `functions/` 外避免暴露为路由）：精确到 `CFID_x/folder -> count` 的 **357 组 / 68,670 路径白名单**（含前导零拒绝，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
+- `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**；仅允许 GET/HEAD/OPTIONS 与可选 `?country=`。**生产前端默认先调零成本的 `/cdn-cgi/trace`**，仅当 trace 不可用或本地调试才回退 `/api/geo`。
+- `likes.js`：单差分点赞，D1 `sprite_likes` + 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；GET/POST 均走白名单 `isValidSpritePath` 校验、严格 query 校验与惰性建表（仅 `no such table` 时才执行 DDL）；**POST 拒绝跨站请求（Sec-Fetch-Site/Origin）**，500 不再回传内部错误
+- `downloads.js`：全站累计导出计数，D1 `site_counters`；POST 单次 delta 上限 2000，**同源 Origin / Sec-Fetch-Site 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**；GET/POST 均拒绝多余 query 参数且改为惰性建表（不再每次请求跑 `CREATE TABLE IF NOT EXISTS`）
+- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）；**白名单校验前置（假路径 0 次出站 fetch 直接 400）+ 严格 query 参数（仅 `path`/`name`）+ 仅允许 GET、拒绝跨站、600 次/分/IP 边缘限流、8s 上游超时、文件名限长、已移除 r2.dev**
 - ⚠️ HEAD 行为因接口而异：`/api/geo`、`/api/download` 返回 200；`/api/likes`、`/api/downloads` 返回 405。健康检查一律用 GET
 
 **③ 图床链路（`app.js` 中 `AUTO_CDN_TIERS`，实为 6 层）**
@@ -62,18 +63,18 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 01:38 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-22 02:22 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261121-28`、`app.js?v=20261121-28`（**已部署，与本地一致**；本批次只更新 Functions/`_headers`，未改静态版本） |
-| Pages 最新生产部署 | `2026-11-21T17:38:21Z`（= 11-22 01:38 +08，部署 `d22152b6`，版本 `20261121-28`，Functions/`_headers` 安全加固；预发 `695606cd` 先通过） |
-| 仓库同步 | 线上部署内容对应代码提交 `7d1bb9d`（版本 28 + Functions/`_headers` 加固），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 随后含文档提交 |
-| D1 累计导出 | **244,056**（2026-11-22 01:38 部署后复核，`source: d1`） |
-| 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 11） |
-| /api/geo | 200（本机出口 IP 判定 `JP` → `jp`） |
+| 线上 HTML | 200；`style.css?v=20261122-01`、`app.js?v=20261122-01`（**已部署，与本地一致**） |
+| Pages 最新生产部署 | `2026-11-21T18:21:47Z`（= 11-22 02:21 +08，部署 `c9effbbc`，版本 `20261122-01`；预发 `ed075b17` 验后已删） |
+| 仓库同步 | 线上部署内容对应代码提交 `d86e922`（批次 1 加固），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 随后含文档提交 |
+| D1 累计导出 | **245,637**（2026-11-22 02:22 部署后复核，`source: d1`） |
+| 点赞接口 | 200（样例 `CFID_6/CharID_104/0.webp` = 11）；假路径/越界/多余 query 均 400；D1 `sprite_likes` 433 行 0 非法键 |
+| /api/geo & trace | GET/HEAD 200（`?junk=1` 400、POST 405）；生产前端优先 `/cdn-cgi/trace` 200 |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭**（2026-11-21 防刷加固） |
-| 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年；WAF 防盗链已改为精确/`ends_with` 匹配，伪装 Referer 实测 403 |
+| 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年；WAF 防盗链精确/`ends_with`；**`ba-cdn` 限速规则已从 200 调至 600 req/10s** 以保护大批量 ZIP 导出 |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
 | 图床抽样 | **自动链路 5 层全部 200**（r2_cdn / mirror_jsdelivr / mirror_github / 上游 jsdelivr / 上游 github）；`r2.dev` 401（已关闭，预期）；CFID_0/1/4/6/9/10/11 样本 200；Kei/Seia 新组在 5 个可用层均 200 |
 | 线上与本地产物 | 首页 + `style.css` + `app.js` + `catalog.json` 的 SHA256 与本地**逐字节一致**（部署后复核） |
@@ -185,7 +186,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |
 | 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组（11-21 已补一条） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（5 语齐全） |
 | 7.11 | **上游更新识别口径**：只认 `GameData/BLDA/Version/Version.json`（数据版本）；`MoeData/Version/Version.json`（App 版本）可能长期不变；GitHub 提交信息可能只是一个 `.`；GitLab 已停更；`moetalk.xiyihan.cn` 是旧快照 | 容易误判「上游没更新」 | 先比数据版本 → 再 diff `Char.json` 找新增页 → 按「页面首字段=目录后缀、第二字段+1=张数」定位目录与数量 |
-| 7.12 | **R2 防刷加固（2026-11-21 已落地，非代码变更；后续版本 25 已把 r2.dev 从自动降级引擎移除并给 downloads POST 加同源校验/限流）**：zone `somethingnicehere.com` 现有 3 条 WAF 规则（空/脚本 UA 拦截、第三方 Referer 防盗链、**图片 URL 带 query string 一律 Block**）+ 1 条限速规则（ba-cdn 每 IP 200 次/10 秒）；`r2.dev` 公共访问已关闭；免费 zone 上限 5 条自定义规则/1 条限速。预算提醒（$1）Cloudflare 无公开 API，需在 Dashboard → Billing → Billable Usage → Budget alerts 手动创建（**待办**）。 | 防 cache-busting 刷 R2 账单、防盗链、防脚本扫图 | **图片 URL 以后绝对不能加 query 参数**，否则会被 WAF 403；r2.dev 关闭后不要在前端新增 r2.dev 直链；改规则前先备份 `.cache/zone-security-backup/` |
+| 7.12 | **R2 防刷加固（2026-11-21 已落地，2026-11-22 限速调至 600 req/10s）**：zone `somethingnicehere.com` 现有 3 条 WAF 规则（空/脚本 UA 拦截、第三方 Referer 防盗链、**图片 URL 带 query string 一律 Block**）+ 1 条限速规则（ba-cdn 每 IP **600 次/10 秒**，防大批量 ZIP 导出误杀）；`r2.dev` 公共访问已关闭；免费 zone 上限 5 条自定义规则/1 条限速。预算提醒（$1）Cloudflare 无公开 API，需在 Dashboard → Billing → Billable Usage → Budget alerts 手动创建（**待办**）。**后续第二批建议**：把剩余有状态 API 迁至独立 Worker 自定义域（关闭 `workers_dev`/`preview_urls`）+ Cache Rules 缓存 GET，并从 Pages 移除 `functions/` 使 `.pages.dev` 纯静态化。 | 防 cache-busting 刷 R2 账单、防盗链、防脚本扫图、降回免费套餐后保可用 | **图片 URL 以后绝对不能加 query 参数**，否则会被 WAF 403；r2.dev 关闭后不要在前端新增 r2.dev 直链；改规则前先备份 `.cache/zone-security-backup/` |
 
 ---
 
@@ -201,6 +202,15 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-22 02:22 · 批次 17（第一批加固）：路径白名单 / query 校验 / 砍 geo 与 DDL 浪费 / 批量 ZIP 保护（版本 `20261122-01` 上线）
+- **路径白名单**（`scripts/gen_valid_sprites.py` → `shared/valid_sprites.js`，放 `functions/` 外避免暴露路由）：按 `CFID_x/folder -> count` 精确校验 **357 组 / 68,670 张**（消除 26 个跨作者同名目录冲突，拒绝前导零），写入 `likes.js`（GET/POST）和 `download.js`（假路径 0 次出站 fetch 直接 400）；`update_catalog.py --apply` 自动联动重建；已核实线上 D1 `sprite_likes` 433 行全部合法。
+- **Query 严格白名单 + 惰性 DDL**：`downloads.js` GET/POST 禁任何多余 query；`likes.js` GET 仅认单 `path`、POST 禁 query；`download.js` 仅认单 `path`/`name`；`geo.js` 仅 GET/HEAD/OPTIONS 且仅认 `country`。`downloads.js`/`likes.js` 改为仅捕获 `no such table` 时才建表，消除热路径 `CREATE TABLE IF NOT EXISTS` 双倍 D1 查询。
+- **省配额与批量 ZIP 防误杀**：`app.js` 生产环境 `detectVisitorLanguage()` 优先走零成本 `/cdn-cgi/trace`（`?country=` 本地解析，并修复未写 sessionStorage 问题），仅 trace 不可达或本地才调 `/api/geo`；`buildZipBlob` 与 `downloadBasketDirect` 统一用 `concurrency = 4` + 大包（>120 张且走 `r2_cdn`）`22ms` 派发节奏控制；`fetchSpriteBlob` 与 `probeTierHealth` 遇 HTTP 429 不再把主图床判死降级；Cloudflare Zone 限速规则 `ba-cdn` 从 `200 req/10s` 放宽至 **`600 req/10s`**（已前后备份 `.cache/zone-security-backup/`）。
+- **测试**：8 套测试脚本 **280/280** 全绿（changelog 35、banner 40、downloads 21、download proxy 25、lang_hint 11、新增 `likes_api.test.js` 28、telemetry 20、UI 100），`gen_valid_sprites.py --check` 通过，`wrangler pages functions build` 编译通过。
+- **部署**：预发 `ed075b17`（21 项在线冒烟全绿后已清理删除）→ 生产 `c9effbbc`（版本 `20261122-01`，对应提交 `d86e922`）；线上核心文件 SHA256 与本地一致，D1 245,637、所有接口与 `ba-cdn` 校验通过。
+- **回滚锚点**：上一生产部署 `d22152b6`（版本 `20261121-28`）。
+
 
 ### 2026-11-22 01:38 · 批次 16：API / WAF / 旧预览安全加固（版本 28，Functions/`_headers` 更新）
 - `/api/download`：仅 GET；拒绝跨站（Sec-Fetch-Site/Origin）；600 次/分/IP 边缘限流；上游 8s 超时；文件名限 200 字符；移除失效的 r2.dev。
@@ -373,7 +383,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-21 修缮批次）
 
-当前状态：批次 1–16 已提交并 push；**线上已部署** `d22152b6`（版本 `20261121-28`，Functions/`_headers` 加固）。上一生产部署 `b3be5803`（版本 28 旧 Functions）可作回滚锚点。
+当前状态：批次 1–17 已提交并 push；**线上已部署** `c9effbbc`（版本 `20261122-01`）。上一生产部署 `d22152b6`（版本 `20261121-28`）可作回滚锚点；Cloudflare Rate Limit 规则改前备份在 `.cache/zone-security-backup/*_rate_before.json`。
 
 | 变更 | 回滚方式 |
 |---|---|
