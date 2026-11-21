@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261122-02` / `app.js?v=20261122-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `2026-11-21T18:48:27Z`（部署 `4ef420b1`，`uses_functions=false`）；Worker `2026-11-21T18:28:45Z`（Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`）
+- 线上版本：`style.css?v=20261122-03` / `app.js?v=20261122-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `1ee1f3bd`（`uses_functions=false`，`previews_left=0`）；Worker Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261122-02`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 02:49 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261122-03`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 03:04 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,13 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-22 03:04 · 批次 19：全站安全复核加固 + 清理残留旧预览 + 11.22 更新日志（版本 `20261122-03`）
+
+- 动作：清理历史残留预览 `695606cd`（`verify-20261122c`，旧 Functions 已 404）；`cors.js` 收紧生产/预览 Origin 与 Referer 仅允许 `https:`；`index.js` 对 `http://ba-api` 返回 308 升 HTTPS；`geo.js` 补 Origin 403、`likes.js` 限流优先读 Cache、`download.js` 异常响应加 `no-store`、`readBoundedJson` 防超大包体；WAF 规则 5 升级至全方法校验并限单 HTTPS Origin（备份于 `.cache/zone-security-backup/*_waf_final_polished.json`）；前端新增 `2026-11-22` 安全防护更新日志（5 语言，11.22 fallback）。
+- 涉及：`worker/src/{cors,index,likes,downloads,download,geo}.js`、`public/{index.html,js/app.js}`、`scripts/{changelog_pill,ui_sharp_panels,downloads_api,likes_api}.test.js`、`AGENTS.md`；提交 `ddc4667`。
+- 验证：8 套脚本 298/298 全绿；预发 `35ea116f` 验后已删（404，全项目 0 预览残留）→ 生产 `1ee1f3bd`；31 项线上/SHA256/WAF/308/403/400/200 校验 0 失败。
+- 部署：Worker `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`；Pages 生产 `1ee1f3bd`；回滚锚点：Pages `4ef420b1` / `c9effbbc`。
 
 ## 2026-11-22 02:49 · 批次 18（第二批加固）：API 迁至 WAF 保护的独立 Worker + Pages 纯静态化（版本 `20261122-02`）
 

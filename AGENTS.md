@@ -67,18 +67,18 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 02:49 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-22 03:04 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261122-02`、`app.js?v=20261122-02`（**已部署，与本地一致**） |
-| Pages 最新生产部署 | `2026-11-21T18:48:27Z`（= 11-22 02:48 +08，部署 `4ef420b1`，`uses_functions=False` 纯静态，版本 `20261122-02`；预发 `2e7c3b72` 验后已删 404；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗） |
-| 独立 API Worker | `kivotos-archive-api`（Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`），绑定自定义域 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 已全部关闭；D1 `STATS_DB` 正常绑定 |
-| Zone WAF（5/5 满配） | `somethingnicehere.com`：规则 1–3 护 `ba-cdn`（脚本/空 UA、盗链、query 拦截）；规则 4–5 护 `ba-api`（脚本/空 UA、伪造 Referer、未知路径、非 GET/POST/OPTIONS 及无/跨域 Origin 的 POST → 直接 WAF 403，零 Worker 计数）；`ba-cdn` 限速 600 req/10s |
-| 仓库同步 | 线上部署代码提交 `6c14deb`（批次 18 / 第二批加固），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
-| D1 累计导出 | **245,772**（2026-11-22 02:49 via `ba-api/api/downloads` 实测，`source: d1`） |
-| 点赞接口 | 200（`ba-api` 样例 `CFID_6/CharID_104/0.webp` = 11）；假路径/越界/多余 query 均 400；无/跨站 Origin POST 403 |
-| /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（`?junk=1` 400、POST 405） |
+| 线上 HTML | 200；`style.css?v=20261122-03`、`app.js?v=20261122-03`；含 `2026-11-22` 更新日志与 `11.22` fallback（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `1ee1f3bd`（`uses_functions=False` 纯静态，版本 `20261122-03`）；所有预览部署已清零（`previews_left=0`，含删 `695606cd`/`verify-20261122c` 与 `35ea116f`/`verify-polish`）；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 独立 API Worker | `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 关闭；`http://ba-api` 自动 308 升 HTTPS；强制非本地 Origin/Referer 仅允许 `https:`；D1 `STATS_DB` 正常绑定 |
+| Zone WAF（5/5 满配） | `somethingnicehere.com`：规则 1–3 护 `ba-cdn`（脚本/空 UA、盗链、query 拦截）；规则 4–5 护 `ba-api`（脚本/空 UA、伪造 Referer、未知路径、非法方法，以及**全方法下任何伪造/多头/非 HTTPS Origin** → 直接 WAF 403，零 Worker 计数）；`ba-cdn` 限速 600 req/10s；主站 `somethingnicehere.com` 未受影响（200） |
+| 仓库同步 | 线上部署代码提交 `ddc4667`（批次 19 / 整体安全复核与 11.22 更新日志），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| D1 累计导出 | **245,905**（2026-11-22 03:04 via `ba-api/api/downloads` 实测，`source: d1`） |
+| 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
+| /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（外域 Origin 403、`?junk=1` 400、POST 405） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
 | 自定义域 CDN | 抽样 `CF-Cache: HIT`，`Cache-Control: immutable` 1 年；WAF 防盗链精确/`ends_with`；**`ba-cdn` 限速 600 req/10s** |
 | Zone | `somethingnicehere.com` active（zone `3a83eae357357e65132ff4dee1508211`） |
@@ -217,6 +217,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-22 03:04 · 批次 19：全站整体安全复核与 11.22 更新日志上线（版本 `20261122-03`）
+- **清理残留旧预览 Functions**：巡检全部 73 个历史部署后发现批次 16 留下的预览 `695606cd`（`verify-20261122c`）仍公开运行无白名单的旧 Functions 并可直连生产 D1；已强制删除并实测 404，目前全项目 `previews_left = 0`（注：保留的 71 个历史生产部署 `<8位hex>.pages.dev` 为 `AGENTS.md` §10 回滚锚点，8 hex 随机命名不可枚举但仍带旧 Functions，如需彻底清理可在确认放弃极早期在线回滚后从 Dashboard 清理或给 preview 域加 Cloudflare Access）。
+- **Worker 与 WAF 细节加固**：`worker/src/cors.js` 收紧协议校验，非 `localhost:8080`/`127.0.0.1:8080` 的所有 Origin/Referer **严格要求 `https:`**；`index.js` 对明文 `http://ba-api.somethingnicehere.com` 返回 `308` 升级 HTTPS（不动主站 `somethingnicehere.com` 全域设置）；`geo.js` 补全外域 Origin 403；`likes.js` 触发限流时先读 Edge Cache 省 D1；`likes.js`/`downloads.js` 复用 `readBoundedJson` 拒绝超长包体；`download.js` 异常响应补 `Cache-Control: no-store`。Zone WAF 规则 5 升级至覆盖 **全方法** 检查（外域 GET/OPTIONS、多 `Origin` 头及 `http://*.pages.dev` 均在边缘直接 403 拦截），最新规则备份于 `.cache/zone-security-backup/*_waf_final_polished.json`。
+- **网站 22 号更新日志**：在 `CHANGELOG_ENTRIES` 顶部新增 `2026-11-22` 条目（5 语言简述加强防护与接口稳定性；按既定规范不加 `red: true`，胶囊自动更新为 `11.22` 并从新差分闪烁态自然复位），同步更新 `index.html` fallback 为 `11.22` 及 `?v=20261122-03`。
+- **测试与上线**：8 套脚本 **298/298** 全绿，Worker Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`，Pages 预发 `35ea116f` 验后已删（404）→ 生产 `1ee1f3bd`（`uses_functions=false`，代码提交 `ddc4667`）；31 项线上/SHA256/WAF/纯静态/图床校验 0 失败。
+- **回滚锚点**：Pages 上一纯静态生产 `4ef420b1` / 含 Functions 生产 `c9effbbc`；Worker Version `f1e3f2f6`。
 
 ### 2026-11-22 02:49 · 批次 18（第二批加固）：API 迁至 WAF 保护的独立 Worker + Pages 纯静态化（版本 `20261122-02` 上线）
 - **独立 API Worker（`worker/`）**：新建独立 Worker `kivotos-archive-api` 绑定自定义域 `https://ba-api.somethingnicehere.com`，**关闭 `workers_dev` 与 `preview_urls`**（实测 `workers.dev` 返回 `404` 不可绕过），挂载生产 D1 `STATS_DB`。统一路由 `/api/downloads`、`/api/likes`、`/api/download`、`/api/geo`；新增 `worker/src/cors.js`（仅放行主站、`*.kivotos-unofficial-expressions.pages.dev`、`localhost`；`/api/download` 兼容内置浏览器 `navigate` 空 Referer 跳链而拦截 cross-site 非导航子资源请求）。
@@ -406,7 +413,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-22 第二批加固后）
 
-当前状态：批次 1–18 已提交并 push；**线上 Pages 已部署** `4ef420b1`（纯静态，版本 `20261122-02`），**独立 Worker 已部署** `kivotos-archive-api`（Version `63fa8e10-f6d1-41d0-861e-0d4261fb4aa9`）。Pages 上一生产部署 `c9effbbc`（含旧 Functions，版本 `20261122-01`）可作回滚锚点；Cloudflare Rate Limit 与 WAF 备份均在 `.cache/zone-security-backup/`。
+当前状态：批次 1–19 已提交并 push；**线上 Pages 已部署** `1ee1f3bd`（纯静态，版本 `20261122-03`），**独立 Worker 已部署** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`）。Pages 上一纯静态版本 `4ef420b1` 或上一含 Functions 生产部署 `c9effbbc`（版本 `20261122-01`）均可作回滚锚点；Cloudflare Rate Limit 与 WAF 备份均在 `.cache/zone-security-backup/`。
 
 | 变更 | 回滚方式 |
 |---|---|
