@@ -9,7 +9,7 @@
 ## 进度索引（需要时手动更新）
 
 - 线上版本：`style.css?v=20261122-03` / `app.js?v=20261122-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `1ee1f3bd`（`uses_functions=false`，`previews_left=0`）；Worker Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
+- 最近一次线上部署：Pages `1ee1f3bd`（仅余 2 个纯静态部署，`previews_left=0`，71 个带 Functions 旧部署已清）；账号唯一 Worker `kivotos-archive-api` Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
 - 线上与本地部署产物是否一致：**是**（版本 `20261122-03`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 03:04 复核）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-22 10:34 · 批次 20：Cloudflare 账号最小攻击面收口（清理 3 个无关 Worker 与 71 个带洞旧部署）
+
+- 动作：备份全量 Cloudflare 账号配置至 `.cache/cf-account-backup/20261122_103130/` 后，解绑 `somethingnicehere.com`/`www`、清空主站 Redirect 并删除 `something-nice-here`（连带移除 5 个 Durable Objects 入口）、`omnicivitas`、`puchiworkshop`；批量删除全部 71 个早期 `uses_functions=true` Pages 部署（仅保留纯静态 `1ee1f3bd` 与 `4ef420b1`）；zone 开启 `always_use_https=on`、`min_tls_version=1.2`。
+- 验证：蔚蓝档案归档站首页/trace/`ba-api`（D1 257,513）/四接口/`ba-cdn` 全数 `200`；边缘强制 HTTPS `301`、WAF `403` 正常；4 个 `workers.dev`、旧 `pages.dev` 哈希及主站已全部 `404`/`403`。
 
 ## 2026-11-22 03:04 · 批次 19：全站安全复核加固 + 清理残留旧预览 + 11.22 更新日志（版本 `20261122-03`）
 

@@ -67,16 +67,16 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 03:04 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-22 10:34 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
 | 线上 HTML | 200；`style.css?v=20261122-03`、`app.js?v=20261122-03`；含 `2026-11-22` 更新日志与 `11.22` fallback（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `1ee1f3bd`（`uses_functions=False` 纯静态，版本 `20261122-03`）；所有预览部署已清零（`previews_left=0`，含删 `695606cd`/`verify-20261122c` 与 `35ea116f`/`verify-polish`）；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗 |
-| 独立 API Worker | `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 关闭；`http://ba-api` 自动 308 升 HTTPS；强制非本地 Origin/Referer 仅允许 `https:`；D1 `STATS_DB` 正常绑定 |
-| Zone WAF（5/5 满配） | `somethingnicehere.com`：规则 1–3 护 `ba-cdn`（脚本/空 UA、盗链、query 拦截）；规则 4–5 护 `ba-api`（脚本/空 UA、伪造 Referer、未知路径、非法方法，以及**全方法下任何伪造/多头/非 HTTPS Origin** → 直接 WAF 403，零 Worker 计数）；`ba-cdn` 限速 600 req/10s；主站 `somethingnicehere.com` 未受影响（200） |
-| 仓库同步 | 线上部署代码提交 `ddc4667`（批次 19 / 整体安全复核与 11.22 更新日志），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
-| D1 累计导出 | **245,905**（2026-11-22 03:04 via `ba-api/api/downloads` 实测，`source: d1`） |
+| Pages 最新生产部署 | 部署 `1ee1f3bd`（`uses_functions=False` 纯静态，版本 `20261122-03`）；71 个早期带 Functions 历史部署已全清（仅余 `1ee1f3bd` 与纯静态回滚锚点 `4ef420b1`，`previews_left=0`）；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 关闭；原闲置 Worker `something-nice-here`、`omnicivitas`、`puchiworkshop` 已全部删除；D1 `STATS_DB` 正常绑定 |
+| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录（主站/`www` 域名路由与重定向已撤，不可访问）；`always_use_https=on`、`min_tls_version=1.2`（`http://ba-api` 与 `http://ba-cdn` 均直接边缘 301）；WAF 5/5 满配 + `ba-cdn` 限速 600 req/10s |
+| 仓库同步 | 线上部署代码提交 `ddc4667`（批次 19 / 11.22 更新日志），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| D1 累计导出 | **257,513**（2026-11-22 10:34 via `ba-api/api/downloads` 实测，`source: d1`） |
 | 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
 | /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（外域 Origin 403、`?junk=1` 400、POST 405） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
@@ -217,6 +217,12 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-22 10:34 · 批次 20：Cloudflare 账号最小攻击面收口（全停无关 Workers / 清理全部旧 Functions 部署）
+- **无关业务全停（均先备份于 `.cache/cf-account-backup/20261122_103130/`）**：解绑 `somethingnicehere.com` 与 `www.somethingnicehere.com` 自定义域、清空主站 Single Redirect 规则，关闭 `workers.dev`/`preview_urls` 并彻底删除 `something-nice-here`（连带摘除 5 个 Durable Objects 触发面）、`omnicivitas`、`puchiworkshop` 三个无关 Worker；账号下现仅存唯一 Worker `kivotos-archive-api`。
+- **清零所有带旧 Functions 的 Pages 历史部署**：从 73 个部署中批量强制删除全部 **71 个 `uses_functions=true` 早期部署**（含 `c9effbbc` 等，失败 0），当前全项目仅余纯静态部署 `1ee1f3bd`（现网）与 `4ef420b1`（纯静态回滚锚点），彻底消除任何 `<hash>.pages.dev` 绕过 WAF 直连 D1 的可能。
+- **Zone 传输安全收紧**：在确认 zone 仅剩 `ba-cdn` 与 `ba-api` 后开启 `always_use_https=on`、`min_tls_version=1.2`（保持 `fight_mode=false` / `security_level=medium` 以避免误伤内置浏览器与 CORS fetch）。
+- **全链路实测**：归档站首页/trace/`ba-api`（D1 257,513）/四接口/`ba-cdn` 全部 200，`http://ba-api` 与 `http://ba-cdn` 均边缘 301；4 个 `*.workers.dev`、旧 `pages.dev` 哈希及 `somethingnicehere.com` 均已 404/403 不可用。
 
 ### 2026-11-22 03:04 · 批次 19：全站整体安全复核与 11.22 更新日志上线（版本 `20261122-03`）
 - **清理残留旧预览 Functions**：巡检全部 73 个历史部署后发现批次 16 留下的预览 `695606cd`（`verify-20261122c`）仍公开运行无白名单的旧 Functions 并可直连生产 D1；已强制删除并实测 404，目前全项目 `previews_left = 0`（注：保留的 71 个历史生产部署 `<8位hex>.pages.dev` 为 `AGENTS.md` §10 回滚锚点，8 hex 随机命名不可枚举但仍带旧 Functions，如需彻底清理可在确认放弃极早期在线回滚后从 Dashboard 清理或给 preview 域加 Cloudflare Access）。
@@ -413,7 +419,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 10. 回滚手册（2026-11-22 第二批加固后）
 
-当前状态：批次 1–19 已提交并 push；**线上 Pages 已部署** `1ee1f3bd`（纯静态，版本 `20261122-03`），**独立 Worker 已部署** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`）。Pages 上一纯静态版本 `4ef420b1` 或上一含 Functions 生产部署 `c9effbbc`（版本 `20261122-01`）均可作回滚锚点；Cloudflare Rate Limit 与 WAF 备份均在 `.cache/zone-security-backup/`。
+当前状态：批次 1–20 已提交并 push；**线上 Pages 仅余纯静态部署** `1ee1f3bd`（现网，`v=20261122-03`）与 `4ef420b1`（纯静态回滚锚点，`v=20261122-02`）；**全账号仅余唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`）。如需极早期代码请从私有 Git 提交恢复，被清理的 3 个旧 Worker / DNS / Redirect 备份在 `.cache/cf-account-backup/20261122_103130/`；WAF 备份在 `.cache/zone-security-backup/`。
 
 | 变更 | 回滚方式 |
 |---|---|
@@ -422,7 +428,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 新增脚本（`sync_r2.py` / `update_catalog.py` / `gen_valid_sprites.py`） | 随 commit 回滚即可；R2 上传不会因代码回滚自动删除 |
 | R2 新增 597 个对象 | 只新增不覆盖。如需撤回：`wrangler r2 object delete kivotos-expressions/<CFID>/<folder>/<idx>.webp --remote`（逐个），或保留不管（未被 catalog 引用时不会被下载） |
 | 镜像仓库 597 个文件 | `git revert` 镜像仓库提交 `feat(mirror): add CharID_93-350 …` 后 push |
-| 线上 Pages 部署回滚 | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/c9effbbc-5e51-4e7e-8be5-4650eabb188e/rollback`（回到第一批含 Functions 版本 `20261122-01`）；更早可用 `d22152b6` / `b3be5803` / `36698ca4` / `36b948e4` / `a5aba611` |
+| 线上 Pages 部署回滚 | `POST /accounts/170b42945c8a27a953e493f6ede010f7/pages/projects/kivotos-unofficial-expressions/deployments/4ef420b1/rollback`（回到纯静态 `20261122-02`，UUID 全称查 API）；更早代码需从私有 Git 检出再手动部署 |
 
 ```powershell
 cd F:\TEST\Kivotos-Expression-Archive
