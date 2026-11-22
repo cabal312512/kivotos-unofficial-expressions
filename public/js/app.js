@@ -53,7 +53,7 @@
       creatorNewsDesc: "About {pct}% of the sprites in this archive come from this artist — follow him on X for the latest updates!",
       creatorNewsCta: "Follow on X",
       spotlightCreditNotice:
-        "When publishing fan-work videos or comic series (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.",
+        "When using these images for public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.",
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
       swipeHint: "⇄ Auto / Swipe",
       scrollCue: "Swipe / ‹ ›",
@@ -207,7 +207,7 @@
       creatorNewsDesc: "当サイトの差分の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
       creatorNewsCta: "X でフォロー",
       spotlightCreditNotice:
-        "二次創作動画や連載作品を公開する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
+        "これらの画像を公開投稿に利用する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
       swipeHint: "⇄ 自動・スワイプ可",
       scrollCue: "左右スクロール ‹ ›",
@@ -360,7 +360,7 @@
       creatorNewsDesc: "이 아카이브 차분의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
       creatorNewsCta: "X에서 팔로우",
       spotlightCreditNotice:
-        "2차 창작 영상이나 연재 작품을 공개할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 창작 만화 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
+        "이 이미지를 공개 투고에 사용할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 창작 만화 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
       swipeHint: "⇄ 자동 · 스와이프",
       scrollCue: "좌우 스크롤 ‹ ›",
@@ -513,7 +513,7 @@
       creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。",
       creatorNewsCta: "前往 X 关注",
       spotlightCreditNotice:
-        "发布二创视频或连载作品时（如 MoeTalk/MomoTalk 剧场、手书动画、配音小剧场、有声漫画、剧情/攻略视频或同人长漫画等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
+        "若将这些图片用于公开投稿（如 MoeTalk/MomoTalk 剧场、手书动画、配音小剧场、有声漫画、剧情/攻略视频或同人长漫画等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
       swipeHint: "⇄ 自动轮播 · 可左右划动",
       scrollCue: "可左右滑动 ‹ ›",
@@ -666,7 +666,7 @@
       creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去追蹤他，第一時間看到老師的最新動態與差分更新。",
       creatorNewsCta: "前往 X 追蹤",
       spotlightCreditNotice:
-        "發布二創影片或連載作品時（如 MoeTalk/MomoTalk 劇場、手書動畫、配音小劇場、有聲漫畫、劇情/攻略影片或同人長漫畫等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
+        "若將這些圖片用於公開投稿（如 MoeTalk/MomoTalk 劇場、手書動畫、配音小劇場、有聲漫畫、劇情/攻略影片或同人長漫畫等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
       swipeHint: "⇄ 自動輪播 · 可左右滑動",
       scrollCue: "可左右滑動 ‹ ›",
