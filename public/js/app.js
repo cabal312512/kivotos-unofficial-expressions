@@ -34,8 +34,6 @@
       telemetryCdnTitle: "Sprite CDN",
       telemetryEdgeTitle: "Edge Latency",
       telemetryEdgeDesc: "330+ global PoPs",
-      telemetryRouteHint: "If downloads fail or stall, try switching CDN routes manually.",
-      telemetrySwitchRouteBtn: "Switch Route",
       telemetryRecheckBtn: "Ping",
       likeTooltipPrefix: "Likes",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
@@ -157,6 +155,7 @@
       cdnOkBanner: "Connected via manual fallback route.",
       cdnRetryBtn: "Re-probe",
       cdnRestorePrimaryBtn: "Restore Primary",
+      cdnRouteManualTip: "Tip: If loading or downloads fail, tap any healthy node to switch routes manually.",
     },
     jp: {
       brandTag: "表情差分アーカイブ",
@@ -189,8 +188,6 @@
       telemetryCdnTitle: "スプライト CDN",
       telemetryEdgeTitle: "エッジ遅延",
       telemetryEdgeDesc: "330+ 拠点高速配信",
-      telemetryRouteHint: "読み込みや保存が不安定な場合は、手動で画像回線を切替えてみてください。",
-      telemetrySwitchRouteBtn: "回線切替",
       telemetryRecheckBtn: "測定",
       likeTooltipPrefix: "いいね",
       upstreamLabel: "元のオープンソースプロジェクト",
@@ -312,6 +309,7 @@
       cdnOkBanner: "手動で選択された代替ルートで通信中です。",
       cdnRetryBtn: "再計測",
       cdnRestorePrimaryBtn: "第1経路へ戻す",
+      cdnRouteManualTip: "ヒント：画像の読み込みや保存が不安定な場合は、利用可能なノードから手動で回線を切替えられます。",
     },
     kr: {
       brandTag: "표정 아카이브",
@@ -344,8 +342,6 @@
       telemetryCdnTitle: "스프라이트 CDN",
       telemetryEdgeTitle: "엣지 지연",
       telemetryEdgeDesc: "330+ 글로벌 노드",
-      telemetryRouteHint: "로드나 다운로드가 원활하지 않을 경우 이미지 경로를 수동 전환해 보세요.",
-      telemetrySwitchRouteBtn: "경로 전환",
       telemetryRecheckBtn: "측정",
       likeTooltipPrefix: "좋아요",
       upstreamLabel: "원본 오픈소스 프로젝트",
@@ -466,6 +462,7 @@
       cdnOkBanner: "수동 지정한 보조 경로로 연결되어 있습니다.",
       cdnRetryBtn: "재측정",
       cdnRestorePrimaryBtn: "기본 경로 복귀",
+      cdnRouteManualTip: "안내: 이미지 로드나 다운로드가 불안정할 경우 사용 가능한 노드를 눌러 수동으로 경로를 전환할 수 있습니다.",
     },
     zh_cn: {
       brandTag: "拓展差分档案馆",
@@ -498,8 +495,6 @@
       telemetryCdnTitle: "图床链路",
       telemetryEdgeTitle: "边缘延迟",
       telemetryEdgeDesc: "330+ 节点全球直连",
-      telemetryRouteHint: "若加载或下载异常，可尝试手动切换图床线路。",
-      telemetrySwitchRouteBtn: "切换线路",
       telemetryRecheckBtn: "测速",
       likeTooltipPrefix: "获赞",
       upstreamLabel: "上游开源项目致谢",
@@ -620,6 +615,7 @@
       cdnOkBanner: "当前正通过手动指定的备用链路加载。",
       cdnRetryBtn: "重新探测",
       cdnRestorePrimaryBtn: "切回主链路",
+      cdnRouteManualTip: "提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。",
     },
     zh_tw: {
       brandTag: "擴展差分檔案館",
@@ -652,8 +648,6 @@
       telemetryCdnTitle: "圖床鏈路",
       telemetryEdgeTitle: "邊緣延遲",
       telemetryEdgeDesc: "330+ 節點全球直連",
-      telemetryRouteHint: "若載入或下載異常，可嘗試手動切換圖床線路。",
-      telemetrySwitchRouteBtn: "切換線路",
       telemetryRecheckBtn: "測速",
       likeTooltipPrefix: "獲讚",
       upstreamLabel: "上游開源專案致謝",
@@ -774,6 +768,7 @@
       cdnOkBanner: "目前正透過手動指定的備用鏈路載入。",
       cdnRetryBtn: "重新探測",
       cdnRestorePrimaryBtn: "切回主鏈路",
+      cdnRouteManualTip: "提示：若圖片載入或匯出下載異常，可點擊任意可用節點手動切換備用鏈路。",
     },
   };
 
@@ -5637,13 +5632,6 @@
     if (els.closeNetStatusBtn) {
       els.closeNetStatusBtn.addEventListener("click", closeNetStatusPopover);
     }
-    if (els.telemetrySwitchRouteBtn) {
-      els.telemetrySwitchRouteBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        closeNetStatusPopover();
-        openCdnModal();
-      });
-    }
     if (els.telemetryRecheckBtn) {
       els.telemetryRecheckBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -5731,7 +5719,6 @@
       netStatusPopover: $("net-status-popover"),
       closeNetStatusBtn: $("close-net-status-btn"),
       telemetryPingBadge: $("telemetry-ping-badge"),
-      telemetrySwitchRouteBtn: $("telemetry-switch-route-btn"),
       telemetryRecheckBtn: $("telemetry-recheck-btn"),
       telemBadgeFnc: $("telem-badge-fnc"),
       telemBadgeDb: $("telem-badge-db"),
