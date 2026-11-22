@@ -1934,12 +1934,13 @@
       )
       .join("");
     const goldDeco = isVipGold
-      ? `<svg class="creator-vip-filigree" viewBox="0 0 68 68" fill="none" aria-hidden="true">
-          <path d="M64 4C50 4 42 12 42 26M64 11C55 11 49 17 49 26M56 4L64 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M35 12L36.8 16.2L41 18L36.8 19.8L35 24L33.2 19.8L29 18L33.2 16.2L35 12Z" fill="currentColor"/>
-          <path d="M53 31L54.2 33.8L57 35L54.2 36.2L53 39L51.8 36.2L49 35L51.8 33.8L53 31Z" fill="currentColor"/>
-          <circle cx="24" cy="10" r="1.4" fill="currentColor"/>
-          <circle cx="60" cy="44" r="1.4" fill="currentColor"/>
+      ? `<svg class="creator-vip-filigree" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+          <path d="M28 6H60A6 6 0 0 1 66 12V44" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.88"/>
+          <path d="M42 9.5H60A2.5 2.5 0 0 1 62.5 12V30" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" opacity="0.56"/>
+          <path d="M37 16L38.4 19.6L42 21L38.4 22.4L37 26L35.6 22.4L32 21L35.6 19.6L37 16Z" fill="currentColor" opacity="0.92"/>
+          <path d="M51 31L52 33.5L54.5 34.5L52 35.5L51 38L50 35.5L47.5 34.5L50 33.5L51 31Z" fill="currentColor" opacity="0.82"/>
+          <path d="M24 12L24.7 13.7L26.4 14.4L24.7 15.1L24 16.8L23.3 15.1L21.6 14.4L23.3 13.7L24 12Z" fill="currentColor" opacity="0.68"/>
+          <circle cx="57" cy="44" r="1.15" fill="currentColor" opacity="0.6"/>
         </svg>`
       : "";
     const crownSvg = isVipGold

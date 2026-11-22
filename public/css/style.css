@@ -2528,13 +2528,15 @@ body {
 
 .creator-vip-filigree {
   position: absolute;
-  top: 4px;
-  right: 5px;
-  width: 68px;
-  height: 68px;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
   pointer-events: none;
-  color: #b45309;
-  opacity: 0.19;
+  color: #92400e;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(circle at 100% 0%, #000 35%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+  mask-image: radial-gradient(circle at 100% 0%, #000 35%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
   z-index: 0;
 }
 
