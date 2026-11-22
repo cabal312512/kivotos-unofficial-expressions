@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
   <link rel="dns-prefetch" href="https://ba-api.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261122-05" />
+  <link rel="stylesheet" href="css/style.css?v=20261122-09" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -123,7 +123,7 @@
       <div class="hero-grid">
         <div class="hero-main">
           <h1 class="hero-heading" data-i18n="heroTitle">
-            Blue Archive Unofficial Expression Archive
+            Blue Archive <span class="hero-unofficial">Unofficial</span> Expression Archive
           </h1>
           <p class="hero-desc" id="hero-desc" data-i18n="heroDesc">
             Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.
@@ -137,7 +137,7 @@
                 </svg>
                 <span data-i18n="heroNcTag">NO COMMERCIAL</span>
               </span>
-              <span class="hero-nc-body" data-i18n="heroNonCommercial">Non-commercial fan archive · No resale / paid use</span>
+              <span class="hero-nc-body" data-i18n="heroNonCommercial">Non-profit fan archive · Free for fan works only, no resale</span>
             </div>
             <div class="hero-meta-chips">
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
@@ -192,23 +192,41 @@
       </div>
     </section>
 
-    <!-- Creator X (Twitter) Announcement Banner -->
-    <section class="creator-news-banner" role="note" aria-labelledby="creator-news-title">
-      <span class="creator-news-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
-      </span>
-      <div class="creator-news-body">
-        <div class="creator-news-head">
-          <span class="creator-news-badge" data-i18n="creatorNewsTag">NEW</span>
-          <strong class="creator-news-title" id="creator-news-title" data-i18n="creatorNewsTitle">人名or朽神RM 开通 X（推特）啦！</strong>
+    <!-- Notice + Creator X Row (Side-by-side on desktop: Notice left, Green X right; stacked on mobile) -->
+    <div class="notices-dock-row">
+      <!-- Creator X (Twitter) Announcement Banner -->
+      <section class="creator-news-banner" role="note" aria-labelledby="creator-news-title">
+        <span class="creator-news-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+        </span>
+        <div class="creator-news-body">
+          <div class="creator-news-head">
+            <span class="creator-news-badge" data-i18n="creatorNewsTag">NEW</span>
+            <strong class="creator-news-title" id="creator-news-title" data-i18n="creatorNewsTitle">人名or朽神RM 开通 X（推特）啦！</strong>
+          </div>
+          <p class="creator-news-desc" id="creator-news-desc" data-i18n="creatorNewsDesc">本站 90% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。</p>
         </div>
-        <p class="creator-news-desc" id="creator-news-desc" data-i18n="creatorNewsDesc">本站 90% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。</p>
+        <a class="creator-news-cta" href="https://x.com/RMorXS" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="creatorNewsCta">前往 X 关注</span>
+          <svg class="creator-news-arrow" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M8 3.5 12.5 8 8 12.5"/></svg>
+        </a>
+      </section>
+
+      <!-- Calm Flat Kivotos Creator Respect & Attribution Notice -->
+      <div class="spotlight-respect-banner" role="note">
+        <span class="respect-accent-line" aria-hidden="true"></span>
+        <p class="respect-text">
+          <span class="respect-clause-main"><span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span><span class="respect-text-body" data-i18n="spotlightRespectNotice">Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.</span></span>
+          <span class="respect-credit-line"><span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When publishing public fan works (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, shorts/Reels, lore/guide videos, fan fiction, or memes), please credit the corresponding artist in the description, end credits, or pinned comment.</span><span class="respect-clause-illegal" data-i18n="spotlightIllegalNotice">Strictly prohibited for any unlawful use.</span></span>
+        </p>
+        <svg class="respect-filigree" width="38" height="20" viewBox="0 0 38 20" fill="none" aria-hidden="true">
+          <path d="M29 2.5L30.2 5.8L33.5 7L30.2 8.2L29 11.5L27.8 8.2L24.5 7L27.8 5.8L29 2.5Z" fill="currentColor" opacity="0.55"/>
+          <path d="M17 9.5L17.8 11.7L20 12.5L17.8 13.3L17 15.5L16.2 13.3L14 12.5L16.2 11.7L17 9.5Z" fill="currentColor" opacity="0.38"/>
+          <circle cx="8" cy="6.5" r="1.3" fill="currentColor" opacity="0.32"/>
+          <circle cx="34.5" cy="15" r="1.1" fill="currentColor" opacity="0.4"/>
+        </svg>
       </div>
-      <a class="creator-news-cta" href="https://x.com/RMorXS" target="_blank" rel="noopener noreferrer">
-        <span data-i18n="creatorNewsCta">前往 X 关注</span>
-        <svg class="creator-news-arrow" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M8 3.5 12.5 8 8 12.5"/></svg>
-      </a>
-    </section>
+    </div>
 
     <!-- Creator Spotlight Wall -->
     <section class="spotlight-section" aria-labelledby="spotlight-heading">
@@ -221,21 +239,6 @@
         <button type="button" class="mobile-tip-copy-btn" id="spotlight-copy-url-btn">
           <span data-i18n="copyLinkShort">Copy URL</span>
         </button>
-      </div>
-
-      <!-- Calm Flat Kivotos Creator Respect & Attribution Notice -->
-      <div class="spotlight-respect-banner" role="note">
-        <span class="respect-accent-line" aria-hidden="true"></span>
-        <p class="respect-text">
-          <span class="respect-clause-main"><span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span><span class="respect-text-body" data-i18n="spotlightRespectNotice">Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.</span></span>
-          <span class="respect-credit-line"><span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.</span><span class="respect-divider" aria-hidden="true">✦</span><span class="respect-clause-illegal" data-i18n="spotlightIllegalNotice">Strictly prohibited for any unlawful use.</span></span>
-        </p>
-        <svg class="respect-filigree" width="38" height="20" viewBox="0 0 38 20" fill="none" aria-hidden="true">
-          <path d="M29 2.5L30.2 5.8L33.5 7L30.2 8.2L29 11.5L27.8 8.2L24.5 7L27.8 5.8L29 2.5Z" fill="currentColor" opacity="0.55"/>
-          <path d="M17 9.5L17.8 11.7L20 12.5L17.8 13.3L17 15.5L16.2 13.3L14 12.5L16.2 11.7L17 9.5Z" fill="currentColor" opacity="0.38"/>
-          <circle cx="8" cy="6.5" r="1.3" fill="currentColor" opacity="0.32"/>
-          <circle cx="34.5" cy="15" r="1.1" fill="currentColor" opacity="0.4"/>
-        </svg>
       </div>
 
       <div class="section-header">
@@ -706,7 +709,7 @@
     </div>
   </div>
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261122-05"></script>
+  <script src="js/app.js?v=20261122-09"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

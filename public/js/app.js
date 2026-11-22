@@ -11,7 +11,7 @@
       heroDesc:
         "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
-      heroNonCommercial: "Non-commercial fan archive · No resale / paid use",
+      heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
       heroDownloadsLabel: "Downloads",
       siteAuthorLabel: "Author",
@@ -53,7 +53,7 @@
       creatorNewsDesc: "About {pct}% of the sprites in this archive come from this artist — follow him on X for the latest updates!",
       creatorNewsCta: "Follow on X",
       spotlightCreditNotice:
-        "When using these sprites in public posts (such as MMT videos, fan art/stories, or edited works), please credit the corresponding artist clearly in the description or a pinned comment.",
+        "When publishing public fan works (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, shorts/Reels, lore/guide videos, fan fiction, or memes), please credit the corresponding artist in the description, end credits, or pinned comment.",
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
       swipeHint: "⇄ Auto / Swipe",
       scrollCue: "Swipe / ‹ ›",
@@ -165,7 +165,7 @@
       heroDesc:
         "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
-      heroNonCommercial: "非営利ファン企画 · 販売や有料配布禁止",
+      heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
       heroDownloadsLabel: "累計DL",
       siteAuthorLabel: "サイト作者",
@@ -207,7 +207,7 @@
       creatorNewsDesc: "当サイトの差分の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
       creatorNewsCta: "X でフォロー",
       spotlightCreditNotice:
-        "また、公開投稿（MMT動画・同人作品・改変作品など）に使用する際は、概要欄または固定コメントにて該当する作者様を明記してください。",
+        "動画やSNSで公開する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画・SNS投稿など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
       swipeHint: "⇄ 自動・スワイプ可",
       scrollCue: "左右スクロール ‹ ›",
@@ -319,7 +319,7 @@
       heroDesc:
         "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
-      heroNonCommercial: "비영리 팬 아카이브 · 판매 및 유료 공유 금지",
+      heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
       heroDownloadsLabel: "누적 다운",
       siteAuthorLabel: "사이트 운영",
@@ -360,7 +360,7 @@
       creatorNewsDesc: "이 아카이브 차분의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
       creatorNewsCta: "X에서 팔로우",
       spotlightCreditNotice:
-        "공개 게시물(MMT 영상, 2차 창작 글·그림, 2차 수정 등)에 차분을 활용할 때는 설명란 또는 고정 댓글에 해당 원작자 출처를 반드시 표기해 주세요.",
+        "공개 게시물이나 영상에 활용할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 2차 창작 만화·밈 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 꼭 표기해 주세요.",
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
       swipeHint: "⇄ 자동 · 스와이프",
       scrollCue: "좌우 스크롤 ‹ ›",
@@ -472,7 +472,7 @@
       heroDesc:
         "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
-      heroNonCommercial: "非盈利同人归档 · 严禁售卖与商业用途",
+      heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
       heroDownloadsLabel: "累计下载",
       siteAuthorLabel: "网站作者",
@@ -513,7 +513,7 @@
       creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。",
       creatorNewsCta: "前往 X 关注",
       spotlightCreditNotice:
-        "如果将这些差分用于公开投稿（如 MMT 视频、同人图文、二次整改等）时，请在简介或评论区置顶注明对应的作者来源。",
+        "公开使用或投稿时（如 MoeTalk/MomoTalk 对话剧场、手书动画、配音小剧场、有声漫画、攻略/剧情解说视频、同人图文或表情包二创等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
       swipeHint: "⇄ 自动轮播 · 可左右划动",
       scrollCue: "可左右滑动 ‹ ›",
@@ -625,7 +625,7 @@
       heroDesc:
         "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
-      heroNonCommercial: "非營利同人歸檔 · 嚴禁販售與商業用途",
+      heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
       heroDownloadsLabel: "累計下載",
       siteAuthorLabel: "網站作者",
@@ -666,7 +666,7 @@
       creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去追蹤他，第一時間看到老師的最新動態與差分更新。",
       creatorNewsCta: "前往 X 追蹤",
       spotlightCreditNotice:
-        "如果將這些差分用於公開投稿（如 MMT 影片、同人圖文、二次修改等）時，請在簡介或留言區置頂註明對應的作者來源。",
+        "公開使用或投稿時（如 MoeTalk/MomoTalk 對話劇場、手書動畫、配音小劇場、有聲漫畫、攻略/劇情解說影片、同人圖文或表情包二創等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
       swipeHint: "⇄ 自動輪播 · 可左右滑動",
       scrollCue: "可左右滑動 ‹ ›",
@@ -1826,6 +1826,14 @@
       .replace(/>/g, "&gt;");
   }
 
+  function formatHeroTitle(rawText) {
+    const escaped = escapeHtmlText(rawText);
+    return escaped.replace(
+      /(非官方|非公式|Unofficial|비공식)/g,
+      '<span class="hero-unofficial">$1</span>'
+    );
+  }
+
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
     return escaped.replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>');
@@ -1859,7 +1867,9 @@
     document.documentElement.lang = state.lang.replace("_", "-");
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      if (k === "heroDesc") {
+      if (k === "heroTitle") {
+        el.innerHTML = formatHeroTitle(t(k));
+      } else if (k === "heroDesc") {
         el.innerHTML = formatHeroDescWithNums(t(k));
       } else {
         el.textContent = t(k);
@@ -3848,7 +3858,9 @@
         </div>
         <div class="modal-section">
           <h3>3. Official IP Disclaimer</h3>
-          <p><em>Blue Archive</em>, student characters, names, and school emblems are trademarks and copyrights of <strong>NEXON Games</strong> &amp; <strong>Yostar</strong>. This site is strictly non-profit and unaffiliated with the official publishers.</p>
+          <p><em>Blue Archive</em>, its original game assets, lore, character designs, names, school emblems, and trademarks are the exclusive intellectual property of <strong>NEXON Games</strong> and <strong>Yostar</strong> (and their regional affiliates). This archive claims no ownership over any official intellectual property.</p>
+          <p>All expression sprites hosted here are unofficial fan-made derivatives crafted by community artists and indexed solely for non-profit fan appreciation. They are <strong>not official game assets and are not authorized, endorsed, or sponsored by NEXON Games or Yostar</strong>, with no affiliation whatsoever.</p>
+          <p>Visitors should follow the official <em>Blue Archive</em> fan-creation guidelines when using derivative works. If official rights holders request the removal or modification of any content, please contact the maintainer via X (<strong>@cabal312512_</strong>) above and it will be removed immediately.</p>
         </div>`,
       zh: `
         <div class="modal-section">
@@ -3877,7 +3889,9 @@
         </div>
         <div class="modal-section">
           <h3>3. 官方版权免责声明</h3>
-          <p>《碧蓝档案 / 蔚蓝档案（Blue Archive）》角色形象、姓名及校徽等原始知识产权归 <strong>NEXON Games</strong> 与 <strong>Yostar（悠星）</strong> 所有。本站为非盈利粉丝档案站，与官方无任何关联。</p>
+          <p>《碧蓝档案 / 蔚蓝档案（Blue Archive）》游戏原作、世界观设定、角色形象、姓名、校徽、美术设计及商标等所有官方知识产权，均独家归属于 <strong>NEXON Games</strong> 与 <strong>Yostar（悠星）</strong>（含各地区关联运营方）所有；本站不主张任何官方知识产权。</p>
+          <p>本站仅作为民间非营利同人交流索引站运营，所收录的拓展差分均为社区画师制作的非官方二次创作作品，<strong>并非游戏官方素材，亦未获得官方授权、背书或赞助</strong>，与 NEXON Games、Yostar 及任何官方机构均无任何隶属或合作关系。</p>
+          <p>访客使用相关二次创作差分时，请自觉遵守官方二次创作指导方针。若官方版权方认为本站展示或索引的任何内容存在不妥或需要下架，请通过上方 X（Twitter：<strong>@cabal312512_</strong>）联系维护者，收到通知后将第一时间无条件删除并停止展示。</p>
         </div>`,
       jp: `
         <div class="modal-section">
@@ -3906,7 +3920,9 @@
         </div>
         <div class="modal-section">
           <h3>3. 公式 IP に関する免責事項</h3>
-          <p>『ブルーアーカイブ』のキャラクター・名称・学園エンブレム等の公式知的財産権は <strong>NEXON Games</strong> および <strong>Yostar</strong> に帰属します。本サイトは公式とは一切関係ありません。</p>
+          <p>『ブルーアーカイブ（Blue Archive）』の原作ゲーム、世界観、キャラクターデザイン、名称、学園エンブレム、ロゴおよび商標などすべての公式知的財産権は、<strong>NEXON Games</strong> および <strong>Yostar</strong>（各地域の関連運営会社を含む）に独占的に帰属します。当サイトはこれらの権利を一切主張しません。</p>
+          <p>当サイトは非営利のファンコミュニティ向けアーカイブであり、掲載している拡張表情差分はコミュニティ制作者による非公式の二次創作作品です。<strong>公式ゲーム素材ではなく、公式による許諾・推奨・協賛を受けたものではありません。</strong>公式運営・権利元とは一切関係ございません。</p>
+          <p>ご利用の際は公式の二次創作ガイドラインを遵守してください。万が一公式権利者様より掲載内容の修正・削除要請がございましたら、上記の X（<strong>@cabal312512_</strong>）までご連絡いただければ、確認次第ただちに無条件で削除・公開停止いたします。</p>
         </div>`,
       kr: `
         <div class="modal-section">
@@ -3935,7 +3951,9 @@
         </div>
         <div class="modal-section">
           <h3>3. 공식 IP 면책 조항</h3>
-          <p>『블루 아카이브』의 캐릭터, 이름, 학원 엠블럼 등 공식 지식재산권은 <strong>NEXON Games</strong> 및 <strong>Yostar</strong>에 있습니다. 본 사이트는 공식과 전혀 무관한 비영리 팬 아카이브입니다.</p>
+          <p>『블루 아카이브(Blue Archive)』의 원작 게임, 세계관, 캐릭터 디자인, 이름, 학원 엠블럼, 로고 및 상표 등 모든 공식 지식재산권은 <strong>NEXON Games</strong> 및 <strong>Yostar</strong>(각 지역 운영 법인 포함)에 독점 귀속됩니다. 본 사이트는 공식 지식재산권에 대해 어떠한 권리도 주장하지 않습니다.</p>
+          <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다. <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
+          <p>2차 창작물 활용 시에는 공식 2차 창작 가이드라인을 준수해 주시기 바랍니다. 공식 권리자로부터 게시 중단이나 삭제 요청이 있을 경우 상단의 X(<strong>@cabal312512_</strong>)로 연락해 주시면 확인 즉시 지체 없이 삭제 조치하겠습니다.</p>
         </div>`,
     };
 
