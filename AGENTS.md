@@ -67,16 +67,16 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-23 00:27 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-23 00:50 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261123-02`、`app.js?v=20261123-02`；6 阶防线弹层与 5 语锁定提示中全部可见 `R2` 字样已替换为红色 `???`（`.cdn-redacted-q`），`app.js` 已清空死 `.r2.dev` 地址（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `2fc9d317`（`uses_functions=False` 纯静态，版本 `20261123-02`）；共 7 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 线上 HTML | 200；`style.css?v=20261123-03`、`app.js?v=20261123-03`；完成桌面端 GPU 合成/含画包含/查找表与滚动批处理性能优化，外观保持零改动（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `a48a2060`（`uses_functions=False` 纯静态，版本 `20261123-03`）；共 8 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev` 与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
-| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；WAF 5/5 满配 + `ba-cdn` 限速 600 req/10s |
-| 仓库同步 | 线上部署代码提交 `7d3eece`（批次 25 / 页面防线 `R2` 脱敏替换为红色 `???`），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
-| D1 累计导出 | **275,621**（2026-11-23 00:08 via D1 `site_counters` 与 `ba-api/api/downloads` 双重核对，`updated_at: 2026-11-22 16:05:20 UTC`） |
+| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；WAF 5/5 满配（实测 `Python-urllib` UA 触发 `403` 拦截）+ `ba-cdn` 限速 600 req/10s |
+| 仓库同步 | 线上部署代码提交 `019d499`（批次 26 / 桌面性能保守优化），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| D1 累计导出 | **276,088**（2026-11-23 00:50 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
 | 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,670 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；5 条在役图床线路（`ba-cdn`/镜像 jsDelivr/镜像 GitHub/上游 jsDelivr/上游 GitHub）抽样均 `200`（`15,934 B`），退役 `r2.dev` 返回 `401` |
 | 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
@@ -219,6 +219,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 00:50 +08（批次 26，代码 `019d499` / 线上 `a48a2060` / 版本 `20261123-03`）**：
+  - 桌面性能保守优化（零视觉改动）：`creatorNewBadgeGlow` 与顶栏 4 灯 `dotPulse1..4` / `dotFlashFast` 改为仅由 `opacity` 驱动的 GPU 合成动画；`vipGoldSheen` 改用 `translate3d`；移除卡片无效 `preserve-3d` 并将 `.char-card` / `.thumb-viewport` / `.thumb-cell` 升级为 `contain: layout paint style`；`.net-recheck-btn` 移除 `transition: all`；桌面端跳过 `creator-card-clone` 冗余节点、预构建 `_searchText`/`_creatorCounts` 与 `Intl.Collator`、`refreshAllScrollAffordances()` 单帧先读后写并共享 1 个 `ResizeObserver`、表情搜索防抖 55ms、高刷屏粒子 RAF 提前节流。
+  - 上游原仓非官方核查：拉取 `ggg555ttt/MoeTalk` 完整 `GameData/BLDA/CharFace` Git 树（80,981 对象，`truncated=False`）比对 Blob SHA-1：11,059 个 `//官方差分` 文件与 218 个 `CFID_5`（`kivo.wiki` 废案）文件在本站全部 68,670 个归档文件（11 位 `CFID_0`–`CFID_4`/`6`–`11`，共 357 组）中**匹配数为 0**；仅 `CFID_1`（Velstadt-）少数命名含「原版差分去眼镜」为人工改图二创，另选人头像（149 张）与 13 校徽属 UI 标识。
+  - 回归与部署：`node --check public/js/app.js` 与 8 组单测 **310 passed, 0 failed**；Pages `a48a2060` 上线，4 项核心产物 SHA256 与本地一致，`ba-api`（`/downloads` `276,088`）与 `ba-cdn` 均 200，`previews_left=0`。
 
 - **2026-11-23 00:27 +08（批次 25，代码 `7d3eece` / 线上 `2fc9d317` / 版本 `20261123-02`）**：
   - 防线文案脱敏：将页面 6 阶防线弹层内全部可见 `"R2"` 字样（`Cloudflare ???` 节点名、停用层 5 语说明、`MoeTalk · jsDelivr` 的英/日/韩说明及 5 语 `cdnLockedBanner`）统一替换为 `???` 并由 `formatCdnRedactedHtml()` 渲染为红色 `.cdn-redacted-q`（`#dc2626`），同时清空 `public/js/app.js` 内已退役的 `R2_PUBLIC_BASE` 硬编码 `.r2.dev` 地址。
