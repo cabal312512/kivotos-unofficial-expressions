@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
   <link rel="dns-prefetch" href="https://ba-api.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261122-03" />
+  <link rel="stylesheet" href="css/style.css?v=20261122-04" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -686,7 +686,20 @@
         <span class="net-card-badge is-ok" id="telem-badge-net">ONLINE</span>
       </div>
     </div>
+    <p class="net-pop-tip" data-i18n="telemetryRouteHint">
+      若加载或下载异常，可尝试手动切换图床线路。
+    </p>
     <div class="net-pop-footer">
+      <button type="button" class="net-pop-route-btn" id="telemetry-switch-route-btn">
+        <svg class="net-route-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+        <span data-i18n="telemetrySwitchRouteBtn">切换线路</span>
+      </button>
       <button type="button" class="net-recheck-btn" id="telemetry-recheck-btn" title="Recheck Ping">
         <svg class="net-recheck-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="23 4 23 10 17 10"></polyline>
@@ -698,7 +711,7 @@
     </div>
   </div>
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261122-03"></script>
+  <script src="js/app.js?v=20261122-04"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

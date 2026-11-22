@@ -6062,9 +6062,9 @@ body {
 .net-status-popover {
   position: fixed;
   z-index: 95;
-  width: 200px;
+  width: 236px;
   max-width: calc(100vw - 20px);
-  padding: 8px 10px 7px;
+  padding: 9px 10px 8px;
   border-radius: 0 !important; /* 彻底去除圆角，利落直角 HUD */
   border: 1px solid rgba(14, 165, 233, 0.45);
   background: linear-gradient(170deg, rgba(255, 255, 255, 0.97) 0%, rgba(240, 248, 255, 0.95) 100%);
@@ -6279,24 +6279,33 @@ body {
 .net-pop-footer {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
   gap: 6px;
-  padding-top: 4px;
+  padding-top: 6px;
   border-top: 1px dashed rgba(18, 138, 250, 0.2);
 }
 
 .net-pop-tip {
-  font-size: 0.61rem;
-  font-weight: 700;
-  color: #0284c7;
-  line-height: 1.25;
+  margin: 5px 0 6px;
+  padding: 5px 7px;
+  border-radius: 0 !important;
+  border-left: 2px solid rgba(14, 165, 233, 0.65);
+  background: rgba(14, 165, 233, 0.06);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #2d4a68;
+  line-height: 1.45;
+  text-align: left;
+  word-break: break-word;
 }
 
+.net-pop-route-btn,
 .net-recheck-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 2px 6px;
+  gap: 4px;
+  padding: 2.5px 7px;
   border-radius: 0 !important;
   border: 1px solid rgba(18, 138, 250, 0.25);
   background: rgba(255, 255, 255, 0.9);
@@ -6306,8 +6315,15 @@ body {
   cursor: pointer;
   transition: all 0.14s ease;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
+.net-pop-route-btn {
+  border-color: rgba(14, 165, 233, 0.34);
+  background: rgba(14, 165, 233, 0.08);
+}
+
+.net-pop-route-btn:hover,
 .net-recheck-btn:hover {
   background: #0284c7;
   color: #ffffff;
@@ -6318,8 +6334,29 @@ body {
   transform: rotate(180deg);
 }
 
-.net-recheck-icon {
+.net-recheck-icon,
+.net-route-icon {
   transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+@media (max-width: 679px) {
+  .net-status-popover {
+    width: min(250px, calc(100vw - 20px));
+    padding: 9px 11px 9px;
+  }
+
+  .net-pop-tip {
+    font-size: 0.64rem;
+    padding: 5.5px 8px;
+  }
+
+  .net-pop-route-btn,
+  .net-recheck-btn {
+    min-height: 24px;
+    padding: 3px 8px;
+    font-size: 0.64rem;
+  }
 }
 
 /* ==================== Tablet & Mobile Responsive Overhaul ==================== */

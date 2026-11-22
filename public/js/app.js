@@ -34,6 +34,8 @@
       telemetryCdnTitle: "Sprite CDN",
       telemetryEdgeTitle: "Edge Latency",
       telemetryEdgeDesc: "330+ global PoPs",
+      telemetryRouteHint: "If downloads fail or stall, try switching CDN routes manually.",
+      telemetrySwitchRouteBtn: "Switch Route",
       telemetryRecheckBtn: "Ping",
       likeTooltipPrefix: "Likes",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
@@ -187,6 +189,8 @@
       telemetryCdnTitle: "スプライト CDN",
       telemetryEdgeTitle: "エッジ遅延",
       telemetryEdgeDesc: "330+ 拠点高速配信",
+      telemetryRouteHint: "読み込みや保存が不安定な場合は、手動で画像回線を切替えてみてください。",
+      telemetrySwitchRouteBtn: "回線切替",
       telemetryRecheckBtn: "測定",
       likeTooltipPrefix: "いいね",
       upstreamLabel: "元のオープンソースプロジェクト",
@@ -340,6 +344,8 @@
       telemetryCdnTitle: "스프라이트 CDN",
       telemetryEdgeTitle: "엣지 지연",
       telemetryEdgeDesc: "330+ 글로벌 노드",
+      telemetryRouteHint: "로드나 다운로드가 원활하지 않을 경우 이미지 경로를 수동 전환해 보세요.",
+      telemetrySwitchRouteBtn: "경로 전환",
       telemetryRecheckBtn: "측정",
       likeTooltipPrefix: "좋아요",
       upstreamLabel: "원본 오픈소스 프로젝트",
@@ -492,6 +498,8 @@
       telemetryCdnTitle: "图床链路",
       telemetryEdgeTitle: "边缘延迟",
       telemetryEdgeDesc: "330+ 节点全球直连",
+      telemetryRouteHint: "若加载或下载异常，可尝试手动切换图床线路。",
+      telemetrySwitchRouteBtn: "切换线路",
       telemetryRecheckBtn: "测速",
       likeTooltipPrefix: "获赞",
       upstreamLabel: "上游开源项目致谢",
@@ -644,6 +652,8 @@
       telemetryCdnTitle: "圖床鏈路",
       telemetryEdgeTitle: "邊緣延遲",
       telemetryEdgeDesc: "330+ 節點全球直連",
+      telemetryRouteHint: "若載入或下載異常，可嘗試手動切換圖床線路。",
+      telemetrySwitchRouteBtn: "切換線路",
       telemetryRecheckBtn: "測速",
       likeTooltipPrefix: "獲讚",
       upstreamLabel: "上游開源專案致謝",
@@ -5627,6 +5637,13 @@
     if (els.closeNetStatusBtn) {
       els.closeNetStatusBtn.addEventListener("click", closeNetStatusPopover);
     }
+    if (els.telemetrySwitchRouteBtn) {
+      els.telemetrySwitchRouteBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        closeNetStatusPopover();
+        openCdnModal();
+      });
+    }
     if (els.telemetryRecheckBtn) {
       els.telemetryRecheckBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -5714,6 +5731,7 @@
       netStatusPopover: $("net-status-popover"),
       closeNetStatusBtn: $("close-net-status-btn"),
       telemetryPingBadge: $("telemetry-ping-badge"),
+      telemetrySwitchRouteBtn: $("telemetry-switch-route-btn"),
       telemetryRecheckBtn: $("telemetry-recheck-btn"),
       telemBadgeFnc: $("telem-badge-fnc"),
       telemBadgeDb: $("telem-badge-db"),

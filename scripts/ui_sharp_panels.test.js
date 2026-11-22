@@ -178,7 +178,9 @@ check("downloads POST origin guard", APP.includes("Origin not allowed") === fals
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("version 20261122-03", HTML.includes("style.css?v=20261122-03") && HTML.includes("app.js?v=20261122-03"), true);
+check("version 20261122-04", HTML.includes("style.css?v=20261122-04") && HTML.includes("app.js?v=20261122-04"), true);
+check("telemetry route hint in html & css", HTML.includes('class="net-pop-tip"') && HTML.includes('id="telemetry-switch-route-btn"') && CSS.includes("border-left: 2px solid rgba(14, 165, 233, 0.65)") && CSS.includes("width: min(250px, calc(100vw - 20px))"), true);
+check("telemetry route hint i18n & openCdnModal wired", (APP.match(/telemetryRouteHint:/g) || []).length === 5 && (APP.match(/telemetrySwitchRouteBtn:/g) || []).length === 6 && APP.includes("telemetrySwitchRouteBtn"), true);
 check("no quota wording in UI", ["quota", "额度", "額度", "无限额", "無限額", "永不受限", "No limits", "制限なし", "무제한", "1,000 万", "10M/mo"].every((k) => !APP.includes(k)), true);
 check("prod prefers free /cdn-cgi/trace before /api/geo", APP.indexOf('fetch("/cdn-cgi/trace"') < APP.indexOf('apiUrl("/api/geo")'), true);
 check("429 rate-limit does not condemn tier", APP.includes("err.status !== 429") && APP.includes("resp.status !== 429"), true);
