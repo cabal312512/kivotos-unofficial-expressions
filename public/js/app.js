@@ -150,7 +150,7 @@
       cdnStateReady: "Standby",
       cdnStateLocked: "Protected",
       cdnStateDown: "Unavailable",
-      cdnLockedBanner: "This direct R2 route is retired and no longer carries traffic.",
+      cdnLockedBanner: "This direct ??? route is retired and no longer carries traffic.",
       cdnDownBanner: "Health check failed. This node is unavailable and traffic has automatically fallen back.",
       cdnOkBanner: "Connected via manual fallback route.",
       cdnRetryBtn: "Re-probe",
@@ -304,7 +304,7 @@
       cdnStateReady: "待機中",
       cdnStateLocked: "保護ロック",
       cdnStateDown: "応答不可",
-      cdnLockedBanner: "この R2 直結経路は廃止済みで、現在はトラフィックを処理しません。",
+      cdnLockedBanner: "この ??? 直結経路は廃止済みで、現在はトラフィックを処理しません。",
       cdnDownBanner: "疎通確認に失敗したため選択できません。有効な経路へ自動切替済みです。",
       cdnOkBanner: "手動で選択された代替ルートで通信中です。",
       cdnRetryBtn: "再計測",
@@ -457,7 +457,7 @@
       cdnStateReady: "대기 중",
       cdnStateLocked: "보호 잠금",
       cdnStateDown: "연결 불가",
-      cdnLockedBanner: "이 R2 직접 경로는 종료되어 더 이상 트래픽을 처리하지 않습니다.",
+      cdnLockedBanner: "이 ??? 직접 경로는 종료되어 더 이상 트래픽을 처리하지 않습니다.",
       cdnDownBanner: "상태 확인에 실패하여 선택할 수 없으며, 다음 가용 경로로 자동 전환되었습니다.",
       cdnOkBanner: "수동 지정한 보조 경로로 연결되어 있습니다.",
       cdnRetryBtn: "재측정",
@@ -610,7 +610,7 @@
       cdnStateReady: "待命",
       cdnStateLocked: "保护锁定",
       cdnStateDown: "不可用",
-      cdnLockedBanner: "该 R2 直连线路已停用，不再承接流量。",
+      cdnLockedBanner: "该 ??? 直连线路已停用，不再承接流量。",
       cdnDownBanner: "该节点探测异常，当前不可选择，已自动切换至下一可用节点。",
       cdnOkBanner: "当前正通过手动指定的备用链路加载。",
       cdnRetryBtn: "重新探测",
@@ -763,7 +763,7 @@
       cdnStateReady: "待命",
       cdnStateLocked: "保護鎖定",
       cdnStateDown: "不可用",
-      cdnLockedBanner: "該 R2 直連線路已停用，不再承接流量。",
+      cdnLockedBanner: "該 ??? 直連線路已停用，不再承接流量。",
       cdnDownBanner: "此節點探測異常，目前無法選取，已自動切換至下一可用節點。",
       cdnOkBanner: "目前正透過手動指定的備用鏈路載入。",
       cdnRetryBtn: "重新探測",
@@ -1351,7 +1351,7 @@
   }
 
   const R2_CUSTOM_BASE = "https://ba-cdn.somethingnicehere.com";
-  const R2_PUBLIC_BASE = "https://pub-dd7c68047288490aaed41bf7e8b16858.r2.dev";
+  const R2_PUBLIC_BASE = "";
   const JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/ggg555ttt/MoeTalk@main/GameData/BLDA/CharFace";
   const GITHUB_RAW_BASE = "https://raw.githubusercontent.com/ggg555ttt/MoeTalk/main/GameData/BLDA/CharFace";
   const MIRROR_JSDELIVR_BASE = "https://cdn.jsdelivr.net/gh/cabal312512/kivotos-expressions-mirror@main";
@@ -1376,11 +1376,7 @@
   function getUrlForTier(tier, rel) {
     if (tier === "r2_cdn") return `${R2_CUSTOM_BASE}/${rel}`;
     if (tier === "r2") {
-      const r2Base =
-        typeof window.R2_PUBLIC_URL === "string" && window.R2_PUBLIC_URL
-          ? window.R2_PUBLIC_URL.replace(/\/$/, "")
-          : R2_PUBLIC_BASE;
-      return `${r2Base}/${rel}`;
+      return R2_PUBLIC_BASE ? `${R2_PUBLIC_BASE}/${rel}` : "";
     }
     if (tier === "github") return `${GITHUB_RAW_BASE}/${rel}`;
     if (tier === "mirror_jsdelivr") return `${MIRROR_JSDELIVR_BASE}/${rel}`;
@@ -1418,13 +1414,13 @@
       },
     },
     r2: {
-      name: "Cloudflare R2",
+      name: "Cloudflare ???",
       why: {
-        zh_cn: "预留的 R2 源站直连线路，当前已停用；日常流量始终走前面的边缘缓存链路。",
-        zh_tw: "預留的 R2 源站直連線路，目前已停用；日常流量皆走前面的邊緣快取鏈路。",
-        en: "Reserved direct R2 origin route, now retired; normal traffic always stays on the edge-cache path above.",
-        jp: "予備の R2 オリジン直結経路です。現在は廃止され、通常の配信は上のエッジキャッシュ経路のみを使用します。",
-        kr: "예비 R2 원본 직접 경로로, 현재 종료되었습니다. 일반 트래픽은 항상 위의 엣지 캐시 경로를 사용합니다.",
+        zh_cn: "预留的 ??? 源站直连线路，当前已停用；日常流量始终走前面的边缘缓存链路。",
+        zh_tw: "預留的 ??? 源站直連線路，目前已停用；日常流量皆走前面的邊緣快取鏈路。",
+        en: "Reserved direct ??? origin route, now retired; normal traffic always stays on the edge-cache path above.",
+        jp: "予備の ??? オリジン直結経路です。現在は廃止され、通常の配信は上のエッジキャッシュ経路のみを使用します。",
+        kr: "예비 ??? 원본 직접 경로로, 현재 종료되었습니다. 일반 트래픽은 항상 위의 엣지 캐시 경로를 사용합니다.",
       },
       risk: {
         zh_cn: "没有边缘缓存加速，跨区访问延迟更高；当前不可用。",
@@ -1473,9 +1469,9 @@
       why: {
         zh_cn: "借助 jsDelivr 公共多网 CDN 代理上游开源项目 MoeTalk 的 GitHub 仓库，作为自有主源与自有镜像均失效后的外部兜底节点。",
         zh_tw: "借助 jsDelivr 公共多網 CDN 代理上游開源專案 MoeTalk 的 GitHub 倉庫，作為自有主源與自有鏡像均失效後的外部備援節點。",
-        en: "Secondary external fallback serving upstream MoeTalk via jsDelivr multi-CDN if all self-hosted R2 and mirror routes become unreachable.",
-        jp: "自前 R2・独自ミラーの全系統が不通になった際の外部フェイルオーバーとして、本家 MoeTalk を jsDelivr 経由で配信します。",
-        kr: "자체 R2 및 자체 미러 회선이 모두 불안정할 경우, 상위 오픈소스 MoeTalk 저장소를 jsDelivr 멀티 CDN으로 중계하는 외부 예비 경로입니다.",
+        en: "Secondary external fallback serving upstream MoeTalk via jsDelivr multi-CDN if all self-hosted ??? and mirror routes become unreachable.",
+        jp: "自前 ???・独自ミラーの全系統が不通になった際の外部フェイルオーバーとして、本家 MoeTalk を jsDelivr 経由で配信します。",
+        kr: "자체 ??? 및 자체 미러 회선이 모두 불안정할 경우, 상위 오픈소스 MoeTalk 저장소를 jsDelivr 멀티 CDN으로 중계하는 외부 예비 경로입니다.",
       },
       risk: {
         zh_cn: "强依赖上游仓库目录结构；若上游删改或本站后续独家扩充/水印版本与上游不同步，可能存在版本或缺图差异。",
@@ -1520,6 +1516,10 @@
     els.cdnTriggerLabel.textContent = meta.name;
   }
 
+  function formatCdnRedactedHtml(str) {
+    return String(str || "").replace(/\?\?\?/g, '<span class="cdn-redacted-q">???</span>');
+  }
+
   function renderCdnModal() {
     if (!els.cdnModal || !els.cdnTierList || !els.cdnDetailPanel) return;
     const activeTier = getActiveEffectiveTier();
@@ -1556,7 +1556,7 @@
       const rowHtml = `
         <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${isDown ? 'aria-disabled="true"' : ""}>
           <span class="cdn-led-bezel${isDown ? " is-down-bezel" : ""}"><span class="${ledCls}" aria-hidden="true"></span></span>
-          <span class="cdn-tier-name">${meta.name}</span>
+          <span class="cdn-tier-name">${formatCdnRedactedHtml(meta.name)}</span>
           ${badgeHtml}
         </button>`;
 
@@ -1582,12 +1582,12 @@
     }
 
     const dLedCls = `cdn-led tier-${inspectedTier}${dDown ? " is-down" : dSelected ? " is-selected" : ""}`;
-    const whyText = dMeta.why[state.lang] || dMeta.why.en;
-    const riskText = dMeta.risk[state.lang] || dMeta.risk.en;
+    const whyText = formatCdnRedactedHtml(dMeta.why[state.lang] || dMeta.why.en);
+    const riskText = formatCdnRedactedHtml(dMeta.risk[state.lang] || dMeta.risk.en);
 
     let noticeHtml = "";
     if (dRetired) {
-      noticeHtml = `<div class="cdn-detail-notice notice-locked"><span>${t("cdnLockedBanner")}</span></div>`;
+      noticeHtml = `<div class="cdn-detail-notice notice-locked"><span>${formatCdnRedactedHtml(t("cdnLockedBanner"))}</span></div>`;
     } else if (dDown) {
       noticeHtml = `<div class="cdn-detail-notice notice-down"><span>${t("cdnDownBanner")}</span><button type="button" class="cdn-mini-action-btn" data-cdn-action="retry" data-tier="${inspectedTier}">${t("cdnRetryBtn")}</button></div>`;
     } else if (state.cdnMode !== "auto" && getTierHealth("r2_cdn") !== "down") {
@@ -1598,7 +1598,7 @@
       <div class="cdn-detail-top tier-${inspectedTier}">
         <div class="cdn-detail-heading">
           <span class="cdn-led-bezel${dDown ? " is-down-bezel" : ""}"><span class="${dLedCls}" aria-hidden="true"></span></span>
-          <h3>${dMeta.name}</h3>
+          <h3>${formatCdnRedactedHtml(dMeta.name)}</h3>
         </div>
         ${dBadgeHtml}
       </div>

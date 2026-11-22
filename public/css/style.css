@@ -5439,6 +5439,12 @@ body {
   color: #334155;
 }
 
+.cdn-redacted-q {
+  color: #dc2626;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
 .cdn-detail-notice.notice-down {
   background: #fff1f2;
   border: 1px solid rgba(239, 68, 68, 0.34);
