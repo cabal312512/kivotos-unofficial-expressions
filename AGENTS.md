@@ -67,16 +67,16 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 11:29 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-23 00:00 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261122-05`、`app.js?v=20261122-05`；提示条已正确置于 6 阶图床路线浮层 `#cdn-modal` 底部，4 灯浮层已还原精简（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `89893940`（`uses_functions=False` 纯静态，版本 `20261122-05`）；仅余 4 个纯静态部署（`89893940` / `e98a8ce3` / `1ee1f3bd` / `4ef420b1`，`previews_left=0`）；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗 |
-| 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 关闭；原闲置 Worker `something-nice-here`、`omnicivitas`、`puchiworkshop` 已全部删除；D1 `STATS_DB` 正常绑定 |
-| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录（主站/`www` 域名路由与重定向已撤，不可访问）；`always_use_https=on`、`min_tls_version=1.2`（`http://ba-api` 与 `http://ba-cdn` 均直接边缘 301）；WAF 5/5 满配 + `ba-cdn` 限速 600 req/10s |
-| 仓库同步 | 线上部署代码提交 `355c27d`（批次 22 / 6 阶图床路线浮层切线提示），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
-| D1 累计导出 | **261,969**（2026-11-22 11:29 via `ba-api/api/downloads` 实测，`source: d1`） |
+| 线上 HTML | 200；`style.css?v=20261122-09`、`app.js?v=20261122-09`；桌面端并排公告区 `.notices-dock-row`、X 推文双行重排与柔和绿光脉冲 `NEW`、低饱和蓝色渐变标题 `.hero-unofficial`、5 语精确非商用胶囊与丰富化二创来源示例、4 语弹窗官方版权免责声明完整版（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `9f02c457`（`uses_functions=False` 纯静态，版本 `20261122-09`）；仅余 5 个纯静态部署（含 `9f02c457` 等，`total_deps=5`，`previews_left=0`）；临时预览 `50dedbb2`（`verify-ui`）已删（404） |
+| 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
+| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`always_use_https=on`、`min_tls_version=1.2`；WAF 5/5 满配 + `ba-cdn` 限速 600 req/10s |
+| 仓库同步 | 线上部署代码提交 `b735a33`（批次 23 / 桌面公告并排、X 卡重排、官方免责与多语文案精修），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| D1 累计导出 | **275,616**（2026-11-23 00:00 via `ba-api/api/downloads` 实测，`source: d1`） |
 | 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
 | /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（外域 Origin 403、`?junk=1` 400、POST 405） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
@@ -217,6 +217,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 00:00 +08（批次 23，代码 `b735a33` / 线上 `9f02c457` / 版本 `20261122-09`）**：
+  - 文案与多语言校对：全 5 语（`en`、`jp`、`kr`、`zh_cn`、`zh_tw`）精确统一非商用声明（去除 `"AI"` 与包含重复项，润色 `jp`/`kr` 严禁售卖与商业用途措辞）；扩充 5 语公开二创署名场景示例（MoeTalk / MomoTalk 等常见二创形态）；4 语弹窗 `3. Official IP Disclaimer / 官方版权免责声明` 补全 NEXON Games / Yostar 权属、非官方声明与 `@cabal312512_` 撤稿联系。
+  - UI 与桌面布局重排：`≤768px` 手机版保持原貌；移除 `✦` 分隔符并恢复左对齐；`formatHeroTitle()` 将各语言 `非官方 / 非公式 / Unofficial / 비공식` 设为克制蓝色渐变文字 `.hero-unofficial`；桌面 `≥1025px` 启用 `.notices-dock-row`（左 Notice `1.45fr` / 右 X 推文绿卡 `minmax(390px, 1fr)` 等高并排），绿卡改双行布局且 `.creator-news-badge`（`NEW`）仅做 1.8s 柔和外圈绿光脉冲。
+  - 回归与线上核验：`node --check public/js/app.js` 与全套 8 组测试 **305 passed, 0 failed**；`verify-ui` 预览 `50dedbb2` 验证后已删（404，`previews_left=0`，纯静态总数 5）；线上 `9f02c457` 的 `/`, `css`, `js`, `catalog.json` SHA256 与本地逐字节一致；`ba-api`（`/downloads` `total=275,616`, `/likes`, `/geo`）与 `ba-cdn` 均 200。
 
 ### 2026-11-22 11:29 · 批次 22：6 阶图床路线浮层新增切线提示并还原 4 灯遥测浮层（版本 `20261122-05`）
 - **位置修正**：按反馈还原 `#net-status-popover`（4 灯浮层恢复 `200px` 原精简样式，移除误加的 `.net-pop-tip` 与按钮）；改在 **6 阶图床路线控制台 `#cdn-modal`**（`.cdn-route-card`）正下方加入通栏直角 HUD 提示条 `.cdn-route-footer-tip`（5 语 `cdnRouteManualTip`：「提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。」）。
