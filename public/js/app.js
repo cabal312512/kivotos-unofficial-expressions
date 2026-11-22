@@ -3970,6 +3970,33 @@
 
   const CHANGELOG_ENTRIES = [
     {
+      date: "2026-11-23",
+      title: {
+        zh_cn: "界面排版与声明文案优化",
+        zh_tw: "介面排版與聲明文案優化",
+        en: "Layout & Notice Copy Polish",
+        jp: "レイアウトと案内文言の調整",
+        kr: "레이아웃 및 안내 문구 개선",
+      },
+      items: {
+        zh_cn: [
+          "优化桌面端公告与 X 推荐卡排版，并完善多语言免责与使用说明。",
+        ],
+        zh_tw: [
+          "優化桌面端公告與 X 推薦卡排版，並完善多語言免責與使用說明。",
+        ],
+        en: [
+          "Refined desktop notice/X card layout and polished multi-language disclaimers.",
+        ],
+        jp: [
+          "デスクトップの案内・X カード配置と多言語の注意事項・免責文を調整しました。",
+        ],
+        kr: [
+          "데스크톱 안내·X 카드 배치와 다국어 면책 및 이용 문구를 다듬었습니다.",
+        ],
+      },
+    },
+    {
       date: "2026-11-22",
       title: {
         zh_cn: "站点安全防护与接口稳定性加固",

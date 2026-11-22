@@ -183,7 +183,7 @@ check("notices row side-by-side on desktop (green right 2-row grid)", HTML.inclu
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow"), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261122-09", HTML.includes("style.css?v=20261122-09") && HTML.includes("app.js?v=20261122-09"), true);
+check("version 20261123-01", HTML.includes("style.css?v=20261123-01") && HTML.includes("app.js?v=20261123-01"), true);
 check("cdn route manual tip in html & css", HTML.includes('class="cdn-route-footer-tip"') && HTML.includes('data-i18n="cdnRouteManualTip"') && CSS.includes(".cdn-route-footer-tip {") && CSS.includes("border-left: 3px solid var(--azure);") && !HTML.includes("telemetry-switch-route-btn"), true);
 check("cdn route manual tip i18n 5 langs", (APP.match(/cdnRouteManualTip:/g) || []).length === 5, true);
 check("no quota wording in UI", ["quota", "额度", "額度", "无限额", "無限額", "永不受限", "No limits", "制限なし", "무제한", "1,000 万", "10M/mo"].every((k) => !APP.includes(k)), true);
