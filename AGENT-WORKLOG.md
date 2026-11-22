@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261123-05` / `app.js?v=20261123-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `649bc59a`（共 10 个纯静态部署，`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
+- 线上版本：`style.css?v=20261123-06` / `app.js?v=20261123-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `e06cbacb`（共 11 个纯静态部署，`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261123-05`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-23 02:45 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261123-06`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-23 02:50 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -22,6 +22,14 @@
 - **线上**：已部署（批次 16，`d22152b6`，版本 `20261121-28`，Functions/`_headers` 加固）。
 - **批次 10 精修**：更新日志/下载/注意/免责声明/保存弹层统一直角 HUD；内置浏览器提示与保存弹层仅在 in-app 出现（普通手机浏览器直接下载、无「存入相册」）；IP 失败默认日语；平板顶栏 761–1200 单行；品牌 KIVOTOSUE 连写。
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
+
+---
+
+## 2026-11-23 02:50 · 批次 30：重绘金色 VIP 卡片右上角花纹几何与渐隐遮罩（版本 `20261123-06`）
+- 完成了什么：移除 `public/js/app.js` 内 `.creator-vip-filigree` 原本横切双弧的斜线并改绘贴合卡片 `12px` 圆角的双层同心细线与三枚四角星芒，在 `public/css/style.css` 贴角定位并添加径向渐隐 `mask-image`，版本升至 `20261123-06`。
+- 关键文件/组件：`public/js/app.js`、`public/css/style.css`、`public/index.html`、`scripts/ui_sharp_panels.test.js`。
+- 验证结果：8 组单测 **310 passed, 0 failed**；Pages `e06cbacb` 上线，`/`、`css`、`js`、`catalog.json` SHA256 与本地一致，`previews_left=0`。
+- 线上改动：提交 `a206422` 推送并发布至 Pages `e06cbacb`（`uses_functions=False`）。
 
 ---
 

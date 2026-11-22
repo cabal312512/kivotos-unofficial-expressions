@@ -67,15 +67,15 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-23 02:45 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-23 02:50 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261123-05`、`app.js?v=20261123-05`；5 语 `spotlightCreditNotice` 开头统一明确为「若将这些图片用于公开投稿（……）」，保留括号内及后续文案（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `649bc59a`（`uses_functions=False` 纯静态，版本 `20261123-05`）；共 10 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 线上 HTML | 200；`style.css?v=20261123-06`、`app.js?v=20261123-06`；金色 VIP 卡片右上角花纹 `.creator-vip-filigree` 已重绘为贴合卡片 `12px` 圆角的双层同心细线 + 径向渐隐遮罩与 3 枚星芒，移除原穿线斜杠（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `e06cbacb`（`uses_functions=False` 纯静态，版本 `20261123-06`）；共 11 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev` 与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
 | Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；**WAF 5/5 满配（Version 9）**：`ba-cdn` 合并非 GET/HEAD/OPTIONS + `?query` + 爬虫 UA 为规则 #1、保留第三方 Referer 防盗链为规则 #2、新增规则 #3 **强制路径白名单**（`CFID_0..4/6..11` 的 `/CharID_*.webp` 且禁 `..`/`//`/`%`，直接在边缘 403 挡掉随机路径与 `CFID_5`）；`ba-api` 规则 #4/#5 不变 + `ba-cdn` 限速 600 req/10s + **新增 Zone Cache Rule（`4133a496`，v4）** 强制 `ba-cdn` 忽略查询参数、`200` 缓 1 年、`404` 缓 24h、`5xx` 不缓存 |
-| 仓库同步 | 线上部署代码提交 `a6068f9`（批次 29 / 注意栏第二句补齐主干前提「若将这些图片用于公开投稿」），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| 仓库同步 | 线上部署代码提交 `a206422`（批次 30 / 重绘金色 VIP 卡片右上角花纹几何与渐隐遮罩），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **276,088**（2026-11-23 00:50 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
 | 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,670 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；5 条在役图床线路（`ba-cdn`/镜像 jsDelivr/镜像 GitHub/上游 jsDelivr/上游 GitHub）抽样均 `200`（`15,934 B`），退役 `r2.dev` 返回 `401` |
@@ -220,6 +220,10 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 02:50 +08（批次 30，代码 `a206422` / 线上 `e06cbacb` / 版本 `20261123-06`）**：
+  - 金色 VIP 卡片角标花纹精修：移除 `public/js/app.js` 中 `.creator-vip-filigree` 原本横穿双弧的斜线 `M56 4L64 12` 与突兀圆弧端点，改绘严格与卡片 `12px` 圆角同心的双层细线（`viewBox="0 0 72 72"`，搭配 3 枚四角星芒），并在 `public/css/style.css` 对齐 `top: 0; right: 0` 及径向渐隐遮罩（`mask-image`），使线条两端自然融入金色卡面。
+  - 验证与部署：`node --check public/js/app.js` 与 8 组单测 **310 passed, 0 failed**；Pages `e06cbacb` 上线，4 项核心产物 SHA256 与本地一致，`previews_left=0`。
 
 - **2026-11-23 02:45 +08（批次 29，代码 `a6068f9` / 线上 `649bc59a` / 版本 `20261123-05`）**：
   - 注意栏措辞定稿：保持括号内与后续署名要求原文不变，将 5 语 `spotlightCreditNotice`（含 `public/index.html` 回退文本）开头统一调整为「若将这些图片用于公开投稿（……）」（英：`When using these images for public submissions (...)`、日：`これらの画像を公開投稿に利用する際（...）`、韩：`이 이미지를 공개 투고에 사용할 때(...)`、繁：`若將這些圖片用於公開投稿（...）`），消除此前缺失使用前提与分类重叠的问题。
