@@ -67,15 +67,15 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-23 00:50 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-23 01:13 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261123-03`、`app.js?v=20261123-03`；完成桌面端 GPU 合成/含画包含/查找表与滚动批处理性能优化，外观保持零改动（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `a48a2060`（`uses_functions=False` 纯静态，版本 `20261123-03`）；共 8 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 线上 HTML | 200；`style.css?v=20261123-04`、`app.js?v=20261123-04`；全 5 语 `spotlightCreditNotice` 已收紧为面向「二创视频与连载漫画/作品投稿」署名，移除日常随手发推/玩梗/SNS 帖子限制（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `e2b0ca50`（`uses_functions=False` 纯静态，版本 `20261123-04`）；共 9 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev` 与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
 | Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；WAF 5/5 满配（实测 `Python-urllib` UA 触发 `403` 拦截）+ `ba-cdn` 限速 600 req/10s |
-| 仓库同步 | 线上部署代码提交 `019d499`（批次 26 / 桌面性能保守优化），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| 仓库同步 | 线上部署代码提交 `a465e91`（批次 27 / 收紧 5 语署名要求至视频与连载二创投稿），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **276,088**（2026-11-23 00:50 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
 | 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,670 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；5 条在役图床线路（`ba-cdn`/镜像 jsDelivr/镜像 GitHub/上游 jsDelivr/上游 GitHub）抽样均 `200`（`15,934 B`），退役 `r2.dev` 返回 `401` |
@@ -219,6 +219,10 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 01:13 +08（批次 27，代码 `a465e91` / 线上 `e2b0ca50` / 版本 `20261123-04`）**：
+  - 署名文案范围收紧：按线上日文界面排查反馈，将 `public/js/app.js` 全部 5 语（`en` / `jp` / `kr` / `zh_cn` / `zh_tw`）及 `public/index.html` 回退文案中的 `spotlightCreditNotice` 统一修改为面向「二创视频或连载漫画/作品公开投稿」时注明原作者（去掉 `SNS投稿`、`公開 게시물`、`memes`、`表情包二创` 等日常随手发推/社交玩梗场景，不再给日常聊天/发推用户造成署名压力）。
+  - 验证与部署：`node --check public/js/app.js` 与 8 组单测 **310 passed, 0 failed**；Pages `e2b0ca50` 上线，4 项核心产物 SHA256 与本地一致，`previews_left=0`。
 
 - **2026-11-23 00:50 +08（批次 26，代码 `019d499` / 线上 `a48a2060` / 版本 `20261123-03`）**：
   - 桌面性能保守优化（零视觉改动）：`creatorNewBadgeGlow` 与顶栏 4 灯 `dotPulse1..4` / `dotFlashFast` 改为仅由 `opacity` 驱动的 GPU 合成动画；`vipGoldSheen` 改用 `translate3d`；移除卡片无效 `preserve-3d` 并将 `.char-card` / `.thumb-viewport` / `.thumb-cell` 升级为 `contain: layout paint style`；`.net-recheck-btn` 移除 `transition: all`；桌面端跳过 `creator-card-clone` 冗余节点、预构建 `_searchText`/`_creatorCounts` 与 `Intl.Collator`、`refreshAllScrollAffordances()` 单帧先读后写并共享 1 个 `ResizeObserver`、表情搜索防抖 55ms、高刷屏粒子 RAF 提前节流。
