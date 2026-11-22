@@ -67,16 +67,16 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-22 10:34 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-22 11:22 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261122-03`、`app.js?v=20261122-03`；含 `2026-11-22` 更新日志与 `11.22` fallback（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `1ee1f3bd`（`uses_functions=False` 纯静态，版本 `20261122-03`）；71 个早期带 Functions 历史部署已全清（仅余 `1ee1f3bd` 与纯静态回滚锚点 `4ef420b1`，`previews_left=0`）；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 线上 HTML | 200；`style.css?v=20261122-04`、`app.js?v=20261122-04`；含系统链路浮层换线提示与直达「切换线路」按钮（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `e98a8ce3`（`uses_functions=False` 纯静态，版本 `20261122-04`）；仅余 3 个纯静态部署（`e98a8ce3` / `1ee1f3bd` / `4ef420b1`，`previews_left=0`）；`pages.dev/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev`（`404`）与 `preview_urls` 关闭；原闲置 Worker `something-nice-here`、`omnicivitas`、`puchiworkshop` 已全部删除；D1 `STATS_DB` 正常绑定 |
 | Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录（主站/`www` 域名路由与重定向已撤，不可访问）；`always_use_https=on`、`min_tls_version=1.2`（`http://ba-api` 与 `http://ba-cdn` 均直接边缘 301）；WAF 5/5 满配 + `ba-cdn` 限速 600 req/10s |
-| 仓库同步 | 线上部署代码提交 `ddc4667`（批次 19 / 11.22 更新日志），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
-| D1 累计导出 | **257,513**（2026-11-22 10:34 via `ba-api/api/downloads` 实测，`source: d1`） |
+| 仓库同步 | 线上部署代码提交 `8c60f8c`（批次 21 / 系统链路浮层切线提示），核心静态文件 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| D1 累计导出 | **261,965**（2026-11-22 11:22 via `ba-api/api/downloads` 实测，`source: d1`） |
 | 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
 | /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（外域 Origin 403、`?junk=1` 400、POST 405） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
@@ -217,6 +217,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+### 2026-11-22 11:22 · 批次 21：系统链路浮层补充切线提示与一键「切换线路」入口（版本 `20261122-04`）
+- **浮层提示与入口**：在 `#net-status-popover` 状态行下方新增左竖线淡蓝 HUD 提示条 `.net-pop-tip`（5 语：`telemetryRouteHint`，提示下载或加载异常时可手动切换图床线路），底部操作栏改为左右对称的「切换线路」按钮（`#telemetry-switch-route-btn`，点击即关闭浮层并打开 `#cdn-modal`）+ 右侧「测速」按钮。
+- **桌面与移动端排版**：桌面 `.net-status-popover` 宽度 `200px → 236px` 贴近相邻 `downloads-popover`（`246px`）；`@media (max-width: 679px)` 下适配为 `min(250px, calc(100vw - 20px))`，按钮 `min-height: 24px` + `flex-wrap: wrap` 防止窄屏及长文案换行挤压。
+- **验证与部署**：8 套测试脚本 **300/300** 全绿；预发 `94316f15`（`verify-tip`）验毕已删（404，`previews_left=0`）→ 生产 `e98a8ce3`（提交 `8c60f8c`），4 核心文件 SHA256 与本地一致，`ba-api`/`ba-cdn` 校验正常。
 
 ### 2026-11-22 10:34 · 批次 20：Cloudflare 账号最小攻击面收口（全停无关 Workers / 清理全部旧 Functions 部署）
 - **无关业务全停（均先备份于 `.cache/cf-account-backup/20261122_103130/`）**：解绑 `somethingnicehere.com` 与 `www.somethingnicehere.com` 自定义域、清空主站 Single Redirect 规则，关闭 `workers.dev`/`preview_urls` 并彻底删除 `something-nice-here`（连带摘除 5 个 Durable Objects 触发面）、`omnicivitas`、`puchiworkshop` 三个无关 Worker；账号下现仅存唯一 Worker `kivotos-archive-api`。
