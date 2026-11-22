@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261122-04` / `app.js?v=20261122-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `e98a8ce3`（仅余 3 个纯静态部署，`previews_left=0`，71 个带 Functions 旧部署已清）；账号唯一 Worker `kivotos-archive-api` Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
+- 线上版本：`style.css?v=20261122-05` / `app.js?v=20261122-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `89893940`（仅余 4 个纯静态部署，`previews_left=0`，71 个带 Functions 旧部署已清）；账号唯一 Worker `kivotos-archive-api` Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261122-04`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 11:22 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261122-05`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-22 11:29 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,12 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-22 11:29 · 批次 22：将切线提示改放到 6 阶图床路线浮层并还原 4 灯浮层（版本 `20261122-05`）
+
+- 动作：按纠正还原 `#net-status-popover` 为原 `200px` 精简样式；改在 `#cdn-modal`（`.cdn-route-card`）底部加入全宽直角 HUD 提示条 `.cdn-route-footer-tip`（5 语 `cdnRouteManualTip`）并做桌面双栏通底与手机端 `≤679px` 紧凑对齐。
+- 涉及：`public/{index.html,css/style.css,js/app.js}`、`scripts/ui_sharp_panels.test.js`、`AGENTS.md`；提交 `355c27d`。
+- 验证：8 套脚本 300/300 全绿；预发 `5c0b6c43`（已删 404）→ 生产 `89893940`，4 核心文件 SHA256 一致，API/CDN 正常。
 
 ## 2026-11-22 11:22 · 批次 21：系统链路浮层新增手动切线提示与直达按钮（版本 `20261122-04`）
 
