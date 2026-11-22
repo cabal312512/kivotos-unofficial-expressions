@@ -2328,7 +2328,6 @@ body {
     inset 0 -2px 0 rgba(18, 138, 250, 0.05);
   cursor: pointer;
   overflow: hidden;
-  transform-style: preserve-3d;
   animation: cardReveal 0.4s var(--spring) backwards;
   transition: transform 0.25s var(--spring), box-shadow 0.25s ease, border-color 0.2s ease;
 }
@@ -2516,14 +2515,15 @@ body {
     rgba(253, 224, 71, 0.24) 54%,
     transparent 72%
   );
-  transform: translateX(-130%);
+  transform: translate3d(-130%, 0, 0);
   animation: vipGoldSheen 5.8s ease-in-out infinite;
+  will-change: transform;
   z-index: 0;
 }
 
 @keyframes vipGoldSheen {
-  0%, 58% { transform: translateX(-130%); }
-  88%, 100% { transform: translateX(130%); }
+  0%, 58% { transform: translate3d(-130%, 0, 0); }
+  88%, 100% { transform: translate3d(130%, 0, 0); }
 }
 
 .creator-vip-filigree {
@@ -2694,21 +2694,31 @@ body {
   color: #047857;
   background: rgba(16, 185, 129, 0.14);
   border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.creator-news-badge::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.55);
+  will-change: opacity;
   animation: creatorNewBadgeGlow 1.8s ease-in-out infinite;
 }
 
 @keyframes creatorNewBadgeGlow {
   0%, 100% {
-    box-shadow: 0 0 0 rgba(16, 185, 129, 0);
+    opacity: 0;
   }
   50% {
-    box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.55);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .creator-news-badge {
+  .creator-news-badge::after {
     animation: none;
+    opacity: 0;
   }
 }
 
@@ -3243,10 +3253,9 @@ body {
     inset 0 -2px 0 rgba(18, 138, 250, 0.05);
   cursor: pointer;
   overflow: hidden;
-  contain: layout style;
+  contain: layout paint style;
   content-visibility: auto;
   contain-intrinsic-size: 165px 215px;
-  transform-style: preserve-3d;
   animation: cardReveal 0.36s var(--spring) backwards;
   transition: transform 0.24s var(--spring), box-shadow 0.24s ease, border-color 0.2s ease;
 }
@@ -4489,6 +4498,7 @@ body {
   overflow-y: auto;
   overflow-x: hidden;
   overflow-anchor: none;
+  contain: layout paint style;
   border-radius: var(--radius-md);
   background: rgba(232, 243, 255, 0.7);
   box-shadow: var(--shadow-well);
@@ -4517,7 +4527,7 @@ body {
   box-shadow: 0 3px 8px -3px rgba(13, 33, 72, 0.1);
   cursor: pointer;
   overflow: hidden;
-  contain: layout style;
+  contain: layout paint style;
   transition: border-color 0.14s ease, transform 0.14s ease, box-shadow 0.14s ease;
 }
 
@@ -6136,7 +6146,12 @@ body {
   transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* "光点会自己闪 不同步" - Asynchronous organic breathing/pulsing */
+/* "光点会自己闪 不同步" - Asynchronous organic breathing/pulsing (opacity-only compositor safe) */
+.hud-dot.is-ok {
+  box-shadow: 0 0 4.5px rgba(16, 185, 129, 0.92);
+  will-change: opacity;
+}
+
 .hud-dot.is-fnc.is-ok {
   animation: dotPulse1 1.6s ease-in-out infinite alternate;
 }
@@ -6157,28 +6172,30 @@ body {
 }
 
 @keyframes dotPulse1 {
-  0%   { opacity: 0.45; box-shadow: 0 0 1.5px rgba(16, 185, 129, 0.4); }
-  100% { opacity: 1;    box-shadow: 0 0 4.5px rgba(16, 185, 129, 0.95); }
+  0%   { opacity: 0.45; }
+  100% { opacity: 1; }
 }
 
 @keyframes dotPulse2 {
-  0%   { opacity: 0.4;  box-shadow: 0 0 1px rgba(16, 185, 129, 0.35); }
-  100% { opacity: 1;    box-shadow: 0 0 4px rgba(16, 185, 129, 0.9); }
+  0%   { opacity: 0.4; }
+  100% { opacity: 1; }
 }
 
 @keyframes dotPulse3 {
-  0%   { opacity: 0.5;  box-shadow: 0 0 2px rgba(16, 185, 129, 0.45); }
-  100% { opacity: 1;    box-shadow: 0 0 5px rgba(16, 185, 129, 1); }
+  0%   { opacity: 0.5; }
+  100% { opacity: 1; }
 }
 
 @keyframes dotPulse4 {
-  0%   { opacity: 0.35; box-shadow: 0 0 1px rgba(16, 185, 129, 0.3); }
-  100% { opacity: 1;    box-shadow: 0 0 4px rgba(16, 185, 129, 0.88); }
+  0%   { opacity: 0.35; }
+  100% { opacity: 1; }
 }
 
 /* "挂了变红 闪的很快" - Rapid alert flashing */
 .hud-dot.is-error {
   background: #ef4444 !important;
+  box-shadow: 0 0 6px rgba(239, 68, 68, 0.95);
+  will-change: opacity;
   animation: dotFlashFast 0.32s ease-in-out infinite !important;
 }
 
@@ -6186,22 +6203,19 @@ body {
   background: #94a3b8;
   box-shadow: 0 0 2px rgba(148, 163, 184, 0.55);
   animation: none;
+  will-change: auto;
 }
 
 .hud-dot.is-warn {
   background: #f59e0b !important;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.9);
+  will-change: opacity;
   animation: dotFlashFast 0.45s ease-in-out infinite !important;
 }
 
 @keyframes dotFlashFast {
-  0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 6px rgba(239, 68, 68, 0.95);
-  }
-  50% {
-    opacity: 0.15;
-    box-shadow: none;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
 }
 
 /* ==================== Anchored System Telemetry Popover (Sharp HUD, Ultra-Compact) ==================== */
@@ -6451,7 +6465,7 @@ body {
   font-size: 0.62rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
   flex-shrink: 0;
 }
 

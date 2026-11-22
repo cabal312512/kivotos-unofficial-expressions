@@ -1970,7 +1970,7 @@
         <div class="creator-card-row">
           <div class="creator-avatar-wrap">
             ${crownSvg}
-            <img class="creator-avatar-img ring-${c.platform}" src="${avatarSrc}" alt="${c.name}" loading="lazy" draggable="false" />
+            <img class="creator-avatar-img ring-${c.platform}" src="${avatarSrc}" alt="${c.name}" loading="lazy" decoding="async" draggable="false" />
           </div>
           <div class="creator-info">
             <div class="creator-badges">
@@ -1989,9 +1989,15 @@
       </article>`;
   }
 
+  const creatorMobileMq =
+    typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 640px)") : null;
+
   function renderCreators() {
     const primary = state.catalog.creators.map((c, idx) => creatorCardHtml(c, idx, false)).join("");
-    const clones = state.catalog.creators.map((c, idx) => creatorCardHtml(c, idx, true)).join("");
+    const clones =
+      creatorMobileMq && creatorMobileMq.matches
+        ? state.catalog.creators.map((c, idx) => creatorCardHtml(c, idx, true)).join("")
+        : "";
     els.creatorStrip.innerHTML = primary + clones;
     els.clearCreatorFilter.classList.toggle("hidden", !state.activeCreatorFilter);
     updateActiveCreatorChip();
@@ -2138,32 +2144,66 @@
       }
     }
 
-    mobileMq.addEventListener?.("change", syncMarqueeLoop);
+    const onCreatorBreakpointChange = () => {
+      if (state.catalog) renderCreators();
+      syncMarqueeLoop();
+    };
+    mobileMq.addEventListener?.("change", onCreatorBreakpointChange);
     reducedMotionMq.addEventListener?.("change", syncMarqueeLoop);
     document.addEventListener("visibilitychange", syncMarqueeLoop);
     syncMarqueeLoop();
   }
 
   /* ==================== Horizontal Scroll Edge Glow & Chevrons ==================== */
-  function updateHScrollWrap(wrap) {
-    if (!wrap) return;
-    const track = wrap.querySelector(".h-scroll-track");
-    if (!track) return;
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    const scrollable = maxScroll > 6;
-    const hasLeft = scrollable && track.scrollLeft > 4;
-    const hasRight = scrollable && track.scrollLeft < maxScroll - 4;
+  let cachedHScrollWraps = null;
+  let hScrollRefreshRaf = 0;
+
+  function getHScrollTrack(wrap) {
+    if (!wrap) return null;
+    if (!wrap._hTrack) wrap._hTrack = wrap.querySelector(".h-scroll-track");
+    return wrap._hTrack;
+  }
+
+  function applyHScrollWrapState(wrap, scrollable, hasLeft, hasRight) {
     wrap.classList.toggle("has-left", hasLeft);
     wrap.classList.toggle("has-right", hasRight);
-
     if (wrap.id === "creator-tabs-wrap" && els.artistScrollCue) {
       els.artistScrollCue.classList.toggle("visible", scrollable);
     }
   }
 
+  function updateHScrollWrap(wrap) {
+    if (!wrap) return;
+    const track = getHScrollTrack(wrap);
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const scrollable = maxScroll > 6;
+    const hasLeft = scrollable && track.scrollLeft > 4;
+    const hasRight = scrollable && track.scrollLeft < maxScroll - 4;
+    applyHScrollWrapState(wrap, scrollable, hasLeft, hasRight);
+  }
+
   function refreshAllScrollAffordances() {
-    requestAnimationFrame(() => {
-      document.querySelectorAll(".h-scroll-wrap").forEach(updateHScrollWrap);
+    if (hScrollRefreshRaf) return;
+    hScrollRefreshRaf = requestAnimationFrame(() => {
+      hScrollRefreshRaf = 0;
+      const wraps = cachedHScrollWraps || document.querySelectorAll(".h-scroll-wrap");
+      const batch = [];
+      for (const wrap of wraps) {
+        const track = getHScrollTrack(wrap);
+        if (!track) continue;
+        const maxScroll = track.scrollWidth - track.clientWidth;
+        const scrollable = maxScroll > 6;
+        batch.push({
+          wrap,
+          scrollable,
+          hasLeft: scrollable && track.scrollLeft > 4,
+          hasRight: scrollable && track.scrollLeft < maxScroll - 4,
+        });
+      }
+      for (const item of batch) {
+        applyHScrollWrapState(item.wrap, item.scrollable, item.hasLeft, item.hasRight);
+      }
     });
   }
 
@@ -2180,11 +2220,24 @@
       );
     };
 
-    document.querySelectorAll(".h-scroll-wrap").forEach((wrap) => {
-      const track = wrap.querySelector(".h-scroll-track");
+    cachedHScrollWraps = Array.from(document.querySelectorAll(".h-scroll-wrap"));
+    const sharedRo =
+      typeof ResizeObserver === "function"
+        ? new ResizeObserver((entries) => {
+            if (state.isDraggingStage) return;
+            for (const entry of entries) {
+              const wrap = entry.target._hWrap || (entry.target.classList.contains("h-scroll-wrap") ? entry.target : null);
+              if (wrap) scheduleUpdate(wrap);
+            }
+          })
+        : null;
+
+    cachedHScrollWraps.forEach((wrap) => {
+      const track = getHScrollTrack(wrap);
       const leftBtn = wrap.querySelector(".h-scroll-left");
       const rightBtn = wrap.querySelector(".h-scroll-right");
       if (!track) return;
+      track._hWrap = wrap;
 
       track.addEventListener("scroll", () => scheduleUpdate(wrap), { passive: true });
       if (leftBtn) {
@@ -2199,19 +2252,18 @@
           track.scrollBy({ left: Math.max(150, Math.round(track.clientWidth * 0.65)), behavior: "smooth" });
         });
       }
-      if (typeof ResizeObserver === "function") {
-        const ro = new ResizeObserver(() => {
-          if (state.isDraggingStage) return;
-          scheduleUpdate(wrap);
-        });
-        ro.observe(wrap);
-        ro.observe(track);
+      if (sharedRo) {
+        sharedRo.observe(wrap);
+        sharedRo.observe(track);
       }
     });
     window.addEventListener("resize", refreshAllScrollAffordances, { passive: true });
   }
 
   /* ==================== School Pills & Roster Filtering ==================== */
+  const defaultCharCollator =
+    typeof Intl !== "undefined" && Intl.Collator ? new Intl.Collator() : null;
+
   function renderSchools() {
     const totalCount = state.catalog.characters.length;
     const pills = [
@@ -2224,7 +2276,7 @@
       const active = state.activeSchool === s.id ? "active" : "";
       pills.push(`
         <button type="button" class="school-pill ${active}" data-school="${s.id}" role="tab">
-          <span class="school-icon-badge"><img src="${s.icon}" alt="" loading="lazy" draggable="false" /></span>
+          <span class="school-icon-badge"><img src="${s.icon}" alt="" loading="lazy" decoding="async" draggable="false" /></span>
           <span>${getSchoolName(s)}</span>
           <span class="school-pill-count">${s.count}</span>
         </button>`);
@@ -2235,11 +2287,15 @@
 
   function getFilteredCharacters() {
     const q = state.searchQuery.trim().toLowerCase();
+    const creatorFilter = state.activeCreatorFilter;
     const list = state.catalog.characters.filter((ch) => {
       if (state.activeSchool !== "ALL" && ch.schoolId !== state.activeSchool) return false;
-      if (state.activeCreatorFilter && !ch.creatorIds.includes(state.activeCreatorFilter)) return false;
+      if (creatorFilter && !(ch._creatorSet ? ch._creatorSet.has(creatorFilter) : ch.creatorIds.includes(creatorFilter))) {
+        return false;
+      }
       if (!q) return true;
       if (`charid_${ch.cid}` === q || String(ch.cid) === q) return true;
+      if (ch._searchText !== undefined) return ch._searchText.includes(q);
       const fields = [
         ch.names.en,
         ch.names.jp,
@@ -2256,16 +2312,20 @@
     });
 
     if (state.sortBy === "name") {
-      list.sort((a, b) => getCharName(a).localeCompare(getCharName(b)));
+      list.sort((a, b) =>
+        defaultCharCollator
+          ? defaultCharCollator.compare(getCharName(a), getCharName(b))
+          : getCharName(a).localeCompare(getCharName(b))
+      );
     } else if (state.sortBy === "cid") {
       list.sort((a, b) => a.cid - b.cid);
     } else {
       list.sort((a, b) => {
-        const countA = state.activeCreatorFilter
-          ? a.sets.filter((s) => s.cfid === state.activeCreatorFilter).reduce((acc, s) => acc + s.count, 0)
+        const countA = creatorFilter
+          ? ((a._creatorCounts && a._creatorCounts[creatorFilter]) || 0)
           : a.totalSprites;
-        const countB = state.activeCreatorFilter
-          ? b.sets.filter((s) => s.cfid === state.activeCreatorFilter).reduce((acc, s) => acc + s.count, 0)
+        const countB = creatorFilter
+          ? ((b._creatorCounts && b._creatorCounts[creatorFilter]) || 0)
           : b.totalSprites;
         return countB - countA || a.cid - b.cid;
       });
@@ -2277,13 +2337,14 @@
     const filtered = getFilteredCharacters();
     els.rosterCountBadge.textContent = `${filtered.length} / ${state.catalog.characters.length}`;
     els.rosterEmpty.classList.toggle("hidden", filtered.length > 0);
+    const creatorFilter = state.activeCreatorFilter;
 
     const draw = () => {
       els.rosterGrid.innerHTML = filtered
         .map((ch, idx) => {
           const school = state.schoolById.get(ch.schoolId);
-          const count = state.activeCreatorFilter
-            ? ch.sets.filter((s) => s.cfid === state.activeCreatorFilter).reduce((acc, s) => acc + s.count, 0)
+          const count = creatorFilter
+            ? ((ch._creatorCounts && ch._creatorCounts[creatorFilter]) || 0)
             : ch.totalSprites;
           const mainName = getCharName(ch);
           const subName = state.lang === "en" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
@@ -2358,7 +2419,7 @@
       if (!card) return;
       pendingEvent = { card, clientX: e.clientX, clientY: e.clientY };
       if (!tiltRaf) tiltRaf = requestAnimationFrame(applyTiltFrame);
-    });
+    }, { passive: true });
     container.addEventListener("pointerleave", () => {
       pendingEvent = null;
       if (tiltRaf) {
@@ -2704,14 +2765,22 @@
     });
   }
 
+  let labelFilterDebounce = 0;
+
+  function clearLabelFilterState() {
+    clearTimeout(labelFilterDebounce);
+    labelFilterDebounce = 0;
+    state.labelFilter = "";
+    if (els.labelFilterInput) els.labelFilterInput.value = "";
+  }
+
   function selectCharacter(cid, openMobileSheet = false, opts = null) {
     const ch = state.charByCid.get(cid);
     if (!ch) return;
     stopAutoPlay();
     state.selectedCid = cid;
     state.activeMoodFilter = "ALL";
-    state.labelFilter = "";
-    els.labelFilterInput.value = "";
+    clearLabelFilterState();
 
     if (opts && opts.creatorTab && ch.creatorIds.includes(opts.creatorTab)) {
       state.activeCreatorTab = opts.creatorTab;
@@ -2772,9 +2841,9 @@
     els.inspCreatorTabs.innerHTML = ch.creatorIds
       .map((cfid) => {
         const cr = state.creatorById.get(cfid);
-        const sum = ch.sets.filter((s) => s.cfid === cfid).reduce((a, s) => a + s.count, 0);
+        const sum = (ch._creatorCounts && ch._creatorCounts[cfid]) || ch.sets.filter((s) => s.cfid === cfid).reduce((a, s) => a + s.count, 0);
         const active = cfid === state.activeCreatorTab ? "active" : "";
-        const avatarImg = cr && cr.avatar ? `<img class="creator-tab-avatar" src="${cr.avatar}" alt="" draggable="false" />` : "";
+        const avatarImg = cr && cr.avatar ? `<img class="creator-tab-avatar" src="${cr.avatar}" alt="" decoding="async" draggable="false" />` : "";
         const primaryUrl = cr ? getCreatorLinks(cr)[0].url : "";
         return `
         <div class="creator-tab ${active}" data-cfid="${cfid}" role="tab" tabindex="0" aria-selected="${Boolean(active)}" title="${cr && cr.formerName ? cr.formerName : ""}">
@@ -4803,6 +4872,7 @@
     let resizeRaf = 0;
 
     function resize() {
+      const prevW = w;
       if (window.innerWidth <= 1024) {
         if (canvas.width) canvas.width = 0;
         if (canvas.height) canvas.height = 0;
@@ -4812,6 +4882,16 @@
       }
       w = canvas.width = window.innerWidth;
       h = canvas.height = window.innerHeight;
+      if (prevW === 0 && motes.length && halos.length) {
+        for (let i = 0; i < motes.length; i++) {
+          motes[i].x = Math.random() * w;
+          motes[i].y = Math.random() * h;
+        }
+        for (let i = 0; i < halos.length; i++) {
+          halos[i].x = (i + 0.5) * (w / haloCount) + (Math.random() - 0.5) * 80;
+          halos[i].y = h * (0.2 + Math.random() * 0.6);
+        }
+      }
     }
     resize();
     window.addEventListener(
@@ -4867,14 +4947,19 @@
       particleRaf = 0;
       if (!shouldRunParticles()) return;
 
+      const elapsed = lastDraw ? ts - lastDraw : frameInterval;
+      if (elapsed < frameInterval || state.isDraggingStage) {
+        particleRaf = requestAnimationFrame(frame);
+        return;
+      }
+
       const modalOpen =
         (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
         (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
         (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
         (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
         (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"));
-      const elapsed = lastDraw ? ts - lastDraw : frameInterval;
-      if (!modalOpen && elapsed >= frameInterval) {
+      if (!modalOpen) {
         const dtScale = Math.min(2.5, elapsed / 16.67);
         lastDraw = ts;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -5157,8 +5242,7 @@
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
       state.activeMoodFilter = "ALL";
-      state.labelFilter = "";
-      els.labelFilterInput.value = "";
+      clearLabelFilterState();
       renderInspector();
     });
 
@@ -5171,8 +5255,7 @@
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
       state.activeMoodFilter = "ALL";
-      state.labelFilter = "";
-      els.labelFilterInput.value = "";
+      clearLabelFilterState();
       renderInspector();
     });
 
@@ -5194,8 +5277,7 @@
       stopAutoPlay();
       state.activeSetIdx = Number(pill.dataset.setIdx);
       state.activeMoodFilter = "ALL";
-      state.labelFilter = "";
-      els.labelFilterInput.value = "";
+      clearLabelFilterState();
       state.activeSpriteIdx = 0;
       const set = getActiveSet();
       els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
@@ -5217,12 +5299,20 @@
       renderVirtualGrid(true);
     });
 
-    els.labelFilterInput.addEventListener("input", () => {
+    const applyLabelFilter = () => {
       stopAutoPlay();
-      state.labelFilter = els.labelFilterInput.value;
       rebuildVisibleItems(getActiveSet());
       if (state.visibleItems.length) updateStageSprite(state.activeSpriteIdx, false, false);
       renderVirtualGrid(true);
+    };
+    els.labelFilterInput.addEventListener("input", () => {
+      state.labelFilter = els.labelFilterInput.value;
+      clearTimeout(labelFilterDebounce);
+      if (!state.labelFilter) {
+        applyLabelFilter();
+        return;
+      }
+      labelFilterDebounce = setTimeout(applyLabelFilter, 55);
     });
 
     els.selectVisibleBtn.addEventListener("click", () => {
@@ -5705,14 +5795,19 @@
         }
       }
     });
-    window.addEventListener("resize", () => {
-      positionDownloadsPopover();
-      positionNetStatusPopover();
-    }, { passive: true });
-    window.addEventListener("scroll", () => {
-      positionDownloadsPopover();
-      positionNetStatusPopover();
-    }, { passive: true });
+    let popoverPosRaf = 0;
+    const schedulePopoverReposition = () => {
+      const dlOpen = els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden");
+      const netOpen = els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden");
+      if ((!dlOpen && !netOpen) || popoverPosRaf) return;
+      popoverPosRaf = requestAnimationFrame(() => {
+        popoverPosRaf = 0;
+        positionDownloadsPopover();
+        positionNetStatusPopover();
+      });
+    };
+    window.addEventListener("resize", schedulePopoverReposition, { passive: true });
+    window.addEventListener("scroll", schedulePopoverReposition, { passive: true });
     if (els.spriteLikeBtn) {
       els.spriteLikeBtn.addEventListener("click", handleSpriteLikeClick);
     }
@@ -5898,7 +5993,30 @@
     state.catalog = catalogData;
     for (const cr of state.catalog.creators) state.creatorById.set(cr.id, cr);
     for (const sc of state.catalog.schools) state.schoolById.set(sc.id, sc);
-    for (const ch of state.catalog.characters) state.charByCid.set(ch.cid, ch);
+    for (const ch of state.catalog.characters) {
+      ch._creatorSet = new Set(ch.creatorIds);
+      const counts = Object.create(null);
+      for (const s of ch.sets) {
+        counts[s.cfid] = (counts[s.cfid] || 0) + s.count;
+      }
+      ch._creatorCounts = counts;
+      ch._searchText = [
+        ch.names.en,
+        ch.names.jp,
+        ch.names.kr,
+        ch.names.zh_cn,
+        ch.names.zh_tw,
+        ch.names.pinyin,
+        ch.clubNames.en,
+        ch.clubNames.jp,
+        ch.clubNames.zh_cn,
+        ch.schoolId,
+      ]
+        .filter(Boolean)
+        .join("\0")
+        .toLowerCase();
+      state.charByCid.set(ch.cid, ch);
+    }
 
     if (state.catalog.meta.upstream && state.catalog.meta.upstream.avatar) {
       els.upstreamAvatar.src = state.catalog.meta.upstream.avatar;

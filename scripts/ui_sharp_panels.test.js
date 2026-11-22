@@ -180,10 +180,10 @@ check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
 check("respect text left aligned", rb.includes("align-items: flex-start;") && !rb.includes("text-align: center;"), true);
 check("notices row side-by-side on desktop (green right 2-row grid)", HTML.includes('class="notices-dock-row"') && CSS.includes(".notices-dock-row .creator-news-body") && CSS.includes("display: contents;") && CSS.includes("grid-column: 1;") && CSS.includes("grid-column: 2;"), true);
-check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow"), true);
+check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261123-02", HTML.includes("style.css?v=20261123-02") && HTML.includes("app.js?v=20261123-02"), true);
+check("version 20261123-03", HTML.includes("style.css?v=20261123-03") && HTML.includes("app.js?v=20261123-03"), true);
 const cdnMetaBlock = (APP.match(/const CDN_TIER_META = \{[\s\S]*?\n  \};/) || [""])[0];
 const cdnLockedLines = APP.match(/cdnLockedBanner:\s*"[^"]*"/g) || [];
 check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaBlock) && cdnLockedLines.length === 5 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);
@@ -197,6 +197,12 @@ check("batch ZIP pacer wired", APP.includes("function createBatchPacer(") && APP
 check("frontend points prod API to ba-api custom domain", APP.includes('https://ba-api.somethingnicehere.com') && APP.includes("function apiUrl(path)"), true);
 check("worker disables workers.dev & previews", WORKER_TOML.includes("workers_dev = false") && WORKER_TOML.includes("preview_urls = false") && WORKER_TOML.includes("ba-api.somethingnicehere.com"), true);
 check("pages functions dir removed for pure static", !fs.existsSync(path.join(ROOT, "functions")), true);
+const cssLf = CSS.replace(/\r\n/g, "\n");
+const dotPulseBlock = cssLf.slice(cssLf.indexOf("@keyframes dotPulse1"), cssLf.indexOf('/* "挂了变红'));
+const badgeGlowBlock = (cssLf.match(/@keyframes creatorNewBadgeGlow \{[\s\S]*?\n\}/) || [""])[0];
+check("desktop infinite pulses animate opacity only (no box-shadow repaint)", dotPulseBlock.length > 0 && badgeGlowBlock.length > 0 && !dotPulseBlock.includes("box-shadow") && !badgeGlowBlock.includes("box-shadow") && cssLf.includes("translate3d(-130%, 0, 0)"), true);
+check("cards drop dead preserve-3d and gain paint containment", !cssLf.includes("transform-style: preserve-3d") && /\.thumb-viewport \{[\s\S]*?contain: layout paint style;/.test(cssLf) && /\.char-card \{[\s\S]*?contain: layout paint style;/.test(cssLf), true);
+check("desktop omits mobile marquee clones & batches scroll affordances", APP.includes("creatorMobileMq && creatorMobileMq.matches") && APP.includes("let hScrollRefreshRaf = 0;") && APP.includes("ch._searchText = [") && APP.includes("clearLabelFilterState()"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
