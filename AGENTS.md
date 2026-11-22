@@ -67,15 +67,15 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-23 00:08 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-23 00:27 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261123-01`、`app.js?v=20261123-01`；顶栏更新日志胶囊已更新至 `11.23` 并新增 5 语 `2026-11-23` 简略条目；安全响应头（`X-Content-Type-Options`/`X-Frame-Options`/`Referrer-Policy`/`Strict-Transport-Security`/`Permissions-Policy`）完整生效（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `539f1b0b`（`uses_functions=False` 纯静态，版本 `20261123-01`）；共 6 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 线上 HTML | 200；`style.css?v=20261123-02`、`app.js?v=20261123-02`；6 阶防线弹层与 5 语锁定提示中全部可见 `R2` 字样已替换为红色 `???`（`.cdn-redacted-q`），`app.js` 已清空死 `.r2.dev` 地址（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `2fc9d317`（`uses_functions=False` 纯静态，版本 `20261123-02`）；共 7 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev` 与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
 | Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；WAF 5/5 满配 + `ba-cdn` 限速 600 req/10s |
-| 仓库同步 | 线上部署代码提交 `ee47e2b`（批次 24 / 新增 `2026-11-23` 更新日志与全站健康体检），7 个核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| 仓库同步 | 线上部署代码提交 `7d3eece`（批次 25 / 页面防线 `R2` 脱敏替换为红色 `???`），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **275,621**（2026-11-23 00:08 via D1 `site_counters` 与 `ba-api/api/downloads` 双重核对，`updated_at: 2026-11-22 16:05:20 UTC`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
 | 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,670 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；5 条在役图床线路（`ba-cdn`/镜像 jsDelivr/镜像 GitHub/上游 jsDelivr/上游 GitHub）抽样均 `200`（`15,934 B`），退役 `r2.dev` 返回 `401` |
@@ -219,6 +219,10 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 00:27 +08（批次 25，代码 `7d3eece` / 线上 `2fc9d317` / 版本 `20261123-02`）**：
+  - 防线文案脱敏：将页面 6 阶防线弹层内全部可见 `"R2"` 字样（`Cloudflare ???` 节点名、停用层 5 语说明、`MoeTalk · jsDelivr` 的英/日/韩说明及 5 语 `cdnLockedBanner`）统一替换为 `???` 并由 `formatCdnRedactedHtml()` 渲染为红色 `.cdn-redacted-q`（`#dc2626`），同时清空 `public/js/app.js` 内已退役的 `R2_PUBLIC_BASE` 硬编码 `.r2.dev` 地址。
+  - 验证与部署：8 组测试 **307 passed, 0 failed**（`ui_sharp_panels.test.js` 新增防线无可见 `R2` 及红色 `???` 样式守护）；Pages `2fc9d317` 上线，`/`、`css`、`js`、`catalog.json` SHA256 与本地一致且 `previews_left=0`。
 
 - **2026-11-23 00:08 +08（批次 24，代码 `ee47e2b` / 线上 `539f1b0b` / 版本 `20261123-01`）**：
   - 补充 `2026-11-23` 5 语极简更新日志（界面排版与多语言声明文案优化），`public/index.html` 回退日期同步为 `11.23`，版本号升至 `20261123-01` 并更新 `changelog_pill.test.js` / `ui_sharp_panels.test.js` 断言（8 组测试 **305 passed, 0 failed**）。
