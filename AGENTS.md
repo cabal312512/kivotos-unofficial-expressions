@@ -74,7 +74,7 @@
 | 线上 HTML | 200；`style.css?v=20261123-04`、`app.js?v=20261123-04`；全 5 语 `spotlightCreditNotice` 已收紧为面向「二创视频与连载漫画/作品投稿」署名，移除日常随手发推/玩梗/SNS 帖子限制（**已部署，与本地一致**） |
 | Pages 最新生产部署 | 部署 `e2b0ca50`（`uses_functions=False` 纯静态，版本 `20261123-04`）；共 9 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev` 与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
-| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；WAF 5/5 满配（实测 `Python-urllib` UA 触发 `403` 拦截）+ `ba-cdn` 限速 600 req/10s |
+| Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；**WAF 5/5 满配（Version 9）**：`ba-cdn` 合并非 GET/HEAD/OPTIONS + `?query` + 爬虫 UA 为规则 #1、保留第三方 Referer 防盗链为规则 #2、新增规则 #3 **强制路径白名单**（`CFID_0..4/6..11` 的 `/CharID_*.webp` 且禁 `..`/`//`/`%`，直接在边缘 403 挡掉随机路径与 `CFID_5`）；`ba-api` 规则 #4/#5 不变 + `ba-cdn` 限速 600 req/10s + **新增 Zone Cache Rule（`4133a496`，v4）** 强制 `ba-cdn` 忽略查询参数、`200` 缓 1 年、`404` 缓 24h、`5xx` 不缓存 |
 | 仓库同步 | 线上部署代码提交 `a465e91`（批次 27 / 收紧 5 语署名要求至视频与连载二创投稿），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **276,088**（2026-11-23 00:50 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
@@ -170,6 +170,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ```
 - 脚本只用 Python 标准库，直接 `node .cache\tools\node_modules\wrangler\bin\wrangler.js`（绕开 `.cmd` 引号问题）。
 - 安全机制：**默认只读**；只有上传成功后才向 `.cache\r2_done.txt` **追加**一行（中断可续跑）；**永不删除**任何对象/清单；硬性跳过 `CFID_5`；`--check` 有待上传时退出码 1；`--only-file` 用于重试失败清单。
+- ⚠️ **若将来新增全新作者 ID（如 `CFID_12` 及以上）**：同步更新 Zone WAF 规则 #3（`641ff12062d34b8799b776c6de16f917`）白名单中的 `"/CFID_xx/CharID_"` 前缀，否则新作者图床路径会被 WAF 返回 `403`。
 - 当前真实状态：68,670 张全部已在 R2。2026-11-21 完成首次真实上传 597 张（`--limit 2` 验头确认 `image/webp` + immutable 缓存头后放量，失败 0）；期间修复隐藏 bug：`ThreadPoolExecutor` 漏 import（待上传 0 时不会触发，首次 apply 才暴露）。全量后清单曾漏记 1 条，重跑 `--apply` 自动补齐——断点续传按预期工作。
 
 ---
@@ -219,6 +220,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 01:34 +08（批次 28 / 仅 Cloudflare Zone WAF + Cache Rules 加固，线上前端仍为 `e2b0ca50` / `20261123-04`）**：
+  - 将 `ba-cdn` 原 WAF 规则 #1（爬虫/空 UA）与 #3（`?query`）合并并补充非 GET/HEAD/OPTIONS 拦截，释放 1 个免费 WAF 规则位新增「`ba-cdn` 合法差分路径白名单规则 #3」（仅放行 `CFID_0..4`/`CFID_6..11` 的 `/CharID_*.webp` 且禁止 `..`/`//`/`%`），在边缘 `403` 直接挡掉所有随机 404 扫描与 `CFID_5`，零回源 R2；`ba-api` 规则 #4/#5 原封保留。
+  - 新增 Zone Cache Rule（`651e82c0b2434f358247918881addc54` / 规则 `4133a496` v4）：显式对 `ba-cdn` 启用全缓存 + `cache_key` 忽略查询参数 + `edge_ttl` 覆盖策略（`200` 缓 1 年、`404` 缓 **24h**、`500-599` 设为 `0s` 不缓存故障）。
+  - 实测 29 项线上放行与拦截矩阵（含各 `CFID` 真实样图、Preview/localhost/空 Referer、代理 UA、`ba-api` 4 接口全部 `200`；随机路径/`/`/`wp-login`/`CFID_5`/`CFID_999`/`.png`/`?bust`/`POST`/跨站 Referer/Python UA/路径穿越全 `403`；合法前缀假图 `.../999999.webp` 首次 `404 MISS` 次次 `404 HIT`；`r2.dev` 仍 `401`）。
 
 - **2026-11-23 01:13 +08（批次 27，代码 `a465e91` / 线上 `e2b0ca50` / 版本 `20261123-04`）**：
   - 署名文案范围收紧：按线上日文界面排查反馈，将 `public/js/app.js` 全部 5 语（`en` / `jp` / `kr` / `zh_cn` / `zh_tw`）及 `public/index.html` 回退文案中的 `spotlightCreditNotice` 统一修改为面向「二创视频或连载漫画/作品公开投稿」时注明原作者（去掉 `SNS投稿`、`公開 게시물`、`memes`、`表情包二创` 等日常随手发推/社交玩梗场景，不再给日常聊天/发推用户造成署名压力）。

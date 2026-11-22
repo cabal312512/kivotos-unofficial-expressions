@@ -25,6 +25,14 @@
 
 ---
 
+## 2026-11-23 01:34 · 批次 28：Cloudflare 免费版 R2/CDN 边缘防刷最优加固（WAF v9 + Cache Rules v4）
+- 完成了什么：合并 `ba-cdn` 既有 UA/Query/Method 防护后在 5/5 免费 WAF 槽位新增「严格 `CFID_0..4/6..11` + `/CharID_*.webp` 路径白名单」，直接在边缘 `403` 挡死随机 404 扫路径与 `CFID_5`；同时启用 `http_request_cache_settings` Cache Rule（`4133a496`），显式强制忽略查询参数、`200` 缓 1 年、`404` 缓 24 小时、`5xx` 不缓存。并在 [AGENTS.md](./AGENTS.md) §5.5 补充新增 `CFID_12+` 同步提示。
+- 关键文件/组件：Cloudflare Zone `3a83eae357357e65132ff4dee1508211`（WAF `641ff120...` v9 / Cache Rules `651e82c0...` v4）、`AGENTS.md`、`AGENT-WORKLOG.md`。
+- 验证结果：全套真实图床/预览域名/代理 UA/`ba-api` 放行均 `200`（`CF-Cache: HIT`）；随机路径/`/`/`CFID_5`/`CFID_999`/`.png`/`?query`/`POST`/目录穿越/坏 Referer/Python UA 全 `403`；合法前缀 `404` 复访即 `HIT`；`r2.dev` `401`。
+- 线上改动：仅 Zone 规则集变更，前端静态产出仍为 `e2b0ca50`（`a465e91`）。
+
+---
+
 ## 2026-11-23 01:13 · 批次 27：将全 5 语署名提示收紧至视频与连载二创投稿（排除日常发推/SNS）（版本 `20261123-04`）
 - 完成了什么：按实机截图排查结果，修改 `public/js/app.js` 5 语与 `public/index.html` 的 `spotlightCreditNotice`，去掉 `SNS投稿`、`公開 게시물`、`memes`、`表情包二创` 等日常随手发帖措辞，明确仅针对「二创视频或连载作品」投稿署名；版本升至 `20261123-04`。
 - 关键文件/组件：`public/js/app.js`、`public/index.html`、`scripts/ui_sharp_panels.test.js`。
