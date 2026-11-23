@@ -12,7 +12,7 @@
 - **是什么**：《碧蓝档案》非官方**表情差分归档站**。100% 纯静态 Pages 前端 + 独立 WAF 保护 API Worker（`ba-api.somethingnicehere.com`）+ D1，6.8 万张 WebP 走多级 CDN 容灾（r2.dev 层已于 2026-11-21 退役，实际自动链路 5 层）；浏览器内无损转透明 PNG、打包 ZIP。
 - **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（纯静态 Cloudflare Pages `kivotos-unofficial-expressions`，`uses_functions=false`）+ API <https://ba-api.somethingnicehere.com>（Worker `kivotos-archive-api`，`workers_dev`/`preview_urls` 已关）
 - **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录，**已设为 private**），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
-- **规模**：68,459 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
+- **规模**：68,448 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
 - **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/`（纯静态）；后端 = `worker/src/*.js` 独立 API Worker + `shared/valid_sprites.js` 白名单（原 `functions/` 已删除）。
 
 ---
@@ -22,11 +22,11 @@
 | 位置 | 作用 | 备注 |
 |---|---|---|
 | `F:\TEST\Kivotos-Expression-Archive` | 主站仓库（本目录） | 部署源 = `public/` |
-| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,459 个 `.webp`；CFID_5 已删除；11-23 已剔除 211 张 `CFID_6` 疑似官方外观图片（提交 `9244b2dd6`） |
-| `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`、`索引.csv`（68,080 行，已同步剔除 211 条） |
-| `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json`（68,677 条，含 CFID_5 的 218） |
+| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,448 个 `.webp`；CFID_5 已删除；11-23/24 累计剔除 `211 + 11` 张 `CFID_6` 疑似官方外观图片（提交 `9244b2dd6` / `28d919bbd`） |
+| `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`、`索引.csv`（68,069 行，已同步剔除 `211 + 11` 条） |
+| `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json`（68,666 条，含 CFID_5 的 218） |
 | `F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt` | **Cloudflare API Token** | 只读引用，**禁止**写入仓库、日志或回复 |
-| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,459 条已上传 R2 清单）、`removed_official_211/`、`backup-20261123-b36/`、`tools\node_modules\wrangler`(4.163.0) |
+| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,448 条已上传 R2 清单）、`removed_official_211/`、`removed_official_11/`、`backup-20261124-b40/`、`tools\node_modules\wrangler`(4.163.0) |
 | `.cache\backup-20261121\` | 2026-11-21 修缮前基线 | README / app.js / index.html / style.css / AGENTS.md 原始副本 + anchor commit `eee3c1c`；另有 `backup-20261121-b2\`（灯改前三个前端文件） |
 | `AGENT-WORKLOG.md` | 交接变更流水（每次改动追加一条） | 与 `AGENTS.md` 配套：手册 = 当前状态，worklog = 变更历史 |
 | `public\` | 唯一 Pages 纯静态产物 | 183 个文件，约 10.55 MB（含 `_headers`，零 Functions） |
@@ -47,7 +47,7 @@
 **② 边缘后端（`worker/src/*.js` + `shared/valid_sprites.js`，自定义域 `ba-api.somethingnicehere.com`）**
 - `worker/wrangler.toml`：`name = "kivotos-archive-api"`、`workers_dev = false`、`preview_urls = false`、自定义域 `ba-api.somethingnicehere.com`、绑定 D1 `STATS_DB`。原 `functions/` 目录已删除，使 `*.pages.dev` 100% 纯静态。
 - `worker/src/cors.js`：精确 Origin / Referer 校验（主站 + `*.kivotos-unofficial-expressions.pages.dev` + localhost dev）、CORS 动态回显与零预检 `text/plain` POST 支持（前端 `app.js` 经 `API_BASE` / `apiUrl()` 在本地走相对 `/api/*`，线上直连 `https://ba-api.somethingnicehere.com`）。
-- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count + VALID_SPRITE_SKIPS` 的 **357 组 / 68,459 路径白名单**（含前导零拒绝与稀疏缺口过滤，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
+- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count + VALID_SPRITE_SKIPS` 的 **357 组 / 68,448 路径白名单**（含前导零拒绝与稀疏缺口过滤，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
 - `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**；仅允许 GET/HEAD/OPTIONS 与可选 `?country=`。**生产前端默认先调零成本的 `pages.dev/cdn-cgi/trace`**，仅当 trace 不可用或本地调试才回退 `API_BASE/api/geo`。
 - `likes.js`：单差分点赞，D1 `sprite_likes` + Edge Cache API（GET 20s 缓存、POST 自动 purge）+ 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；GET/POST 均走白名单 `isValidSpritePath` 校验、严格 query 校验与惰性建表；**POST 强制允许 Origin 校验，拒绝空 Origin / 跨站请求**；前端另有 500ms 防抖。
 - `downloads.js`：全站累计导出计数，D1 `site_counters` + Edge Cache API（GET 15s 缓存、POST 自动 purge）；POST 单次 delta 上限 2000，**允许 Origin 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**；GET/POST 均拒绝多余 query 参数且惰性建表。
@@ -78,7 +78,7 @@
 | 仓库同步 | 线上部署代码提交 `886f060`（批次 35 / 误混入图片表述改写为「和官方的外观一致的」），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **302,496**（2026-11-23 16:57 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
-| 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,459 差分 / 11 作者 / 13 校徽**（含 61 组稀疏 `skip` 索引，与 `valid_sprites.js` 1:1 一致）；主源 `ba-cdn` 与镜像抽样均 `200`，已剔除旧路径返回 `404`（Edge Cache 已 purge），退役 `r2.dev` 返回 `401` |
+| 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,448 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；主源 `ba-cdn` 与镜像抽样均 `200`，已剔除旧路径返回 `404`（Edge Cache 已 purge），退役 `r2.dev` 返回 `401` |
 | 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
 | /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（外域 Origin 403、`?junk=1` 400、POST 405） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
@@ -96,7 +96,7 @@
 - `catalog.json` 顶层：`meta` / `creators` / `schools` / `characters`（**不是** students）。
 - 每角色：`cid`、`key`、`names{en,jp,kr,zh_cn,zh_tw,pinyin}`、`schoolId`、`clubNames`、`avatar`、`totalSprites`、`creatorIds`、`sets[]`。
 - 每组：`cfid`、`folder`、`group`（默认/旧版/组N）、`count`、`skip`（可选数组，仅当目录存在被剔除导致的稀疏缺口序号时输出，前端通过 `getSetIndices(set)` 遍历有效序号而不重排后续文件名）、`labels{idx: 表情名}`（仅 CFID_1、CFID_4 有名字）。
-- 自洽校验：`sum(角色 sets[].count) == meta.totalSprites == 68,459`；已实测通过。
+- 自洽校验：`sum(角色 sets[].count) == meta.totalSprites == 68,448`；已实测通过。
 - 增量更新（无新角色时）：改 `_meta/files.json` 后跑 `python scripts/update_catalog.py --apply`（离线、确定性；先不加 --apply 看 diff）。
 - 生成脚本 `scripts/build_catalog.py` 内置 `EXCLUDED_CFIDS = {"CFID_5"}`，并会**联网重下**头像/校徽/字体，属高风险操作（见 §6）。
 - 前端默认打开：`cid=175`、作者页签 `CFID_1`、第 35 张（`init()` 里硬编码）。
@@ -185,7 +185,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 6. **UI 禁忌**（HANDOVER §3.5）：首页不放 `@cabal312512_` 作者胶囊；致谢公告栏不放爱心图标。
 7. **外部写操作**（部署、push、R2/镜像上传、D1 写、删线上文件）默认先说明再执行；用户当次已明确授权则直接做。
 8. **不打印 token**；不把 token 写进命令回显、日志、文档。
-9. 改 `catalog.json` 后必须重新校验 `68,459 / 145 / 357 / 11` 四个总数。
+9. 改 `catalog.json` 后必须重新校验 `68,448 / 145 / 357 / 11` 四个总数。
 
 ---
 
@@ -220,6 +220,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-24 02:42 +08（批次 40，代码 `988b56e` / 镜像 `28d919bbd` / Worker `a7e5bf70` / Pages `3e022497` / 版本 `20261124-06`）**：
+  - 补漏 8 组偏移复核剔除 11 张 + MomoTalk 绿卡重设计 + 遥测红灯与异步闪烁修复：
+    - 经平移对齐复核，从 `CharID_172-178` / `CharID_176` / `CharID_187-233` / `CharID_33-217` 再剔除 11 张疑似官方外观图片（本地镜像、`按角色/`、`索引.csv` 68,069 行、`files.json` 68,666 条同步清理），`catalog.json` 与 `shared/valid_sprites.js` 更新为 **68,448** 张（`CFID_6` = **61,475** 张），同步更新 R2 删对象、Edge Cache purge 与 Worker `a7e5bf70`；
+    - 在 `CHANGELOG_ENTRIES[0]` 新增 `2026-11-24` 5 语条目（含 `red: true` 补漏总数 `68,448`），兜底徽标升为 `11.24`，版本升至 `20261124-06`；
+    - 彻底重构 `creator-news-banner`：去掉「（推特）」和「与差分更新」，在 5 语文案中通过 `formatXBrandHtml()` 将两处独立 `X` 渲染为官方双杠 **𝕏** SVG 字形；左置作者肖像槽（`assets/creators/CFID_6.jpg`，悬停微探头 + 在线绿点 + 𝕏 角标），中间用左指白底 MomoTalk 气泡框收束简介，右端保留轻量亮翠按钮与桌面端上方 `@RMorXS` 小签（平板 `<=1024px` 限制最大宽度 `560px` 且气泡 `fit-content`，手机 `<=679px` 隐藏 `@RMorXS` 标签避免臃肿）；
+    - 修复遥测逻辑与闪烁：`NO-D1` 与 API `500+`/状态 `0` 错误改为 **`status: "error"` 红灯**（原为黄色 warn）；拆分 `.hud-dot.is-fnc/db/cdn/net.is-error`（与 `.is-warn`）的独立闪烁频率与相位延迟，解决四灯同时变红齐闪问题。
+  - 验证与部署：8 组单测 **320 passed, 0 failed**（含全量 68,666 白名单校验、`update_catalog --check`、`gen_valid_sprites --check`、`sync_r2 --check` pending=0）；Pages `3e022497` 上线，`/`、`css`、`js`、`catalog.json` SHA256 一致，`previews_left=0`，API 对已删 11 路径返回 `400`、`ba-cdn` 返回 `404`。
 
 - **2026-11-24 00:05 +08（批次 39，代码 `febcc78` / 线上 `a0cbd250` / 版本 `20261123-16`）**：
   - 累计导出小浮层（`.downloads-popover`）精修与窄屏作者列表修复：

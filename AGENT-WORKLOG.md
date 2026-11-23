@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261123-16` / `app.js?v=20261123-16`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `a0cbd250`（`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `13332c47-79e4-4875-9c14-edacca0bf3c6`
+- 线上版本：`style.css?v=20261124-06` / `app.js?v=20261124-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `3e022497`（`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `a7e5bf70-2f95-4308-a752-87f7213893df`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261123-16`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 00:05 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261124-06`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 02:42 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -22,6 +22,14 @@
 - **线上**：已部署（批次 16，`d22152b6`，版本 `20261121-28`，Functions/`_headers` 加固）。
 - **批次 10 精修**：更新日志/下载/注意/免责声明/保存弹层统一直角 HUD；内置浏览器提示与保存弹层仅在 in-app 出现（普通手机浏览器直接下载、无「存入相册」）；IP 失败默认日语；平板顶栏 761–1200 单行；品牌 KIVOTOSUE 连写。
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
+
+---
+
+## 2026-11-24 02:42 · 批次 40：补漏剔除 11 张图片 + MomoTalk 绿色互动卡重设计 + 遥测红灯与错频闪烁修复（版本 `20261124-06`）
+- 完成了什么：基于平移对齐复核再剔除 11 张 `CFID_6` 疑似官方图（总数 `68,459 → 68,448`，`CFID_6: 61,486 → 61,475`）并同步清理 R2 / Edge Cache / 镜像；新增 `2026-11-24` 5 语更新日志；重构 `creator-news-banner` 为 MomoTalk 作者探头头像+白底气泡互动卡（去掉「（推特）」与「与差分更新」，替换两处 `X` 为官方双杠 SVG，修复桌面等高/平板限宽与气泡 `fit-content`、手机隐藏 `@RMorXS`）；将 `NO-D1` 与 `500+` `fnc` 状态修正为红色并拆分 4 颗灯红/黄告警的独立闪烁节奏。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/data/catalog.json`、`shared/valid_sprites.js`、4 个测试脚本。
+- 验证结果：8 组单测 **320 passed, 0 failed** + 68,666 全量白名单校验 + `sync_r2 --check` pending=0；Worker `a7e5bf70` 与 Pages `3e022497` 上线，SHA256 一致，已删路径 API 返回 `400`、`ba-cdn` 返回 `404`。
+- 线上改动：镜像提交 `28d919bbd` 推送、R2 删 11 对象并 purge Edge Cache；主仓提交 `988b56e` 推送、Worker `a7e5bf70` 与 Pages `3e022497` 部署并 purge 自定义域首页/`catalog.json` 缓存。
 
 ---
 
