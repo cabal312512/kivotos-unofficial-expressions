@@ -221,6 +221,12 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-24 00:05 +08（批次 39，代码 `febcc78` / 线上 `a0cbd250` / 版本 `20261123-16`）**：
+  - 累计导出小浮层（`.downloads-popover`）精修与窄屏作者列表修复：
+    - 收窄浮层至 `206px`（同步更新 `positionDownloadsPopover` 兜底尺寸），移除会穿刺顶部尖角的 2px `::before` 绿条，将数值区改造成带左侧 2.5px 绿标的紧凑内嵌数字条（`1.14rem`、`border: 1px` 细边）并缩小关闭按钮至 `17px`、修正平板/手机端的绿调背景梯度；
+    - 修复 `public/css/style.css` 中桌面 `.credits-modal-card .modal-table td` 在 `@media (max-width: 679px)` 之后因同优先级反覆盖移动端卡片的 bug（清除残留 `8px 9px` 内边距与仅在外链下方出现的残缺底边线），并新增 `@media (max-width: 520px)` 让作者卡片在窄屏手机上固定「头像+作者名 / 数量胶囊 / 左侧整齐外链按钮」三段结构；版本升至 `20261123-16`。
+  - 验证与部署：8 组单测 **317 passed, 0 failed**；Pages `a0cbd250` 上线，`/`、`css`、`js` SHA256 与本地一致，`previews_left=0`。
+
 - **2026-11-23 23:41 +08（批次 38，代码 `961c5bb` / 线上 `ca7a294c` / 版本 `20261123-15`）**：
   - 顶部介绍进一步细化表述：将 `public/js/app.js` 5 语 `heroDesc` 与 `public/index.html` `#hero-desc` 中「基本上不含官方原版素材」改写为「基本上不含外观完全一致的官方原版素材」（英：`essentially no raw official assets identical in appearance`、日：`見た目が完全に一致するゲーム公式の原版素材は基本的に含まず`、韩：`외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며`、繁：`基本上不含外觀完全一致的官方原版素材`），其余文案不变；版本升至 `20261123-15`。
   - 验证与部署：8 组单测 **317 passed, 0 failed**；Pages `ca7a294c` 上线，`/`、`css`、`js` SHA256 与本地一致，`previews_left=0`。

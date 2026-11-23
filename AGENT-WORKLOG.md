@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261123-15` / `app.js?v=20261123-15`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `ca7a294c`（`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `13332c47-79e4-4875-9c14-edacca0bf3c6`
+- 线上版本：`style.css?v=20261123-16` / `app.js?v=20261123-16`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `a0cbd250`（`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `13332c47-79e4-4875-9c14-edacca0bf3c6`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261123-15`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-23 23:41 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261123-16`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 00:05 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -22,6 +22,14 @@
 - **线上**：已部署（批次 16，`d22152b6`，版本 `20261121-28`，Functions/`_headers` 加固）。
 - **批次 10 精修**：更新日志/下载/注意/免责声明/保存弹层统一直角 HUD；内置浏览器提示与保存弹层仅在 in-app 出现（普通手机浏览器直接下载、无「存入相册」）；IP 失败默认日语；平板顶栏 761–1200 单行；品牌 KIVOTOSUE 连写。
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
+
+---
+
+## 2026-11-24 00:05 · 批次 39：累计导出浮层精修与窄屏手机作者名单排版优化（版本 `20261123-16`）
+- 完成了什么：将 `#downloads-popover` 精简为 `206px` 宽度的紧凑翡翠 HUD 浮层（去掉与顶角冲突的 `::before` 粗绿条，改成内嵌读数框+左绿竖线、`17px` 细边关闭钮及匹配移动端底色）；修复 `.credits-modal-card .modal-table td` 桌面样式反覆盖移动端 `padding` 和 `border-bottom` 的问题，并在 `<=520px` 窄屏让外链左对齐成行，消除链接底部的半截横线与右飘错位，版本升至 `20261123-16`。
+- 关键文件/组件：`public/css/style.css`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证结果：8 组单测 **317 passed, 0 failed**；Pages `a0cbd250` 上线，`/`、`css`、`js` SHA256 与本地一致，`previews_left=0`。
+- 线上改动：提交 `febcc78` 推送并发布至 Pages `a0cbd250`（并 purge `ba.somethingnicehere.com/` 缓存）。
 
 ---
 
