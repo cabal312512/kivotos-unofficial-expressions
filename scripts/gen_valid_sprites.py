@@ -22,17 +22,21 @@ OUTPUT_PATH = os.path.join(ROOT_DIR, "shared", "valid_sprites.js")
 
 
 def collect_sprite_counts(catalog):
-    """Build deterministic `{ 'CFID_x/folder': count }` map and check invariants."""
+    """Build deterministic `{ 'CFID_x/folder': count }` & skip maps and check invariants."""
     counts = {}
+    skips = {}
     for ch in catalog.get("characters", []):
         for s in ch.get("sets", []):
             key = f"{s['cfid']}/{s['folder']}"
             cnt = int(s["count"])
+            skip = [int(i) for i in (s.get("skip") or [])]
             if key in counts and counts[key] != cnt:
                 raise SystemExit(
                     f"[fatal] conflicting counts for {key}: {counts[key]} vs {cnt}"
                 )
             counts[key] = cnt
+            if skip:
+                skips[key] = sorted(skip)
 
     meta = catalog.get("meta", {})
     total_sets = len(counts)
@@ -45,18 +49,20 @@ def collect_sprite_counts(catalog):
         raise SystemExit(
             f"[fatal] sprite total mismatch: collected {total_sprites} vs meta {meta.get('totalSprites')}"
         )
-    return dict(sorted(counts.items())), total_sets, total_sprites
+    return dict(sorted(counts.items())), dict(sorted(skips.items())), total_sets, total_sprites
 
 
-def render_js(counts, total_sets, total_sprites):
+def render_js(counts, skips, total_sets, total_sprites):
     """Render ES module source for Cloudflare Functions & Node tests."""
     counts_json = json.dumps(counts, ensure_ascii=False, separators=(",", ":"))
+    skips_json = json.dumps(skips, ensure_ascii=False, separators=(",", ":"))
     return (
         "// Auto-generated from public/data/catalog.json by scripts/gen_valid_sprites.py.\n"
         "// Keeping this module outside functions/ prevents exposing it as an HTTP route.\n"
         f"export const VALID_SPRITE_SET_COUNT = {total_sets};\n"
         f"export const VALID_SPRITE_TOTAL = {total_sprites};\n"
         f"export const VALID_SPRITE_COUNTS = {counts_json};\n"
+        f"export const VALID_SPRITE_SKIPS = {skips_json};\n"
         "\n"
         "const STRICT_REL_RE = /^(CFID_\\d+\\/[A-Za-z0-9_-]+)\\/(0|[1-9]\\d*)\\.webp$/;\n"
         "\n"
@@ -65,8 +71,10 @@ def render_js(counts, total_sets, total_sprites):
         "  if (!match) return false;\n"
         "  const count = VALID_SPRITE_COUNTS[match[1]];\n"
         '  if (typeof count !== "number") return false;\n'
+        "  const skip = VALID_SPRITE_SKIPS[match[1]];\n"
+        "  const limit = skip ? count + skip.length : count;\n"
         "  const idx = Number(match[2]);\n"
-        "  return Number.isInteger(idx) && idx >= 0 && idx < count;\n"
+        "  return Number.isInteger(idx) && idx >= 0 && idx < limit && (!skip || !skip.includes(idx));\n"
         "}\n"
     )
 
@@ -74,8 +82,8 @@ def render_js(counts, total_sets, total_sprites):
 def sync_valid_sprites(check_only=False):
     with open(CATALOG_PATH, "r", encoding="utf-8") as f:
         catalog = json.load(f)
-    counts, total_sets, total_sprites = collect_sprite_counts(catalog)
-    expected = render_js(counts, total_sets, total_sprites)
+    counts, skips, total_sets, total_sprites = collect_sprite_counts(catalog)
+    expected = render_js(counts, skips, total_sets, total_sprites)
 
     if check_only:
         if not os.path.isfile(OUTPUT_PATH):

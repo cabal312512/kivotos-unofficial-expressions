@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. [[Every sprite is drawn from scratch or fan-edited from existing illustrations—containing no raw official assets or unreleased game data]] (a few images identical in appearance to official ones may have accidentally slipped in during curation, though no unreleased data is ever included). Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 68,459 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing no raw official assets or unreleased game data. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
@@ -163,7 +163,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。[[すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、ゲーム公式の原版素材や未実装データは一切収録していません]]（整理の際に少数の公式と見た目が一致する画像が誤って紛れ込んでいる可能性はありますが、未実装データは一切含まれていません）。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全68,459点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、ゲーム公式の原版素材や未実装データは一切収録していません。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
@@ -317,7 +317,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. [[모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 공식 원본 리소스나 미구현 데이터는 포함하지 않습니다]] (정리 과정에서 소수의 공식과 외형이 일치하는 이미지가 실수로 섞여 들어갔을 수는 있으나, 미구현 데이터는 절대 포함되어 있지 않습니다). 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 68,459개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 공식 원본 리소스나 미구현 데이터는 포함하지 않습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
@@ -470,7 +470,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。[[全库均为社区作者独立绘制或基于原立绘二创改绘，不含官方原版素材，亦不收录任何未实装的官方数据]]（有可能不小心混入个别和官方的外观一致的图片，但绝对没有未实装数据）。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,459 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，不含官方原版素材，亦不收录任何未实装的官方数据。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -623,7 +623,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。[[全庫均為社群作者獨立繪製或基於原立繪二創改繪，不含官方原版素材，亦不收錄任何未實裝的官方資料]]（有可能不小心混入個別和官方的外觀一致的圖片，但絕對沒有未實裝資料）。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,459 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，不含官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
@@ -1435,9 +1435,9 @@
       why: {
         zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
         zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
-        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,670-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
-        jp: "独自に保有する全68,670枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
-        kr: "자체 유지 중인 68,670장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,459-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+        jp: "独自に保有する全68,459枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+        kr: "자체 유지 중인 68,459장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
       },
       risk: {
         zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
@@ -1789,6 +1789,19 @@
     return sets[state.activeSetIdx] || sets[0] || ch.sets[0];
   }
 
+  function getSetIndices(set) {
+    if (!set || !set.count) return [];
+    if (set._indices) return set._indices;
+    const skip = Array.isArray(set.skip) && set.skip.length ? new Set(set.skip) : null;
+    const limit = skip ? set.count + skip.size : set.count;
+    const indices = [];
+    for (let i = 0; i < limit; i++) {
+      if (!skip || !skip.has(i)) indices.push(i);
+    }
+    set._indices = indices;
+    return indices;
+  }
+
   function padIndex(n) {
     return String(n).padStart(3, "0");
   }
@@ -1836,9 +1849,10 @@
 
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
-    return escaped
-      .replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>')
-      .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hero-fan-note">$1</span>');
+    return escaped.replace(
+      /(^|[^\w,])(68,459|145|11|5)(?=[^\w]|$)/g,
+      '$1<span class="hero-num">$2</span>'
+    );
   }
 
   /* ==================== Language & Static Text Sync ==================== */
@@ -1962,7 +1976,7 @@
           <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
-    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68670;
+    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68459;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
       ? `<div class="creator-vip-share">${t("vipShareLine").replace("{pct}", String(sharePct))}</div>`
@@ -2795,10 +2809,11 @@
     const setsForTab = getSetsForActiveTab(ch);
     state.activeSetIdx = opts && Number.isFinite(opts.setIdx) && opts.setIdx < setsForTab.length ? opts.setIdx : 0;
     const targetSet = setsForTab[state.activeSetIdx] || ch.sets[0];
+    const validIndices = getSetIndices(targetSet);
     state.activeSpriteIdx =
-      opts && Number.isFinite(opts.spriteIdx) && targetSet && opts.spriteIdx < targetSet.count
+      opts && Number.isFinite(opts.spriteIdx) && validIndices.includes(opts.spriteIdx)
         ? opts.spriteIdx
-        : 0;
+        : validIndices[0] ?? 0;
     resetStageTransform();
 
     document.querySelectorAll(".char-card.active").forEach((el) => el.classList.remove("active"));
@@ -2876,7 +2891,8 @@
     renderMoodChips(activeSet);
     rebuildVisibleItems(activeSet);
     renderVirtualGrid(true);
-    updateStageSprite(state.activeSpriteIdx, state.activeSpriteIdx > 0, false);
+    const firstIdx = getSetIndices(activeSet)[0] ?? 0;
+    updateStageSprite(state.activeSpriteIdx, state.activeSpriteIdx > firstIdx, false);
     refreshAllScrollAffordances();
   }
 
@@ -2918,7 +2934,7 @@
     const q = state.labelFilter.trim().toLowerCase();
     const labels = activeSet.labels || {};
     const items = [];
-    for (let i = 0; i < activeSet.count; i++) {
+    for (const i of getSetIndices(activeSet)) {
       const rawLabel = labels[String(i)] || "";
       if (state.activeMoodFilter !== "ALL") {
         if (!rawLabel.startsWith(state.activeMoodFilter + "/")) continue;
@@ -3671,7 +3687,7 @@
     const set = getActiveSet();
     const cr = state.creatorById.get(set.cfid);
     const items = [];
-    for (let i = 0; i < set.count; i++) {
+    for (const i of getSetIndices(set)) {
       items.push({ cid: ch.cid, set, index: i });
     }
     const zipName = `${sanitizeFilename(ch.names.en)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${state.exportFormat.toUpperCase()}.zip`;
@@ -3906,7 +3922,7 @@
       en: `
         <div class="modal-section">
           <h3>1. Community Creators' Rights &amp; Attribution</h3>
-          <p>All 68,670 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
+          <p>All 68,459 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
           <ul>
             <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
             <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
@@ -3931,13 +3947,13 @@
         <div class="modal-section">
           <h3>3. Official IP Disclaimer</h3>
           <p><em>Blue Archive</em>, its original game assets, lore, character designs, names, school emblems, and trademarks are the exclusive intellectual property of <strong>NEXON Games</strong> and <strong>Yostar</strong> (and their regional affiliates). This archive claims no ownership over any official intellectual property.</p>
-          <p>All expression sprites hosted here are unofficial fan-made derivatives crafted by community artists and indexed solely for non-profit fan appreciation (a few images identical in appearance to official ones may have accidentally slipped in during curation). They are <strong>not official game assets and are not authorized, endorsed, or sponsored by NEXON Games or Yostar</strong>, with no affiliation whatsoever.</p>
+          <p>All expression sprites hosted here are unofficial fan-made derivatives crafted by community artists and indexed solely for non-profit fan appreciation. They are <strong>not official game assets and are not authorized, endorsed, or sponsored by NEXON Games or Yostar</strong>, with no affiliation whatsoever.</p>
           <p>Visitors should follow the official <em>Blue Archive</em> fan-creation guidelines when using derivative works. If official rights holders request the removal or modification of any content, please contact the maintainer via X (<strong>@cabal312512_</strong>) above and it will be removed immediately.</p>
         </div>`,
       zh: `
         <div class="modal-section">
           <h3>1. 同人二创作者署名与使用规范</h3>
-          <p>本站展示的 68,670 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
+          <p>本站展示的 68,459 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
           <ul>
             <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
             <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
@@ -3962,13 +3978,13 @@
         <div class="modal-section">
           <h3>3. 官方版权免责声明</h3>
           <p>《碧蓝档案 / 蔚蓝档案（Blue Archive）》游戏原作、世界观设定、角色形象、姓名、校徽、美术设计及商标等所有官方知识产权，均独家归属于 <strong>NEXON Games</strong> 与 <strong>Yostar（悠星）</strong>（含各地区关联运营方）所有；本站不主张任何官方知识产权。</p>
-          <p>本站仅作为民间非营利同人交流索引站运营，所收录的拓展差分均为社区画师制作的非官方二次创作作品（有可能不小心混入个别和官方的外观一致的图片），<strong>并非游戏官方素材，亦未获得官方授权、背书或赞助</strong>，与 NEXON Games、Yostar 及任何官方机构均无任何隶属或合作关系。</p>
+          <p>本站仅作为民间非营利同人交流索引站运营，所收录的拓展差分均为社区画师制作的非官方二次创作作品，<strong>并非游戏官方素材，亦未获得官方授权、背书或赞助</strong>，与 NEXON Games、Yostar 及任何官方机构均无任何隶属或合作关系。</p>
           <p>访客使用相关二次创作差分时，请自觉遵守官方二次创作指导方针。若官方版权方认为本站展示或索引的任何内容存在不妥或需要下架，请通过上方 X（Twitter：<strong>@cabal312512_</strong>）联系维护者，收到通知后将第一时间无条件删除并停止展示。</p>
         </div>`,
       jp: `
         <div class="modal-section">
           <h3>1. 制作者の権利とクレジット表記について</h3>
-          <p>収録されている 68,670 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
+          <p>収録されている 68,459 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
           <ul>
             <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
             <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
@@ -3993,13 +4009,13 @@
         <div class="modal-section">
           <h3>3. 公式 IP に関する免責事項</h3>
           <p>『ブルーアーカイブ（Blue Archive）』の原作ゲーム、世界観、キャラクターデザイン、名称、学園エンブレム、ロゴおよび商標などすべての公式知的財産権は、<strong>NEXON Games</strong> および <strong>Yostar</strong>（各地域の関連運営会社を含む）に独占的に帰属します。当サイトはこれらの権利を一切主張しません。</p>
-          <p>当サイトは非営利のファンコミュニティ向けアーカイブであり、掲載している拡張表情差分はコミュニティ制作者による非公式の二次創作作品です（整理の際に少数の公式と見た目が一致する画像が誤って紛れ込んでいる可能性があります）。<strong>公式ゲーム素材ではなく、公式による許諾・推奨・協賛を受けたものではありません。</strong>公式運営・権利元とは一切関係ございません。</p>
+          <p>当サイトは非営利のファンコミュニティ向けアーカイブであり、掲載している拡張表情差分はコミュニティ制作者による非公式の二次創作作品です。<strong>公式ゲーム素材ではなく、公式による許諾・推奨・協賛を受けたものではありません。</strong>公式運営・権利元とは一切関係ございません。</p>
           <p>ご利用の際は公式の二次創作ガイドラインを遵守してください。万が一公式権利者様より掲載内容の修正・削除要請がございましたら、上記の X（<strong>@cabal312512_</strong>）までご連絡いただければ、確認次第ただちに無条件で削除・公開停止いたします。</p>
         </div>`,
       kr: `
         <div class="modal-section">
           <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-          <p>본 아카이브에 수록된 68,670점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+          <p>본 아카이브에 수록된 68,459점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
           <ul>
             <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
             <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
@@ -4024,7 +4040,7 @@
         <div class="modal-section">
           <h3>3. 공식 IP 면책 조항</h3>
           <p>『블루 아카이브(Blue Archive)』의 원작 게임, 세계관, 캐릭터 디자인, 이름, 학원 엠블럼, 로고 및 상표 등 모든 공식 지식재산권은 <strong>NEXON Games</strong> 및 <strong>Yostar</strong>(각 지역 운영 법인 포함)에 독점 귀속됩니다. 본 사이트는 공식 지식재산권에 대해 어떠한 권리도 주장하지 않습니다.</p>
-          <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다(정리 과정에서 소수의 공식과 외형이 일치하는 이미지가 실수로 섞여 들어갔을 수 있습니다). <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
+          <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다. <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
           <p>2차 창작물 활용 시에는 공식 2차 창작 가이드라인을 준수해 주시기 바랍니다. 공식 권리자로부터 게시 중단이나 삭제 요청이 있을 경우 상단의 X(<strong>@cabal312512_</strong>)로 연락해 주시면 확인 즉시 지체 없이 삭제 조치하겠습니다.</p>
         </div>`,
     };
@@ -4052,18 +4068,23 @@
       },
       items: {
         zh_cn: [
+          { text: "核验并剔除共 211 张外观疑似与官方一致的图片，差分总数更新为 68,459。", red: true },
           "优化桌面端公告与 X 推荐卡排版，并完善多语言免责与使用说明。",
         ],
         zh_tw: [
+          { text: "核驗並剔除共 211 張外觀疑似與官方一致的圖片，差分總數更新為 68,459。", red: true },
           "優化桌面端公告與 X 推薦卡排版，並完善多語言免責與使用說明。",
         ],
         en: [
+          { text: "Audited and removed 211 sprites visually matching official appearance, updating archive total to 68,459.", red: true },
           "Refined desktop notice/X card layout and polished multi-language disclaimers.",
         ],
         jp: [
+          { text: "公式と見た目が一致する可能性のある画像計 211 枚を精査・削除し、総数 68,459 枚に更新しました。", red: true },
           "デスクトップの案内・X カード配置と多言語の注意事項・免責文を調整しました。",
         ],
         kr: [
+          { text: "공식과 외형이 일치할 수 있는 이미지 총 211장을 검수·제외하여 총 68,459장으로 갱신했습니다.", red: true },
           "데스크톱 안내·X 카드 배치와 다국어 면책 및 이용 문구를 다듬었습니다.",
         ],
       },
@@ -5281,8 +5302,8 @@
       state.activeSetIdx = Number(pill.dataset.setIdx);
       state.activeMoodFilter = "ALL";
       clearLabelFilterState();
-      state.activeSpriteIdx = 0;
       const set = getActiveSet();
+      state.activeSpriteIdx = getSetIndices(set)[0] ?? 0;
       els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
       document.querySelectorAll(".set-pill").forEach((p, idx) => p.classList.toggle("active", idx === state.activeSetIdx));
       renderMoodChips(set);

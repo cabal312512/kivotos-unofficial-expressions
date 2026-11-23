@@ -53,7 +53,7 @@ const m = APP.match(/\/\* CREATOR_NEWS_PURE_START \*\/([\s\S]*?)\/\* CREATOR_NEW
 check("pure block exists", Boolean(m), true);
 if (m) {
   const api = new Function(m[1] + "; return { computeCreatorSharePct };")();
-  check("real 61697/68670 rounds to 90", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 61697 }], 68670, "CFID_6", 90), 90);
+  check("real 61486/68459 rounds to 90", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 61486 }], 68459, "CFID_6", 90), 90);
   check("synthetic 500/1000 = 50", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 500 }], 1000, "CFID_6", 0), 50);
   check("rounding 1/3 = 33", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 1 }], 3, "CFID_6", 0), 33);
   check("missing creator falls back", api.computeCreatorSharePct([], 1000, "CFID_6", 90), 90);

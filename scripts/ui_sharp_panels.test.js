@@ -183,11 +183,11 @@ check("notices row side-by-side on desktop (green right 2-row grid)", HTML.inclu
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261123-12", HTML.includes("style.css?v=20261123-12") && HTML.includes("app.js?v=20261123-12"), true);
+check("version 20261123-13", HTML.includes("style.css?v=20261123-13") && HTML.includes("app.js?v=20261123-13"), true);
 check("spotlight credit notes more formal public submissions", APP.includes("若将这些图片用于较正式的公开投稿") && APP.includes("more formal public submissions"), true);
-check("css defines hero-fan-note highlight", CSS.includes(".hero-fan-note"), true);
-check("formatHeroDescWithNums renders hero-fan-note", APP.includes("hero-fan-note") && HTML.includes("hero-fan-note"), true);
-check("official disclaimer notes possible accidental official-looking image without unreleased wording", APP.includes("有可能不小心混入个别和官方的外观一致的图片") && APP.includes("a few images identical in appearance to official ones may have accidentally slipped in during curation"), true);
+check("hero-fan-note green highlight removed", !CSS.includes(".hero-fan-note") && !HTML.includes("hero-fan-note") && !APP.includes("hero-fan-note"), true);
+check("parenthetical official-appearance caveats removed", !HTML.includes("accidentally slipped in") && !APP.includes("有可能不小心混入个别和官方的外观一致的图片") && !APP.includes("accidentally slipped in during curation"), true);
+check("updated 68,459 sprite count across UI", HTML.includes("68,459") && !HTML.includes("68,670") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,670"), true);
 const cdnMetaBlock = (APP.match(/const CDN_TIER_META = \{[\s\S]*?\n  \};/) || [""])[0];
 const cdnLockedLines = APP.match(/cdnLockedBanner:\s*"[^"]*"/g) || [];
 check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaBlock) && cdnLockedLines.length === 5 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);

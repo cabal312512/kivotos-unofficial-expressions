@@ -47,13 +47,15 @@ def load_json(path):
 
 def build_sets(files_json, labels_json, creator_rank):
     """Group sprite paths into (cid -> sets) using the same rules as build_catalog.py."""
-    folder_counts = collections.Counter()
+    folder_indices = collections.defaultdict(set)
     for item in files_json:
         rel = item["path"] if isinstance(item, dict) else item
         parts = rel.split("/")
         if len(parts) < 3:
             continue
-        folder_counts[(parts[0], parts[1])] += 1
+        stem, dot, ext = parts[2].rpartition(".")
+        if dot and ext == "webp" and stem.isdigit() and (stem == "0" or not stem.startswith("0")):
+            folder_indices[(parts[0], parts[1])].add(int(stem))
 
     folder_labels = collections.defaultdict(dict)
     for key, label in labels_json.items():
@@ -62,8 +64,8 @@ def build_sets(files_json, labels_json, creator_rank):
             folder_labels[(parts[0], parts[1])][parts[2]] = label
 
     char_sets = collections.defaultdict(list)
-    for (cfid, folder), count in sorted(folder_counts.items()):
-        if cfid in EXCLUDED_CFIDS:
+    for (cfid, folder), indices in sorted(folder_indices.items()):
+        if cfid in EXCLUDED_CFIDS or not indices:
             continue
         m = re.match(r"^CharID_(\d+)(.*)$", folder)
         if not m:
@@ -76,15 +78,19 @@ def build_sets(files_json, labels_json, creator_rank):
             group = "旧版"
         else:
             group = "组" + suffix.lstrip("_-")
-        char_sets[cid].append(
-            {
-                "cfid": cfid,
-                "folder": folder,
-                "group": group,
-                "count": count,
-                "labels": folder_labels.get((cfid, folder), {}),
-            }
-        )
+        count = len(indices)
+        max_idx = max(indices)
+        skip = sorted(set(range(max_idx + 1)) - indices)
+        entry = {
+            "cfid": cfid,
+            "folder": folder,
+            "group": group,
+            "count": count,
+            "labels": folder_labels.get((cfid, folder), {}),
+        }
+        if skip:
+            entry["skip"] = skip
+        char_sets[cid].append(entry)
     for cid, sets in char_sets.items():
         sets.sort(key=lambda s: (creator_rank.get(s["cfid"], 99), s["folder"]))
     return char_sets

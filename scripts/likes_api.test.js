@@ -98,6 +98,8 @@ async function main() {
   check("colliding folder CFID_6 valid", whitelistMod.isValidSpritePath("CFID_6/CharID_93-246/0.webp"), true);
   check("new Kei group 350 last valid", whitelistMod.isValidSpritePath("CFID_6/CharID_93-350/320.webp"), true);
   check("new Kei group 350 out of bounds", whitelistMod.isValidSpritePath("CFID_6/CharID_93-350/321.webp"), false);
+  check("sparse removed index rejected", whitelistMod.isValidSpritePath("CFID_6/CharID_10/2.webp"), false);
+  check("sparse surviving index accepted", whitelistMod.isValidSpritePath("CFID_6/CharID_10/0.webp"), true);
   check("CFID_5 excluded", whitelistMod.isValidSpritePath("CFID_5/CharID_104/0.webp"), false);
   check("leading zero rejected", whitelistMod.isValidSpritePath("CFID_6/CharID_104/00.webp"), false);
 
