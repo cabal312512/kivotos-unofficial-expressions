@@ -221,6 +221,10 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-23 23:41 +08（批次 38，代码 `961c5bb` / 线上 `ca7a294c` / 版本 `20261123-15`）**：
+  - 顶部介绍进一步细化表述：将 `public/js/app.js` 5 语 `heroDesc` 与 `public/index.html` `#hero-desc` 中「基本上不含官方原版素材」改写为「基本上不含外观完全一致的官方原版素材」（英：`essentially no raw official assets identical in appearance`、日：`見た目が完全に一致するゲーム公式の原版素材は基本的に含まず`、韩：`외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며`、繁：`基本上不含外觀完全一致的官方原版素材`），其余文案不变；版本升至 `20261123-15`。
+  - 验证与部署：8 组单测 **317 passed, 0 failed**；Pages `ca7a294c` 上线，`/`、`css`、`js` SHA256 与本地一致，`previews_left=0`。
+
 - **2026-11-23 22:02 +08（批次 37，代码 `8780423` / 线上 `1769edb7` / 版本 `20261123-14`）**：
   - 顶部介绍补充「基本上不含」限定：将 `public/js/app.js` 5 语 `heroDesc` 与 `public/index.html` `#hero-desc` 中「不含官方原版素材」调整为「基本上不含官方原版素材」（英：`essentially no raw official assets`、日：`基本的に含まず`、韩：`기본적으로 포함하지 않으며`、繁：`基本上不含官方原版素材`），保持「亦不收录任何未实装的官方数据」表述不变；版本升至 `20261123-14`。
   - 验证与部署：8 组单测 **317 passed, 0 failed**；Pages `1769edb7` 上线，`/`、`css`、`js` SHA256 与本地一致，`previews_left=0`。
