@@ -183,8 +183,8 @@ check("notices row side-by-side on desktop (green right 2-row grid)", HTML.inclu
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261123-14", HTML.includes("style.css?v=20261123-14") && HTML.includes("app.js?v=20261123-14"), true);
-check("heroDesc includes basically-no-official wording", APP.includes("基本上不含官方原版素材") && HTML.includes("essentially no raw official assets"), true);
+check("version 20261123-15", HTML.includes("style.css?v=20261123-15") && HTML.includes("app.js?v=20261123-15"), true);
+check("heroDesc includes basically-no-official wording", APP.includes("基本上不含外观完全一致的官方原版素材") && HTML.includes("essentially no raw official assets identical in appearance"), true);
 check("spotlight credit notes more formal public submissions", APP.includes("若将这些图片用于较正式的公开投稿") && APP.includes("more formal public submissions"), true);
 check("hero-fan-note green highlight removed", !CSS.includes(".hero-fan-note") && !HTML.includes("hero-fan-note") && !APP.includes("hero-fan-note"), true);
 check("parenthetical official-appearance caveats removed", !HTML.includes("accidentally slipped in") && !APP.includes("有可能不小心混入个别和官方的外观一致的图片") && !APP.includes("accidentally slipped in during curation"), true);
