@@ -1941,8 +1941,14 @@
   }
 
   /* ==================== Creator Spotlight & Mobile Continuous Marquee ==================== */
+  function platformLabelHtml(plat) {
+    if (plat === "x") return X_BRAND_SVG;
+    return escapeHtmlText(PLAT_LABELS[plat] || plat);
+  }
+
   function platformBadgeHtml(plat) {
-    return `<span class="platform-badge plat-${plat}">${PLAT_LABELS[plat] || plat}</span>`;
+    const aria = plat === "x" ? ' aria-label="X" title="X"' : "";
+    return `<span class="platform-badge plat-${plat}"${aria}>${platformLabelHtml(plat)}</span>`;
   }
 
   function creatorCardHtml(c, idx, isClone = false) {
@@ -1955,7 +1961,7 @@
     const linkPills = links
       .map(
         (l) =>
-          `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${PLAT_LABELS[l.platform] || l.platform} ↗</a>`
+          `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer"${l.platform === "x" ? ' aria-label="X"' : ""} onclick="event.stopPropagation()">${platformLabelHtml(l.platform)} ↗</a>`
       )
       .join("");
     const goldDeco = isVipGold
@@ -3903,7 +3909,7 @@
                 const linksHtml = getCreatorLinks(c)
                   .map(
                     (l) =>
-                      `<a href="${l.url}" target="_blank" rel="noopener noreferrer">${PLAT_LABELS[l.platform] || l.platform} ↗</a>`
+                      `<a href="${l.url}" target="_blank" rel="noopener noreferrer"${l.platform === "x" ? ' aria-label="X"' : ""}>${platformLabelHtml(l.platform)} ↗</a>`
                   )
                   .join(" ");
                 return `
@@ -4069,32 +4075,32 @@
     {
       date: "2026-11-24",
       title: {
-        zh_cn: "补充复核剔除与卡片排版升级",
-        zh_tw: "補充覆核剔除與卡片排版升級",
-        en: "Follow-up Sprite Audit & Card Redesign",
-        jp: "追加精査削除とカードデザイン刷新",
-        kr: "추가 검수 제외 및 카드 디자인 개선",
+        zh_cn: "补充复核剔除与 X 卡片升级",
+        zh_tw: "補充覆核剔除與 X 卡片升級",
+        en: "Follow-up Sprite Audit & X Card Upgrade",
+        jp: "追加精査削除と X カード刷新",
+        kr: "추가 검수 제외 및 X 카드 개선",
       },
       items: {
         zh_cn: [
-          { text: "经偏移对齐复核，补充剔除 11 张疑似与官方一致的图片，差分总数更新为 68,448。", red: true },
-          "重新设计桌面端 X 关注推荐卡并精修累计导出浮层与窄屏作者列表。",
+          { text: "补充剔除 11 张疑似与官方一致的差分（两轮合计剔除 222 张），总数更新为 68,448。", red: true },
+          "升级 MomoTalk 风格 X 关注卡并校准三端对齐，荣誉墙同步换用 X 专属字形，并优化状态灯与窄屏排版。",
         ],
         zh_tw: [
-          { text: "經偏移對齊覆核，補充剔除 11 張疑似與官方一致的圖片，差分總數更新為 68,448。", red: true },
-          "重新設計桌面端 X 追蹤推薦卡並精修累計匯出浮層與窄螢幕作者清單。",
+          { text: "補充剔除 11 張疑似與官方一致的差分（兩輪合計剔除 222 張），總數更新為 68,448。", red: true },
+          "升級 MomoTalk 風格 X 追蹤卡並校準三端對齊，榮譽牆同步換用 X 專屬字形，並優化狀態燈與窄螢幕排版。",
         ],
         en: [
-          { text: "Removed 11 additional appearance-matching sprites after shift-aligned audit, updating archive total to 68,448.", red: true },
-          "Redesigned the desktop creator X follow card, refined the exports popover, and improved narrow mobile creator cards.",
+          { text: "Removed 11 additional appearance-matching sprites (222 removed across both passes), updating archive total to 68,448.", red: true },
+          "Upgraded the MomoTalk-style X card & multi-device alignment, unified X glyph badges across the creator wall, and refined telemetry lights & mobile layout.",
         ],
         jp: [
-          { text: "位置合わせ再精査により公式と一致する可能性のある画像 11 枚を追加削除し、総数 68,448 枚に更新しました。", red: true },
-          "デスクトップ版 X フォロー推奨カードを再設計し、累計エクスポート表示と狭い画面での作者一覧を調整しました。",
+          { text: "公式と一致する可能性のある画像 11 枚を追加削除（計 222 枚整理）、総数を 68,448 枚に更新しました。", red: true },
+          "MomoTalk 風 X カードの刷新と三端末の配置調整、制作者一覧への X 専用ロゴ適用、状態灯・狭画面表示を改善しました。",
         ],
         kr: [
-          { text: "위치 보정 재검수를 통해 공식과 일치할 수 있는 이미지 11장을 추가 제외하여 총 68,448장으로 갱신했습니다.", red: true },
-          "데스크톱 X 팔로우 추천 카드를 재디자인하고 누적 내보내기 팝오버 및 좁은 화면의 제작자 목록을 다듬었습니다.",
+          { text: "공식과 일치할 수 있는 이미지 11장을 추가 제외(총 222장 정리)하여 전체 수량을 68,448장으로 갱신했습니다.", red: true },
+          "MomoTalk풍 X 카드 개편 및 기기별 정렬, 제작자 목록 X 전용 로고 적용, 상태등 및 좁은 화면 레이아웃을 개선했습니다.",
         ],
       },
     },
@@ -4871,7 +4877,7 @@
             <ul class="changelog-items">
               ${items.map((rawItem) => {
                 const item = normalizeChangelogItem(rawItem);
-                return `<li${item.red ? ' class="is-new-sprites"' : ""}>${escapeHtmlText(item.text)}</li>`;
+                return `<li${item.red ? ' class="is-new-sprites"' : ""}>${formatXBrandHtml(item.text)}</li>`;
               }).join("")}
             </ul>
           </div>

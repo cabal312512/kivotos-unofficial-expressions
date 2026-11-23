@@ -183,7 +183,7 @@ check("notices row side-by-side on desktop (MomoTalk peeking avatar + speech bub
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261124-06", HTML.includes("style.css?v=20261124-06") && HTML.includes("app.js?v=20261124-06"), true);
+check("version 20261124-07", HTML.includes("style.css?v=20261124-07") && HTML.includes("app.js?v=20261124-07"), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
@@ -211,6 +211,8 @@ const badgeGlowBlock = (cssLf.match(/@keyframes creatorNewBadgeGlow \{[\s\S]*?\n
 check("desktop infinite pulses animate opacity only (no box-shadow repaint)", dotPulseBlock.length > 0 && badgeGlowBlock.length > 0 && !dotPulseBlock.includes("box-shadow") && !badgeGlowBlock.includes("box-shadow") && cssLf.includes("translate3d(-130%, 0, 0)"), true);
 check("cards drop dead preserve-3d and gain paint containment", !cssLf.includes("transform-style: preserve-3d") && /\.thumb-viewport \{[\s\S]*?contain: layout paint style;/.test(cssLf) && /\.char-card \{[\s\S]*?contain: layout paint style;/.test(cssLf), true);
 check("desktop omits mobile marquee clones & batches scroll affordances", APP.includes("creatorMobileMq && creatorMobileMq.matches") && APP.includes("let hScrollRefreshRaf = 0;") && APP.includes("ch._searchText = [") && APP.includes("clearLabelFilterState()"), true);
+check("creator news head aligns with bubble across breakpoints", /\.creator-news-head \{[^}]*margin-left:\s*5px;/.test(cssLf) && /@media \(max-width:\s*1024px\)[\s\S]*?\.creator-news-head \{[^}]*margin-left:\s*4px;/.test(cssLf) && /\.notices-dock-row \.creator-news-head \{[^}]*margin-left:\s*4px;/.test(cssLf) && cssLf.includes("gap: 3px 9px;") && cssLf.includes("grid-template-rows: auto auto;"), true);
+check("honor wall and changelog render official X brand SVG", APP.includes("function platformLabelHtml(plat)") && APP.includes('if (plat === "x") return X_BRAND_SVG;') && APP.includes("platformLabelHtml(l.platform)") && APP.includes("formatXBrandHtml(item.text)") && CSS.includes(".plat-x .x-brand-glyph") && CSS.includes(".creator-home-link .x-brand-glyph"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
