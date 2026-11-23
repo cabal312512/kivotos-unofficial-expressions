@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261124-07` / `app.js?v=20261124-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `a02fbeaf`（`v=20261124-07`）；账号唯一 Worker `kivotos-archive-api` Version `a7e5bf70-2f95-4308-a752-87f7213893df`
+- 线上版本：`style.css?v=20261124-10` / `app.js?v=20261124-10`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `9328073a`（`v=20261124-10`）；账号唯一 Worker `kivotos-archive-api` Version `a7e5bf70-2f95-4308-a752-87f7213893df`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261124-07`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 03:27 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261124-10`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 04:14 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-24 04:14 · 批次 42：荣誉墙内部重设计 + 品牌图标与统计胶囊 + 平板双栏布局与别名前缀清理（版本 `20261124-10`）
+- 完成了什么：移除 `.named-tag` 与平台圆点，卡片顶部改用 B 站小电视/贴吧熊掌（放大对齐）/ 𝕏 官方图标，去掉全部折线角饰改为纯星芒与金色点阵装饰，新增 `.creator-stat-pill` 分段数据胶囊，修复手机金色卡别名对齐并将平板金色卡改为左右双栏布局；去掉别名中的 `Tieba:` 前缀并统一 `如墨` / `Maid yuuka / 近坊晨赌哭彤2f` / `Dame😢`；精简 `2026-11-24` 5 语更新日志，确认两处 `90%`（`61,475/68,448 = 89.81% → 90%`）。
+- 关键文件/组件：`public/js/app.js`、`public/css/style.css`、`public/index.html`、`public/data/catalog.json`、`scripts/build_catalog.py`、`scripts/ui_sharp_panels.test.js`、`README.md`。
+- 验证与线上情况：8 组单测 `323 passed, 0 failed`，`1440/1280/912/768/390` 多端 CDP 实测 `overflow <= 0`，Pages `9328073a` 上线后 SHA256 与本地一致，`ba-api` / `ba-cdn` 均 `200`（D1 总导出 `318,546`）。
 
 ## 2026-11-24 03:27 · 批次 41：绿卡标题对齐 + 荣誉墙/日志 𝕏 标识统一 + 11.24 日志精修与上线核验（版本 `20261124-07`）
 - 完成了什么：将 `.creator-news-head` 左缘与气泡对齐（`5px` / `4px`）并收紧桌面行距为 `3px`；通过 `platformLabelHtml()` 将荣誉墙（角标 `plat-x` 与外链按钮 `creator-home-link`）及 Credits 弹窗的 `X` 统一替换为官方双杠 `𝕏` SVG，`renderChangelogModal()` 同步走 `formatXBrandHtml`；更新 `2026-11-24` 5 语更新日志（红字标明补充剔除 `11` 张 / 两轮合计 `222` 张，总数 `68,448`）；放弃分组重命名并恢复 `catalog.json` 原状。

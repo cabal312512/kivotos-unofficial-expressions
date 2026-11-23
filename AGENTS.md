@@ -221,6 +221,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-24 04:14 +08（批次 42，代码 `b0e6ac9` / Pages `9328073a` / Worker `a7e5bf70` / 版本 `20261124-10`）**：
+  - 荣誉墙卡片内部重设计 + 创作者别名核清与去平台前缀 + 平板金色双栏重构 + 11.24 日志精简并上线验收：
+    - 移除卡片上「含表情命名」（`.named-tag`）徽标与带圆点文字徽标；`PLAT_ICON_SVGS` 将卡片顶部平台徽标统一换成 B 站小电视 / 贴吧熊掌（调整 `viewBox="3 2 18.5 18.5"` 放大至与 B 站/𝕏 视觉齐平）/ 双杠 𝕏 品牌图标，底部链接按钮保留平台名+↗；
+    - 去掉所有卡片右上/左下折线角标，普通卡改用轻柔浅蓝星芒点缀（`.creator-card-sparkles`），金色卡额外配备斜向微光点阵、右上/左下双侧金星芒（`.creator-vip-sparkles` / `.creator-vip-sparkles-bl`）、头像虚线光环与底栏菱形徽记；新增 `.creator-stat-pill` 分段数据胶囊美化「张数 | 角色数」展示；
+    - 核清并同步 [catalog.json](public/data/catalog.json) / [build_catalog.py](scripts/build_catalog.py) / [README.md](README.md) 创作者主名与别名，去除 `Tieba:` 前缀：`CFID_0` 改为 `Dame😢`、`CFID_2` 改为 `Maid yuuka / 近坊晨赌哭彤2f`、`CFID_9` 主名 `如墨` / 别名 `rumumu99 / @RuRumor999`；
+    - 修复手机端 `.creator-vip-gold .creator-former` 居中错位（限定仅 `>= 1260px` 竖卡居中），将平板（`641–1259px`）金色 `span 2` 卡片重排为左栏身份信息 + 右栏占比胶囊与数据/外链对称双栏布局；精简 `2026-11-24` 5 语更新日志（红字标明补充剔除 `11` 张、总数 `68,448`）；核对朽神占比 `61,475 / 68,448 = 89.81%`，两处 `{pct}%` 四舍五入均精确为 `90%`。
+  - 验证与线上验收：8 组单测 **323 passed, 0 failed**（`update_catalog --check` / `gen_valid_sprites --check` 通过）；CDP 实测 `1440 / 1280 / 912 / 768 / 390` 全端无横向溢出；Pages `9328073a` 发布后 `/`、`css`、`js`、`catalog.json` SHA256 逐字节一致，D1 累计导出 `318,546`，`ba-api` / `ba-cdn` 均 `200`。
+
 - **2026-11-24 03:27 +08（批次 41，代码 `edac730` / Pages `a02fbeaf` / Worker `a7e5bf70` / 版本 `20261124-07`）**：
   - 绿卡标题对齐 + 荣誉墙与更新日志 **𝕏** 标识统一 + 11.24 更新日志精修并上线验收：
     - 在 `public/css/style.css` 对齐 `.creator-news-head` 与 `.creator-news-bubble` 左缘（基础 `5px`、桌面/平板/手机 `4px`），并将桌面 `.notices-dock-row .creator-news-banner` 改为 `grid-template-rows: auto auto;` + `gap: 3px 9px;` 收紧标题与气泡间距；
