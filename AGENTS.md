@@ -221,6 +221,10 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-23 22:02 +08（批次 37，代码 `8780423` / 线上 `1769edb7` / 版本 `20261123-14`）**：
+  - 顶部介绍补充「基本上不含」限定：将 `public/js/app.js` 5 语 `heroDesc` 与 `public/index.html` `#hero-desc` 中「不含官方原版素材」调整为「基本上不含官方原版素材」（英：`essentially no raw official assets`、日：`基本的に含まず`、韩：`기본적으로 포함하지 않으며`、繁：`基本上不含官方原版素材`），保持「亦不收录任何未实装的官方数据」表述不变；版本升至 `20261123-14`。
+  - 验证与部署：8 组单测 **317 passed, 0 failed**；Pages `1769edb7` 上线，`/`、`css`、`js` SHA256 与本地一致，`previews_left=0`。
+
 - **2026-11-23 21:58 +08（批次 36，代码 `c89c407` / 镜像 `9244b2dd6` / Worker `13332c47` / Pages `a473df72` / 版本 `20261123-13`）**：
   - 全库剔除 211 张 `CFID_6` 疑似官方外观图片并保持既有序号稳定：
     - 本地清理 `kivotos-expressions-mirror`、`MoeTalk_BA_Faces/按角色`、`索引.csv`（`68,080` 行）与 `files.json`（`68,677` 条，备于 `.cache/removed_official_211/` 与 `.cache/backup-20261123-b36/`）；
