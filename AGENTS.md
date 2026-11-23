@@ -67,15 +67,15 @@
 
 ---
 
-## 3. 线上基础设施实况（2026-11-23 18:21 +08 实测，下次直接对比）
+## 3. 线上基础设施实况（2026-11-23 18:38 +08 实测，下次直接对比）
 
 | 项 | 实测值 |
 |---|---|
-| 线上 HTML | 200；`style.css?v=20261123-11`、`app.js?v=20261123-11`；注意栏 `spotlightCreditNotice`（5 语及 `index.html`）开头调整为「若将这些图片用于较正式的公开投稿（……）」对应表达，保留括号内及后续文案（**已部署，与本地一致**） |
-| Pages 最新生产部署 | 部署 `cd7f6b26`（`uses_functions=False` 纯静态，版本 `20261123-11`）；共 15 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
+| 线上 HTML | 200；`style.css?v=20261123-12`、`app.js?v=20261123-12`；顶部简介 5 语 `heroDesc` 正常颜色括号补充及「3. 官方版权免责声明」4 语第 2 段统一调整为「和官方的外观一致的图片」（英/日/韩/繁对应同步）（**已部署，与本地一致**） |
+| Pages 最新生产部署 | 部署 `5a581bef`（`uses_functions=False` 纯静态，版本 `20261123-12`）；共 16 个纯静态部署（`previews_left=0`）；`/api/downloads` 返回 HTML fallback 零 Function 消耗 |
 | 独立 API Worker | **全账号唯一 Worker** `kivotos-archive-api`（Version `f1e3f2f6-b6b6-40eb-a1ba-763c35299b34`），绑定 `https://ba-api.somethingnicehere.com`；`workers.dev` 与 `preview_urls` 关闭；D1 `STATS_DB` 正常绑定 |
 | Zone WAF & 传输安全 | `somethingnicehere.com` 仅保留 `ba-cdn` 与 `ba-api` 两个子域记录；`http://ba-api` 与 `http://ba-cdn` 均 301 强制跳 HTTPS；**WAF 5/5 满配（Version 9）**：`ba-cdn` 合并非 GET/HEAD/OPTIONS + `?query` + 爬虫 UA 为规则 #1、保留第三方 Referer 防盗链为规则 #2、新增规则 #3 **强制路径白名单**（`CFID_0..4/6..11` 的 `/CharID_*.webp` 且禁 `..`/`//`/`%`，直接在边缘 403 挡掉随机路径与 `CFID_5`）；`ba-api` 规则 #4/#5 不变 + `ba-cdn` 限速 600 req/10s + **新增 Zone Cache Rule（`4133a496`，v4）** 强制 `ba-cdn` 忽略查询参数、`200` 缓 1 年、`404` 缓 24h、`5xx` 不缓存 |
-| 仓库同步 | 线上部署代码提交 `f930fd3`（批次 34 / 注意栏「较正式的公开投稿」措辞微调），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
+| 仓库同步 | 线上部署代码提交 `886f060`（批次 35 / 误混入图片表述改写为「和官方的外观一致的」），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **302,496**（2026-11-23 16:57 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
 | 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,670 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；5 条在役图床线路（`ba-cdn`/镜像 jsDelivr/镜像 GitHub/上游 jsDelivr/上游 GitHub）抽样均 `200`（`15,934 B`），退役 `r2.dev` 返回 `401` |
@@ -220,6 +220,10 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 18:38 +08（批次 35，代码 `886f060` / 线上 `5a581bef` / 版本 `20261123-12`）**：
+  - 误混入图片表述改写为「和官方的外观一致的」：在 `public/js/app.js` 5 语 `heroDesc`、`public/index.html` `#hero-desc` 与关于弹窗「3. 官方版权免责声明」4 语第 2 段中，将「个别官方图片」统一改写为「个别和官方的外观一致的图片」（英：`images identical in appearance to official ones`、日：`公式と見た目が一致する画像`、韩：`공식과 외형이 일치하는 이미지`、繁：`和官方的外觀一致的圖片`）。
+  - 验证与部署：`node --check public/js/app.js` 与 8 组单测 **314 passed, 0 failed**；Pages `5a581bef` 上线，`/`、`css`、`js` SHA256 与本地/预览服逐字节一致，`previews_left=0`。
 
 - **2026-11-23 18:21 +08（批次 34，代码 `f930fd3` / 线上 `cd7f6b26` / 版本 `20261123-11`）**：
   - 注意栏开头补足定语：在 `public/js/app.js` 5 语及 `public/index.html` 的 `spotlightCreditNotice` 中，保持括号内外其余原文不动，将开头调整为「若将这些图片用于较正式的公开投稿（……）」（英：`more formal public submissions`、日：`より本格的な公開投稿`、韩：`보다 본격적인 공개 투고`、繁：`較正式的公開投稿`）。
