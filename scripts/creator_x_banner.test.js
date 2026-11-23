@@ -46,7 +46,7 @@ for (const key of ["creatorNewsTag", "creatorNewsTitle", "creatorNewsDesc", "cre
 check("zh_cn announcement copy", APP.includes("人名or朽神RM 开通 X（推特）啦！"), true);
 check("en announcement copy", APP.includes("人名or朽神RM is now on X (Twitter)!"), true);
 check("desc uses {pct} placeholder", (APP.match(/creatorNewsDesc: "[^"]*\{pct\}[^"]*"/g) || []).length, 5);
-check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的差分都出自他手"), true);
+check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的图片都出自他手"), true);
 
 // ---- pure share helper ----
 const m = APP.match(/\/\* CREATOR_NEWS_PURE_START \*\/([\s\S]*?)\/\* CREATOR_NEWS_PURE_END \*\//);

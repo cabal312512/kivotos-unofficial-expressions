@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. [[Every sprite is drawn from scratch or fan-edited from existing illustrations—containing no raw official assets or unreleased game data.]] Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
@@ -50,7 +50,7 @@
         "Strictly prohibited for any unlawful use.",
       creatorNewsTag: "NEW",
       creatorNewsTitle: "人名or朽神RM is now on X (Twitter)!",
-      creatorNewsDesc: "About {pct}% of the sprites in this archive come from this artist — follow him on X for the latest updates!",
+      creatorNewsDesc: "About {pct}% of the images in this archive come from this artist — follow him on X for the latest updates!",
       creatorNewsCta: "Follow on X",
       spotlightCreditNotice:
         "When using these images for public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.",
@@ -163,7 +163,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。[[すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、ゲーム公式の原版素材や未実装データは一切収録していません。]]ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
@@ -204,7 +204,7 @@
         "違法な用途への使用は固く禁止されています。",
       creatorNewsTag: "NEW",
       creatorNewsTitle: "人名or朽神RM が X（Twitter）を始めました！",
-      creatorNewsDesc: "当サイトの差分の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
+      creatorNewsDesc: "当サイトの画像の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
       creatorNewsCta: "X でフォロー",
       spotlightCreditNotice:
         "これらの画像を公開投稿に利用する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
@@ -317,7 +317,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. [[모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 공식 원본 리소스나 미구현 데이터는 포함하지 않습니다.]] 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
@@ -357,7 +357,7 @@
         "어떠한 불법적인 용도로의 사용도 엄격히 금지합니다.",
       creatorNewsTag: "NEW",
       creatorNewsTitle: "人名or朽神RM 님이 X(트위터)에 오셨습니다!",
-      creatorNewsDesc: "이 아카이브 차분의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
+      creatorNewsDesc: "이 아카이브 이미지의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
       creatorNewsCta: "X에서 팔로우",
       spotlightCreditNotice:
         "이 이미지를 공개 투고에 사용할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 창작 만화 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
@@ -470,7 +470,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。[[全库均为社区作者独立绘制或基于原立绘二创改绘，不含官方原版素材，亦不收录任何未实装的官方数据。]]支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -510,7 +510,7 @@
         "严禁将作品用于任何非法用途。",
       creatorNewsTag: "NEW",
       creatorNewsTitle: "人名or朽神RM 开通 X（推特）啦！",
-      creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。",
+      creatorNewsDesc: "本站 {pct}% 的图片都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。",
       creatorNewsCta: "前往 X 关注",
       spotlightCreditNotice:
         "若将这些图片用于公开投稿（如 MoeTalk/MomoTalk 剧场、手书动画、配音小剧场、有声漫画、剧情/攻略视频或同人长漫画等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
@@ -623,7 +623,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。[[全庫均為社群作者獨立繪製或基於原立繪二創改繪，不含官方原版素材，亦不收錄任何未實裝的官方資料。]]支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
@@ -663,7 +663,7 @@
         "嚴禁將作品用於任何非法用途。",
       creatorNewsTag: "NEW",
       creatorNewsTitle: "人名or朽神RM 開通 X（推特）啦！",
-      creatorNewsDesc: "本站 {pct}% 的差分都出自他手！快去追蹤他，第一時間看到老師的最新動態與差分更新。",
+      creatorNewsDesc: "本站 {pct}% 的圖片都出自他手！快去追蹤他，第一時間看到老師的最新動態與差分更新。",
       creatorNewsCta: "前往 X 追蹤",
       spotlightCreditNotice:
         "若將這些圖片用於公開投稿（如 MoeTalk/MomoTalk 劇場、手書動畫、配音小劇場、有聲漫畫、劇情/攻略影片或同人長漫畫等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
@@ -1836,7 +1836,9 @@
 
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
-    return escaped.replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>');
+    return escaped
+      .replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>')
+      .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hero-fan-note">$1</span>');
   }
 
   /* ==================== Language & Static Text Sync ==================== */
