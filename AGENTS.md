@@ -221,6 +221,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-24 03:27 +08（批次 41，代码 `edac730` / Pages `a02fbeaf` / Worker `a7e5bf70` / 版本 `20261124-07`）**：
+  - 绿卡标题对齐 + 荣誉墙与更新日志 **𝕏** 标识统一 + 11.24 更新日志精修并上线验收：
+    - 在 `public/css/style.css` 对齐 `.creator-news-head` 与 `.creator-news-bubble` 左缘（基础 `5px`、桌面/平板/手机 `4px`），并将桌面 `.notices-dock-row .creator-news-banner` 改为 `grid-template-rows: auto auto;` + `gap: 3px 9px;` 收紧标题与气泡间距；
+    - 在 `public/js/app.js` 新增 `platformLabelHtml(plat)`（将荣誉墙角标 `plat-x`、底栏外链 `creator-home-link` 及 Credits 弹窗中的 `X` 统一渲染为双杠 `X_BRAND_SVG`，并在 `renderChangelogModal()` 使用 `formatXBrandHtml(item.text)`）；同步更新 `CHANGELOG_ENTRIES[0]`（`2026-11-24` 5 语条目，红色保留本次补充剔除 `11` 张 / 两轮合计 `222` 张，总数 `68,448`）；
+    - 未启用分组合并改名（按用户要求回退，保留原 `默认` / `组N` 与 `68,448 / 145 / 357 / 11`）；`public/index.html` 与 `ui_sharp_panels.test.js` 版本升至 `20261124-07`。
+  - 验证与线上体检：8 组单测 **322 passed, 0 failed**（`update_catalog --check` / `gen_valid_sprites --check` 均通过）；Pages `a02fbeaf` 发布后 `/`, `css`, `js`, `catalog.json` SHA256 与本地一致，已删路径在 `ba-cdn` 与镜像均返回 `404`；Cloudflare 实测健康（R2 `68,448` 对象 / `1.06 GB`、`GetObject` 月累计 `1,672,733`；Worker 24h `31,345` 请求 `0` 错误；D1 `kivotos-archive-stats` `86 KB`，24h 读 `10,581` 行 / 写 `1,684` 行，总下载计数 `316,646`）。
+
 - **2026-11-24 02:42 +08（批次 40，代码 `988b56e` / 镜像 `28d919bbd` / Worker `a7e5bf70` / Pages `3e022497` / 版本 `20261124-06`）**：
   - 补漏 8 组偏移复核剔除 11 张 + MomoTalk 绿卡重设计 + 遥测红灯与异步闪烁修复：
     - 经平移对齐复核，从 `CharID_172-178` / `CharID_176` / `CharID_187-233` / `CharID_33-217` 再剔除 11 张疑似官方外观图片（本地镜像、`按角色/`、`索引.csv` 68,069 行、`files.json` 68,666 条同步清理），`catalog.json` 与 `shared/valid_sprites.js` 更新为 **68,448** 张（`CFID_6` = **61,475** 张），同步更新 R2 删对象、Edge Cache purge 与 Worker `a7e5bf70`；

@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261124-06` / `app.js?v=20261124-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `3e022497`（`previews_left=0`）；账号唯一 Worker `kivotos-archive-api` Version `a7e5bf70-2f95-4308-a752-87f7213893df`
+- 线上版本：`style.css?v=20261124-07` / `app.js?v=20261124-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `a02fbeaf`（`v=20261124-07`）；账号唯一 Worker `kivotos-archive-api` Version `a7e5bf70-2f95-4308-a752-87f7213893df`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261124-06`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 02:42 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261124-07`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 03:27 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-24 03:27 · 批次 41：绿卡标题对齐 + 荣誉墙/日志 𝕏 标识统一 + 11.24 日志精修与上线核验（版本 `20261124-07`）
+- 完成了什么：将 `.creator-news-head` 左缘与气泡对齐（`5px` / `4px`）并收紧桌面行距为 `3px`；通过 `platformLabelHtml()` 将荣誉墙（角标 `plat-x` 与外链按钮 `creator-home-link`）及 Credits 弹窗的 `X` 统一替换为官方双杠 `𝕏` SVG，`renderChangelogModal()` 同步走 `formatXBrandHtml`；更新 `2026-11-24` 5 语更新日志（红字标明补充剔除 `11` 张 / 两轮合计 `222` 张，总数 `68,448`）；放弃分组重命名并恢复 `catalog.json` 原状。
+- 关键文件/组件：`public/css/style.css`、`public/js/app.js`、`public/index.html`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 `322 passed, 0 failed`，Pages `a02fbeaf` 发布完成，SHA256 全量一致；R2（`68,448` 对象 / `1.06 GB`）、Worker（24h `31,345` 请求 `0` 错误）、D1（`86 KB`，下载计数 `316,646`）数据与免费额度余量充足。
 
 ## 2026-11-24 02:42 · 批次 40：补漏剔除 11 张图片 + MomoTalk 绿色互动卡重设计 + 遥测红灯与错频闪烁修复（版本 `20261124-06`）
 - 完成了什么：基于平移对齐复核再剔除 11 张 `CFID_6` 疑似官方图（总数 `68,459 → 68,448`，`CFID_6: 61,486 → 61,475`）并同步清理 R2 / Edge Cache / 镜像；新增 `2026-11-24` 5 语更新日志；重构 `creator-news-banner` 为 MomoTalk 作者探头头像+白底气泡互动卡（去掉「（推特）」与「与差分更新」，替换两处 `X` 为官方双杠 SVG，修复桌面等高/平板限宽与气泡 `fit-content`、手机隐藏 `@RMorXS`）；将 `NO-D1` 与 `500+` `fnc` 状态修正为红色并拆分 4 颗灯红/黄告警的独立闪烁节奏。
