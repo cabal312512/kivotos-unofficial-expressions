@@ -4382,8 +4382,8 @@
       return;
     }
 
-    const popW = pop.offsetWidth || Math.min(264, vw - 20);
-    const popH = pop.offsetHeight || 148;
+    const popW = pop.offsetWidth || Math.min(206, vw - 20);
+    const popH = pop.offsetHeight || 116;
     const anchorCenter = rect.left + rect.width / 2;
 
     let left = anchorCenter - popW / 2;

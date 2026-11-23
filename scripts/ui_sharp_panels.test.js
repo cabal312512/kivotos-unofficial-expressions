@@ -64,13 +64,13 @@ check("renderer body wrapper", renderBlock.includes('class="changelog-body"'), t
 // ---- C. downloads popover refit ----
 const dl = slice(CSS, ".downloads-popover {", "/* ==================== Navigation Segment & System Telemetry HUD");
 check("downloads block found", dl.length > 500, true);
-check("downloads compact width", dl.includes("width: 246px"), true);
+check("downloads compact width", dl.includes("width: 206px"), true);
 check("downloads sharp frame", dl.includes("border-radius: 0 !important"), true);
 check("downloads no rounded leftovers", radiusFree(dl).length, 0);
 check("downloads inner pill removed (hidden only)", dl.includes(".dl-exact-sub {") && dl.includes("display: none !important"), true);
-check("downloads readout is flat", dl.includes(".dl-pop-readout {") && dl.includes("border-top: 1px solid"), true);
+check("downloads readout uses refined left accent", dl.includes(".dl-pop-readout {") && dl.includes("border-left: 2.5px solid #10b981"), true);
 check("downloads square close", dl.includes(".dl-pop-close {") && dl.includes("border-radius: 0 !important"), true);
-check("downloads number size reduced", dl.includes("font-size: 1.34rem"), true);
+check("downloads number size refined", dl.includes("font-size: 1.14rem"), true);
 check("exact-sub removed from html", !HTML.includes("downloads-exact-sub"), true);
 check("exact-sub removed from js", !APP.includes("downloadsExactSub"), true);
 
@@ -96,7 +96,7 @@ check("credits tab inline-flex", cmBlock.includes(".credits-modal-card .modal-ta
 check("credits body scrolls only", cmBlock.includes(".credits-modal-card .modal-body {") && cmBlock.includes("flex: 1 1 auto") && cmBlock.includes("min-height: 0"), true);
 check("credits hud tick removed", cmBlock.includes(".credits-modal-card.hud-frame::after {") && cmBlock.includes("display: none"), true);
 check("credits maintainer square", cmBlock.includes(".credits-modal-card .maintainer-avatar") && cmBlock.includes("border-radius: 0 !important"), true);
-check("credits mobile overrides", cmBlock.includes("@media (max-width: 679px)"), true);
+check("credits mobile overrides", cmBlock.includes("@media (max-width: 679px)") && cmBlock.includes("@media (max-width: 520px)") && cmBlock.includes(".credits-modal-card .modal-table td {\n    padding: 0;\n    border-bottom: none;\n  }"), true);
 
 // ---- E2. green banner corner ticks removed ----
 check("banner corner ticks removed", CSS.includes(".creator-news-banner::after {") && /\.creator-news-banner::after \{[^}]*display: none/.test(CSS), true);
@@ -183,7 +183,7 @@ check("notices row side-by-side on desktop (green right 2-row grid)", HTML.inclu
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261123-15", HTML.includes("style.css?v=20261123-15") && HTML.includes("app.js?v=20261123-15"), true);
+check("version 20261123-16", HTML.includes("style.css?v=20261123-16") && HTML.includes("app.js?v=20261123-16"), true);
 check("heroDesc includes basically-no-official wording", APP.includes("基本上不含外观完全一致的官方原版素材") && HTML.includes("essentially no raw official assets identical in appearance"), true);
 check("spotlight credit notes more formal public submissions", APP.includes("若将这些图片用于较正式的公开投稿") && APP.includes("more formal public submissions"), true);
 check("hero-fan-note green highlight removed", !CSS.includes(".hero-fan-note") && !HTML.includes("hero-fan-note") && !APP.includes("hero-fan-note"), true);
