@@ -43,8 +43,8 @@ for (const key of ["creatorNewsTag", "creatorNewsTitle", "creatorNewsDesc", "cre
   const count = (APP.match(new RegExp(key + ":", "g")) || []).length;
   check(`${key} in 5 languages`, count, 5);
 }
-check("zh_cn announcement copy", APP.includes("人名or朽神RM 开通 X（推特）啦！"), true);
-check("en announcement copy", APP.includes("人名or朽神RM is now on X (Twitter)!"), true);
+check("zh_cn announcement copy", APP.includes("人名or朽神RM 开通 X 啦！"), true);
+check("en announcement copy", APP.includes("人名or朽神RM is now on X!"), true);
 check("desc uses {pct} placeholder", (APP.match(/creatorNewsDesc: "[^"]*\{pct\}[^"]*"/g) || []).length, 5);
 check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的图片都出自他手"), true);
 
@@ -53,7 +53,7 @@ const m = APP.match(/\/\* CREATOR_NEWS_PURE_START \*\/([\s\S]*?)\/\* CREATOR_NEW
 check("pure block exists", Boolean(m), true);
 if (m) {
   const api = new Function(m[1] + "; return { computeCreatorSharePct };")();
-  check("real 61486/68459 rounds to 90", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 61486 }], 68459, "CFID_6", 90), 90);
+  check("real 61475/68448 rounds to 90", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 61475 }], 68448, "CFID_6", 90), 90);
   check("synthetic 500/1000 = 50", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 500 }], 1000, "CFID_6", 0), 50);
   check("rounding 1/3 = 33", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 1 }], 3, "CFID_6", 0), 33);
   check("missing creator falls back", api.computeCreatorSharePct([], 1000, "CFID_6", 90), 90);

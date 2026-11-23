@@ -91,8 +91,8 @@ check("apply with no button", api.applyChangelogPillState(state, null), false);
 
 // ---- static wiring ----
 const redDataCount = (src.match(/red: true },/g) || []).length;
-check("10 red data lines", redDataCount, 10);
-check("latest entry red marker", src.includes("updating archive total to 68,459.\", red: true }"), true);
+check("15 red data lines", redDataCount, 15);
+check("latest entry red marker", src.includes("updating archive total to 68,448.\", red: true }"), true);
 check("renderer red class", src.includes('class="is-new-sprites"'), true);
 check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
 
@@ -107,8 +107,8 @@ check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*colo
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
-check("html fallback date", html.includes('<span class="hero-mini-ver">11.23</span>'), true);
-check("changelog 2026-11-23 present", src.includes('date: "2026-11-23"'), true);
+check("html fallback date", html.includes('<span class="hero-mini-ver">11.24</span>'), true);
+check("changelog 2026-11-24 present", src.includes('date: "2026-11-24"'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);

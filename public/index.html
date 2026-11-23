@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
   <link rel="dns-prefetch" href="https://ba-api.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261123-16" />
+  <link rel="stylesheet" href="css/style.css?v=20261124-06" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -126,7 +126,7 @@
             Blue Archive <span class="hero-unofficial">Unofficial</span> Expression Archive
           </h1>
           <p class="hero-desc" id="hero-desc" data-i18n="heroDesc">
-            Indexing 68,459 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.
+            Indexing 68,448 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.
           </p>
           <div class="hero-status-bar">
             <div class="hero-noncommercial-note" role="note">
@@ -143,7 +143,7 @@
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
                 <span class="hero-mini-dot" aria-hidden="true"></span>
                 <span data-i18n="changelogBtn">Changelog</span>
-                <span class="hero-mini-ver">11.23</span>
+                <span class="hero-mini-ver">11.24</span>
               </button>
               <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -194,22 +194,31 @@
 
     <!-- Notice + Creator X Row (Side-by-side on desktop: Notice left, Green X right; stacked on mobile) -->
     <div class="notices-dock-row">
-      <!-- Creator X (Twitter) Announcement Banner -->
+      <!-- Creator X Announcement Banner (MomoTalk Artist Peeking & Bubble Card) -->
       <section class="creator-news-banner" role="note" aria-labelledby="creator-news-title">
-        <span class="creator-news-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
-        </span>
+        <div class="creator-news-avatar-slot">
+          <img class="creator-news-avatar" src="assets/creators/CFID_6.jpg" alt="人名or朽神RM" loading="lazy" decoding="async" draggable="false" />
+          <span class="creator-news-online" aria-hidden="true"></span>
+          <span class="creator-news-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
+          </span>
+        </div>
         <div class="creator-news-body">
           <div class="creator-news-head">
             <span class="creator-news-badge" data-i18n="creatorNewsTag">NEW</span>
-            <strong class="creator-news-title" id="creator-news-title" data-i18n="creatorNewsTitle">人名or朽神RM 开通 X（推特）啦！</strong>
+            <strong class="creator-news-title" id="creator-news-title" data-i18n="creatorNewsTitle">人名or朽神RM 开通 <svg class="x-brand-glyph" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg> 啦！</strong>
           </div>
-          <p class="creator-news-desc" id="creator-news-desc" data-i18n="creatorNewsDesc">本站 90% 的差分都出自他手！快去关注他，第一时间看到老师的最新动态与差分更新。</p>
+          <div class="creator-news-bubble">
+            <p class="creator-news-desc" id="creator-news-desc" data-i18n="creatorNewsDesc">本站 90% 的图片都出自他手！快去关注他，第一时间看到老师的最新动态。</p>
+          </div>
         </div>
-        <a class="creator-news-cta" href="https://x.com/RMorXS" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="creatorNewsCta">前往 X 关注</span>
-          <svg class="creator-news-arrow" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M8 3.5 12.5 8 8 12.5"/></svg>
-        </a>
+        <div class="creator-news-actions">
+          <span class="creator-news-handle">@RMorXS</span>
+          <a class="creator-news-cta" href="https://x.com/RMorXS" target="_blank" rel="noopener noreferrer">
+            <span class="creator-cta-label" data-i18n="creatorNewsCta">前往 <svg class="x-brand-glyph" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg> 关注</span>
+            <svg class="creator-news-arrow" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M8 3.5 12.5 8 8 12.5"/></svg>
+          </a>
+        </div>
       </section>
 
       <!-- Calm Flat Kivotos Creator Respect & Attribution Notice -->
@@ -709,7 +718,7 @@
     </div>
   </div>
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261123-16"></script>
+  <script src="js/app.js?v=20261124-06"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -45,10 +45,10 @@ check("all good", compute({ at: 1, ok: true, status: 200, persisted: true, sourc
   net: { status: "ok", badge: "120ms" },
 });
 
-// 3. functions fine but D1 not bound -> amber DB
+// 3. functions fine but D1 not bound -> red error DB
 check("no d1 binding", compute({ at: 1, ok: true, status: 200, persisted: false, source: "unconfigured", rtt: 200, error: "" }, clientOk, TH), {
   fnc: { status: "ok", badge: "OK" },
-  db: { status: "warn", badge: "NO-D1" },
+  db: { status: "error", badge: "NO-D1" },
   cdn: { status: "ok", badge: "OK" },
   net: { status: "ok", badge: "200ms" },
 });
@@ -61,9 +61,9 @@ check("429", compute({ at: 1, ok: false, status: 429, persisted: false, source: 
   net: { status: "ok", badge: "90ms" },
 });
 
-// 5. function 500 -> fnc warn + db error
+// 5. function 500 -> fnc error + db error
 check("500", compute({ at: 1, ok: false, status: 500, persisted: false, source: "", rtt: 300, error: "" }, clientOk, TH), {
-  fnc: { status: "warn", badge: "HTTP 500" },
+  fnc: { status: "error", badge: "HTTP 500" },
   db: { status: "error", badge: "ERR" },
   cdn: { status: "ok", badge: "OK" },
   net: { status: "warn", badge: "SLOW" },
