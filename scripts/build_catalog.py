@@ -234,7 +234,7 @@ def main():
     CREATOR_OVERRIDES = {
         "CFID_0": {
             "name": "Bocchi138",
-            "formerName": "Tieba: Dame😢",
+            "formerName": "Dame😢",
             "links": [
                 {"platform": "tieba", "url": "https://tieba.baidu.com/home/main?id=tb.1.152bee5a.BxDLty5yCWTVdLrqLpjbpA"},
                 {"platform": "bilibili", "url": "https://space.bilibili.com/37374196"},
@@ -250,7 +250,7 @@ def main():
         },
         "CFID_2": {
             "name": "女仆优香",
-            "formerName": "Maid yuuka / Tieba: 近坊晨赌哭彤2f",
+            "formerName": "Maid yuuka / 近坊晨赌哭彤2f",
             "links": [
                 {"platform": "bilibili", "url": "https://space.bilibili.com/522341749"},
                 {"platform": "tieba", "url": "https://tieba.baidu.com/home/main?id=tb.1.9312ac00.QCOj-TpTukWX9YjgQ6yJdQ"},
@@ -265,8 +265,8 @@ def main():
             ],
         },
         "CFID_9": {
-            "name": "如墨 (@RuRumor999)",
-            "formerName": "rumumu99",
+            "name": "如墨",
+            "formerName": "rumumu99 / @RuRumor999",
         },
         "CFID_10": {
             "name": "MiMi黑巧芭菲电台",

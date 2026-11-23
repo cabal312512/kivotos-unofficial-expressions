@@ -104,6 +104,7 @@
       charsUnit: "chars",
       spritesUnit: "sprites",
       akaPrefix: "aka: ",
+      akaLabel: "aka",
       groupDefault: "Default",
       groupOld: "Legacy",
       groupSetPrefix: "Set ",
@@ -258,6 +259,7 @@
       charsUnit: "名",
       spritesUnit: "枚",
       akaPrefix: "旧名: ",
+      akaLabel: "旧名",
       groupDefault: "メイン",
       groupOld: "旧版",
       groupSetPrefix: "セット ",
@@ -411,6 +413,7 @@
       charsUnit: "명",
       spritesUnit: "장",
       akaPrefix: "구 닉네임: ",
+      akaLabel: "이전",
       groupDefault: "기본",
       groupOld: "구버전",
       groupSetPrefix: "세트 ",
@@ -564,6 +567,7 @@
       charsUnit: "角色",
       spritesUnit: "张",
       akaPrefix: "原名/别名: ",
+      akaLabel: "曾用",
       groupDefault: "默认",
       groupOld: "旧版",
       groupSetPrefix: "组 ",
@@ -717,6 +721,7 @@
       charsUnit: "角色",
       spritesUnit: "張",
       akaPrefix: "原名/別名: ",
+      akaLabel: "曾用",
       groupDefault: "預設",
       groupOld: "舊版",
       groupSetPrefix: "組 ",
@@ -1941,14 +1946,23 @@
   }
 
   /* ==================== Creator Spotlight & Mobile Continuous Marquee ==================== */
+  const PLAT_ICON_SVGS = {
+    bilibili:
+      '<svg class="plat-icon-svg plat-icon-bili" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg>',
+    tieba:
+      '<svg class="plat-icon-svg plat-icon-tieba" viewBox="3 2 18.5 18.5" width="14" height="14" fill="currentColor" aria-hidden="true"><ellipse cx="6.2" cy="8.2" rx="2.1" ry="2.7" transform="rotate(-18 6.2 8.2)"/><ellipse cx="10.2" cy="5.6" rx="2" ry="2.6" transform="rotate(-5 10.2 5.6)"/><ellipse cx="14.7" cy="5.7" rx="2" ry="2.6" transform="rotate(8 14.7 5.7)"/><ellipse cx="18.3" cy="8.6" rx="2.1" ry="2.6" transform="rotate(20 18.3 8.6)"/><path d="M12.2 10.2c-2.6 0-5.4 2.2-5.4 5.1 0 2.3 1.8 3.9 3.7 3.9 1 0 1.4-.4 1.7-.4.3 0 .7.4 1.7.4 1.9 0 3.7-1.6 3.7-3.9 0-2.9-2.8-5.1-5.4-5.1z"/></svg>',
+    x: X_BRAND_SVG,
+  };
+
   function platformLabelHtml(plat) {
     if (plat === "x") return X_BRAND_SVG;
     return escapeHtmlText(PLAT_LABELS[plat] || plat);
   }
 
   function platformBadgeHtml(plat) {
-    const aria = plat === "x" ? ' aria-label="X" title="X"' : "";
-    return `<span class="platform-badge plat-${plat}"${aria}>${platformLabelHtml(plat)}</span>`;
+    const label = PLAT_LABELS[plat] || plat;
+    const iconHtml = PLAT_ICON_SVGS[plat] || escapeHtmlText(label);
+    return `<span class="platform-badge plat-${plat}" aria-label="${escapeHtmlText(label)}" title="${escapeHtmlText(label)}">${iconHtml}</span>`;
   }
 
   function creatorCardHtml(c, idx, isClone = false) {
@@ -1964,16 +1978,24 @@
           `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer"${l.platform === "x" ? ' aria-label="X"' : ""} onclick="event.stopPropagation()">${platformLabelHtml(l.platform)} ↗</a>`
       )
       .join("");
-    const goldDeco = isVipGold
-      ? `<svg class="creator-vip-filigree" viewBox="0 0 72 72" fill="none" aria-hidden="true">
-          <path d="M28 6H60A6 6 0 0 1 66 12V44" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.88"/>
-          <path d="M42 9.5H60A2.5 2.5 0 0 1 62.5 12V30" stroke="currentColor" stroke-width="0.85" stroke-linecap="round" opacity="0.56"/>
-          <path d="M37 16L38.4 19.6L42 21L38.4 22.4L37 26L35.6 22.4L32 21L35.6 19.6L37 16Z" fill="currentColor" opacity="0.92"/>
-          <path d="M51 31L52 33.5L54.5 34.5L52 35.5L51 38L50 35.5L47.5 34.5L50 33.5L51 31Z" fill="currentColor" opacity="0.82"/>
-          <path d="M24 12L24.7 13.7L26.4 14.4L24.7 15.1L24 16.8L23.3 15.1L21.6 14.4L23.3 13.7L24 12Z" fill="currentColor" opacity="0.68"/>
-          <circle cx="57" cy="44" r="1.15" fill="currentColor" opacity="0.6"/>
+    const cardDeco = isVipGold
+      ? `<svg class="creator-vip-sparkles" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M56 12L57.7 16.5L62.2 18.2L57.7 19.9L56 24.4L54.3 19.9L49.8 18.2L54.3 16.5L56 12Z" fill="currentColor" opacity="0.9"/>
+          <path d="M68 33L69.1 36L72.1 37.1L69.1 38.2L68 41.2L66.9 38.2L63.9 37.1L66.9 36L68 33Z" fill="currentColor" opacity="0.78"/>
+          <path d="M36 9L36.8 11.2L39 12L36.8 12.8L36 15L35.2 12.8L33 12L35.2 11.2L36 9Z" fill="currentColor" opacity="0.62"/>
+          <circle cx="48" cy="27" r="1.3" fill="currentColor" opacity="0.55"/>
+          <circle cx="64" cy="23" r="1.05" fill="currentColor" opacity="0.5"/>
+        </svg>
+        <svg class="creator-vip-sparkles-bl" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <path d="M16 32L17.2 35.2L20.4 36.4L17.2 37.6L16 40.8L14.8 37.6L11.6 36.4L14.8 35.2L16 32Z" fill="currentColor" opacity="0.82"/>
+          <circle cx="26" cy="43" r="1.2" fill="currentColor" opacity="0.52"/>
+          <circle cx="10" cy="24" r="1" fill="currentColor" opacity="0.45"/>
         </svg>`
-      : "";
+      : `<svg class="creator-card-sparkles" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <path d="M30 9L31.1 11.9L34 13L31.1 14.1L30 17L28.9 14.1L26 13L28.9 11.9L30 9Z" fill="currentColor" opacity="0.88"/>
+          <path d="M18 6L18.6 7.5L20.1 8.1L18.6 8.7L18 10.2L17.4 8.7L15.9 8.1L17.4 7.5L18 6Z" fill="currentColor" opacity="0.58"/>
+          <circle cx="35" cy="22" r="1.05" fill="currentColor" opacity="0.55"/>
+        </svg>`;
     const crownSvg = isVipGold
       ? `<svg class="creator-vip-crown" viewBox="0 0 36 22" fill="none" aria-hidden="true">
           <path d="M5 17L3.2 8.2L10.4 11.8L18 3.6L25.6 11.8L32.8 8.2L31 17H5Z" fill="#b45309"/>
@@ -1994,11 +2016,14 @@
     const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68448;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
-      ? `<div class="creator-vip-share">${t("vipShareLine").replace("{pct}", String(sharePct))}</div>`
+      ? `<div class="creator-vip-share"><span class="vip-star" aria-hidden="true">✦</span><span>${t("vipShareLine").replace("{pct}", String(sharePct))}</span><span class="vip-star" aria-hidden="true">✦</span></div>`
+      : "";
+    const formerHtml = c.formerName
+      ? `<div class="creator-former" title="${escapeHtmlText(c.formerName)}"><span class="creator-former-tag">${t("akaLabel")}</span><span class="creator-former-text">${escapeHtmlText(c.formerName)}</span></div>`
       : "";
     return `
       <article class="creator-card ${active} ${goldCls} ${cloneCls}" data-cfid="${c.id}" style="animation-delay:${Math.min(idx * 24, 240)}ms" tabindex="${isClone ? "-1" : "0"}" role="button" aria-pressed="${Boolean(active)}" ${isClone ? 'aria-hidden="true"' : ""}>
-        ${goldDeco}
+        ${cardDeco}
         <div class="creator-card-row">
           <div class="creator-avatar-wrap">
             ${crownSvg}
@@ -2007,15 +2032,19 @@
           <div class="creator-info">
             <div class="creator-badges">
               ${links.map((l) => platformBadgeHtml(l.platform)).join("")}
-              ${c.hasNamedLabels ? `<span class="named-tag">${t("namedTag")}</span>` : ""}
             </div>
             <div class="creator-name" title="${c.name}">${c.name}</div>
-            ${c.formerName ? `<div class="creator-former" title="${c.formerName}">${t("akaPrefix")}${c.formerName}</div>` : ""}
+            ${formerHtml}
           </div>
         </div>
         ${vipShareHtml}
         <div class="creator-bottom">
-          <span><strong>${c.spriteCount.toLocaleString()}</strong> ${t("spritesUnit")} · ${c.charCount} ${t("charsUnit")}</span>
+          <span class="creator-stat-pill">
+            <svg class="cstat-icon" viewBox="0 0 12 12" width="10" height="10" fill="none" aria-hidden="true"><rect x="1.5" y="2.8" width="6.8" height="6.8" rx="1.4" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 1.3h5.1A1.4 1.4 0 0 1 10.7 2.7v5.1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            <span class="cstat-pair"><strong class="cstat-num">${c.spriteCount.toLocaleString()}</strong><span class="cstat-unit">${t("spritesUnit")}</span></span>
+            <span class="cstat-divider" aria-hidden="true"></span>
+            <span class="cstat-pair"><strong class="cstat-num">${c.charCount}</strong><span class="cstat-unit">${t("charsUnit")}</span></span>
+          </span>
           <div class="creator-links-row">${linkPills}</div>
         </div>
       </article>`;
@@ -4075,32 +4104,32 @@
     {
       date: "2026-11-24",
       title: {
-        zh_cn: "补充复核剔除与 X 卡片升级",
-        zh_tw: "補充覆核剔除與 X 卡片升級",
-        en: "Follow-up Sprite Audit & X Card Upgrade",
-        jp: "追加精査削除と X カード刷新",
-        kr: "추가 검수 제외 및 X 카드 개선",
+        zh_cn: "补充剔除与界面调整",
+        zh_tw: "補充剔除與介面調整",
+        en: "Sprite Cleanup & UI Polish",
+        jp: "差分整理と UI 調整",
+        kr: "차분 정리 및 UI 다듬기",
       },
       items: {
         zh_cn: [
-          { text: "补充剔除 11 张疑似与官方一致的差分（两轮合计剔除 222 张），总数更新为 68,448。", red: true },
-          "升级 MomoTalk 风格 X 关注卡并校准三端对齐，荣誉墙同步换用 X 专属字形，并优化状态灯与窄屏排版。",
+          { text: "补充剔除 11 张疑似官方图，总数更新为 68,448。", red: true },
+          "新增朽神 X 关注卡，优化状态灯、荣誉墙与多端细节。",
         ],
         zh_tw: [
-          { text: "補充剔除 11 張疑似與官方一致的差分（兩輪合計剔除 222 張），總數更新為 68,448。", red: true },
-          "升級 MomoTalk 風格 X 追蹤卡並校準三端對齊，榮譽牆同步換用 X 專屬字形，並優化狀態燈與窄螢幕排版。",
+          { text: "補充剔除 11 張疑似官方圖，總數更新為 68,448。", red: true },
+          "新增朽神 X 追蹤卡，優化狀態燈、榮譽牆與多端細節。",
         ],
         en: [
-          { text: "Removed 11 additional appearance-matching sprites (222 removed across both passes), updating archive total to 68,448.", red: true },
-          "Upgraded the MomoTalk-style X card & multi-device alignment, unified X glyph badges across the creator wall, and refined telemetry lights & mobile layout.",
+          { text: "Removed 11 additional appearance-matching sprites, updating archive total to 68,448.", red: true },
+          "Added creator X follow card and polished status lights, creator wall, and responsive details.",
         ],
         jp: [
-          { text: "公式と一致する可能性のある画像 11 枚を追加削除（計 222 枚整理）、総数を 68,448 枚に更新しました。", red: true },
-          "MomoTalk 風 X カードの刷新と三端末の配置調整、制作者一覧への X 専用ロゴ適用、状態灯・狭画面表示を改善しました。",
+          { text: "公式一致の可能性がある画像 11 枚を追加削除し、総数 68,448 枚に更新。", red: true },
+          "作家 X カードを追加し、状態灯・制作者一覧・表示細部を調整。",
         ],
         kr: [
-          { text: "공식과 일치할 수 있는 이미지 11장을 추가 제외(총 222장 정리)하여 전체 수량을 68,448장으로 갱신했습니다.", red: true },
-          "MomoTalk풍 X 카드 개편 및 기기별 정렬, 제작자 목록 X 전용 로고 적용, 상태등 및 좁은 화면 레이아웃을 개선했습니다.",
+          { text: "공식 일치 가능성이 있는 이미지 11장을 추가 제외해 총 68,448장으로 갱신.", red: true },
+          "제작자 X 카드를 추가하고 상태등·제작자 목록·반응형 세부 표현을 다듬었습니다.",
         ],
       },
     },

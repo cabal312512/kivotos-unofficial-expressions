@@ -117,13 +117,13 @@ flowchart LR
 | `CFID_10` | **MiMi黑巧芭菲电台** | 栗子味面包的TE工坊 | 3,384 | 19 | [Bilibili ↗](https://space.bilibili.com/3546791131745163) |
 | `CFID_1` | **-Velstadt-** | Velstadt- / YunlGo- | 1,917 | 34 | [Bilibili ↗](https://space.bilibili.com/12171325) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.dab25569.tTQcu91BN6o2ExQyQxr5KA) |
 | `CFID_4` | **巴啦啦小凉蛋** | — | 894 | 25 | [Bilibili ↗](https://space.bilibili.com/249137912) |
-| `CFID_2` | **女仆优香** | Maid yuuka / 贴吧: 近坊晨赌哭彤2f | 245 | 8 | [Bilibili ↗](https://space.bilibili.com/522341749) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.9312ac00.QCOj-TpTukWX9YjgQ6yJdQ) |
+| `CFID_2` | **女仆优香** | Maid yuuka / 近坊晨赌哭彤2f | 245 | 8 | [Bilibili ↗](https://space.bilibili.com/522341749) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.9312ac00.QCOj-TpTukWX9YjgQ6yJdQ) |
 | `CFID_11` | **-\_Recall\_-** | — | 168 | 2 | [Bilibili ↗](https://space.bilibili.com/1153309115) |
 | `CFID_8` | **輪ゴム** | — | 125 | 3 | [Bilibili ↗](https://space.bilibili.com/14990318) |
 | `CFID_3` | **小沫不是末** | — | 99 | 2 | [Bilibili ↗](https://space.bilibili.com/1611507597) |
 | `CFID_7` | **风来屿** | — | 80 | 2 | [Bilibili ↗](https://space.bilibili.com/1842504515) |
-| `CFID_9` | **如墨 (@RuRumor999)** | rumumu99 | 58 | 1 | [X (Twitter) ↗](https://x.com/RuRumor999) |
-| `CFID_0` | **Bocchi138** | Tieba: Dame😢 | 3 | 1 | [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.152bee5a.BxDLty5yCWTVdLrqLpjbpA) · [Bilibili ↗](https://space.bilibili.com/37374196) |
+| `CFID_9` | **如墨** | rumumu99 / @RuRumor999 | 58 | 1 | [X (Twitter) ↗](https://x.com/RuRumor999) |
+| `CFID_0` | **Bocchi138** | Dame😢 | 3 | 1 | [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.152bee5a.BxDLty5yCWTVdLrqLpjbpA) · [Bilibili ↗](https://space.bilibili.com/37374196) |
 
 ### 🙏 Upstream Open-Source Attribution
 
