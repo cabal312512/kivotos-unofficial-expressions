@@ -12,7 +12,7 @@
 - **是什么**：《碧蓝档案》非官方**表情差分归档站**。100% 纯静态 Pages 前端 + 独立 WAF 保护 API Worker（`ba-api.somethingnicehere.com`）+ D1，6.8 万张 WebP 走多级 CDN 容灾（r2.dev 层已于 2026-11-21 退役，实际自动链路 5 层）；浏览器内无损转透明 PNG、打包 ZIP。
 - **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（纯静态 Cloudflare Pages `kivotos-unofficial-expressions`，`uses_functions=false`）+ API <https://ba-api.somethingnicehere.com>（Worker `kivotos-archive-api`，`workers_dev`/`preview_urls` 已关）
 - **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录，**已设为 private**），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
-- **规模**：68,670 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
+- **规模**：68,459 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
 - **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/`（纯静态）；后端 = `worker/src/*.js` 独立 API Worker + `shared/valid_sprites.js` 白名单（原 `functions/` 已删除）。
 
 ---
@@ -22,11 +22,11 @@
 | 位置 | 作用 | 备注 |
 |---|---|---|
 | `F:\TEST\Kivotos-Expression-Archive` | 主站仓库（本目录） | 部署源 = `public/` |
-| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,670 个 `.webp`，约 1.07 GB（1,143,949,370 B）；CFID_5 已删除；11-21 新增 `CharID_93-350` / `CharID_132-351` |
-| `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`（约 1.08 GB）、`索引.csv`（68,291 行，含 CFID_5） |
-| `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json` |
+| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,459 个 `.webp`；CFID_5 已删除；11-23 已剔除 211 张 `CFID_6` 疑似官方外观图片（提交 `9244b2dd6`） |
+| `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`、`索引.csv`（68,080 行，已同步剔除 211 条） |
+| `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json`（68,677 条，含 CFID_5 的 218） |
 | `F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt` | **Cloudflare API Token** | 只读引用，**禁止**写入仓库、日志或回复 |
-| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,670 条已上传 R2 清单）、`tools\node_modules\wrangler`(4.163.0)、本地点赞/下载计数、`catalog_backup_*.json` |
+| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,459 条已上传 R2 清单）、`removed_official_211/`、`backup-20261123-b36/`、`tools\node_modules\wrangler`(4.163.0) |
 | `.cache\backup-20261121\` | 2026-11-21 修缮前基线 | README / app.js / index.html / style.css / AGENTS.md 原始副本 + anchor commit `eee3c1c`；另有 `backup-20261121-b2\`（灯改前三个前端文件） |
 | `AGENT-WORKLOG.md` | 交接变更流水（每次改动追加一条） | 与 `AGENTS.md` 配套：手册 = 当前状态，worklog = 变更历史 |
 | `public\` | 唯一 Pages 纯静态产物 | 183 个文件，约 10.55 MB（含 `_headers`，零 Functions） |
@@ -47,7 +47,7 @@
 **② 边缘后端（`worker/src/*.js` + `shared/valid_sprites.js`，自定义域 `ba-api.somethingnicehere.com`）**
 - `worker/wrangler.toml`：`name = "kivotos-archive-api"`、`workers_dev = false`、`preview_urls = false`、自定义域 `ba-api.somethingnicehere.com`、绑定 D1 `STATS_DB`。原 `functions/` 目录已删除，使 `*.pages.dev` 100% 纯静态。
 - `worker/src/cors.js`：精确 Origin / Referer 校验（主站 + `*.kivotos-unofficial-expressions.pages.dev` + localhost dev）、CORS 动态回显与零预检 `text/plain` POST 支持（前端 `app.js` 经 `API_BASE` / `apiUrl()` 在本地走相对 `/api/*`，线上直连 `https://ba-api.somethingnicehere.com`）。
-- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count` 的 **357 组 / 68,670 路径白名单**（含前导零拒绝，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
+- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count + VALID_SPRITE_SKIPS` 的 **357 组 / 68,459 路径白名单**（含前导零拒绝与稀疏缺口过滤，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
 - `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**；仅允许 GET/HEAD/OPTIONS 与可选 `?country=`。**生产前端默认先调零成本的 `pages.dev/cdn-cgi/trace`**，仅当 trace 不可用或本地调试才回退 `API_BASE/api/geo`。
 - `likes.js`：单差分点赞，D1 `sprite_likes` + Edge Cache API（GET 20s 缓存、POST 自动 purge）+ 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；GET/POST 均走白名单 `isValidSpritePath` 校验、严格 query 校验与惰性建表；**POST 强制允许 Origin 校验，拒绝空 Origin / 跨站请求**；前端另有 500ms 防抖。
 - `downloads.js`：全站累计导出计数，D1 `site_counters` + Edge Cache API（GET 15s 缓存、POST 自动 purge）；POST 单次 delta 上限 2000，**允许 Origin 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**；GET/POST 均拒绝多余 query 参数且惰性建表。
@@ -78,7 +78,7 @@
 | 仓库同步 | 线上部署代码提交 `886f060`（批次 35 / 误混入图片表述改写为「和官方的外观一致的」），核心静态产物 SHA256 与本地逐字节一致；本地 `main` 含随后的文档同步提交 |
 | D1 累计导出 | **302,496**（2026-11-23 16:57 via `ba-api/api/downloads` 实测，`source: d1`） |
 | D1 点赞明细 | `sprite_likes` 共 **516** 条记录 / 累计 **640** 次点赞（单图 min `1`、max `17`，`likes <= 0` 为 `0` 条；全部 516 条键经 `valid_sprites.js` 白名单交叉校验 **0 条异常/孤立路径**） |
-| 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,670 差分 / 11 作者 / 13 校徽**（与 `valid_sprites.js` 1:1 一致）；5 条在役图床线路（`ba-cdn`/镜像 jsDelivr/镜像 GitHub/上游 jsDelivr/上游 GitHub）抽样均 `200`（`15,934 B`），退役 `r2.dev` 返回 `401` |
+| 静态资源与 CDN | `catalog.json` = **145 角色 / 357 组 / 68,459 差分 / 11 作者 / 13 校徽**（含 61 组稀疏 `skip` 索引，与 `valid_sprites.js` 1:1 一致）；主源 `ba-cdn` 与镜像抽样均 `200`，已剔除旧路径返回 `404`（Edge Cache 已 purge），退役 `r2.dev` 返回 `401` |
 | 点赞接口 | 200；假路径/越界/多余 query/超大包体均 400；`http://` 非本地 Origin/无 Origin POST 403；限流时优先读 Edge Cache |
 | /api/geo & trace | `pages.dev/cdn-cgi/trace` 200（`loc=JP`）；`ba-api/api/geo` GET/HEAD 200（外域 Origin 403、`?junk=1` 400、POST 405） |
 | R2 | bucket `kivotos-expressions`；自定义域 `ba-cdn.somethingnicehere.com` 已启用；`r2.dev` 公共访问**已关闭** |
@@ -95,8 +95,8 @@
 
 - `catalog.json` 顶层：`meta` / `creators` / `schools` / `characters`（**不是** students）。
 - 每角色：`cid`、`key`、`names{en,jp,kr,zh_cn,zh_tw,pinyin}`、`schoolId`、`clubNames`、`avatar`、`totalSprites`、`creatorIds`、`sets[]`。
-- 每组：`cfid`、`folder`、`group`（默认/旧版/组N）、`count`、`labels{idx: 表情名}`（仅 CFID_1、CFID_4 有名字）。
-- 自洽校验：`sum(角色 sets[].count) == meta.totalSprites == 68,670`；已实测通过。
+- 每组：`cfid`、`folder`、`group`（默认/旧版/组N）、`count`、`skip`（可选数组，仅当目录存在被剔除导致的稀疏缺口序号时输出，前端通过 `getSetIndices(set)` 遍历有效序号而不重排后续文件名）、`labels{idx: 表情名}`（仅 CFID_1、CFID_4 有名字）。
+- 自洽校验：`sum(角色 sets[].count) == meta.totalSprites == 68,459`；已实测通过。
 - 增量更新（无新角色时）：改 `_meta/files.json` 后跑 `python scripts/update_catalog.py --apply`（离线、确定性；先不加 --apply 看 diff）。
 - 生成脚本 `scripts/build_catalog.py` 内置 `EXCLUDED_CFIDS = {"CFID_5"}`，并会**联网重下**头像/校徽/字体，属高风险操作（见 §6）。
 - 前端默认打开：`cid=175`、作者页签 `CFID_1`、第 35 张（`init()` 里硬编码）。
@@ -185,7 +185,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 6. **UI 禁忌**（HANDOVER §3.5）：首页不放 `@cabal312512_` 作者胶囊；致谢公告栏不放爱心图标。
 7. **外部写操作**（部署、push、R2/镜像上传、D1 写、删线上文件）默认先说明再执行；用户当次已明确授权则直接做。
 8. **不打印 token**；不把 token 写进命令回显、日志、文档。
-9. 改 `catalog.json` 后必须重新校验 `68,670 / 145 / 357 / 11` 四个总数。
+9. 改 `catalog.json` 后必须重新校验 `68,459 / 145 / 357 / 11` 四个总数。
 
 ---
 
@@ -220,6 +220,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-23 21:58 +08（批次 36，代码 `c89c407` / 镜像 `9244b2dd6` / Worker `13332c47` / Pages `a473df72` / 版本 `20261123-13`）**：
+  - 全库剔除 211 张 `CFID_6` 疑似官方外观图片并保持既有序号稳定：
+    - 本地清理 `kivotos-expressions-mirror`、`MoeTalk_BA_Faces/按角色`、`索引.csv`（`68,080` 行）与 `files.json`（`68,677` 条，备于 `.cache/removed_official_211/` 与 `.cache/backup-20261123-b36/`）；
+    - 为 `scripts/update_catalog.py`、`scripts/gen_valid_sprites.py`（`VALID_SPRITE_SKIPS`）与 `public/js/app.js`（`getSetIndices(set)`）加入稀疏缺口 `skip` 支持，避免 61 个目录文件重命名破坏 Edge Cache/jsDelivr/D1 点赞键；全库更新为 **68,459** 张（`CFID_6` = **61,486**）；
+    - 文案与样式收口：去掉 `.hero-fan-note` 绿色发光（改回正常正文色）、去掉顶部介绍与关于弹窗 §3 第 2 段的「可能误混入…」两处括号（5 语同步），并在 `CHANGELOG_ENTRIES[0]`（`2026-11-23`）5 语顶部新增 `red: true` 红色条目说明剔除 211 张疑似官方外观图片（总数 `68,459`），版本升至 `20261123-13`；
+    - 同步发布并清理外部存储：推送镜像仓、从 R2 桶 `kivotos-expressions` 删除 211 个对象并按 URL purge Cloudflare Edge Cache、清理 D1 `sprite_likes` 匹配的 5 条旧点赞记录、重部署 Worker `13332c47` 与 Pages `a473df72`（并 purge `ba.somethingnicehere.com` 首页与 `catalog.json` 缓存）。
+  - 验证结果：8 组单测 **316 passed, 0 failed**（含稀疏路径白名单全量 68,677 校验、`update_catalog --check`、`gen_valid_sprites --check`、`sync_r2 --check` pending=0）；Pages SHA256 逐字节一致，`previews_left=0`，`/api/likes` 对已剔除路径返回 `400`、存留路径返回 `200`，`ba-cdn` 对已剔除路径返回 `404`。
 
 - **2026-11-23 18:38 +08（批次 35，代码 `886f060` / 线上 `5a581bef` / 版本 `20261123-12`）**：
   - 误混入图片表述改写为「和官方的外观一致的」：在 `public/js/app.js` 5 语 `heroDesc`、`public/index.html` `#hero-desc` 与关于弹窗「3. 官方版权免责声明」4 语第 2 段中，将「个别官方图片」统一改写为「个别和官方的外观一致的图片」（英：`images identical in appearance to official ones`、日：`公式と見た目が一致する画像`、韩：`공식과 외형이 일치하는 이미지`、繁：`和官方的外觀一致的圖片`）。
