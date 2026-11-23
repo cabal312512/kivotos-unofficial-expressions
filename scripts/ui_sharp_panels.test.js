@@ -183,8 +183,10 @@ check("notices row side-by-side on desktop (green right 2-row grid)", HTML.inclu
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261123-09", HTML.includes("style.css?v=20261123-09") && HTML.includes("app.js?v=20261123-09"), true);
-check("hero fan-made green note removed", !CSS.includes(".hero-fan-note") && !APP.includes("hero-fan-note") && !HTML.includes("hero-fan-note"), true);
+check("version 20261123-10", HTML.includes("style.css?v=20261123-10") && HTML.includes("app.js?v=20261123-10"), true);
+check("css defines hero-fan-note highlight", CSS.includes(".hero-fan-note"), true);
+check("formatHeroDescWithNums renders hero-fan-note", APP.includes("hero-fan-note") && HTML.includes("hero-fan-note"), true);
+check("official disclaimer notes possible accidental official image without unreleased wording", APP.includes("有可能不小心混入个别官方图片") && APP.includes("a few official images may have accidentally slipped in during curation"), true);
 const cdnMetaBlock = (APP.match(/const CDN_TIER_META = \{[\s\S]*?\n  \};/) || [""])[0];
 const cdnLockedLines = APP.match(/cdnLockedBanner:\s*"[^"]*"/g) || [];
 check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaBlock) && cdnLockedLines.length === 5 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);

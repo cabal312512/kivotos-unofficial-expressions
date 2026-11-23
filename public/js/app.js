@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 68,670 fan-crafted character expressions across 145 students by 11 Chinese community artists. [[Every sprite is drawn from scratch or fan-edited from existing illustrations—containing no raw official assets or unreleased game data]] (a few official images may have accidentally slipped in during curation, though no unreleased data is ever included). Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
@@ -163,7 +163,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全68,670点の非公式表情差分を収録。[[すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、ゲーム公式の原版素材や未実装データは一切収録していません]]（整理の際に少数の公式画像が誤って紛れ込んでいる可能性はありますが、未実装データは一切含まれていません）。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
@@ -317,7 +317,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 68,670개 비공식 표정 차분을 정리했습니다. [[모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 공식 원본 리소스나 미구현 데이터는 포함하지 않습니다]] (정리 과정에서 소수의 공식 이미지가 실수로 섞여 들어갔을 수는 있으나, 미구현 데이터는 절대 포함되어 있지 않습니다). 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
@@ -470,7 +470,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,670 张非官方拓展差分立绘。[[全库均为社区作者独立绘制或基于原立绘二创改绘，不含官方原版素材，亦不收录任何未实装的官方数据]]（有可能不小心混入个别官方图片，但绝对没有未实装数据）。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -623,7 +623,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,670 張非官方擴展差分。[[全庫均為社群作者獨立繪製或基於原立繪二創改繪，不含官方原版素材，亦不收錄任何未實裝的官方資料]]（有可能不小心混入個別官方圖片，但絕對沒有未實裝資料）。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
@@ -1836,7 +1836,9 @@
 
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
-    return escaped.replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>');
+    return escaped
+      .replace(/(^|[^\w,])(68,670|145|11|5)(?=[^\w]|$)/g, '$1<span class="hero-num">$2</span>')
+      .replace(/\[\[([\s\S]+?)\]\]/g, '<span class="hero-fan-note">$1</span>');
   }
 
   /* ==================== Language & Static Text Sync ==================== */
@@ -3929,7 +3931,7 @@
         <div class="modal-section">
           <h3>3. Official IP Disclaimer</h3>
           <p><em>Blue Archive</em>, its original game assets, lore, character designs, names, school emblems, and trademarks are the exclusive intellectual property of <strong>NEXON Games</strong> and <strong>Yostar</strong> (and their regional affiliates). This archive claims no ownership over any official intellectual property.</p>
-          <p>All expression sprites hosted here are unofficial fan-made derivatives crafted by community artists and indexed solely for non-profit fan appreciation. They are <strong>not official game assets and are not authorized, endorsed, or sponsored by NEXON Games or Yostar</strong>, with no affiliation whatsoever.</p>
+          <p>All expression sprites hosted here are unofficial fan-made derivatives crafted by community artists and indexed solely for non-profit fan appreciation (a few official images may have accidentally slipped in during curation). They are <strong>not official game assets and are not authorized, endorsed, or sponsored by NEXON Games or Yostar</strong>, with no affiliation whatsoever.</p>
           <p>Visitors should follow the official <em>Blue Archive</em> fan-creation guidelines when using derivative works. If official rights holders request the removal or modification of any content, please contact the maintainer via X (<strong>@cabal312512_</strong>) above and it will be removed immediately.</p>
         </div>`,
       zh: `
@@ -3960,7 +3962,7 @@
         <div class="modal-section">
           <h3>3. 官方版权免责声明</h3>
           <p>《碧蓝档案 / 蔚蓝档案（Blue Archive）》游戏原作、世界观设定、角色形象、姓名、校徽、美术设计及商标等所有官方知识产权，均独家归属于 <strong>NEXON Games</strong> 与 <strong>Yostar（悠星）</strong>（含各地区关联运营方）所有；本站不主张任何官方知识产权。</p>
-          <p>本站仅作为民间非营利同人交流索引站运营，所收录的拓展差分均为社区画师制作的非官方二次创作作品，<strong>并非游戏官方素材，亦未获得官方授权、背书或赞助</strong>，与 NEXON Games、Yostar 及任何官方机构均无任何隶属或合作关系。</p>
+          <p>本站仅作为民间非营利同人交流索引站运营，所收录的拓展差分均为社区画师制作的非官方二次创作作品（有可能不小心混入个别官方图片），<strong>并非游戏官方素材，亦未获得官方授权、背书或赞助</strong>，与 NEXON Games、Yostar 及任何官方机构均无任何隶属或合作关系。</p>
           <p>访客使用相关二次创作差分时，请自觉遵守官方二次创作指导方针。若官方版权方认为本站展示或索引的任何内容存在不妥或需要下架，请通过上方 X（Twitter：<strong>@cabal312512_</strong>）联系维护者，收到通知后将第一时间无条件删除并停止展示。</p>
         </div>`,
       jp: `
@@ -3991,7 +3993,7 @@
         <div class="modal-section">
           <h3>3. 公式 IP に関する免責事項</h3>
           <p>『ブルーアーカイブ（Blue Archive）』の原作ゲーム、世界観、キャラクターデザイン、名称、学園エンブレム、ロゴおよび商標などすべての公式知的財産権は、<strong>NEXON Games</strong> および <strong>Yostar</strong>（各地域の関連運営会社を含む）に独占的に帰属します。当サイトはこれらの権利を一切主張しません。</p>
-          <p>当サイトは非営利のファンコミュニティ向けアーカイブであり、掲載している拡張表情差分はコミュニティ制作者による非公式の二次創作作品です。<strong>公式ゲーム素材ではなく、公式による許諾・推奨・協賛を受けたものではありません。</strong>公式運営・権利元とは一切関係ございません。</p>
+          <p>当サイトは非営利のファンコミュニティ向けアーカイブであり、掲載している拡張表情差分はコミュニティ制作者による非公式の二次創作作品です（整理の際に少数の公式画像が誤って紛れ込んでいる可能性があります）。<strong>公式ゲーム素材ではなく、公式による許諾・推奨・協賛を受けたものではありません。</strong>公式運営・権利元とは一切関係ございません。</p>
           <p>ご利用の際は公式の二次創作ガイドラインを遵守してください。万が一公式権利者様より掲載内容の修正・削除要請がございましたら、上記の X（<strong>@cabal312512_</strong>）までご連絡いただければ、確認次第ただちに無条件で削除・公開停止いたします。</p>
         </div>`,
       kr: `
@@ -4022,7 +4024,7 @@
         <div class="modal-section">
           <h3>3. 공식 IP 면책 조항</h3>
           <p>『블루 아카이브(Blue Archive)』의 원작 게임, 세계관, 캐릭터 디자인, 이름, 학원 엠블럼, 로고 및 상표 등 모든 공식 지식재산권은 <strong>NEXON Games</strong> 및 <strong>Yostar</strong>(각 지역 운영 법인 포함)에 독점 귀속됩니다. 본 사이트는 공식 지식재산권에 대해 어떠한 권리도 주장하지 않습니다.</p>
-          <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다. <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
+          <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다(정리 과정에서 소수의 공식 이미지가 실수로 섞여 들어갔을 수 있습니다). <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
           <p>2차 창작물 활용 시에는 공식 2차 창작 가이드라인을 준수해 주시기 바랍니다. 공식 권리자로부터 게시 중단이나 삭제 요청이 있을 경우 상단의 X(<strong>@cabal312512_</strong>)로 연락해 주시면 확인 즉시 지체 없이 삭제 조치하겠습니다.</p>
         </div>`,
     };

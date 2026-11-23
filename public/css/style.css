@@ -1249,6 +1249,13 @@ body {
   background: linear-gradient(180deg, transparent 58%, rgba(0, 174, 239, 0.12) 58%);
 }
 
+.hero-fan-note {
+  color: #22c55e;
+  text-shadow:
+    0 0 8px rgba(74, 222, 128, 0.42),
+    0 0 16px rgba(134, 239, 172, 0.28);
+}
+
 .hero-status-bar {
   display: flex;
   flex-direction: row;
