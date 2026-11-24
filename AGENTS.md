@@ -221,6 +221,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-25 01:48 +08（批次 49，代码 `a22ff5e` / Pages `0f9b0c7f` / Worker `c99b63ba` / 版本 `20261125-06`）**：
+  - 提示气泡实心蓝点 + 光晕同相呼吸重构 & 实时运营统计盘点：
+    - [style.css](public/css/style.css) & [app.js](public/js/app.js)：`.hint-dot` 放大至 `7px` 并采用深湛蓝径向珠核渐变（`#38bdf8 → #0284c7 → #0369a1`，`opacity: 0.7 ↔ 1` 告别发虚），外环呼吸交给 `.hint-dot::after`（`opacity: 0.1 ↔ 1`、`scale(0.65 ↔ 1.38)`）；`syncHintDotBreathPhase()` 改为设置 `--hint-dot-delay` 自定义属性驱动核与晕同相；版本号升至 `20261125-06`。
+    - 验证与线上验收：8 组单测 **330 passed, 0 failed**，桌面浏览器实测 4 组气泡蓝点饱和清晰；Pages `0f9b0c7f` 上线后 `/`、`css`、`js` SHA256 与本地一致（`610a2ee1870d9ded` / `a50796b2e15f807b` / `c41842584f72a598`）；同时实查 Cloudflare Web Analytics（11-19 中午开启至 11-25 01:44 累计 **44,320 visits**）、D1 导出 **326,196** / 点赞 **706**、Pages 已用部署 **29** 条记录。
+
 - **2026-11-25 01:33 +08（批次 48，代码 `5283a84` / Pages `d28c8a0a` / Worker `c99b63ba` / 版本 `20261125-05`）**：
   - 提示气泡蓝点同步慢速呼吸灯效 + 保守性能调优：
     - [style.css](public/css/style.css) & [app.js](public/js/app.js)：为 `.hint-dot` 添加 `@keyframes hintDotBreath`（`2.4s ease-in-out infinite`，纯 GPU `opacity` 与 `transform` 缩放，`.hint-bubble.fade-out .hint-dot` 即时撤销 `animation` 与 `will-change`）；在 `triggerLangAttention()` 与 `triggerStepFlash()` 中调用 `syncHintDotBreathPhase()`（以 `-(performance.now() % 2400) / 1000` 设置负 `animationDelay`），确保语言、作者、分组与分割条 4 颗气泡圆点即便错时显形仍严格同相呼吸；

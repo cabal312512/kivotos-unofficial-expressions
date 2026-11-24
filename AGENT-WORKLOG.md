@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-05` / `app.js?v=20261125-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `d28c8a0a`（`v=20261125-05`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-06` / `app.js?v=20261125-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `0f9b0c7f`（`v=20261125-06`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-05`；首页与 css/js SHA256 逐字节一致，2026-11-25 01:33 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-06`；首页与 css/js SHA256 逐字节一致，2026-11-25 01:48 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 01:48 · 批次 49：实心高亮提示蓝点呼吸优化 + 实时访问数据与部署限额盘点（版本 `20261125-06`）
+- 完成了什么：将 `.hint-dot` 从 `6px` 淡青色降透明改为 `7px` 深湛蓝实心珠核（`#38bdf8` → `#0284c7` → `#0369a1`，`opacity` 下限 `0.7` 不发虚），并新增 `.hint-dot::after` 同相外发光环（`animation: hintDotAuraPulse 2.4s`），与 `syncHintDotBreathPhase()` 通过 CSS 变量 `--hint-dot-delay` 共同保持全局时钟同步与纯 GPU 合成层性能；并实查 Cloudflare RUM、Zone `ba-cdn`/`ba-api`、D1 与 Pages 部署限额，版本升至 `20261125-06`。
+- 关键文件/组件：`public/css/style.css`、`public/js/app.js`、`public/index.html`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **330 passed, 0 failed**，桌面无头浏览器实测 4 组气泡实心蓝点与光晕清晰同步、0 应用报错；提交 `a22ff5e` 已推送并部署 Pages `0f9b0c7f`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-25 01:33 · 批次 48：提示气泡蓝点同步慢速呼吸灯 + 保守性能优化（版本 `20261125-05`）
 - 完成了什么：为全部 4 组提示气泡左侧蓝点（`.hint-dot`）添加 GPU 合成层 `hintDotBreath`（`2.4s ease-in-out infinite`，仅动 `opacity`/`transform` 并在 `.fade-out` 时停止），并通过 `syncHintDotBreathPhase()` 在每次气泡显形前按 `-(performance.now() % 2400)` 注入负延迟，确保不同时间出现的气泡蓝点完全同频呼吸；落地三项零外观改动的保守性能优化——把闪光蒙层与分割条扫光的 `will-change` 收敛到激活态、`#school-pills` 拖拽时的 `window` `mousemove`/`mouseup`/`blur` 监听改为按需挂载/卸载、`initParticles()` 画布 `resize()` 同尺寸时短路跳过清理重建；版本升至 `20261125-05`。
