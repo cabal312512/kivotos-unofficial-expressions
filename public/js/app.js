@@ -1030,8 +1030,19 @@
   }
   /* LANG_HINT_PURE_END */
 
+  const HINT_DOT_BREATH_MS = 2400;
+
+  function syncHintDotBreathPhase(bubbleEl) {
+    if (!bubbleEl) return;
+    const dot = bubbleEl._hintDot || (bubbleEl._hintDot = bubbleEl.querySelector(".hint-dot"));
+    if (!dot) return;
+    const offsetSec = -((performance.now() % HINT_DOT_BREATH_MS) / 1000).toFixed(3);
+    dot.style.animationDelay = `${offsetSec}s`;
+  }
+
   function triggerLangAttention() {
     els.langCluster.classList.remove("lang-flash");
+    syncHintDotBreathPhase(els.langHintBubble);
     els.langHintBubble.classList.remove("hidden", "fade-out", "bubble-flash");
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -2369,15 +2380,7 @@
         let startScroll = 0;
         let suppressClickUntil = 0;
 
-        track.addEventListener("mousedown", (e) => {
-          if (e.button !== 0 || track.scrollWidth <= track.clientWidth + 4) return;
-          activeDown = true;
-          dragging = false;
-          startX = e.clientX;
-          startScroll = track.scrollLeft;
-        });
-
-        window.addEventListener("mousemove", (e) => {
+        const onMouseMove = (e) => {
           if (!activeDown) return;
           const dx = e.clientX - startX;
           if (!dragging && Math.abs(dx) > 5) {
@@ -2388,11 +2391,14 @@
             e.preventDefault();
             track.scrollLeft = startScroll - dx;
           }
-        });
+        };
 
         const endDrag = () => {
           if (!activeDown) return;
           activeDown = false;
+          window.removeEventListener("mousemove", onMouseMove);
+          window.removeEventListener("mouseup", endDrag);
+          window.removeEventListener("blur", endDrag);
           if (dragging) {
             dragging = false;
             track.classList.remove("is-dragging");
@@ -2400,8 +2406,17 @@
             scheduleUpdate(wrap);
           }
         };
-        window.addEventListener("mouseup", endDrag);
-        window.addEventListener("blur", endDrag);
+
+        track.addEventListener("mousedown", (e) => {
+          if (e.button !== 0 || track.scrollWidth <= track.clientWidth + 4) return;
+          activeDown = true;
+          dragging = false;
+          startX = e.clientX;
+          startScroll = track.scrollLeft;
+          window.addEventListener("mousemove", onMouseMove);
+          window.addEventListener("mouseup", endDrag);
+          window.addEventListener("blur", endDrag);
+        });
 
         track.addEventListener(
           "click",
@@ -2671,7 +2686,10 @@
     const seqToken = inspectorGuideSeqToken;
     const showBubble = Boolean(bubbleEl && !isDismissed());
     if (boxEl) boxEl.classList.remove(boxClass);
-    if (showBubble) bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
+    if (showBubble) {
+      syncHintDotBreathPhase(bubbleEl);
+      bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
+    }
     // Wait until the unhidden bubble completes initial layout/paint so box + bubble ::after start on the exact same frame.
     const rafId = requestAnimationFrame(() => {
       if (seqToken !== inspectorGuideSeqToken) return;
@@ -5163,8 +5181,11 @@
         h = 0;
         return;
       }
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (w === nextW && h === nextH) return;
+      w = canvas.width = nextW;
+      h = canvas.height = nextH;
       if (prevW === 0 && motes.length && halos.length) {
         for (let i = 0; i < motes.length; i++) {
           motes[i].x = Math.random() * w;
