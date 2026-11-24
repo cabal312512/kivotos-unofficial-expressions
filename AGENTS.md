@@ -221,6 +221,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-25 01:33 +08（批次 48，代码 `5283a84` / Pages `d28c8a0a` / Worker `c99b63ba` / 版本 `20261125-05`）**：
+  - 提示气泡蓝点同步慢速呼吸灯效 + 保守性能调优：
+    - [style.css](public/css/style.css) & [app.js](public/js/app.js)：为 `.hint-dot` 添加 `@keyframes hintDotBreath`（`2.4s ease-in-out infinite`，纯 GPU `opacity` 与 `transform` 缩放，`.hint-bubble.fade-out .hint-dot` 即时撤销 `animation` 与 `will-change`）；在 `triggerLangAttention()` 与 `triggerStepFlash()` 中调用 `syncHintDotBreathPhase()`（以 `-(performance.now() % 2400) / 1000` 设置负 `animationDelay`），确保语言、作者、分组与分割条 4 颗气泡圆点即便错时显形仍严格同相呼吸；
+    - 零风险性能精简：将 4 组提示蒙层与分割条扫光的 `will-change` 从常驻挪至仅在 `.lang-flash`/`.hint-flash`/`.sets-flash`/`.splitter-flash`/`.bubble-flash` 期间启用（动画结束释放闲置显存纹理）；`#school-pills` 桌面端横向拖拽改在 `mousedown` 时按需挂载 `window` `mousemove`/`mouseup`/`blur` 并在 `endDrag()` 立刻卸载，平时零全局移动回调；`initParticles()` 的 `resize()` 在 `w === nextW && h === nextH` 时跳过重设画布位图；
+    - 版本号升至 `20261125-05`，补充 [ui_sharp_panels.test.js](scripts/ui_sharp_panels.test.js) 静态守卫。
+  - 验证与线上验收：8 组单测 **330 passed, 0 failed**；无头浏览器实测 4 颗 `.hint-dot` 均注入同钟负延迟且学院拖拽/手机收起正常、0 控制台应用报错；Pages `d28c8a0a` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致。
+
 - **2026-11-25 01:11 +08（批次 47，代码 `266df62` / Pages `cad0396c` / Worker `c99b63ba` / 版本 `20261125-04`）**：
   - 根治 4 组提示框与气泡闪光抽搐/卡顿/错位 + 手机端「收起」副标题同步折叠 + WebP 复制文案联动 + `Ctrl+C` 文本复制防劫持：
     - **动画根因与根治**：旧 `@keyframes` 在主线程逐帧重绘大模糊 `box-shadow` 并在 `langDoubleFlash`/`splitterLuminousFlash` 内发生渐变色→纯色与 `180deg`→`90deg` 不可插值跳变，同时 `#thumb-splitter-bar` 的 `scale(1.018)` 会连带缩放其内部子节点 `#splitter-hint-bubble`，且 `.hidden` 元素刚解除 `display: none` 就与可见父框同转触发并残留底座入场动画。现全面改为静态 `::after` 发光遮罩（预光栅化边框与光晕）+ 纯合成器 `hudGlowPulse`（仅动画 `opacity`），分割条扫光改用 `translate3d`（零父级缩放），并由双帧 `requestAnimationFrame` 在气泡完成首帧布局绘制后与对应父框同一帧齐闪；

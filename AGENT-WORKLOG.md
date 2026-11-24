@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-04` / `app.js?v=20261125-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `cad0396c`（`v=20261125-04`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-05` / `app.js?v=20261125-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `d28c8a0a`（`v=20261125-05`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-04`；首页与 css/js SHA256 逐字节一致，2026-11-25 01:11 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-05`；首页与 css/js SHA256 逐字节一致，2026-11-25 01:33 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 01:33 · 批次 48：提示气泡蓝点同步慢速呼吸灯 + 保守性能优化（版本 `20261125-05`）
+- 完成了什么：为全部 4 组提示气泡左侧蓝点（`.hint-dot`）添加 GPU 合成层 `hintDotBreath`（`2.4s ease-in-out infinite`，仅动 `opacity`/`transform` 并在 `.fade-out` 时停止），并通过 `syncHintDotBreathPhase()` 在每次气泡显形前按 `-(performance.now() % 2400)` 注入负延迟，确保不同时间出现的气泡蓝点完全同频呼吸；落地三项零外观改动的保守性能优化——把闪光蒙层与分割条扫光的 `will-change` 收敛到激活态、`#school-pills` 拖拽时的 `window` `mousemove`/`mouseup`/`blur` 监听改为按需挂载/卸载、`initParticles()` 画布 `resize()` 同尺寸时短路跳过清理重建；版本升至 `20261125-05`。
+- 关键文件/组件：`public/css/style.css`、`public/js/app.js`、`public/index.html`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **330 passed, 0 failed**，桌面（`1440x900`）与手机（`390x844`）无头浏览器实测 4 组蓝点负延迟相位对齐、鼠标拖拽顺滑不误触、0 应用报错；提交 `5283a84` 已推送并部署 Pages `d28c8a0a`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-25 01:11 · 批次 47：根治闪光抽搐卡顿与不同步 + 手机收起副标题 + WebP 复制适配与 `Ctrl+C` 防劫持（版本 `20261125-04`）
 - 完成了什么：定位并根治 4 组「框 + 气泡」闪光抽搐、卡顿与不同步的底层原因（旧动画在逐帧重绘 `box-shadow` 模糊并混用不可插值的渐变/角度与实色、父级分割条 `scale(1.018)` 叠加缩放子气泡、`.hidden` 唤醒同帧强启动画及遗留底座入场动画抢占），改为预渲染的 `::after` 独立 GPU 合成层 `opacity` 脉冲（`@keyframes hudGlowPulse` + `splitterBeamSweep` `translate3d`）并经 `requestAnimationFrame` 同帧触发；手机端（`<=679px`）点击「收起」在 `.spotlight-section.is-collapsed` 下隐藏副标题并清零头部底距；WebP 模式下支持 `ClipboardItem.supports("image/webp")` 时复制 WebP、否则自动切换为「复制图片」并写无损 PNG（附带 tooltip 说明浏览器剪贴板限制），且复制完成后恢复当前格式文案；修复全局 `keydown` 未检查 `ctrlKey`/`metaKey`/`altKey` 导致 `Ctrl+C` 复制文本被误写剪贴板（并额外保护选中文字及 `isContentEditable`）；版本升至 `20261125-04`。
