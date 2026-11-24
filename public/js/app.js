@@ -2337,24 +2337,38 @@
   const defaultCharCollator =
     typeof Intl !== "undefined" && Intl.Collator ? new Intl.Collator() : null;
 
+  function syncActiveSchoolPill() {
+    const pills = els.schoolPills.querySelectorAll(".school-pill");
+    if (!pills.length) return false;
+    pills.forEach((btn) => {
+      const isActive = btn.dataset.school === state.activeSchool;
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", isActive ? "true" : "false");
+    });
+    return true;
+  }
+
   function renderSchools() {
+    const prevScrollLeft = els.schoolPills.scrollLeft;
     const totalCount = state.catalog.characters.length;
+    const allActive = state.activeSchool === "ALL";
     const pills = [
-      `<button type="button" class="school-pill school-pill-all ${state.activeSchool === "ALL" ? "active" : ""}" data-school="ALL" role="tab">
+      `<button type="button" class="school-pill school-pill-all ${allActive ? "active" : ""}" data-school="ALL" role="tab" aria-selected="${allActive ? "true" : "false"}">
         <span>${t("allSchools")}</span>
         <span class="school-pill-count">${totalCount}</span>
       </button>`,
     ];
     for (const s of state.catalog.schools) {
-      const active = state.activeSchool === s.id ? "active" : "";
+      const isActive = state.activeSchool === s.id;
       pills.push(`
-        <button type="button" class="school-pill ${active}" data-school="${s.id}" role="tab">
+        <button type="button" class="school-pill ${isActive ? "active" : ""}" data-school="${s.id}" role="tab" aria-selected="${isActive ? "true" : "false"}">
           <span class="school-icon-badge"><img src="${s.icon}" alt="" loading="lazy" decoding="async" draggable="false" /></span>
           <span>${getSchoolName(s)}</span>
           <span class="school-pill-count">${s.count}</span>
         </button>`);
     }
     els.schoolPills.innerHTML = pills.join("");
+    if (prevScrollLeft) els.schoolPills.scrollLeft = prevScrollLeft;
     refreshAllScrollAffordances();
   }
 
@@ -5282,7 +5296,16 @@
       const pill = e.target.closest(".school-pill");
       if (!pill) return;
       state.activeSchool = pill.dataset.school;
-      renderSchools();
+      if (!syncActiveSchoolPill()) renderSchools();
+      const wrap = els.schoolPills.closest(".h-scroll-wrap");
+      if (wrap) {
+        const pillRect = pill.getBoundingClientRect();
+        const wrapRect = wrap.getBoundingClientRect();
+        const edgePad = 36;
+        if (pillRect.left < wrapRect.left + edgePad || pillRect.right > wrapRect.right - edgePad) {
+          pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        }
+      }
       renderRoster(true);
     });
 

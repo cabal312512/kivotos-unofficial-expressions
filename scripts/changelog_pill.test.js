@@ -98,11 +98,14 @@ check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), 
 
 check("css pill flash removed", !css.includes("changelogPillFlash") && !css.includes(".has-new-sprites::after"), true);
 check("css dot blink fast", css.includes("changelogDotBlink 0.26s"), true);
-check("css dot is amber", css.includes("background: #f59e0b"), true);
+check("css dot is blue", css.includes("background: #0ea5e9"), true);
+const dotBlinkBlock = (css.match(/@keyframes changelogDotBlink \{[\s\S]*?\n\}/) || [""])[0];
+const modalDotBlock = (css.match(/\.changelog-entry\.is-latest \.changelog-items li\.is-new-sprites::before \{[\s\S]*?\n\}/) || [""])[0];
+check("css dot animates opacity/transform only", dotBlinkBlock.includes("opacity") && dotBlinkBlock.includes("transform") && !dotBlinkBlock.includes("box-shadow"), true);
 check("css pill body keeps its color", !css.includes("linear-gradient(160deg, rgba(255, 253, 244"), true);
 check("css no left-only radial glow", !css.includes("62% 130% at 30% 50%"), true);
 check("css red line", css.includes(".changelog-items li.is-new-sprites"), true);
-check("css modal latest amber dot", css.includes(".changelog-entry.is-latest .changelog-items li.is-new-sprites::before") && css.includes("animation: changelogNewDotBlink 0.26s"), true);
+check("css modal latest blue dot", modalDotBlock.includes("background: #0ea5e9") && modalDotBlock.includes("animation: changelogNewDotBlink 0.26s") && !modalDotBlock.includes("#f59e0b"), true);
 check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*color: #dc2626/.test(css), true);
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);

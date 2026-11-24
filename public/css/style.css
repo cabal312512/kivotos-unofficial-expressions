@@ -1414,15 +1414,15 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Changelog pill alert: only the left dot turns amber and blinks.
+/* Changelog pill alert: only the left dot turns Schale blue and blinks.
    No capsule flash animation; animated properties stay opacity/transform only. */
 .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot {
   width: 7px;
   height: 7px;
-  background: #f59e0b;
+  background: #0ea5e9;
   box-shadow:
-    0 0 9px rgba(245, 158, 11, 1),
-    0 0 0 3px rgba(245, 158, 11, 0.28);
+    0 0 9px rgba(14, 165, 233, 0.95),
+    0 0 0 3px rgba(18, 138, 250, 0.24);
   animation: changelogDotBlink 0.26s ease-in-out infinite alternate;
   will-change: opacity, transform;
 }
@@ -1431,14 +1431,10 @@ body {
   from {
     opacity: 1;
     transform: scale(1.2);
-    box-shadow:
-      0 0 10px rgba(245, 158, 11, 1),
-      0 0 0 3px rgba(245, 158, 11, 0.3);
   }
   to {
-    opacity: 0.08;
-    transform: scale(0.82);
-    box-shadow: 0 0 2px rgba(245, 158, 11, 0.35);
+    opacity: 0.12;
+    transform: scale(0.8);
   }
 }
 
@@ -3645,45 +3641,47 @@ body {
 
 .school-pills-grid {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .school-pill {
+  flex: 0 0 auto;
+  height: 38px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  border-radius: 11px;
-  padding: 4.5px 12px 4.5px 5.5px;
+  gap: 7px;
+  white-space: nowrap;
+  border-radius: 10px;
+  padding: 0 11px 0 8px;
   border: 1px solid rgba(18, 138, 250, 0.16);
-  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1.5px 0 rgba(18, 138, 250, 0.07),
-    0 3px 8px -3px rgba(13, 33, 72, 0.09);
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(13, 33, 72, 0.05);
   cursor: pointer;
   font-family: inherit;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--ink-secondary);
-  transition: transform 0.2s var(--spring), box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .school-pill-all {
-  padding: 8px 14px;
+  padding: 0 13px;
 }
 
 .school-icon-badge {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid rgba(18, 138, 250, 0.14);
-  padding: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
   display: inline-grid;
   place-items: center;
-  box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(13, 33, 72, 0.09);
+  box-shadow: none;
   flex-shrink: 0;
 }
 
@@ -3695,40 +3693,50 @@ body {
 }
 
 .school-pill:hover {
-  border-color: var(--cyan);
+  border-color: rgba(14, 165, 233, 0.52);
+  background: #f5faff;
   color: var(--ink-primary);
-  transform: translateY(-2px);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 8px 18px -6px rgba(0, 174, 239, 0.28);
+  transform: translateY(-1px);
+}
+
+.school-pill:focus-visible {
+  outline: 2px solid var(--azure);
+  outline-offset: 2px;
 }
 
 .school-pill.active {
-  background: linear-gradient(160deg, #27c3ff 0%, #128afa 60%, #0b71dc 100%);
-  border-color: transparent;
-  color: #ffffff;
+  background: linear-gradient(180deg, #f3f9ff 0%, #e1f0ff 100%);
+  border-color: #128afa;
+  color: #07336b;
   box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -2px 0 rgba(8, 66, 158, 0.3),
-    0 8px 20px -4px rgba(18, 138, 250, 0.46);
+    inset 0 0 0 0.5px rgba(18, 138, 250, 0.45),
+    inset 0 2px 0 rgba(0, 174, 239, 0.42),
+    0 4px 10px -4px rgba(18, 138, 250, 0.28);
 }
 
 .school-pill.active .school-icon-badge {
-  border-color: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 3px 10px rgba(8, 66, 158, 0.28);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .school-pill-count {
-  padding: 1px 6px;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
   border-radius: 999px;
-  background: rgba(18, 138, 250, 0.09);
-  color: var(--azure-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 138, 250, 0.08);
+  color: #14599d;
   font-size: 0.71rem;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 .school-pill.active .school-pill-count {
-  background: rgba(255, 255, 255, 0.24);
+  background: #0f76d8;
   color: #ffffff;
 }
 
@@ -6363,16 +6371,16 @@ body {
   font-weight: 800;
 }
 
-/* Newest-day "new sprites" rows: blinking amber dot instead of a red square. */
+/* Newest-day "new sprites" rows: blinking Schale blue dot instead of a red square. */
 .changelog-entry.is-latest .changelog-items li.is-new-sprites::before {
   top: 0.42em;
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #f59e0b;
+  background: #0ea5e9;
   box-shadow:
-    0 0 0 2px rgba(245, 158, 11, 0.22),
-    0 0 8px rgba(245, 158, 11, 0.9);
+    0 0 0 2px rgba(18, 138, 250, 0.22),
+    0 0 8px rgba(14, 165, 233, 0.9);
   animation: changelogNewDotBlink 0.26s ease-in-out infinite alternate;
   will-change: opacity, transform;
 }
@@ -7670,13 +7678,12 @@ body {
   }
 
   .school-pills-grid {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    gap: 7px;
   }
 
   .school-pill {
-    flex: 0 0 auto;
+    height: 36px;
+    font-size: 0.78rem;
   }
 
   .roster-grid {
