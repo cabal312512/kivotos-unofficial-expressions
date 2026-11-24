@@ -221,6 +221,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-25 01:11 +08（批次 47，代码 `266df62` / Pages `cad0396c` / Worker `c99b63ba` / 版本 `20261125-04`）**：
+  - 根治 4 组提示框与气泡闪光抽搐/卡顿/错位 + 手机端「收起」副标题同步折叠 + WebP 复制文案联动 + `Ctrl+C` 文本复制防劫持：
+    - **动画根因与根治**：旧 `@keyframes` 在主线程逐帧重绘大模糊 `box-shadow` 并在 `langDoubleFlash`/`splitterLuminousFlash` 内发生渐变色→纯色与 `180deg`→`90deg` 不可插值跳变，同时 `#thumb-splitter-bar` 的 `scale(1.018)` 会连带缩放其内部子节点 `#splitter-hint-bubble`，且 `.hidden` 元素刚解除 `display: none` 就与可见父框同转触发并残留底座入场动画。现全面改为静态 `::after` 发光遮罩（预光栅化边框与光晕）+ 纯合成器 `hudGlowPulse`（仅动画 `opacity`），分割条扫光改用 `translate3d`（零父级缩放），并由双帧 `requestAnimationFrame` 在气泡完成首帧布局绘制后与对应父框同一帧齐闪；
+    - **手机荣誉墙折叠**：`syncSpotlightCollapseBtn()` 同步切换 `.spotlight-section.is-collapsed`，在 `<=679px` 下隐藏 `.section-hint`（`点击卡片即可筛选该作者绘制的角色`）并将 `.section-header` 底距归零；
+    - **WebP 模式复制与快捷键防护**：`updateExportButtonLabels()` 联动更新 `#copy-png-btn`（支持原生 `ClipboardItem.supports("image/webp")` 时显示「复制 WebP」，受限于浏览器仅支持写入 PNG 时显示「复制图片」并附 tooltip 说明，复制完成后回写当前格式文案而非固定「复制 PNG」）；全局 `keydown` 在 `e.ctrlKey || e.metaKey || e.altKey`、可编辑区域及存在文本选区时不拦截 `C`/`D` 单键热键，彻底恢复 `Ctrl+C` 复制网页文字；
+    - 版本号升至 `20261125-04`，同步更新 [lang_hint.test.js](scripts/lang_hint.test.js) 与 [ui_sharp_panels.test.js](scripts/ui_sharp_panels.test.js)。
+  - 验证与线上验收：8 组单测 **329 passed, 0 failed**；桌面（`1440x900`）与手机（`390x844`）无头浏览器全部通过（WebP 下切换「复制图片」、`Ctrl+C` 选区复制不弹图、手机折叠隐藏副标题、0 应用报错）；Pages `cad0396c` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致。
+
 - **2026-11-25 00:52 +08（批次 46，代码 `c34a429` / Pages `00e9ecaf` / Worker `c99b63ba` / 版本 `20261125-03`）**：
   - 荣誉墙手机顶栏优化 + 桌面学院栏鼠标拖拽 + 引导前两次全同步闪烁 + 深蓝按钮质感润色 + `11.25` 更新日志：
     - [index.html](public/index.html) / [style.css](public/css/style.css) / [app.js](public/js/app.js)：彻底移除 `.swipe-hint-pill` 及 5 语 `swipeHint`；手机端（`<=679px`）用 Grid + `.section-title-wrap { display: contents }` 将 `#toggle-spotlight-btn` 提到首行与标题齐平，全端新增 `.spotlight-collapse-btn` 胶囊外壳与随折叠旋转 180° 的 `.collapse-chevron` 箭头，并新增 `syncSpotlightCollapseBtn()`；

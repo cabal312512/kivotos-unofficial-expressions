@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-03` / `app.js?v=20261125-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `00e9ecaf`（`v=20261125-03`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-04` / `app.js?v=20261125-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `cad0396c`（`v=20261125-04`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-03`；首页与 css/js SHA256 逐字节一致，2026-11-25 00:52 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-04`；首页与 css/js SHA256 逐字节一致，2026-11-25 01:11 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 01:11 · 批次 47：根治闪光抽搐卡顿与不同步 + 手机收起副标题 + WebP 复制适配与 `Ctrl+C` 防劫持（版本 `20261125-04`）
+- 完成了什么：定位并根治 4 组「框 + 气泡」闪光抽搐、卡顿与不同步的底层原因（旧动画在逐帧重绘 `box-shadow` 模糊并混用不可插值的渐变/角度与实色、父级分割条 `scale(1.018)` 叠加缩放子气泡、`.hidden` 唤醒同帧强启动画及遗留底座入场动画抢占），改为预渲染的 `::after` 独立 GPU 合成层 `opacity` 脉冲（`@keyframes hudGlowPulse` + `splitterBeamSweep` `translate3d`）并经 `requestAnimationFrame` 同帧触发；手机端（`<=679px`）点击「收起」在 `.spotlight-section.is-collapsed` 下隐藏副标题并清零头部底距；WebP 模式下支持 `ClipboardItem.supports("image/webp")` 时复制 WebP、否则自动切换为「复制图片」并写无损 PNG（附带 tooltip 说明浏览器剪贴板限制），且复制完成后恢复当前格式文案；修复全局 `keydown` 未检查 `ctrlKey`/`metaKey`/`altKey` 导致 `Ctrl+C` 复制文本被误写剪贴板（并额外保护选中文字及 `isContentEditable`）；版本升至 `20261125-04`。
+- 关键文件/组件：`public/css/style.css`、`public/js/app.js`、`public/index.html`、`scripts/lang_hint.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **329 passed, 0 failed**，桌面（`1440x900`）与手机（`390x844`）无头浏览器全项验证通过；提交 `266df62` 已推送并部署 Pages `cad0396c`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-25 00:52 · 批次 46：手机荣誉墙顶栏收口 + 学院鼠标拖拽 + 前两次同步闪光 + 深蓝按钮润色与 11.25 日志（版本 `20261125-03`）
 - 完成了什么：删除荣誉墙「自动轮播 · 可左右划动」胶囊（含 HTML/CSS/5 语 dead key），通过 CSS Grid `display: contents` 让手机端「收起」按钮与标题并排于首行，并为 `#toggle-spotlight-btn`（`.spotlight-collapse-btn`）全端增加胶囊边框、冰蓝渐变与随折叠旋转的折角箭头图标；为 `#school-pills` 增加桌面鼠标按住左键横向拖拽滚动（含 `>5px` 拖拽后防误触 `click` 拦截与 `grab`/`grabbing` 光标）；将详情页 3 步引导触发上限由前 3 次改为前 2 次（`state.inspectorGuideRuns >= 2`），去掉语言/作者/分组/分割条气泡的 `0.06s`/`0.12s` 延迟及 `transform` 冲突并匹配分割条 26% 峰值节拍，实现每组框与气泡完全零误差同步闪烁；在不改变深蓝填充视觉体系的前提下润色 `.cta-btn`、`.creator-tab.active` 与 `.action-pill-primary`（柔和钴蓝渐变、细腻高光丝线与收敛描边）；新增 5 语 `2026-11-25` 更新日志并更新首页 `11.25` 徽标与 `?v=20261125-03`。
