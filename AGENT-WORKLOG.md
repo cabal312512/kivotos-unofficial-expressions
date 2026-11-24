@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-01` / `app.js?v=20261125-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `752b5952`（`v=20261125-01`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-02` / `app.js?v=20261125-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `b878f0c5`（`v=20261125-02`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-01`；首页与 css/js SHA256 逐字节一致，2026-11-25 00:04 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-02`；首页与 css/js SHA256 逐字节一致，2026-11-25 00:21 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -21,9 +21,14 @@
 - **数据**：镜像仓库新增 597 张；R2 新增 597 个对象；`_meta/files.json` / `Char.json` 已更新。
 - **线上**：已部署（批次 16，`d22152b6`，版本 `20261121-28`，Functions/`_headers` 加固）。
 - **批次 10 精修**：更新日志/下载/注意/免责声明/保存弹层统一直角 HUD；内置浏览器提示与保存弹层仅在 in-app 出现（普通手机浏览器直接下载、无「存入相册」）；IP 失败默认日语；平板顶栏 761–1200 单行；品牌 KIVOTOSUE 连写。
-- **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
+- **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 00:21 · 批次 45：更新日志内外蓝光 + 学院选中态精修 + 全端单行滚动（版本 `20261125-02`）
+- 完成了什么：将主页更新日志胶囊与弹窗最新红字条目的闪光由琥珀黄改回 Schale 蓝光（`#0ea5e9`，关键帧仅保留 `opacity`/`transform` 以兼顾合成器性能）；重构 `.school-pill` / `.school-pill.active` 外观，去除廉价塑料立体高光与双层白底边框，改用清爽日间冰蓝玻璃底 + `mix-blend-mode: multiply` 无框融底徽章 + 蓝底计数丸 + `:focus-visible` 蓝框；将 `.school-pills-grid` 全局锁定 `flex-wrap: nowrap` 保持全设备单行，复用现有 `.h-scroll-wrap` 渐隐遮罩与 `‹`/`›` 按钮，并加入 `syncActiveSchoolPill()` 原位切换选中态以避免重建 DOM/重置滚动；版本升至 `20261125-02`。
+- 关键文件/组件：`public/css/style.css`、`public/js/app.js`、`public/index.html`、`scripts/changelog_pill.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **327 passed, 0 failed**，本地桌面（`1440x900`）与手机（`390x844`）无头浏览器目视实测通过；提交 `5004389` 已推送并部署 Pages `b878f0c5`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-25 00:04 · 批次 44：更新日志「一致」统一改写为「完全一致」（版本 `20261125-01`）
 - 完成了什么：将 `CHANGELOG_ENTRIES` 中 `2026-11-24`（「高度一致」→「完全一致」）与 `2026-11-23`（「一致」→「完全一致」）的 5 语文案同步收口，版本升至 `20261125-01`。

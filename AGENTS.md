@@ -221,6 +221,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-25 00:21 +08（批次 45，代码 `5004389` / Pages `b878f0c5` / Worker `c99b63ba` / 版本 `20261125-02`）**：
+  - 更新日志内外蓝光 + 学院筛选栏全端单行与选中态精修：
+    - `public/css/style.css`：将顶部更新日志胶囊圆点（`.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot`）与弹窗最新红字条目前圆点（`.changelog-entry.is-latest .changelog-items li.is-new-sprites::before`）从 `#f59e0b` 琥珀黄改为 `#0ea5e9` Schale 蓝光，同时从 `@keyframes changelogDotBlink` 移除 `box-shadow` 重绘，确保动画仅作用于 `opacity` 与 `transform`；
+    - 重构 `.school-pill` 与 `.school-pill.active`：去除塑料渐变、厚高光与底边唇以及徽章白色方框，改用 Schale 轻透冰蓝玻璃底（`#f3f9ff -> #e1f0ff`）、精细蓝框与顶栏丝线、`mix-blend-mode: multiply` 无框校徽、实心 `#0f76d8` 计数胶囊与 `:focus-visible` 蓝框（移动端 `36px`）；
+    - 将 `.school-pills-grid` 全局设为 `flex-wrap: nowrap`（`.school-pill` `flex: 0 0 auto`），全设备永远单行并沿用现有 `.h-scroll-wrap` 两侧渐变遮罩与 `‹`/`›` 按钮；`public/js/app.js` 新增 `syncActiveSchoolPill()`，点击学院时原位更新 `.active` / `aria-selected` 并在靠近边缘遮罩时平滑对齐视野，避免重建 DOM 导致校徽闪动或滚动条复位。
+  - 验证与线上验收：8 组单测 **327 passed, 0 failed**，本地桌面（`1440x900`）与手机（`390x844`）无头浏览器目视实测通过；Pages `b878f0c5` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致。
+
 - **2026-11-25 00:04 +08（批次 44，代码 `dcac478` / Pages `752b5952` / Worker `c99b63ba` / 版本 `20261125-01`）**：
   - 更新日志「完全一致」文案统一：将 `public/js/app.js` `CHANGELOG_ENTRIES` 内 `2026-11-24`（「高度一致」→「完全一致」）与 `2026-11-23`（「一致」→「完全一致」）全部 5 语文案同步调整为对应精确表述，同步更新测试断言与静态版本号 `20261125-01`。
   - 验证与上线：8 组单测 **325 passed, 0 failed**，Pages `752b5952` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致。
