@@ -630,30 +630,53 @@ body {
 .hint-dot {
   position: relative;
   z-index: 2;
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #38d6ff, #0ea5e9);
+  background: radial-gradient(circle at 35% 35%, #38bdf8 0%, #0284c7 68%, #0369a1 100%);
   box-shadow:
-    0 0 8px rgba(14, 165, 233, 0.92),
-    0 0 3px rgba(56, 214, 255, 0.95);
+    0 0 0 1px rgba(2, 132, 199, 0.25),
+    0 0 6px rgba(14, 165, 233, 0.72);
   flex-shrink: 0;
-  animation: hintDotBreath 2.4s ease-in-out infinite;
+  animation: hintDotCorePulse 2.4s ease-in-out var(--hint-dot-delay, 0s) infinite;
   will-change: opacity, transform;
 }
 
-@keyframes hintDotBreath {
+.hint-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.72) 0%, rgba(18, 138, 250, 0.36) 55%, rgba(18, 138, 250, 0) 76%);
+  pointer-events: none;
+  animation: hintDotAuraPulse 2.4s ease-in-out var(--hint-dot-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes hintDotCorePulse {
   0%, 100% {
-    opacity: 0.3;
-    transform: scale(0.84);
+    opacity: 0.7;
+    transform: scale(0.94);
   }
   50% {
     opacity: 1;
-    transform: scale(1.14);
+    transform: scale(1.12);
   }
 }
 
-.hint-bubble.fade-out .hint-dot {
+@keyframes hintDotAuraPulse {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(0.65);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.38);
+  }
+}
+
+.hint-bubble.fade-out .hint-dot,
+.hint-bubble.fade-out .hint-dot::after {
   animation: none;
   will-change: auto;
 }

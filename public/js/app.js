@@ -1037,7 +1037,7 @@
     const dot = bubbleEl._hintDot || (bubbleEl._hintDot = bubbleEl.querySelector(".hint-dot"));
     if (!dot) return;
     const offsetSec = -((performance.now() % HINT_DOT_BREATH_MS) / 1000).toFixed(3);
-    dot.style.animationDelay = `${offsetSec}s`;
+    dot.style.setProperty("--hint-dot-delay", `${offsetSec}s`);
   }
 
   function triggerLangAttention() {
