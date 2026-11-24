@@ -47,6 +47,10 @@ function simulate(isMobile) {
 check("desktop schedules nothing", simulate(false), null);
 check("mobile schedules 6000ms", simulate(true), 6000);
 
+const CSS_PATH = path.join(__dirname, "..", "public", "css", "style.css");
+const css = fs.readFileSync(CSS_PATH, "utf8").replace(/\r\n/g, "\n");
+check("mobile lang cluster & bubble flash only once", /@media \(max-width:\s*767px\)[\s\S]*?\.lang-cluster\.lang-flash\s*\{[\s\S]*?langDoubleFlash 0\.65s ease-in-out 1;[\s\S]*?\.lang-hint-bubble\.bubble-flash\s*\{[\s\S]*?bubblePulseFlash 0\.65s ease-in-out 0\.12s 1;/.test(css), true);
+
 // ---- cache version bumped ----
 check("app cache version", html.includes("app.js?v=2026"), true);
 check("css cache version", html.includes("style.css?v=2026"), true);

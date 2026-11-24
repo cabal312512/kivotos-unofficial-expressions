@@ -92,7 +92,7 @@ check("apply with no button", api.applyChangelogPillState(state, null), false);
 // ---- static wiring ----
 const redDataCount = (src.match(/red: true },/g) || []).length;
 check("15 red data lines", redDataCount, 15);
-check("latest entry red marker", src.includes("updating archive total to 68,448.\", red: true }"), true);
+check("latest entry red marker", src.includes("updating archive total to 68,406.\", red: true }") && src.includes("外观疑似和官方原图高度一致"), true);
 check("renderer red class", src.includes('class="is-new-sprites"'), true);
 check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
 

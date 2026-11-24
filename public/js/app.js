@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,448 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 68,406 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
@@ -164,7 +164,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,448点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全68,406点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
@@ -319,7 +319,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,448개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 68,406개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
@@ -473,7 +473,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,448 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -627,7 +627,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,448 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,406 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
@@ -1440,9 +1440,9 @@
       why: {
         zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
         zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
-        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,448-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
-        jp: "独自に保有する全68,448枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
-        kr: "자체 유지 중인 68,448장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,406-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+        jp: "独自に保有する全68,406枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+        kr: "자체 유지 중인 68,406장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
       },
       risk: {
         zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
@@ -1855,9 +1855,19 @@
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
     return escaped.replace(
-      /(^|[^\w,])(68,448|145|11|5)(?=[^\w]|$)/g,
+      /(^|[^\w,])(68,406|145|11|5)(?=[^\w]|$)/g,
       '$1<span class="hero-num">$2</span>'
     );
+  }
+
+  function formatNonCommercialHtml(rawText) {
+    const match = String(rawText || "").match(
+      /^(.*?\s*)(严禁转售牟利|嚴禁轉售牟利|no resale|転売不可|재판매 금지)$/
+    );
+    if (!match) {
+      return `<span class="hero-nc-text">${escapeHtmlText(rawText)}</span>`;
+    }
+    return `<span class="hero-nc-text">${escapeHtmlText(match[1])}<span class="hero-nc-tail">${escapeHtmlText(match[2])}</span></span>`;
   }
 
   /* ==================== Language & Static Text Sync ==================== */
@@ -1899,6 +1909,8 @@
         el.innerHTML = formatHeroTitle(t(k));
       } else if (k === "heroDesc") {
         el.innerHTML = formatHeroDescWithNums(t(k));
+      } else if (k === "heroNonCommercial") {
+        el.innerHTML = formatNonCommercialHtml(t(k));
       } else if (k === "creatorNewsTitle" || k === "creatorNewsCta") {
         el.innerHTML = formatXBrandHtml(t(k));
       } else {
@@ -3966,7 +3978,7 @@
       en: `
         <div class="modal-section">
           <h3>1. Community Creators' Rights &amp; Attribution</h3>
-          <p>All 68,448 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
+          <p>All 68,406 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
           <ul>
             <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
             <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
@@ -3997,7 +4009,7 @@
       zh: `
         <div class="modal-section">
           <h3>1. 同人二创作者署名与使用规范</h3>
-          <p>本站展示的 68,448 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
+          <p>本站展示的 68,406 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
           <ul>
             <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
             <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
@@ -4028,7 +4040,7 @@
       jp: `
         <div class="modal-section">
           <h3>1. 制作者の権利とクレジット表記について</h3>
-          <p>収録されている 68,448 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
+          <p>収録されている 68,406 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
           <ul>
             <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
             <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
@@ -4059,7 +4071,7 @@
       kr: `
         <div class="modal-section">
           <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-          <p>본 아카이브에 수록된 68,448점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+          <p>본 아카이브에 수록된 68,406점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
           <ul>
             <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
             <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
@@ -4112,23 +4124,23 @@
       },
       items: {
         zh_cn: [
-          { text: "补充剔除 11 张疑似官方图，总数更新为 68,448。", red: true },
+          { text: "补充剔除 53 张外观疑似和官方原图高度一致的图片，总数更新为 68,406。", red: true },
           "新增朽神 X 关注卡，优化状态灯、荣誉墙与多端细节。",
         ],
         zh_tw: [
-          { text: "補充剔除 11 張疑似官方圖，總數更新為 68,448。", red: true },
+          { text: "補充剔除 53 張外觀疑似與官方原圖高度一致的圖片，總數更新為 68,406。", red: true },
           "新增朽神 X 追蹤卡，優化狀態燈、榮譽牆與多端細節。",
         ],
         en: [
-          { text: "Removed 11 additional appearance-matching sprites, updating archive total to 68,448.", red: true },
+          { text: "Removed 53 additional sprites appearing highly consistent with official originals, updating archive total to 68,406.", red: true },
           "Added creator X follow card and polished status lights, creator wall, and responsive details.",
         ],
         jp: [
-          { text: "公式一致の可能性がある画像 11 枚を追加削除し、総数 68,448 枚に更新。", red: true },
+          { text: "公式原画と外見が酷似している可能性がある画像 53 枚を追加削除し、総数 68,406 枚に更新。", red: true },
           "作家 X カードを追加し、状態灯・制作者一覧・表示細部を調整。",
         ],
         kr: [
-          { text: "공식 일치 가능성이 있는 이미지 11장을 추가 제외해 총 68,448장으로 갱신.", red: true },
+          { text: "공식 원본과 외형이 매우 일치할 수 있는 이미지 53장을 추가 제외해 총 68,406장으로 갱신.", red: true },
           "제작자 X 카드를 추가하고 상태등·제작자 목록·반응형 세부 표현을 다듬었습니다.",
         ],
       },

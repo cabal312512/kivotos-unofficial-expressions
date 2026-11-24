@@ -99,7 +99,7 @@ flowchart LR
 ```
 
 - **Integrity Guards**: The retired direct `r2.dev` route no longer participates in failover. WAF blocks cache-busting query strings and hotlinking, and `POST /api/downloads` is same-origin validated + rate limited.
-- **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 68,670-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
+- **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 68,406-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
 - **Isolated 404 Protection**: A single missing sprite triggers fallback only for that request without falsely switching the entire site; if an entire origin fails the lightweight CORS health probe (`CFID_6/CharID_104/0.webp`), `autoTierIdx` atomically advances across **preview stage**, **virtual grid**, **PNG export**, and **ZIP packaging**.
 - **Offline Safeguard**: Brief client-side offline blips where all active sources fail leave `autoTierIdx` untouched so the app stays on the fastest tier once connectivity returns.
 
@@ -109,14 +109,14 @@ flowchart LR
 
 ## 🎨 Community Creators (11 位原作者致谢)
 
-> **Usage Rights Notice**: All 68,670 fan-made expression sprites belong to the 11 Chinese community creators below. Non-commercial fan works (videos, MomoTalk stories, memes) are welcome with clear attribution; **commercial resale, paid packs, and generative AI training are prohibited**.
+> **Usage Rights Notice**: All 68,406 fan-made expression sprites belong to the 11 Chinese community creators below. Non-commercial fan works (videos, MomoTalk stories, memes) are welcome with clear attribution; **commercial resale, paid packs, and generative AI training are prohibited**.
 
 | CFID | Creator (Live) | Former / Alias | Sprites | Students | Homepages |
 |---|---|---|---:|---:|---|
-| `CFID_6` | **人名or朽神RM** | 朽神氵人名 | 61,697 | 131 | [Bilibili ↗](https://space.bilibili.com/31541520) · [X ↗](https://x.com/RMorXS) |
+| `CFID_6` | **人名or朽神RM** | 朽神氵人名 | 61,435 | 131 | [Bilibili ↗](https://space.bilibili.com/31541520) · [X ↗](https://x.com/RMorXS) |
 | `CFID_10` | **MiMi黑巧芭菲电台** | 栗子味面包的TE工坊 | 3,384 | 19 | [Bilibili ↗](https://space.bilibili.com/3546791131745163) |
-| `CFID_1` | **-Velstadt-** | Velstadt- / YunlGo- | 1,917 | 34 | [Bilibili ↗](https://space.bilibili.com/12171325) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.dab25569.tTQcu91BN6o2ExQyQxr5KA) |
-| `CFID_4` | **巴啦啦小凉蛋** | — | 894 | 25 | [Bilibili ↗](https://space.bilibili.com/249137912) |
+| `CFID_1` | **-Velstadt-** | Velstadt- / YunlGo- | 1,916 | 34 | [Bilibili ↗](https://space.bilibili.com/12171325) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.dab25569.tTQcu91BN6o2ExQyQxr5KA) |
+| `CFID_4` | **巴啦啦小凉蛋** | — | 893 | 25 | [Bilibili ↗](https://space.bilibili.com/249137912) |
 | `CFID_2` | **女仆优香** | Maid yuuka / 近坊晨赌哭彤2f | 245 | 8 | [Bilibili ↗](https://space.bilibili.com/522341749) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.9312ac00.QCOj-TpTukWX9YjgQ6yJdQ) |
 | `CFID_11` | **-\_Recall\_-** | — | 168 | 2 | [Bilibili ↗](https://space.bilibili.com/1153309115) |
 | `CFID_8` | **輪ゴム** | — | 125 | 3 | [Bilibili ↗](https://space.bilibili.com/14990318) |
