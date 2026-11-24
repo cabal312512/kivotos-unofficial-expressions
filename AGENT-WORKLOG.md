@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261124-11` / `app.js?v=20261124-11`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `301bc01c`（`v=20261124-11`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-01` / `app.js?v=20261125-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `752b5952`（`v=20261125-01`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261124-11`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 22:39 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-01`；首页与 css/js SHA256 逐字节一致，2026-11-25 00:04 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 00:04 · 批次 44：更新日志「一致」统一改写为「完全一致」（版本 `20261125-01`）
+- 完成了什么：将 `CHANGELOG_ENTRIES` 中 `2026-11-24`（「高度一致」→「完全一致」）与 `2026-11-23`（「一致」→「完全一致」）的 5 语文案同步收口，版本升至 `20261125-01`。
+- 关键文件/组件：`public/js/app.js`、`public/index.html`、`scripts/changelog_pill.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **325 passed, 0 failed**，提交 `dcac478` 已推送并部署 Pages `752b5952`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-24 22:39 · 批次 43：V4.1 复核再剔除 42 张 + 11.24 日志改写 + 手机语言单闪与窄屏红框两行居中（版本 `20261124-11`）
 - 完成了什么：基于 V4.1 官网补全精筛并经用户逐批确认清单，同步从镜像、本地 `按角色/`、`索引.csv`、`files.json`、R2 及 Edge Cache 剔除 `42` 张图片（`CFID_6` 40、`CFID_1` 1、`CFID_4` 1；总差分 `68,448 → 68,406`，`CFID_6: 61,475 → 61,435`，`CFID_1: 1,917 → 1,916`，`CFID_4: 894 → 893`），清理 D1 `sprite_likes` 1 条孤立点赞；重写 `2026-11-24` 5 语更新日志（本日累计剔除 `53` 张，表述改为「外观疑似和官方原图高度一致的」）；新增移动端（`<=767px`）语言胶囊及提示气泡首访单闪规则（`iteration-count: 1`），并用 `formatNonCommercialHtml()` + `.hero-nc-tail { white-space: nowrap }` 与居中排版解决窄屏红框断词问题（`严禁转售牟利` 整句换行居中）。
