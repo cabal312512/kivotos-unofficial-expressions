@@ -4124,23 +4124,23 @@
       },
       items: {
         zh_cn: [
-          { text: "补充剔除 53 张外观疑似和官方原图高度一致的图片，总数更新为 68,406。", red: true },
+          { text: "补充剔除 53 张外观疑似和官方原图完全一致的图片，总数更新为 68,406。", red: true },
           "新增朽神 X 关注卡，优化状态灯、荣誉墙与多端细节。",
         ],
         zh_tw: [
-          { text: "補充剔除 53 張外觀疑似與官方原圖高度一致的圖片，總數更新為 68,406。", red: true },
+          { text: "補充剔除 53 張外觀疑似與官方原圖完全一致的圖片，總數更新為 68,406。", red: true },
           "新增朽神 X 追蹤卡，優化狀態燈、榮譽牆與多端細節。",
         ],
         en: [
-          { text: "Removed 53 additional sprites appearing highly consistent with official originals, updating archive total to 68,406.", red: true },
+          { text: "Removed 53 additional sprites appearing identical in appearance to official originals, updating archive total to 68,406.", red: true },
           "Added creator X follow card and polished status lights, creator wall, and responsive details.",
         ],
         jp: [
-          { text: "公式原画と外見が酷似している可能性がある画像 53 枚を追加削除し、総数 68,406 枚に更新。", red: true },
+          { text: "公式原画と見た目が完全に一致している可能性がある画像 53 枚を追加削除し、総数 68,406 枚に更新。", red: true },
           "作家 X カードを追加し、状態灯・制作者一覧・表示細部を調整。",
         ],
         kr: [
-          { text: "공식 원본과 외형이 매우 일치할 수 있는 이미지 53장을 추가 제외해 총 68,406장으로 갱신.", red: true },
+          { text: "공식 원본과 외형이 완전히 일치할 수 있는 이미지 53장을 추가 제외해 총 68,406장으로 갱신.", red: true },
           "제작자 X 카드를 추가하고 상태등·제작자 목록·반응형 세부 표현을 다듬었습니다.",
         ],
       },
@@ -4156,23 +4156,23 @@
       },
       items: {
         zh_cn: [
-          { text: "核验并剔除共 211 张外观疑似与官方一致的图片，差分总数更新为 68,459。", red: true },
+          { text: "核验并剔除共 211 张外观疑似与官方完全一致的图片，差分总数更新为 68,459。", red: true },
           "优化桌面端公告与 X 推荐卡排版，并完善多语言免责与使用说明。",
         ],
         zh_tw: [
-          { text: "核驗並剔除共 211 張外觀疑似與官方一致的圖片，差分總數更新為 68,459。", red: true },
+          { text: "核驗並剔除共 211 張外觀疑似與官方完全一致的圖片，差分總數更新為 68,459。", red: true },
           "優化桌面端公告與 X 推薦卡排版，並完善多語言免責與使用說明。",
         ],
         en: [
-          { text: "Audited and removed 211 sprites visually matching official appearance, updating archive total to 68,459.", red: true },
+          { text: "Audited and removed 211 sprites identical in visual appearance to official assets, updating archive total to 68,459.", red: true },
           "Refined desktop notice/X card layout and polished multi-language disclaimers.",
         ],
         jp: [
-          { text: "公式と見た目が一致する可能性のある画像計 211 枚を精査・削除し、総数 68,459 枚に更新しました。", red: true },
+          { text: "公式と見た目が完全に一致する可能性のある画像計 211 枚を精査・削除し、総数 68,459 枚に更新しました。", red: true },
           "デスクトップの案内・X カード配置と多言語の注意事項・免責文を調整しました。",
         ],
         kr: [
-          { text: "공식과 외형이 일치할 수 있는 이미지 총 211장을 검수·제외하여 총 68,459장으로 갱신했습니다.", red: true },
+          { text: "공식과 외형이 완전히 일치할 수 있는 이미지 총 211장을 검수·제외하여 총 68,459장으로 갱신했습니다.", red: true },
           "데스크톱 안내·X 카드 배치와 다국어 면책 및 이용 문구를 다듬었습니다.",
         ],
       },
