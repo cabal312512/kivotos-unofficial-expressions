@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
   <link rel="dns-prefetch" href="https://ba-api.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261125-02" />
+  <link rel="stylesheet" href="css/style.css?v=20261125-03" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -143,7 +143,7 @@
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
                 <span class="hero-mini-dot" aria-hidden="true"></span>
                 <span data-i18n="changelogBtn">Changelog</span>
-                <span class="hero-mini-ver">11.24</span>
+                <span class="hero-mini-ver">11.25</span>
               </button>
               <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -257,11 +257,15 @@
             <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight · 11 Community Artists</h2>
           </div>
           <span class="section-hint" data-i18n="spotlightHint">Click a creator card to filter their students · Visit homepages to support them</span>
-          <span class="swipe-hint-pill" data-i18n="swipeHint">⇄ Auto / Swipe</span>
         </div>
         <div class="spotlight-actions">
           <button type="button" class="text-btn hidden" id="clear-creator-filter" data-i18n="clearCreatorFilter">Show All Creators ✕</button>
-          <button type="button" class="text-btn" id="toggle-spotlight-btn" data-i18n="collapseBtn">Collapse</button>
+          <button type="button" class="spotlight-collapse-btn" id="toggle-spotlight-btn" aria-expanded="true">
+            <span class="collapse-label" data-i18n="collapseBtn">Collapse</span>
+            <svg class="collapse-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="18 15 12 9 6 15"/>
+            </svg>
+          </button>
         </div>
       </div>
       <div class="creator-marquee-shell">
@@ -718,7 +722,7 @@
     </div>
   </div>
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261125-02"></script>
+  <script src="js/app.js?v=20261125-03"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

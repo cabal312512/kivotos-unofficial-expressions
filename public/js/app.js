@@ -55,7 +55,6 @@
       spotlightCreditNotice:
         "When using these images for more formal public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.",
       spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
-      swipeHint: "⇄ Auto / Swipe",
       scrollCue: "Swipe / ‹ ›",
       creatorBubble: "Switch expression creator",
       setsLabel: "Expression Sets",
@@ -210,7 +209,6 @@
       spotlightCreditNotice:
         "これらの画像をより本格的な公開投稿に利用する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
       spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
-      swipeHint: "⇄ 自動・スワイプ可",
       scrollCue: "左右スクロール ‹ ›",
       creatorBubble: "ここで制作者を切替",
       setsLabel: "表情セット",
@@ -364,7 +362,6 @@
       spotlightCreditNotice:
         "이 이미지를 보다 본격적인 공개 투고에 사용할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 창작 만화 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
       spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
-      swipeHint: "⇄ 자동 · 스와이프",
       scrollCue: "좌우 스크롤 ‹ ›",
       creatorBubble: "여기서 제작자 전환",
       setsLabel: "표정 세트",
@@ -518,7 +515,6 @@
       spotlightCreditNotice:
         "若将这些图片用于较正式的公开投稿（如 MoeTalk/MomoTalk 剧场、手书动画、配音小剧场、有声漫画、剧情/攻略视频或同人长漫画等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
       spotlightHint: "点击卡片即可筛选该作者绘制的角色",
-      swipeHint: "⇄ 自动轮播 · 可左右划动",
       scrollCue: "可左右滑动 ‹ ›",
       creatorBubble: "点此切换差分作者",
       setsLabel: "差分分组",
@@ -672,7 +668,6 @@
       spotlightCreditNotice:
         "若將這些圖片用於較正式的公開投稿（如 MoeTalk/MomoTalk 劇場、手書動畫、配音小劇場、有聲漫畫、劇情/攻略影片或同人長漫畫等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
       spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
-      swipeHint: "⇄ 自動輪播 · 可左右滑動",
       scrollCue: "可左右滑動 ‹ ›",
       creatorBubble: "點此切換差分作者",
       setsLabel: "差分分組",
@@ -1022,11 +1017,10 @@
 
   function triggerLangAttention() {
     els.langCluster.classList.remove("lang-flash");
-    void els.langCluster.offsetWidth;
-    els.langCluster.classList.add("lang-flash");
-
     els.langHintBubble.classList.remove("hidden", "fade-out", "bubble-flash");
+    void els.langCluster.offsetWidth;
     void els.langHintBubble.offsetWidth;
+    els.langCluster.classList.add("lang-flash");
     els.langHintBubble.classList.add("bubble-flash");
 
     let autoHideTimer = 0;
@@ -1919,7 +1913,7 @@
     });
     els.searchInput.placeholder = t("searchPlaceholder");
     els.labelFilterInput.placeholder = t("filterLabelPlaceholder");
-    els.toggleSpotlightBtn.textContent = state.spotlightCollapsed ? t("expandBtn") : t("collapseBtn");
+    syncSpotlightCollapseBtn();
     els.autoplayBtn.textContent = state.autoPlayTimer ? t("autoPause") : t("autoPlay");
     if (els.splitterDragLabel) {
       els.splitterDragLabel.textContent = state.stageCollapsed ? t("splitterRestore") : t("splitterExpand");
@@ -2329,6 +2323,60 @@
         sharedRo.observe(wrap);
         sharedRo.observe(track);
       }
+
+      if (track.id === "school-pills") {
+        let activeDown = false;
+        let dragging = false;
+        let startX = 0;
+        let startScroll = 0;
+        let suppressClickUntil = 0;
+
+        track.addEventListener("mousedown", (e) => {
+          if (e.button !== 0 || track.scrollWidth <= track.clientWidth + 4) return;
+          activeDown = true;
+          dragging = false;
+          startX = e.clientX;
+          startScroll = track.scrollLeft;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (!activeDown) return;
+          const dx = e.clientX - startX;
+          if (!dragging && Math.abs(dx) > 5) {
+            dragging = true;
+            track.classList.add("is-dragging");
+          }
+          if (dragging) {
+            e.preventDefault();
+            track.scrollLeft = startScroll - dx;
+          }
+        });
+
+        const endDrag = () => {
+          if (!activeDown) return;
+          activeDown = false;
+          if (dragging) {
+            dragging = false;
+            track.classList.remove("is-dragging");
+            suppressClickUntil = performance.now() + 90;
+            scheduleUpdate(wrap);
+          }
+        };
+        window.addEventListener("mouseup", endDrag);
+        window.addEventListener("blur", endDrag);
+
+        track.addEventListener(
+          "click",
+          (e) => {
+            if (performance.now() < suppressClickUntil) {
+              e.preventDefault();
+              e.stopPropagation();
+              suppressClickUntil = 0;
+            }
+          },
+          true
+        );
+      }
     });
     window.addEventListener("resize", refreshAllScrollAffordances, { passive: true });
   }
@@ -2576,22 +2624,23 @@
 
   function triggerStepFlash(boxEl, boxClass, bubbleEl, isDismissed) {
     if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
-    if (boxEl) {
-      boxEl.classList.remove(boxClass);
-      void boxEl.offsetWidth;
-      boxEl.classList.add(boxClass);
-      inspectorGuideTimers.push(setTimeout(() => boxEl.classList.remove(boxClass), 1180));
-    }
-    if (bubbleEl && !isDismissed()) {
-      bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
-      void bubbleEl.offsetWidth;
-      bubbleEl.classList.add("bubble-flash");
-      inspectorGuideTimers.push(setTimeout(() => bubbleEl.classList.remove("bubble-flash"), 1180));
-    }
+    const showBubble = Boolean(bubbleEl && !isDismissed());
+    if (boxEl) boxEl.classList.remove(boxClass);
+    if (showBubble) bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
+    if (boxEl) void boxEl.offsetWidth;
+    if (showBubble) void bubbleEl.offsetWidth;
+    if (boxEl) boxEl.classList.add(boxClass);
+    if (showBubble) bubbleEl.classList.add("bubble-flash");
+    inspectorGuideTimers.push(
+      setTimeout(() => {
+        if (boxEl) boxEl.classList.remove(boxClass);
+        if (showBubble) bubbleEl.classList.remove("bubble-flash");
+      }, 1150)
+    );
   }
 
   function runInspectorGuideSequence(startDelayMs = 260) {
-    if (state.inspectorGuideRuns >= 3) return;
+    if (state.inspectorGuideRuns >= 2) return;
     clearInspectorGuideTimers();
     state.inspectorGuideRuns += 1;
 
@@ -4126,7 +4175,50 @@
   /* ==================== Changelog & Cumulative Download Counter ==================== */
   const LOCAL_DOWNLOADS_KEY = "kea_local_downloads_v1";
 
+  function syncSpotlightCollapseBtn() {
+    const btn = els.toggleSpotlightBtn;
+    if (!btn) return;
+    const labelEl = btn.querySelector(".collapse-label");
+    const labelText = state.spotlightCollapsed ? t("expandBtn") : t("collapseBtn");
+    if (labelEl) labelEl.textContent = labelText;
+    else btn.textContent = labelText;
+    btn.classList.toggle("is-collapsed", state.spotlightCollapsed);
+    btn.setAttribute("aria-expanded", String(!state.spotlightCollapsed));
+  }
+
   const CHANGELOG_ENTRIES = [
+    {
+      date: "2026-11-25",
+      title: {
+        zh_cn: "交互体验与按钮细节打磨",
+        zh_tw: "互動體驗與按鈕細節打磨",
+        en: "Interaction & Button Detail Polish",
+        jp: "操作性とボタン細部の調整",
+        kr: "상호작용 및 버튼 세부 다듬기",
+      },
+      items: {
+        zh_cn: [
+          "学院筛选改为全端单行展示并支持电脑鼠标拖拽滑动，同时精简手机端荣誉墙顶部排版。",
+          "打磨学院选中态与主要蓝色按钮质感，优化提示气泡与按钮同步闪烁表现。",
+        ],
+        zh_tw: [
+          "學院篩選改為全端單行顯示並支援電腦滑鼠拖曳滑動，同時精簡手機端榮譽牆頂部排版。",
+          "打磨學院選中態與主要藍色按鈕質感，優化提示氣泡與按鈕同步閃爍表現。",
+        ],
+        en: [
+          "Unified school filters into a single scrollable row with desktop mouse-drag support and refined the mobile spotlight header.",
+          "Polished active school chips and primary blue button finishes, and synchronized onboarding flash animations.",
+        ],
+        jp: [
+          "学園フィルタを全端末 1 行表示（PC マウスドラッグ対応）に統一し、モバイル制作者欄上部の配置を整理しました。",
+          "選択中チップと青い主要ボタンの質感を整え、各種ガイド点滅のタイミングを同期しました。",
+        ],
+        kr: [
+          "학원 필터를 전 기기 한 줄 스크롤(PC 마우스 드래그 지원)로 통일하고 모바일 상단 배치를 정리했습니다.",
+          "선택 칩과 주요 파란 버튼 질감을 다듬고 안내 점멸 타이밍을 동기화했습니다.",
+        ],
+      },
+    },
     {
       date: "2026-11-24",
       title: {
@@ -5265,7 +5357,7 @@
     els.toggleSpotlightBtn.addEventListener("click", () => {
       state.spotlightCollapsed = !state.spotlightCollapsed;
       els.creatorStrip.classList.toggle("collapsed", state.spotlightCollapsed);
-      els.toggleSpotlightBtn.textContent = state.spotlightCollapsed ? t("expandBtn") : t("collapseBtn");
+      syncSpotlightCollapseBtn();
     });
 
     const clearCreatorFilter = () => {
