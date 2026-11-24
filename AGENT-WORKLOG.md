@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261124-10` / `app.js?v=20261124-10`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `9328073a`（`v=20261124-10`）；账号唯一 Worker `kivotos-archive-api` Version `a7e5bf70-2f95-4308-a752-87f7213893df`
+- 线上版本：`style.css?v=20261124-11` / `app.js?v=20261124-11`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `301bc01c`（`v=20261124-11`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261124-10`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 04:14 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261124-11`；首页与 css/js/catalog SHA256 逐字节一致，2026-11-24 22:39 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧琥珀点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s 琥珀圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-24 22:39 · 批次 43：V4.1 复核再剔除 42 张 + 11.24 日志改写 + 手机语言单闪与窄屏红框两行居中（版本 `20261124-11`）
+- 完成了什么：基于 V4.1 官网补全精筛并经用户逐批确认清单，同步从镜像、本地 `按角色/`、`索引.csv`、`files.json`、R2 及 Edge Cache 剔除 `42` 张图片（`CFID_6` 40、`CFID_1` 1、`CFID_4` 1；总差分 `68,448 → 68,406`，`CFID_6: 61,475 → 61,435`，`CFID_1: 1,917 → 1,916`，`CFID_4: 894 → 893`），清理 D1 `sprite_likes` 1 条孤立点赞；重写 `2026-11-24` 5 语更新日志（本日累计剔除 `53` 张，表述改为「外观疑似和官方原图高度一致的」）；新增移动端（`<=767px`）语言胶囊及提示气泡首访单闪规则（`iteration-count: 1`），并用 `formatNonCommercialHtml()` + `.hero-nc-tail { white-space: nowrap }` 与居中排版解决窄屏红框断词问题（`严禁转售牟利` 整句换行居中）。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/data/catalog.json`、`shared/valid_sprites.js`、`README.md`、4 个测试脚本。
+- 验证与线上情况：8 组单测 **325 passed, 0 failed**，`sync_r2 --check` / `update_catalog --check` / `gen_valid_sprites --check` / D1 全库 537 条路径均通过，浏览器实测 `1280x800` 与 `360x800`（两行居中、0 溢出）；镜像 `ef6665f72` 推送、Worker `c99b63ba` 与 Pages `301bc01c` 上线后 4 个核心文件 SHA256 逐字节一致，已删路径 API 返回 `400`、`ba-cdn` 返回 `404`。
 
 ## 2026-11-24 04:14 · 批次 42：荣誉墙内部重设计 + 品牌图标与统计胶囊 + 平板双栏布局与别名前缀清理（版本 `20261124-10`）
 - 完成了什么：移除 `.named-tag` 与平台圆点，卡片顶部改用 B 站小电视/贴吧熊掌（放大对齐）/ 𝕏 官方图标，去掉全部折线角饰改为纯星芒与金色点阵装饰，新增 `.creator-stat-pill` 分段数据胶囊，修复手机金色卡别名对齐并将平板金色卡改为左右双栏布局；去掉别名中的 `Tieba:` 前缀并统一 `如墨` / `Maid yuuka / 近坊晨赌哭彤2f` / `Dame😢`；精简 `2026-11-24` 5 语更新日志，确认两处 `90%`（`61,475/68,448 = 89.81% → 90%`）。

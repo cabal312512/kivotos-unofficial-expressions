@@ -12,7 +12,7 @@
 - **是什么**：《碧蓝档案》非官方**表情差分归档站**。100% 纯静态 Pages 前端 + 独立 WAF 保护 API Worker（`ba-api.somethingnicehere.com`）+ D1，6.8 万张 WebP 走多级 CDN 容灾（r2.dev 层已于 2026-11-21 退役，实际自动链路 5 层）；浏览器内无损转透明 PNG、打包 ZIP。
 - **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（纯静态 Cloudflare Pages `kivotos-unofficial-expressions`，`uses_functions=false`）+ API <https://ba-api.somethingnicehere.com>（Worker `kivotos-archive-api`，`workers_dev`/`preview_urls` 已关）
 - **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录，**已设为 private**），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
-- **规模**：68,448 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
+- **规模**：68,406 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
 - **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/`（纯静态）；后端 = `worker/src/*.js` 独立 API Worker + `shared/valid_sprites.js` 白名单（原 `functions/` 已删除）。
 
 ---
@@ -22,11 +22,11 @@
 | 位置 | 作用 | 备注 |
 |---|---|---|
 | `F:\TEST\Kivotos-Expression-Archive` | 主站仓库（本目录） | 部署源 = `public/` |
-| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,448 个 `.webp`；CFID_5 已删除；11-23/24 累计剔除 `211 + 11` 张 `CFID_6` 疑似官方外观图片（提交 `9244b2dd6` / `28d919bbd`） |
-| `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`、`索引.csv`（68,069 行，已同步剔除 `211 + 11` 条） |
-| `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json`（68,666 条，含 CFID_5 的 218） |
+| `F:\TEST\kivotos-expressions-mirror` | 独立全量图床镜像仓库 | 68,406 个 `.webp`；CFID_5 已删除；11-23/24 累计剔除 `211 + 11 + 42` 张疑似官方外观图片（提交 `9244b2dd6` / `28d919bbd` / `ef6665f72`） |
+| `F:\TEST\MoeTalk_BA_Faces` | 本地差分源数据 | `按角色\`、`索引.csv`（68,027 条，已同步剔除 `211 + 11 + 42` 条） |
+| `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据 + 凭据 | `Char.json` / `CharFaceInfo.json` / `CustomFaceAuthor.json` / `files.json`（68,624 条，含 CFID_5 的 218） |
 | `F:\TEST\MoeTalk_BA_Faces\_meta\cf_api_token.txt` | **Cloudflare API Token** | 只读引用，**禁止**写入仓库、日志或回复 |
-| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,448 条已上传 R2 清单）、`removed_official_211/`、`removed_official_11/`、`backup-20261124-b40/`、`tools\node_modules\wrangler`(4.163.0) |
+| `.cache\`（gitignored） | 本机临时工作区 | `r2_done.txt`（68,406 条已上传 R2 清单）、`removed_official_211/`、`removed_official_11/`、`removed_official_42/`、`backup-20261124-b43/`、`tools\node_modules\wrangler`(4.163.0) |
 | `.cache\backup-20261121\` | 2026-11-21 修缮前基线 | README / app.js / index.html / style.css / AGENTS.md 原始副本 + anchor commit `eee3c1c`；另有 `backup-20261121-b2\`（灯改前三个前端文件） |
 | `AGENT-WORKLOG.md` | 交接变更流水（每次改动追加一条） | 与 `AGENTS.md` 配套：手册 = 当前状态，worklog = 变更历史 |
 | `public\` | 唯一 Pages 纯静态产物 | 183 个文件，约 10.55 MB（含 `_headers`，零 Functions） |
@@ -185,7 +185,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 6. **UI 禁忌**（HANDOVER §3.5）：首页不放 `@cabal312512_` 作者胶囊；致谢公告栏不放爱心图标。
 7. **外部写操作**（部署、push、R2/镜像上传、D1 写、删线上文件）默认先说明再执行；用户当次已明确授权则直接做。
 8. **不打印 token**；不把 token 写进命令回显、日志、文档。
-9. 改 `catalog.json` 后必须重新校验 `68,448 / 145 / 357 / 11` 四个总数。
+9. 改 `catalog.json` 后必须重新校验 `68,406 / 145 / 357 / 11` 四个总数。
 
 ---
 
@@ -220,6 +220,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-24 22:39 +08（批次 43，代码 `6e8580e` / 镜像 `ef6665f72` / Pages `301bc01c` / Worker `c99b63ba` / 版本 `20261124-11`）**：
+  - V4.1 官网补全精筛再剔除 42 张 + 11.24 更新日志精修 + 手机语言单闪 + 窄屏禁商红框两行居中：
+    - 按用户核定清单精确剔除 `42` 张外观高度一致图片（`CFID_6` 40 张、`CFID_1` 1 张、`CFID_4` 1 张），保留稀疏 `skip` 索引并同步更新镜像 `ef6665f72`、`按角色/`、`索引.csv`、`files.json`、`catalog.json`（总差分 **68,406**，`CFID_6` **61,435** / `CFID_1` **1,916** / `CFID_4` **893**）、`shared/valid_sprites.js`、R2 删 42 对象、Edge Cache 刷新与 D1 `sprite_likes` 删除 1 条孤立记录（`CFID_6/CharID_104-173/155.webp`）；
+    - 更新 `2026-11-24` 5 语更新日志：红字汇总本日累计剔除 **`53`** 张（11 + 42），总数更新为 **`68,406`**，表述改为「外观疑似和官方原图高度一致的」及对应多语言表达；同步更新 `index.html`、`app.js`、`README.md` 与测试中的全站总计数字（`61,435/68,406` 四舍五入仍精确为 `90%`）；
+    - 在 `public/css/style.css` 新增 `@media (max-width: 767px)` 规则将首访语言胶囊（`.lang-cluster.lang-flash`）与提示气泡（`.lang-hint-bubble.bubble-flash`）动画次数设为 `1` 次（桌面维持 4 次）；
+    - 在 `public/js/app.js` 新增 `formatNonCommercialHtml()`（并在 `index.html` 与 5 语渲染中使用），配合 `.hero-nc-tail { display: inline-block; white-space: nowrap; }` 与 `.hero-nc-body` 居中布局，使窄屏换行时将「严禁转售牟利」（及各语种对应短语）整段移至第二行并保持两行居中，补充 `<=355px` 超窄屏字号收束。
+  - 验证与线上验收：8 组单测 **325 passed, 0 failed**，`update_catalog --check` / `gen_valid_sprites --check` / `sync_r2 --check`（pending=0）及 D1 全库 537 条点赞路径检验全部通过；浏览器实测 `1280x800` 与 `360x800`（两行居中效果、0 控制台应用报错）；Worker `c99b63ba` 与 Pages `301bc01c` 上线后 `/`、`css`、`js`、`catalog.json` SHA256 与本地逐字节一致，已删路径 API 返回 `400`、`ba-cdn` 返回 `404`。
 
 - **2026-11-24 04:14 +08（批次 42，代码 `b0e6ac9` / Pages `9328073a` / Worker `a7e5bf70` / 版本 `20261124-10`）**：
   - 荣誉墙卡片内部重设计 + 创作者别名核清与去平台前缀 + 平板金色双栏重构 + 11.24 日志精简并上线验收：
