@@ -221,6 +221,14 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-25 00:52 +08（批次 46，代码 `c34a429` / Pages `00e9ecaf` / Worker `c99b63ba` / 版本 `20261125-03`）**：
+  - 荣誉墙手机顶栏优化 + 桌面学院栏鼠标拖拽 + 引导前两次全同步闪烁 + 深蓝按钮质感润色 + `11.25` 更新日志：
+    - [index.html](public/index.html) / [style.css](public/css/style.css) / [app.js](public/js/app.js)：彻底移除 `.swipe-hint-pill` 及 5 语 `swipeHint`；手机端（`<=679px`）用 Grid + `.section-title-wrap { display: contents }` 将 `#toggle-spotlight-btn` 提到首行与标题齐平，全端新增 `.spotlight-collapse-btn` 胶囊外壳与随折叠旋转 180° 的 `.collapse-chevron` 箭头，并新增 `syncSpotlightCollapseBtn()`；
+    - 为 `#school-pills` 在 `initHScrollAffordances()` 中新增桌面鼠标 `mousedown/mousemove/mouseup` 横向拖拽滚动，`>5px` 位移期间暂停平滑滚动并配合 capture 阶段 `suppressClickUntil` 防止松手误触选中学院；
+    - 将 `runInspectorGuideSequence()` 上限由 `>= 3` 改为 `>= 2`，并将语言选择器、作者框、分组框与分割条 4 组「框 + 气泡」的延迟全部清零（去掉 `0.12s`/`0.06s` 错拍、分离 `bubbleFadeIn` 与 `transform`、分割条气泡新增 `splitterBubbleSyncFlash` 同步 26% 峰值）；
+    - 对 `.cta-btn`、`.creator-tab.active`、`.action-pill-primary` 保留深蓝填充外形，仅收细高光边（`rgba(255,255,255,0.22)`）、去掉厚重塑料底唇、补充细致深蓝描边与平滑钴蓝渐变；新增 5 语 `2026-11-25` 更新日志（无红字行）并将兜底徽标及静态版本号更新为 `11.25` / `20261125-03`。
+  - 验证与线上验收：8 组单测 **328 passed, 0 failed**；桌面端与移动端无头浏览器实测通过（鼠标拖拽有效且不误触、第 3 次打开角色不触发引导、移动端标题与收起同行 0 溢出）；Pages `00e9ecaf` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致。
+
 - **2026-11-25 00:21 +08（批次 45，代码 `5004389` / Pages `b878f0c5` / Worker `c99b63ba` / 版本 `20261125-02`）**：
   - 更新日志内外蓝光 + 学院筛选栏全端单行与选中态精修：
     - `public/css/style.css`：将顶部更新日志胶囊圆点（`.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot`）与弹窗最新红字条目前圆点（`.changelog-entry.is-latest .changelog-items li.is-new-sprites::before`）从 `#f59e0b` 琥珀黄改为 `#0ea5e9` Schale 蓝光，同时从 `@keyframes changelogDotBlink` 移除 `box-shadow` 重绘，确保动画仅作用于 `opacity` 与 `transform`；

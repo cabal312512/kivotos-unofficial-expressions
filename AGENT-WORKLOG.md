@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-02` / `app.js?v=20261125-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `b878f0c5`（`v=20261125-02`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-03` / `app.js?v=20261125-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `00e9ecaf`（`v=20261125-03`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-02`；首页与 css/js SHA256 逐字节一致，2026-11-25 00:21 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-03`；首页与 css/js SHA256 逐字节一致，2026-11-25 00:52 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 00:52 · 批次 46：手机荣誉墙顶栏收口 + 学院鼠标拖拽 + 前两次同步闪光 + 深蓝按钮润色与 11.25 日志（版本 `20261125-03`）
+- 完成了什么：删除荣誉墙「自动轮播 · 可左右划动」胶囊（含 HTML/CSS/5 语 dead key），通过 CSS Grid `display: contents` 让手机端「收起」按钮与标题并排于首行，并为 `#toggle-spotlight-btn`（`.spotlight-collapse-btn`）全端增加胶囊边框、冰蓝渐变与随折叠旋转的折角箭头图标；为 `#school-pills` 增加桌面鼠标按住左键横向拖拽滚动（含 `>5px` 拖拽后防误触 `click` 拦截与 `grab`/`grabbing` 光标）；将详情页 3 步引导触发上限由前 3 次改为前 2 次（`state.inspectorGuideRuns >= 2`），去掉语言/作者/分组/分割条气泡的 `0.06s`/`0.12s` 延迟及 `transform` 冲突并匹配分割条 26% 峰值节拍，实现每组框与气泡完全零误差同步闪烁；在不改变深蓝填充视觉体系的前提下润色 `.cta-btn`、`.creator-tab.active` 与 `.action-pill-primary`（柔和钴蓝渐变、细腻高光丝线与收敛描边）；新增 5 语 `2026-11-25` 更新日志并更新首页 `11.25` 徽标与 `?v=20261125-03`。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`scripts/changelog_pill.test.js`、`scripts/lang_hint.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **328 passed, 0 failed**，`1440x900` 鼠标拖拽实测滚动且未误触、前 2 次后第 3 次不再触发、`390x844` 标题与收起同行；提交 `c34a429` 已推送并部署 Pages `00e9ecaf`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-25 00:21 · 批次 45：更新日志内外蓝光 + 学院选中态精修 + 全端单行滚动（版本 `20261125-02`）
 - 完成了什么：将主页更新日志胶囊与弹窗最新红字条目的闪光由琥珀黄改回 Schale 蓝光（`#0ea5e9`，关键帧仅保留 `opacity`/`transform` 以兼顾合成器性能）；重构 `.school-pill` / `.school-pill.active` 外观，去除廉价塑料立体高光与双层白底边框，改用清爽日间冰蓝玻璃底 + `mix-blend-mode: multiply` 无框融底徽章 + 蓝底计数丸 + `:focus-visible` 蓝框；将 `.school-pills-grid` 全局锁定 `flex-wrap: nowrap` 保持全设备单行，复用现有 `.h-scroll-wrap` 渐隐遮罩与 `‹`/`›` 按钮，并加入 `syncActiveSchoolPill()` 原位切换选中态以避免重建 DOM/重置滚动；版本升至 `20261125-02`。
