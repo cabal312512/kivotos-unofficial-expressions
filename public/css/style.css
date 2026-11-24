@@ -563,20 +563,36 @@ body {
   box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(13, 33, 72, 0.06);
 }
 
-.lang-cluster.lang-flash {
-  animation: langDoubleFlash 0.65s ease-in-out 4;
+.lang-cluster::after,
+.control-group-box::after,
+.thumb-splitter-bar::after,
+.hint-bubble::after {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  border: 1.5px solid #00aeef;
+  background: rgba(0, 174, 239, 0.12);
+  box-shadow:
+    0 0 0 3px rgba(0, 174, 239, 0.34),
+    0 0 18px rgba(0, 174, 239, 0.56);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  will-change: opacity;
 }
 
-@keyframes langDoubleFlash {
+@keyframes hudGlowPulse {
   0%, 100% {
-    box-shadow: inset 0 1px 0 #ffffff, 0 2px 6px rgba(13, 33, 72, 0.06);
-    border-color: rgba(18, 138, 250, 0.22);
+    opacity: 0;
   }
   50% {
-    box-shadow: 0 0 0 4px rgba(0, 174, 239, 0.44), 0 0 22px rgba(0, 174, 239, 0.68);
-    border-color: #00aeef;
-    background: #dff4ff;
+    opacity: 1;
   }
+}
+
+.lang-cluster.lang-flash::after {
+  animation: hudGlowPulse 0.65s ease-in-out 0s 4;
 }
 
 /* Shared Frosted-Crystal Hint Bubbles (Language & Splitter) */
@@ -601,7 +617,7 @@ body {
     0 8px 20px -4px rgba(0, 174, 239, 0.36),
     0 0 0 2px rgba(255, 255, 255, 0.72);
   cursor: pointer;
-  transition: opacity 0.28s ease, transform 0.28s var(--spring);
+  transition: opacity 0.24s ease, transform 0.24s var(--spring);
 }
 
 .hint-dot {
@@ -616,32 +632,10 @@ body {
 .lang-hint-bubble {
   top: calc(100% + 9px);
   right: 0;
-  animation: bubbleInDown 0.32s var(--spring);
 }
 
-.lang-hint-bubble.bubble-flash {
-  animation: bubbleFadeIn 0.18s ease-out, bubblePulseFlash 0.65s ease-in-out 0s 4;
-}
-
-@keyframes bubblePulseFlash {
-  0%, 100% {
-    border-color: rgba(0, 174, 239, 0.56);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(226, 245, 255, 0.95));
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 8px 20px -4px rgba(0, 174, 239, 0.36),
-      0 0 0 2px rgba(255, 255, 255, 0.72);
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    border-color: #00aeef;
-    background: linear-gradient(135deg, #ffffff 0%, #bae8ff 100%);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 0 0 4px rgba(0, 174, 239, 0.48),
-      0 0 24px rgba(0, 174, 239, 0.78);
-    transform: translateY(-2px) scale(1.03);
-  }
+.lang-hint-bubble.bubble-flash::after {
+  animation: hudGlowPulse 0.65s ease-in-out 0s 4;
 }
 
 .lang-hint-bubble::before {
@@ -658,7 +652,6 @@ body {
 }
 
 .lang-hint-bubble.fade-out {
-  animation: none;
   opacity: 0;
   transform: translateY(-4px) scale(0.94);
   pointer-events: none;
@@ -670,62 +663,10 @@ body {
   transform: translateX(-50%);
   padding: 4.5px 10px;
   font-size: 0.69rem;
-  animation: splitterBubbleIn 0.28s var(--spring);
 }
 
-.splitter-hint-bubble.bubble-flash {
-  animation: bubbleFadeIn 0.16s ease-out, splitterBubbleSyncFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0s 2;
-}
-
-@keyframes splitterBubbleSyncFlash {
-  0%, 100% {
-    border-color: rgba(0, 174, 239, 0.56);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(226, 245, 255, 0.95));
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 8px 20px -4px rgba(0, 174, 239, 0.36),
-      0 0 0 2px rgba(255, 255, 255, 0.72);
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
-  26% {
-    border-color: #00aeef;
-    background: linear-gradient(135deg, #ffffff 0%, #bae8ff 100%);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 0 0 4px rgba(0, 174, 239, 0.48),
-      0 0 24px rgba(0, 174, 239, 0.78);
-    transform: translateX(-50%) translateY(-2px) scale(1.03);
-  }
-  55% {
-    border-color: #3ad1ff;
-    background: linear-gradient(135deg, #ffffff 0%, #d4f1ff 100%);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 0 0 2px rgba(0, 174, 239, 0.34),
-      0 0 14px rgba(0, 174, 239, 0.52);
-    transform: translateX(-50%) translateY(-1px) scale(1.012);
-  }
-}
-
-@keyframes splitterBubblePulseFlash {
-  0%, 100% {
-    border-color: rgba(0, 174, 239, 0.56);
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.97), rgba(226, 245, 255, 0.95));
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 8px 20px -4px rgba(0, 174, 239, 0.36),
-      0 0 0 2px rgba(255, 255, 255, 0.72);
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
-  50% {
-    border-color: #00aeef;
-    background: linear-gradient(135deg, #ffffff 0%, #bae8ff 100%);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 0 0 4px rgba(0, 174, 239, 0.48),
-      0 0 24px rgba(0, 174, 239, 0.78);
-    transform: translateX(-50%) translateY(-2px) scale(1.03);
-  }
+.splitter-hint-bubble.bubble-flash::after {
+  animation: hudGlowPulse 0.55s ease-in-out 0s 2;
 }
 
 .splitter-hint-bubble::before {
@@ -743,7 +684,6 @@ body {
 }
 
 .splitter-hint-bubble.fade-out {
-  animation: none;
   opacity: 0;
   transform: translateX(-50%) translateY(4px) scale(0.94);
   pointer-events: none;
@@ -759,27 +699,9 @@ body {
   z-index: 25;
 }
 
-.control-group-box.hint-flash,
-.sets-control-box.sets-flash {
-  animation: setsDoubleFlash 0.55s ease-in-out 2;
-}
-
-@keyframes setsDoubleFlash {
-  0%, 100% {
-    border-color: rgba(18, 138, 250, 0.14);
-    background: linear-gradient(180deg, rgba(244, 249, 255, 0.85), rgba(255, 255, 255, 0.92));
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      0 3px 10px -4px rgba(13, 33, 72, 0.08);
-  }
-  50% {
-    border-color: #00aeef;
-    background: linear-gradient(180deg, #dcf4ff 0%, #effaff 100%);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 0 0 3.5px rgba(0, 174, 239, 0.45),
-      0 0 22px rgba(0, 174, 239, 0.72);
-  }
+.control-group-box.hint-flash::after,
+.sets-control-box.sets-flash::after {
+  animation: hudGlowPulse 0.55s ease-in-out 0s 2;
 }
 
 .creator-hint-bubble {
@@ -787,11 +709,10 @@ body {
   left: 50%;
   right: auto;
   transform: translateX(-50%);
-  animation: splitterBubbleIn 0.28s var(--spring);
 }
 
-.creator-hint-bubble.bubble-flash {
-  animation: bubbleFadeIn 0.16s ease-out, splitterBubblePulseFlash 0.55s ease-in-out 0s 2;
+.creator-hint-bubble.bubble-flash::after {
+  animation: hudGlowPulse 0.55s ease-in-out 0s 2;
 }
 
 .creator-hint-bubble::before {
@@ -810,7 +731,6 @@ body {
 }
 
 .creator-hint-bubble.fade-out {
-  animation: none;
   opacity: 0;
   transform: translateX(-50%) translateY(4px) scale(0.94);
   pointer-events: none;
@@ -819,11 +739,10 @@ body {
 .sets-hint-bubble {
   top: calc(100% + 6px);
   left: 16px;
-  animation: bubbleInDown 0.28s var(--spring);
 }
 
-.sets-hint-bubble.bubble-flash {
-  animation: bubbleFadeIn 0.16s ease-out, bubblePulseFlash 0.55s ease-in-out 0s 2;
+.sets-hint-bubble.bubble-flash::after {
+  animation: hudGlowPulse 0.55s ease-in-out 0s 2;
 }
 
 .sets-hint-bubble::before {
@@ -4470,57 +4389,28 @@ body {
   content: "";
   position: absolute;
   top: 0;
-  left: -60%;
-  width: 46%;
+  left: 0;
+  width: 42%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.94), transparent);
-  transform: skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.88), transparent);
+  transform: translate3d(-130%, 0, 0) skewX(-24deg);
   opacity: 0;
+  will-change: transform, opacity;
 }
 
-.thumb-splitter-bar.splitter-flash {
-  animation: splitterLuminousFlash 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2;
+.thumb-splitter-bar.splitter-flash::after {
+  animation: hudGlowPulse 0.55s ease-in-out 0s 2;
 }
 
 .thumb-splitter-bar.splitter-flash .splitter-shine-layer::after {
-  animation: splitterBeamSweep 0.55s cubic-bezier(0.22, 1, 0.36, 1) 2;
-}
-
-@keyframes splitterLuminousFlash {
-  0% {
-    border-color: rgba(18, 138, 250, 0.22);
-    transform: scale(1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px -4px rgba(13, 38, 84, 0.14);
-  }
-  26% {
-    border-color: #00aeef;
-    background: linear-gradient(90deg, #b8eaff 0%, #6cd8ff 50%, #b8eaff 100%);
-    transform: scale(1.018);
-    box-shadow:
-      inset 0 1px 0 #ffffff,
-      0 0 0 4px rgba(0, 174, 239, 0.56),
-      0 0 26px rgba(0, 174, 239, 0.78);
-  }
-  55% {
-    border-color: #3ad1ff;
-    background: linear-gradient(90deg, #dbf4ff 0%, #a5e6ff 50%, #dbf4ff 100%);
-    transform: scale(1.008);
-    box-shadow:
-      0 0 0 2px rgba(0, 174, 239, 0.32),
-      0 0 16px rgba(18, 138, 250, 0.45);
-  }
-  100% {
-    border-color: rgba(18, 138, 250, 0.18);
-    transform: scale(1);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 3px 10px -4px rgba(13, 38, 84, 0.14);
-  }
+  animation: splitterBeamSweep 0.55s ease-in-out 0s 2;
 }
 
 @keyframes splitterBeamSweep {
-  0% { left: -60%; opacity: 0; }
-  15% { opacity: 1; }
-  85% { opacity: 0.95; }
-  100% { left: 135%; opacity: 0; }
+  0% { transform: translate3d(-130%, 0, 0) skewX(-24deg); opacity: 0; }
+  22% { opacity: 0.95; }
+  78% { opacity: 0.95; }
+  100% { transform: translate3d(380%, 0, 0) skewX(-24deg); opacity: 0; }
 }
 
 .splitter-left {
@@ -7349,11 +7239,10 @@ body {
     left: auto;
     right: 8px;
     transform: none;
-    animation: bubbleInUp 0.28s var(--spring);
   }
 
-  .creator-hint-bubble.bubble-flash {
-    animation: bubbleFadeIn 0.16s ease-out, bubblePulseFlash 0.55s ease-in-out 0s 2;
+  .creator-hint-bubble.bubble-flash::after {
+    animation: hudGlowPulse 0.55s ease-in-out 0s 2;
   }
 
   .creator-hint-bubble::before {
@@ -8090,12 +7979,12 @@ body {
 }
 
 @media (max-width: 767px) {
-  .lang-cluster.lang-flash {
-    animation: langDoubleFlash 0.65s ease-in-out 1;
+  .lang-cluster.lang-flash::after {
+    animation: hudGlowPulse 0.65s ease-in-out 0s 1;
   }
 
-  .lang-hint-bubble.bubble-flash {
-    animation: bubbleFadeIn 0.18s ease-out, bubblePulseFlash 0.65s ease-in-out 0s 1;
+  .lang-hint-bubble.bubble-flash::after {
+    animation: hudGlowPulse 0.65s ease-in-out 0s 1;
   }
 }
 
@@ -8539,6 +8428,14 @@ body {
     padding: 0 8px 0 9px;
     font-size: 0.7rem;
     gap: 4px;
+  }
+
+  .spotlight-section.is-collapsed .section-header {
+    margin-bottom: 0;
+  }
+
+  .spotlight-section.is-collapsed .section-hint {
+    display: none;
   }
 }
 

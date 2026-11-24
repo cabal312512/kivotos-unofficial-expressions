@@ -82,6 +82,9 @@
       selectSprite: "+ Basket",
       selectedSprite: "✓ In Basket",
       copyPng: "Copy PNG",
+      copyWebp: "Copy WebP",
+      copyImage: "Copy Image",
+      copyWebpClipboardHint: "Browser clipboards only accept PNG images; use Download WebP for a .webp file.",
       downloadPng: "Download PNG",
       downloadWebp: "Download WebP",
       selectAllVisible: "☑ All",
@@ -236,6 +239,9 @@
       selectSprite: "+ リスト追加",
       selectedSprite: "✓ 追加済み",
       copyPng: "PNGコピー",
+      copyWebp: "WebPコピー",
+      copyImage: "画像コピー",
+      copyWebpClipboardHint: "ブラウザの仕様上クリップボードには PNG としてコピーされます。WebP ファイルが必要な場合は右の保存をご利用ください。",
       downloadPng: "PNG保存",
       downloadWebp: "WebP保存",
       selectAllVisible: "☑ 全選択",
@@ -389,6 +395,9 @@
       selectSprite: "+ 담기",
       selectedSprite: "✓ 담김",
       copyPng: "PNG 복사",
+      copyWebp: "WebP 복사",
+      copyImage: "이미지 복사",
+      copyWebpClipboardHint: "브라우저 클립보드는 PNG 형식만 지원하여 무손실 PNG로 복사됩니다. WebP 파일은 오른쪽 저장 버튼을 이용해 주세요.",
       downloadPng: "PNG 저장",
       downloadWebp: "WebP 저장",
       selectAllVisible: "☑ 전체 선택",
@@ -542,6 +551,9 @@
       selectSprite: "+ 加入打包",
       selectedSprite: "✓ 已加入",
       copyPng: "复制 PNG",
+      copyWebp: "复制 WebP",
+      copyImage: "复制图片",
+      copyWebpClipboardHint: "当前浏览器剪贴板仅支持写入 PNG 格式，点击将写入无损 PNG；如需 .webp 文件请点击右侧「下载 WebP」。",
       downloadPng: "下载 PNG",
       downloadWebp: "下载 WebP",
       selectAllVisible: "☑ 全选本组",
@@ -695,6 +707,9 @@
       selectSprite: "+ 加入打包",
       selectedSprite: "✓ 已加入",
       copyPng: "複製 PNG",
+      copyWebp: "複製 WebP",
+      copyImage: "複製圖片",
+      copyWebpClipboardHint: "瀏覽器剪貼簿僅支援寫入 PNG 格式，點擊將寫入無損 PNG；如需 .webp 檔案請點擊右側「下載 WebP」。",
       downloadPng: "下載 PNG",
       downloadWebp: "下載 WebP",
       selectAllVisible: "☑ 全選本組",
@@ -1018,10 +1033,12 @@
   function triggerLangAttention() {
     els.langCluster.classList.remove("lang-flash");
     els.langHintBubble.classList.remove("hidden", "fade-out", "bubble-flash");
-    void els.langCluster.offsetWidth;
-    void els.langHintBubble.offsetWidth;
-    els.langCluster.classList.add("lang-flash");
-    els.langHintBubble.classList.add("bubble-flash");
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        els.langCluster.classList.add("lang-flash");
+        els.langHintBubble.classList.add("bubble-flash");
+      });
+    });
 
     let autoHideTimer = 0;
     const hideLangBubble = () => {
@@ -1931,10 +1948,31 @@
     updateCreatorNewsBanner();
   }
 
+  function canCopyWebp() {
+    return (
+      typeof ClipboardItem !== "undefined" &&
+      typeof ClipboardItem.supports === "function" &&
+      ClipboardItem.supports("image/webp")
+    );
+  }
+
   function updateExportButtonLabels() {
     const isPng = state.exportFormat === "png";
     const fmt = isPng ? "PNG" : "WebP";
     els.downloadSingleLabel.textContent = isPng ? t("downloadPng") : t("downloadWebp");
+    if (els.copyPngBtn) {
+      const span = els.copyPngBtn.querySelector("span");
+      if (isPng) {
+        if (span) span.textContent = t("copyPng");
+        els.copyPngBtn.title = "";
+      } else if (canCopyWebp()) {
+        if (span) span.textContent = t("copyWebp");
+        els.copyPngBtn.title = "";
+      } else {
+        if (span) span.textContent = t("copyImage");
+        els.copyPngBtn.title = t("copyWebpClipboardHint");
+      }
+    }
     if (els.basketDirectLabel) {
       els.basketDirectLabel.textContent = `${t("downloadDirect")} (${fmt})`;
     }
@@ -2589,10 +2627,16 @@
   }
 
   let inspectorGuideTimers = [];
+  let inspectorGuideRafs = [];
+  let inspectorGuideSeqToken = 0;
 
   function clearInspectorGuideTimers() {
+    inspectorGuideSeqToken += 1;
     while (inspectorGuideTimers.length) {
       clearTimeout(inspectorGuideTimers.pop());
+    }
+    while (inspectorGuideRafs.length) {
+      cancelAnimationFrame(inspectorGuideRafs.pop());
     }
     if (els.creatorControlBox) els.creatorControlBox.classList.remove("hint-flash");
     if (els.setsControlBox) els.setsControlBox.classList.remove("hint-flash", "sets-flash");
@@ -2624,19 +2668,23 @@
 
   function triggerStepFlash(boxEl, boxClass, bubbleEl, isDismissed) {
     if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
+    const seqToken = inspectorGuideSeqToken;
     const showBubble = Boolean(bubbleEl && !isDismissed());
     if (boxEl) boxEl.classList.remove(boxClass);
     if (showBubble) bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
-    if (boxEl) void boxEl.offsetWidth;
-    if (showBubble) void bubbleEl.offsetWidth;
-    if (boxEl) boxEl.classList.add(boxClass);
-    if (showBubble) bubbleEl.classList.add("bubble-flash");
-    inspectorGuideTimers.push(
-      setTimeout(() => {
-        if (boxEl) boxEl.classList.remove(boxClass);
-        if (showBubble) bubbleEl.classList.remove("bubble-flash");
-      }, 1150)
-    );
+    // Wait until the unhidden bubble completes initial layout/paint so box + bubble ::after start on the exact same frame.
+    const rafId = requestAnimationFrame(() => {
+      if (seqToken !== inspectorGuideSeqToken) return;
+      if (boxEl) boxEl.classList.add(boxClass);
+      if (showBubble) bubbleEl.classList.add("bubble-flash");
+      inspectorGuideTimers.push(
+        setTimeout(() => {
+          if (boxEl) boxEl.classList.remove(boxClass);
+          if (showBubble) bubbleEl.classList.remove("bubble-flash");
+        }, 1150)
+      );
+    });
+    inspectorGuideRafs.push(rafId);
   }
 
   function runInspectorGuideSequence(startDelayMs = 260) {
@@ -3722,13 +3770,28 @@
     }
     els.copyPngBtn.disabled = true;
     try {
-      const pngBlob = await getSpriteExportBlob(set.cfid, set.folder, idx, "png");
-      await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+      let copiedFmt = "PNG";
+      let written = false;
+      if (state.exportFormat === "webp" && canCopyWebp()) {
+        try {
+          const webpBlob = await getSpriteExportBlob(set.cfid, set.folder, idx, "webp");
+          await navigator.clipboard.write([new ClipboardItem({ "image/webp": webpBlob })]);
+          copiedFmt = "WebP";
+          written = true;
+        } catch {
+          written = false;
+        }
+      }
+      if (!written) {
+        const pngBlob = await getSpriteExportBlob(set.cfid, set.folder, idx, "png");
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        copiedFmt = "PNG";
+      }
       els.copyPngBtn.querySelector("span").textContent = t("copied");
       setTimeout(() => {
-        els.copyPngBtn.querySelector("span").textContent = t("copyPng");
+        updateExportButtonLabels();
       }, 1500);
-      showCreditToast(`Copied #${padIndex(idx)} PNG to clipboard`, ch, state.creatorById.get(set.cfid));
+      showCreditToast(`Copied #${padIndex(idx)} ${copiedFmt} to clipboard`, ch, state.creatorById.get(set.cfid));
     } catch {
       alert(t("clipboardFail"));
     } finally {
@@ -4184,6 +4247,8 @@
     else btn.textContent = labelText;
     btn.classList.toggle("is-collapsed", state.spotlightCollapsed);
     btn.setAttribute("aria-expanded", String(!state.spotlightCollapsed));
+    const section = btn.closest(".spotlight-section");
+    if (section) section.classList.toggle("is-collapsed", state.spotlightCollapsed);
   }
 
   const CHANGELOG_ENTRIES = [
@@ -6049,7 +6114,16 @@
         else closeMobileSheet();
         return;
       }
-      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") {
+      if (
+        e.target.tagName === "INPUT" ||
+        e.target.tagName === "SELECT" ||
+        e.target.tagName === "TEXTAREA" ||
+        e.target.isContentEditable
+      ) {
+        return;
+      }
+      // Never hijack system/browser modifier shortcuts like Ctrl+C / Cmd+C (text copy) or Ctrl+D.
+      if (e.ctrlKey || e.metaKey || e.altKey) {
         return;
       }
       if (e.key === "/") {
@@ -6064,6 +6138,8 @@
         stopAutoPlay();
         stepSprite(1, true);
       } else if (e.key.toLowerCase() === "c") {
+        const selectedText = window.getSelection ? window.getSelection().toString().trim() : "";
+        if (selectedText) return;
         copyCurrentPng();
       } else if (e.key.toLowerCase() === "d") {
         downloadCurrentSprite();
