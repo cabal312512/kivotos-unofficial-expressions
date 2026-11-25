@@ -27,8 +27,8 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
 
 ## 📖 Overview / 项目简介
 
-- **English**: Built for global *Blue Archive* content creators (YouTube, X/Twitter, TikTok, Reddit, MomoTalk stories) to quickly search expressions across **5 languages**, compare variants side-by-side, convert `.webp` to transparent `.png` right inside the browser, and copy formatted creator attribution in one click.
-- **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、68,670 张非官方拓展差分**，免登录、纯浏览器端无损转透明 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
+- **English**: Built for global *Blue Archive* content creators (YouTube, X/Twitter, TikTok, Reddit, MomoTalk stories) to quickly search expressions across **5 languages**, compare variants side-by-side, convert `.webp` to lossless `.png` right inside the browser, and copy formatted creator attribution in one click.
+- **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、68,406 张非官方拓展差分**，免登录、纯浏览器端无损转 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
 
 ---
 
@@ -58,10 +58,10 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
     <td width="50%" valign="top">
       <h3>🎨 Instant Browser PNG &amp; ZIP Export</h3>
       <ul>
-        <li><strong>Lossless WebP → Transparent PNG</strong> via HTML5 <code>&lt;canvas&gt;</code> (ready for Premiere, AE, Photoshop, CapCut).</li>
-        <li><strong>1-Click Copy Transparent PNG</strong> directly to clipboard.</li>
+        <li><strong>Lossless WebP → PNG</strong> via HTML5 <code>&lt;canvas&gt;</code> (ready for Premiere, AE, Photoshop, CapCut).</li>
+        <li><strong>1-Click Copy Lossless PNG</strong> directly to clipboard.</li>
         <li><strong>Set ZIP &amp; Basket Batch ZIP</strong> powered by <code>fflate</code>, automatically bundling a localized <code>CREDITS.txt</code> inside every ZIP archive.</li>
-        <li><strong>Background Switcher</strong>: Transparent Checkerboard, Pure White, Chroma Green (<code>#00FF00</code>), and Deep Navy.</li>
+        <li><strong>Background Switcher</strong>: Checkerboard Grid, Pure White, Chroma Green (<code>#00FF00</code>), and Deep Navy.</li>
       </ul>
     </td>
     <td width="50%" valign="top">

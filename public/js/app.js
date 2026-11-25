@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,406 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to transparent PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 68,406 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
@@ -125,7 +125,7 @@
         "HTTPS direct download started (this helper only shows in in-app browsers). If nothing happens at all, you MUST open this page in Chrome or Safari — once there, you can batch-download everything or ZIPs in one tap without long-pressing one by one!",
       saveInAppTip:
         "This panel only appears because an in-app browser (X / Twitter, WeChat, etc.) was detected, whose sandbox often blocks downloads. Try long-pressing the image or buttons below — if nothing reacts at all, you MUST open this site in Chrome / Safari (⋯ → Open in Browser or Copy Link). Once in your browser, you can batch-download everything at once without long-pressing one by one!",
-      saveLongPressTip: "👆 Long-press the image above → Save to Photos (transparent PNG)",
+      saveLongPressTip: "👆 Long-press the image above → Save to Photos (PNG)",
       saveShareBtn: "Share / Save to Photos",
       saveCopyLinkBtn: "Copy Page Link",
       saveTryDownloadBtn: "Try Browser Download",
@@ -166,7 +166,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,406点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上で透過PNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全68,406点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
@@ -282,7 +282,7 @@
         "HTTPS直保存を開始しました（このパネルはアプリ内ブラウザ検出時のみ表示されます）。全く反応がない場合は、リンクをコピーしてChrome / Safariで開いてください。通常ブラウザなら1枚ずつ長押し不要で一括・ZIP保存が快適にできます！",
       saveInAppTip:
         "このパネルはアプリ内ブラウザ（X / LINE等）を検出した時のみ表示されます。アプリ内制限により保存や長押しが効かない場合があります。下の長押しやボタンで全く反応しない場合は、必ず ⋯ →「ブラウザで開く」またはURLコピーで Chrome / Safari から開いてください。通常ブラウザなら1枚ずつ長押しせず一括で全保存できます！",
-      saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（透過PNG）",
+      saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（PNG）",
       saveShareBtn: "共有 / 写真に保存",
       saveCopyLinkBtn: "URLをコピー",
       saveTryDownloadBtn: "通常ダウンロードを試す",
@@ -323,7 +323,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,406개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 투명 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 68,406개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
@@ -438,7 +438,7 @@
         "HTTPS 직접 다운로드를 요청했습니다 (이 창은 인앱 브라우저에서만 뜹니다). 그래도 아무 반응이 없다면 링크를 복사해 Chrome / Safari에서 열어주세요. 기본 브라우저에서는 하나씩 길게 누를 필요 없이 한 번에 일괄·ZIP 다운로드가 가능합니다!",
       saveInAppTip:
         "이 안내 창은 인앱 브라우저(X·트위터·카카오톡 등)가 감지되었을 때만 표시됩니다. 앱 자체 제한으로 다운로드나 길게 누르기가 막힐 수 있습니다. 아래 버튼이나 길게 누르기가 전혀 작동하지 않는다면 반드시 ⋯ → '브라우저로 열기' 또는 링크 복사로 Chrome / Safari에서 열어주세요. 기본 브라우저에서는 일일이 길게 누르지 않고 한꺼번에 모두 저장할 수 있습니다!",
-      saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (투명 PNG 유지)",
+      saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (PNG)",
       saveShareBtn: "공유 / 앨범에 저장",
       saveCopyLinkBtn: "링크 복사",
       saveTryDownloadBtn: "직접 다운로드 시도",
@@ -479,7 +479,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 5 语搜索、点击预览对比、浏览器端无损转透明 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 5 语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -594,7 +594,7 @@
         "已发起 HTTPS 原图直链下载（说明：本面板仅在检测到内置浏览器时出现）。如果依然没有任何反应，说明当前 App 彻底屏蔽了网页下载，请务必点击上方「复制链接」改用 Safari / Chrome 打开——去系统浏览器后就能一键批量下载或下 ZIP，不用一张张长按！",
       saveInAppTip:
         "注意：本面板仅在检测到内置浏览器（如 X / 推特、微信等）时才会出现。由于这类 App 自带浏览器会拦截网页下载甚至屏蔽长按保存，您可以先尝试长按下方图片或点击底部按钮；如果真的还是没有任何反应，那就必须复制链接（或点右上/底部 ⋯）到 Safari / Chrome 浏览器中去下载！到了正常浏览器后下载会非常方便，可以直接一口气全选批量下载或打包 ZIP，不用一张一张长按！",
-      saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（保留透明背景）",
+      saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（无损 PNG）",
       saveShareBtn: "系统分享 / 存入相册",
       saveCopyLinkBtn: "复制链接用浏览器打开",
       saveTryDownloadBtn: "仍尝试直接下载",
@@ -635,7 +635,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,406 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉透明 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 68,406 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
@@ -750,7 +750,7 @@
         "已發起 HTTPS 原圖直鏈下載（說明：此面板僅於偵測到內建瀏覽器時顯示）。若依然沒有任何反應，表示此 App 封鎖了網頁下載，請務必點擊上方「複製連結」改用 Safari / Chrome 開啟——到正常瀏覽器後即可一鍵批次全下，不用一張一張長按！",
       saveInAppTip:
         "說明：此面板僅在偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現。因內建瀏覽器會攔截網頁下載甚至封鎖長按儲存，您可先試著長按下方圖片或點擊底部按鈕；若真的還是沒有任何反應，就必須複製連結（或點 ⋯ → 在瀏覽器中開啟）到 Safari / Chrome 下載！到系統瀏覽器後非常方便，能一口氣全選批次下載或打包 ZIP，不用一張一張慢慢長按！",
-      saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（保留透明背景）",
+      saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（無損 PNG）",
       saveShareBtn: "系統分享 / 存入相簿",
       saveCopyLinkBtn: "複製連結用瀏覽器開啟",
       saveTryDownloadBtn: "仍嘗試直接下載",
@@ -4184,7 +4184,7 @@
       jp: `
         <div class="modal-section">
           <h3>1. 制作者の権利とクレジット表記について</h3>
-          <p>収録されている 68,406 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での透過 PNG 変換を提供する非営利アーカイブです。</p>
+          <p>収録されている 68,406 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での PNG 変換を提供する非営利アーカイブです。</p>
           <ul>
             <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
             <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
@@ -4215,7 +4215,7 @@
       kr: `
         <div class="modal-section">
           <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-          <p>본 아카이브에 수록된 68,406점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 투명 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+          <p>본 아카이브에 수록된 68,406점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 무손실 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
           <ul>
             <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
             <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
@@ -4532,19 +4532,19 @@
       },
       items: {
         zh_cn: [
-          "收录 11 位社区作者的 145 名角色、68,073 张拓展差分，支持 5 语检索、无损转透明 PNG 与 ZIP 打包。",
+          "收录 11 位社区作者的 145 名角色、68,073 张拓展差分，支持 5 语检索、无损转 PNG 与 ZIP 打包。",
         ],
         zh_tw: [
-          "收錄 11 位社群作者的 145 名角色、68,073 張擴展差分，支援 5 語檢索、無損轉透明 PNG 與 ZIP 打包。",
+          "收錄 11 位社群作者的 145 名角色、68,073 張擴展差分，支援 5 語檢索、無損轉 PNG 與 ZIP 打包。",
         ],
         en: [
           "Launched with 68,073 sprites across 145 students by 11 creators, 5-language search, PNG conversion, and ZIP packs.",
         ],
         jp: [
-          "11名の制作者による145生徒・68,073点の差分を収録し、5言語検索・透過PNG変換・ZIP一括保存に対応。",
+          "11名の制作者による145生徒・68,073点の差分を収録し、5言語検索・PNG変換・ZIP一括保存に対応。",
         ],
         kr: [
-          "11명 제작자의 145명 학생·68,073장 차분 수록, 5개 언어 검색, 투명 PNG 변환 및 ZIP 일괄 저장을 지원합니다.",
+          "11명 제작자의 145명 학생·68,073장 차분 수록, 5개 언어 검색, 무손실 PNG 변환 및 ZIP 일괄 저장을 지원합니다.",
         ],
       },
     },
