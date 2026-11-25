@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-06` / `app.js?v=20261125-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `0f9b0c7f`（`v=20261125-06`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261125-07` / `app.js?v=20261125-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `4b45fd63`（`v=20261125-07`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-06`；首页与 css/js SHA256 逐字节一致，2026-11-25 01:48 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261125-07`；首页与 css/js SHA256 逐字节一致，2026-11-25 20:53 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-25 20:53 · 批次 50：全站 5 语与 README 去除「透明 PNG」误导表述（版本 `20261125-07`）
+- 完成了什么：抽样核验 MoeTalk 上游源（`1,205` 张）与全 11 位作者目录（`1,071` 张）均为纯白底 `RGB` 图片（无 Alpha 通道）后，将 [index.html](public/index.html)、[app.js](public/js/app.js) 5 语简介/保存提示/日韩 Credits/11.18 日志以及 [README.md](README.md) 中的「无损转透明 PNG / transparent PNG / 保留透明背景 / 透過 PNG / 투명 PNG」与 `Transparent Checkerboard` 统一修正为准确的无损 PNG（Lossless PNG / Checkerboard Grid）表述（同时将 README 旧计数顺手更新为 `68,406`）；版本升至 `20261125-07`。
+- 关键文件/组件：`public/index.html`、`public/js/app.js`、`README.md`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **331 passed, 0 failed**，提交 `e111ca9` 已推送并部署 Pages `4b45fd63`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-25 01:48 · 批次 49：实心高亮提示蓝点呼吸优化 + 实时访问数据与部署限额盘点（版本 `20261125-06`）
 - 完成了什么：将 `.hint-dot` 从 `6px` 淡青色降透明改为 `7px` 深湛蓝实心珠核（`#38bdf8` → `#0284c7` → `#0369a1`，`opacity` 下限 `0.7` 不发虚），并新增 `.hint-dot::after` 同相外发光环（`animation: hintDotAuraPulse 2.4s`），与 `syncHintDotBreathPhase()` 通过 CSS 变量 `--hint-dot-delay` 共同保持全局时钟同步与纯 GPU 合成层性能；并实查 Cloudflare RUM、Zone `ba-cdn`/`ba-api`、D1 与 Pages 部署限额，版本升至 `20261125-06`。

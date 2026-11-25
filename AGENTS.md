@@ -221,6 +221,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-25 20:53 +08（批次 50，代码 `e111ca9` / Pages `4b45fd63` / Worker `c99b63ba` / 版本 `20261125-07`）**：
+  - 全站 5 语与 README 修正「透明 PNG」误导表述：
+    - 核实上游源图与 11 位作者目录抽样均系纯白底 `RGB` 方图后，将 [index.html](public/index.html)、[app.js](public/js/app.js)（5 语 `heroDesc`、`saveLongPressTip`、日韩 Credits 弹窗及 `2026-11-18` 更新日志）与 [README.md](README.md) 中的「透明 PNG / 保留透明背景 / Transparent Checkerboard」统一修改为「无损 PNG / lossless PNG / Checkerboard Grid」，版本号升至 `20261125-07`，并补充 [ui_sharp_panels.test.js](scripts/ui_sharp_panels.test.js) 守卫检查。
+    - 验证与线上验收：8 组单测 **331 passed, 0 failed**；Pages `4b45fd63` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致（`35bdbcba811db00b` / `a50796b2e15f807b` / `e6f7a493c9bb5ffa`）。
+
 - **2026-11-25 01:48 +08（批次 49，代码 `a22ff5e` / Pages `0f9b0c7f` / Worker `c99b63ba` / 版本 `20261125-06`）**：
   - 提示气泡实心蓝点 + 光晕同相呼吸重构 & 实时运营统计盘点：
     - [style.css](public/css/style.css) & [app.js](public/js/app.js)：`.hint-dot` 放大至 `7px` 并采用深湛蓝径向珠核渐变（`#38bdf8 → #0284c7 → #0369a1`，`opacity: 0.7 ↔ 1` 告别发虚），外环呼吸交给 `.hint-dot::after`（`opacity: 0.1 ↔ 1`、`scale(0.65 ↔ 1.38)`）；`syncHintDotBreathPhase()` 改为设置 `--hint-dot-delay` 自定义属性驱动核与晕同相；版本号升至 `20261125-06`。
