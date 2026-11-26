@@ -27,7 +27,7 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
 
 ## 📖 Overview / 项目简介
 
-- **English**: Built for global *Blue Archive* content creators (YouTube, X/Twitter, TikTok, Reddit, MomoTalk stories) to quickly search expressions across **5 languages**, compare variants side-by-side, convert `.webp` to lossless `.png` right inside the browser, and copy formatted creator attribution in one click.
+- **English**: Built for global *Blue Archive* content creators (YouTube, X/Twitter, TikTok, Reddit, MomoTalk stories) to quickly search expressions across **6 languages**, compare variants side-by-side, convert `.webp` to lossless `.png` right inside the browser, and copy formatted creator attribution in one click.
 - **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、68,406 张非官方拓展差分**，免登录、纯浏览器端无损转 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
 
 ---
@@ -65,9 +65,9 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>🌍 5-Language Edge IP Detection</h3>
+      <h3>🌍 6-Language Edge IP Detection</h3>
       <ul>
-        <li>Supports <code>English</code>, <code>日本語</code>, <code>한국어</code>, <code>简体中文</code>, and <code>繁體中文</code> across UI, school tabs, search keywords, mood tags, and copyright modals.</li>
+        <li>Supports <code>English</code>, <code>Bahasa Indonesia</code>, <code>日本語</code>, <code>한국어</code>, <code>简体中文</code>, and <code>繁體中文</code> across UI, school tabs, search keywords, mood tags, and copyright modals.</li>
         <li>Primary language detection uses Cloudflare's zero-cost <code>/cdn-cgi/trace</code> with fallback to the standalone Worker edge API (<code>worker/src/geo.js</code>), defaulting to Korean <code>kr</code> in legacy config or Japanese <code>jp</code> when undetected.</li>
         <li>Every download displays a 1-click English attribution snippet with links back to the original creator.</li>
       </ul>

@@ -479,7 +479,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 5 语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 6 语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -785,20 +785,176 @@
       cdnRestorePrimaryBtn: "切回主鏈路",
       cdnRouteManualTip: "提示：若圖片載入或匯出下載異常，可點擊任意可用節點手動切換備用鏈路。",
     },
+    id: {
+      brandTag: "ARSIP EKSPRESI",
+      creditsBtn: "Hak Cipta & Penafian",
+      heroEyebrow: "ARSIP SCHALE · SPRITE BUATAN KOMUNITAS",
+      heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
+      heroDesc:
+        "Menghimpun 68,406 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar ulang secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian 6 bahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
+      heroNcTag: "NON-KOMERSIAL",
+      heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
+      changelogBtn: "Log Pembaruan",
+      heroDownloadsLabel: "Total Unduhan",
+      siteAuthorLabel: "Pengelola",
+      heroFeedbackText: "Punya saran atau menemukan bug? Hubungi saya di X kapan saja!",
+      changelogTitle: "Log Pembaruan",
+      changelogTotalDownloads: "Total Unduhan",
+      changelogSourceGlobal: "Global",
+      changelogSourceLocal: "Lokal",
+      changelogSourcePending: "D1 Menunggu",
+      downloadsModalTitle: "Total Ekspor Kumulatif",
+      downloadsUnitLabel: "ekspor",
+      downloadsModalDesc:
+        "Mencatat total unduhan PNG/WebP satuan serta gambar di dalam unduhan massal dan paket ZIP dari seluruh pengunjung.",
+      downloadsApproxPrefix: "Tampilan lencana",
+      telemetryTitle: "Telemetri Sistem",
+      telemetryFncTitle: "Fungsi API",
+      telemetryFncDesc: "Penghitung suka & statistik",
+      telemetryDbTitle: "Cloud D1",
+      telemetryDbDesc: "Penyimpanan basis data",
+      telemetryCdnTitle: "CDN Gambar",
+      telemetryEdgeTitle: "Latensi Edge",
+      telemetryEdgeDesc: "330+ PoP global",
+      telemetryRecheckBtn: "Cek Ulang",
+      likeTooltipPrefix: "Suka",
+      upstreamLabel: "PROYEK OPEN-SOURCE SUMBER",
+      upstreamBased: "Berbasis Raun0129/MolluTalk",
+      upstreamNote:
+        "Seluruh ekspresi kustom dan metadata dikurasi dari repositori MoeTalk. Dukung proyek sumber dan para kreatornya di bawah ini:",
+      upstreamFuture:
+        "✦ Terus Diperbarui: Paket ekspresi buatan penggemar dari kreator dan sumber komunitas lainnya juga akan terus dikumpulkan di sini secara berkala.",
+      spotlightTitle: "Sorotan Kreator · 11 Ilustrator Komunitas",
+      spotlightRespectTag: "PERHATIAN",
+      spotlightRespectNotice:
+        "Sebagian gambar menggunakan bantuan AI (misalnya ekspresi wajah digambar manual di atas pose dasar berbantuan AI). Apa pun prosesnya, setiap karya memuat dedikasi kreatornya—mohon hormati kerja keras para ilustrator.",
+      spotlightIllegalNotice: "Dilarang keras digunakan untuk tujuan melanggar hukum.",
+      creatorNewsTag: "BARU",
+      creatorNewsTitle: "人名or朽神RM kini hadir di X!",
+      creatorNewsDesc: "Sekitar {pct}% gambar di arsip ini merupakan karyanya — ikuti beliau di X untuk pembaruan terbaru!",
+      creatorNewsCta: "Ikuti di X",
+      spotlightCreditNotice:
+        "Saat menggunakan gambar ini untuk unggahan publik yang lebih formal (seperti video MoeTalk/MomoTalk, dubbing komik, PV gambar tangan, atau video panduan/lore), mohon cantumkan kredit kreator aslinya di deskripsi, kredit akhir, atau komentar tersemat.",
+      spotlightHint: "Klik kartu kreator untuk menyaring murid karyanya · Kunjungi halaman mereka untuk mendukung",
+      scrollCue: "Geser / ‹ ›",
+      creatorBubble: "Ganti kreator ekspresi",
+      setsLabel: "Set Ekspresi",
+      setsBubble: "Ganti kostum & set ekspresi",
+      clearCreatorFilter: "Tampilkan Semua Kreator ✕",
+      collapseBtn: "Ciutkan",
+      expandBtn: "Bentangkan",
+      searchPlaceholder: "Cari Yuuka, 优香, ユウカ, 유우카, Seminar...",
+      sortShortSprites: "Terbanyak",
+      sortShortName: "A–Z",
+      sortShortCid: "CharID",
+      allSchools: "Semua Sekolah",
+      noStudentsFound: "Tidak ada murid yang cocok dengan pencarian atau filter saat ini.",
+      resetFilters: "Reset Filter",
+      copyCreditShort: "Salin Kredit",
+      copied: "Tersalin!",
+      artistLabel: "Kreator:",
+      downloadSetZip: "ZIP Set",
+      autoPlay: "▶ Putar",
+      autoPause: "⏸ Jeda",
+      splitterExpand: "Tarik ke Atas / Perluas Grid",
+      splitterRestore: "Tarik atau Ketuk untuk Buka Pratinjau",
+      splitterBubble: "↕ Tarik ke atas untuk perluas grid",
+      stageShortcuts: "Klik Miniatur · ← → Ganti · Gulir untuk Zoom",
+      selectSprite: "+ Keranjang",
+      selectedSprite: "✓ Di Keranjang",
+      copyPng: "Salin PNG",
+      copyWebp: "Salin WebP",
+      copyImage: "Salin Gambar",
+      copyWebpClipboardHint: "Clipboard browser hanya menerima gambar format PNG sehingga disalin sebagai PNG lossless; untuk file .webp gunakan Unduh WebP di sebelah kanan.",
+      downloadPng: "Unduh PNG",
+      downloadWebp: "Unduh WebP",
+      selectAllVisible: "☑ Pilih Semua",
+      deselectAllVisible: "☐ Batal",
+      filterLabelPlaceholder: "Filter # atau emosi...",
+      allMoods: "Semua Emosi",
+      footerTitle: "Kivotos Expression Archive (Etalase Open-Source MIT)",
+      footerDisclaimer:
+        "Arsip penggemar non-komersial. Hak cipta sprite ekspresi kustom milik 11 kreator komunitas asli; metadata sumber dari ggg555ttt/MoeTalk; IP Blue Archive milik NEXON Games & Yostar.",
+      viewFullTerms: "Kredit & Pemberitahuan Kreator",
+      basketSelected: "gambar dipilih",
+      clearBtn: "Kosongkan",
+      downloadDirect: "Unduh Massal",
+      downloadZip: "Unduh ZIP",
+      copyCreditToast: "Salin Kredit",
+      modalTitle: "Kreator, Kredit Open-Source & Penafian",
+      namedTag: "Berlabel Emosi",
+      vipShareLine: "~{pct}% dari Total Arsip",
+      charsUnit: "karakter",
+      spritesUnit: "gambar",
+      akaPrefix: "alias: ",
+      akaLabel: "alias",
+      groupDefault: "Bawaan",
+      groupOld: "Lama",
+      groupSetPrefix: "Set ",
+      clipboardFail: "Clipboard diblokir browser; silakan gunakan tombol Unduh.",
+      creatorFilterPrefix: "Kreator: ",
+      toastSavePhoto: "Simpan ke Galeri",
+      saveModalTitle: "Simpan Gambar ke Perangkat",
+      zipModalTitle: "Buka di Browser untuk Unduh Massal / ZIP",
+      tipBadgeLabel: "TIPS",
+      saveInAppBadge: "HANYA TAMPIL DI BROWSER DALAM APLIKASI",
+      spotlightMobileTip:
+        "Browser bawaan X (Twitter) & aplikasi lain sering memblokir unduhan gambar atau ZIP. Ketuk ⋯ → Buka di Chrome / Safari agar unduhan lancar!",
+      copyLinkShort: "Salin Tautan",
+      saveDirectWebpBtn: "Unduh Langsung WebP",
+      inappDownloadStartedTip:
+        "Unduhan langsung HTTPS telah dimulai (panel ini hanya muncul di browser dalam aplikasi). Jika tidak ada reaksi sama sekali, silakan buka halaman ini di Chrome atau Safari — di sana Anda bisa mengunduh massal atau ZIP sekali ketuk tanpa menahan gambar satu per satu!",
+      saveInAppTip:
+        "Panel ini muncul karena terdeteksi browser dalam aplikasi (X / Twitter, WeChat, dll.) yang kerap memblokir penyimpanan file. Coba tekan lama gambar di atas atau tombol di bawah — jika tetap tidak merespons, buka situs ini di Chrome / Safari (⋯ → Buka di Browser atau Salin Tautan) untuk mengunduh semuanya sekaligus!",
+      saveLongPressTip: "👆 Tekan lama gambar di atas → Simpan ke Galeri / Foto (PNG)",
+      saveShareBtn: "Bagikan / Simpan ke Galeri",
+      saveCopyLinkBtn: "Salin Tautan Halaman",
+      saveTryDownloadBtn: "Coba Unduh via Browser",
+      tryZipDownloadBtn: "Coba Unduh ZIP Langsung",
+      tryZipShareBtn: "Bagikan / Simpan ZIP",
+      packingZipBtn: "Mengemas ZIP…",
+      inappTryingBtn: "Mencoba mengunduh…",
+      inappBlockedBtn: "Diblokir WebView Aplikasi ✕",
+      inappZipFailedTip:
+        "❌ Tidak ada unduhan ZIP yang muncul: browser dalam aplikasi ini (X / Twitter, dll.) memblokir unduhan ZIP & blob dari sisi aplikasi. Ketuk Salin Tautan di atas (atau ⋯ → Buka di Browser) lalu buka di Chrome / Safari untuk mengunduh ZIP penuh sekali ketuk!",
+      inappFallbackFailedTip:
+        "❌ Tidak ada dialog unduhan yang muncul: browser dalam aplikasi ini memblokir penyimpanan file secara diam-diam dan tidak bisa dilewati dari halaman web. Ketuk Salin Tautan di atas (atau ⋯ → Buka di Browser) lalu buka di Chrome / Safari agar bisa mengunduh semuanya dengan mudah!",
+      saveShareFailedTip:
+        "❌ Fitur Bagikan / Simpan ke Galeri gagal atau diblokir browser dalam aplikasi ini. Ketuk Salin Tautan di atas lalu buka di Chrome / Safari untuk menyimpan gambar atau ZIP dengan lancar!",
+      copyManualPrompt: "Salin tautan halaman ini lalu buka di Chrome / Safari:",
+      zipInAppNotice:
+        "Pemberitahuan ini hanya muncul di browser dalam aplikasi (X, WeChat, dll.) yang memblokir unduhan ZIP & massal. Salin tautan atau ketuk ⋯ → Buka di Chrome / Safari agar bisa mengunduh seluruh gambar pilihan atau paket ZIP sekali klik!",
+      cdnModalEyebrow: "RUTE GAMBAR",
+      cdnModalTitle: "Jalur Pengiriman Gambar",
+      cdnModeCascade: "Jalur Utama Aktif",
+      cdnModePinned: "Dipilih Manual",
+      cdnCauseLabel: "Mekanisme Rute",
+      cdnRiskLabel: "Batasan & Risiko",
+      cdnStateActive: "Aktif",
+      cdnStateReady: "Siaga",
+      cdnStateLocked: "Terproteksi",
+      cdnStateDown: "Tidak Tersedia",
+      cdnLockedBanner: "Jalur langsung ??? ini telah dipensiunkan dan tidak lagi melayani trafik.",
+      cdnDownBanner: "Pemeriksaan kesehatan gagal. Node ini tidak tersedia dan trafik otomatis dialihkan ke jalur cadangan.",
+      cdnOkBanner: "Terhubung melalui jalur cadangan yang dipilih manual.",
+      cdnRetryBtn: "Uji Ulang",
+      cdnRestorePrimaryBtn: "Kembali ke Utama",
+      cdnRouteManualTip: "Tips: Jika gambar gagal dimuat atau diunduh, ketuk node lain yang sehat untuk berpindah jalur secara manual.",
+    },
   };
 
   const MOOD_RULES = [
-    { match: ["哭", "哀", "伤心", "难过", "委屈", "可怜"], en: "Crying / Sad", jp: "泣き・悲しみ", kr: "울음/슬픔" },
-    { match: ["脸红", "害羞", "羞羞", "2-羞", "3-害羞", "2-害羞"], en: "Blush / Shy", jp: "照れ・赤面", kr: "홍조/부끄러움" },
-    { match: ["猫猫", "猫耳"], en: "Cat Ears (Bonus)", jp: "猫耳（おまけ）", kr: "고양이 귀" },
-    { match: ["怒", "生气", "气鼓鼓", "傲娇"], en: "Angry / Tsundere", jp: "怒り・ツンデレ", kr: "화남/츤데레" },
-    { match: ["喜", "开心", "高兴", "笑", "可爱", "Wink"], en: "Happy / Smile", jp: "喜び・笑顔", kr: "기쁨/미소" },
-    { match: ["阴沉", "黑脸", "负面", "战损"], en: "Gloomy / Dark", jp: "陰鬱・闇", kr: "어두움/흑화" },
-    { match: ["涩涩", "好康", "舔嘴", "暴露"], en: "Teasing / Flirty", jp: "誘惑・いたずら", kr: "장난/유혹" },
-    { match: ["眼镜", "无眼镜", "去眼镜"], en: "Glasses Variant", jp: "メガネ差分", kr: "안경 차분" },
-    { match: ["怪", "整活", "头套", "屑"], en: "Meme / Smug", jp: "ネタ・ドヤ顔", kr: "개그/능글" },
-    { match: ["惊", "慌乱", "烦恼", "呆", "失神"], en: "Shocked / Dazed", jp: "驚き・呆然", kr: "놀람/멍함" },
-    { match: ["常态", "常规", "平常", "基础"], en: "Normal / Base", jp: "通常", kr: "기본" },
+    { match: ["哭", "哀", "伤心", "难过", "委屈", "可怜"], en: "Crying / Sad", jp: "泣き・悲しみ", kr: "울음/슬픔", id: "Menangis / Sedih" },
+    { match: ["脸红", "害羞", "羞羞", "2-羞", "3-害羞", "2-害羞"], en: "Blush / Shy", jp: "照れ・赤面", kr: "홍조/부끄러움", id: "Tersipu / Malu" },
+    { match: ["猫猫", "猫耳"], en: "Cat Ears (Bonus)", jp: "猫耳（おまけ）", kr: "고양이 귀", id: "Telinga Kucing (Bonus)" },
+    { match: ["怒", "生气", "气鼓鼓", "傲娇"], en: "Angry / Tsundere", jp: "怒り・ツンデレ", kr: "화남/츤데레", id: "Marah / Tsundere" },
+    { match: ["喜", "开心", "高兴", "笑", "可爱", "Wink"], en: "Happy / Smile", jp: "喜び・笑顔", kr: "기쁨/미소", id: "Senang / Senyum" },
+    { match: ["阴沉", "黑脸", "负面", "战损"], en: "Gloomy / Dark", jp: "陰鬱・闇", kr: "어두움/흑화", id: "Murung / Gelap" },
+    { match: ["涩涩", "好康", "舔嘴", "暴露"], en: "Teasing / Flirty", jp: "誘惑・いたずら", kr: "장난/유혹", id: "Menggoda / Jahil" },
+    { match: ["眼镜", "无眼镜", "去眼镜"], en: "Glasses Variant", jp: "メガネ差分", kr: "안경 차분", id: "Varian Kacamata" },
+    { match: ["怪", "整活", "头套", "屑"], en: "Meme / Smug", jp: "ネタ・ドヤ顔", kr: "개그/능글", id: "Meme / Sombong" },
+    { match: ["惊", "慌乱", "烦恼", "呆", "失神"], en: "Shocked / Dazed", jp: "驚き・呆然", kr: "놀람/멍함", id: "Terkejut / Bengong" },
+    { match: ["常态", "常规", "平常", "基础"], en: "Normal / Base", jp: "通常", kr: "기본", id: "Normal / Dasar" },
   ];
 
   const COUNTRY_TO_LANG = {
@@ -808,6 +964,7 @@
     MO: "zh_tw",
     JP: "jp",
     KR: "kr",
+    ID: "id",
   };
 
   const PLAT_LABELS = {
@@ -1374,6 +1531,7 @@
   }
 
   function getSchoolName(schoolObj, lang = state.lang) {
+    if (lang === "id" && schoolObj.id === "Extra") return "Lainnya";
     return schoolObj.names[lang] || schoolObj.names.en || schoolObj.id;
   }
 
@@ -1431,6 +1589,7 @@
         en: "Primary route served through the Cloudflare global edge cache, answering requests from nearby PoPs with lower latency.",
         jp: "Cloudflare のグローバルエッジキャッシュ経由で配信し、最寄りの拠点から応答して遅延を抑えます。",
         kr: "Cloudflare 글로벌 엣지 캐시를 통해 배포하며, 가장 가까운 거점에서 응답해 지연을 줄입니다.",
+        id: "Jalur utama melalui cache edge global Cloudflare yang melayani permintaan dari node terdekat agar latensi lebih rendah.",
       },
       risk: {
         zh_cn: "部分冷门节点首次回源耗时略长；异常爬虫标识或第三方盗链来源头（Referer）可能触发 WAF 防护拦截（HTTP 403）。",
@@ -1438,6 +1597,7 @@
         en: "First cold fetch on less-trafficked edge PoPs is slightly slower; malformed scraper headers or hotlink Referers trigger WAF 403 blocks.",
         jp: "未キャッシュ地域への初回配信はやや遅延する場合があります。また、不正なクローラUAや外部直リンクは WAF（403）で遮断されます。",
         kr: "미캐시 지역의 초기 조회는 다소 느릴 수 있으며, 비정상 크롤러 UA 및 외부 핫링크 Referer는 WAF 403으로 차단될 수 있습니다.",
+        id: "Akses pertama pada node yang jarang dikunjungi sedikit lebih lambat; header scraper tidak valid atau hotlink Referer akan diblokir WAF (HTTP 403).",
       },
     },
     r2: {
@@ -1448,6 +1608,7 @@
         en: "Reserved direct ??? origin route, now retired; normal traffic always stays on the edge-cache path above.",
         jp: "予備の ??? オリジン直結経路です。現在は廃止され、通常の配信は上のエッジキャッシュ経路のみを使用します。",
         kr: "예비 ??? 원본 직접 경로로, 현재 종료되었습니다. 일반 트래픽은 항상 위의 엣지 캐시 경로를 사용합니다.",
+        id: "Jalur langsung ke origin ??? yang dicadangkan, kini telah dipensiunkan; trafik normal selalu memakai jalur cache edge di atas.",
       },
       risk: {
         zh_cn: "没有边缘缓存加速，跨区访问延迟更高；当前不可用。",
@@ -1455,6 +1616,7 @@
         en: "No edge caching, so cross-region latency is higher; currently unavailable.",
         jp: "エッジキャッシュがないため地域間の遅延が大きくなります。現在は利用できません。",
         kr: "엣지 캐시가 없어 지역 간 지연이 더 높습니다. 현재 사용할 수 없습니다.",
+        id: "Tanpa percepatan cache edge sehingga latensi lintas wilayah lebih tinggi; saat ini tidak tersedia.",
       },
     },
     mirror_jsdelivr: {
@@ -1465,6 +1627,7 @@
         en: "Routes through jsDelivr multi-CDN over our self-hosted 68,406-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
         jp: "独自に保有する全68,406枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
         kr: "자체 유지 중인 68,406장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+        id: "Menyalurkan repositori mirror GitHub mandiri berisi 68,406 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
       },
       risk: {
         zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
@@ -1472,6 +1635,7 @@
         en: "First-access cold files incur ~500ms+ origin pull delay; sustained bursts may encounter jsDelivr public fair-use throttling.",
         jp: "初回キャッシュ取得時に数百ミリ秒の遅延が生じるほか、高負荷アクセス時には jsDelivr のレート制限に達する場合があります。",
         kr: "미캐시 파일 첫 조회 시 수백 ms의 지연이 발생할 수 있으며, 과부하 시 jsDelivr 공용 트래픽 제한이 적용될 수 있습니다.",
+        id: "File yang belum ter-cache mengalami jeda penarikan awal sekitar beberapa ratus ms; lonjakan akses tinggi dapat terkena batas laju publik jsDelivr.",
       },
     },
     mirror_github: {
@@ -1482,6 +1646,7 @@
         en: "Direct raw.githubusercontent.com fallback to the self-owned mirror repository, keeping archive-consistent sprites online even without intermediate CDNs.",
         jp: "仲介 CDN が利用できない場合に自前ミラーの GitHub Raw へ直接接続し、本家リポジトリの状態に左右されず同一差分を取得します。",
         kr: "중계 CDN 장애 시 원 저장소 상태와 무관하게 자체 미러의 GitHub Raw 원본으로 직접 연결하여 동일한 차분을 수신합니다.",
+        id: "Cadangan langsung ke raw.githubusercontent.com dari repositori mirror mandiri, menjaga konsistensi arsip tetap tersedia meski CDN perantara mengalami gangguan.",
       },
       risk: {
         zh_cn: "单文件下载耗时较高，中国大陆等部分网络环境直连可能受限；高频连续请求时可能受 GitHub Raw 频次限制。",
@@ -1489,6 +1654,7 @@
         en: "Slower single-asset transfer rate, prone to regional throttling in mainland China, and subject to GitHub Raw request rate limits.",
         jp: "単体取得速度が他経路より低く、地域制限によるタイムアウトや高頻度アクセス時の GitHub 側レート制限を受ける恐れがあります。",
         kr: "단일 파일 전송 속도가 느리고 일부 지역에서 접속이 제한될 수 있으며, 대량 요청 시 GitHub Raw 속도 제한에 걸릴 수 있습니다.",
+        id: "Kecepatan transfer per file lebih lambat, rawan pembatasan di jaringan tertentu, serta tunduk pada batas frekuensi permintaan GitHub Raw.",
       },
     },
     jsdelivr: {
@@ -1499,6 +1665,7 @@
         en: "Secondary external fallback serving upstream MoeTalk via jsDelivr multi-CDN if all self-hosted ??? and mirror routes become unreachable.",
         jp: "自前 ???・独自ミラーの全系統が不通になった際の外部フェイルオーバーとして、本家 MoeTalk を jsDelivr 経由で配信します。",
         kr: "자체 ??? 및 자체 미러 회선이 모두 불안정할 경우, 상위 오픈소스 MoeTalk 저장소를 jsDelivr 멀티 CDN으로 중계하는 외부 예비 경로입니다.",
+        id: "Cadangan eksternal melalui multi-CDN jsDelivr ke repositori GitHub sumber MoeTalk apabila seluruh jalur ??? dan mirror mandiri tidak dapat dijangkau.",
       },
       risk: {
         zh_cn: "强依赖上游仓库目录结构；若上游删改或本站后续独家扩充/水印版本与上游不同步，可能存在版本或缺图差异。",
@@ -1506,6 +1673,7 @@
         en: "Coupled to upstream MoeTalk structure; archive-exclusive packs, watermarked builds, or upstream restructures may cause mismatches.",
         jp: "本家リポジトリ構成に依存するため、本家側の変更や本サイト独自追加分・透かし版とは差分が生じる場合があります。",
         kr: "상위 저장소 구조에 의존하므로 원본 변경이나 본 아카이브 독점·워터마크 버전과는 차이가 발생할 수 있습니다.",
+        id: "Bergantung pada struktur repositori MoeTalk; perubahan di sumber atau paket eksklusif arsip ini dapat menimbulkan perbedaan isi.",
       },
     },
     github: {
@@ -1516,6 +1684,7 @@
         en: "Final last-resort fallback connecting directly to upstream MoeTalk's GitHub Raw endpoint when every prior CDN and mirror fails.",
         jp: "全 CDN・ミラー経路が到達不能な極限状態向けの最終バックアップとして、本家 MoeTalk の GitHub Raw へ直接接続します。",
         kr: "앞선 모든 CDN과 자체 미러가 차단된 극단적 상황에서 원작자 MoeTalk GitHub Raw 원본에 직접 접속하는 최종 비상 경로입니다.",
+        id: "Jalur cadangan terakhir yang terhubung langsung ke GitHub Raw milik MoeTalk jika seluruh CDN dan mirror sebelumnya gagal diakses.",
       },
       risk: {
         zh_cn: "响应延迟最高、中国大陆网络直连受限，且同样受上游结构变动与独占差异同步影响。",
@@ -1523,6 +1692,7 @@
         en: "Highest latency, frequently throttled or blocked in mainland China, and subject to upstream structural differences.",
         jp: "応答速度が最も遅く地域制限を受けやすいほか、本家リポジトリ側の構成変更による影響を受けます。",
         kr: "응답 지연이 가장 크며 일부 지역에서 차단될 수 있고, 상위 저장소 구조 변동에 따른 차이를 겪을 수 있습니다.",
+        id: "Latensi paling tinggi, mudah dibatasi pada beberapa jaringan regional, serta terdampak jika terjadi perubahan struktur di repositori sumber.",
       },
     },
   };
@@ -1869,7 +2039,7 @@
   function formatHeroTitle(rawText) {
     const escaped = escapeHtmlText(rawText);
     return escaped.replace(
-      /(非官方|非公式|Unofficial|비공식)/g,
+      /(非官方|非公式|Unofficial|비공식|Tidak Resmi)/g,
       '<span class="hero-unofficial">$1</span>'
     );
   }
@@ -1877,14 +2047,14 @@
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
     return escaped.replace(
-      /(^|[^\w,])(68,406|145|11|5)(?=[^\w]|$)/g,
+      /(^|[^\w,])(68,406|145|11|6|5)(?=[^\w]|$)/g,
       '$1<span class="hero-num">$2</span>'
     );
   }
 
   function formatNonCommercialHtml(rawText) {
     const match = String(rawText || "").match(
-      /^(.*?\s*)(严禁转售牟利|嚴禁轉售牟利|no resale|転売不可|재판매 금지)$/
+      /^(.*?\s*)(严禁转售牟利|嚴禁轉售牟利|no resale|転売不可|재판매 금지|dilarang dijual kembali)$/
     );
     if (!match) {
       return `<span class="hero-nc-text">${escapeHtmlText(rawText)}</span>`;
@@ -2535,7 +2705,7 @@
             ? ((ch._creatorCounts && ch._creatorCounts[creatorFilter]) || 0)
             : ch.totalSprites;
           const mainName = getCharName(ch);
-          const subName = state.lang === "en" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
+          const subName = state.lang === "en" || state.lang === "id" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
           const active = ch.cid === state.selectedCid ? "active" : "";
           const delay = Math.min(idx * 10, 200);
           return `
@@ -4073,6 +4243,7 @@
     const mtab = state.modalTab;
     const statLabels = {
       en: ["Sprites", "Students"],
+      id: ["Gambar", "Murid"],
       zh: ["差分", "学生"],
       jp: ["差分", "生徒"],
       kr: ["표정", "학생"],
@@ -4243,6 +4414,37 @@
           <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다. <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
           <p>2차 창작물 활용 시에는 공식 2차 창작 가이드라인을 준수해 주시기 바랍니다. 공식 권리자로부터 게시 중단이나 삭제 요청이 있을 경우 상단의 X(<strong>@cabal312512_</strong>)로 연락해 주시면 확인 즉시 지체 없이 삭제 조치하겠습니다.</p>
         </div>`,
+      id: `
+        <div class="modal-section">
+          <h3>1. Hak Kreator Komunitas &amp; Pencantuman Kredit</h3>
+          <p>Seluruh 68,406 gambar ekspresi kustom buatan penggemar ini merupakan hak milik 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
+          <ul>
+            <li><strong>Diperbolehkan:</strong> Video fan non-komersial, konten YouTube/TikTok, cerita MomoTalk, dan meme komunitas.</li>
+            <li><strong>Dilarang:</strong> Penjualan ulang komersial, distribusi paket aset berbayar, atau pelatihan model AI generatif tanpa izin tertulis dari kreator aslinya.</li>
+            <li><strong>Permintaan Koreksi &amp; Penghapusan:</strong> Arsip ini dibuat murni atas rasa hormat terhadap karya para kreator tanpa niat melanggar hak apa pun. Apabila penayangan karya Anda menimbulkan ketidaknyamanan atau kekhawatiran hak cipta, kami memohon maaf sebesar-besarnya — silakan hubungi saya melalui X (Twitter) di bawah dan kami akan segera memperbarui kredit atau menghapusnya tanpa syarat.</li>
+          </ul>
+          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
+            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+            <div class="maintainer-meta">
+              <div class="maintainer-title">
+                <span class="maintainer-x-badge">𝕏</span>
+                <strong>@cabal312512_</strong>
+              </div>
+              <div class="maintainer-sub">Hubungi via X (Twitter) · Koreksi kredit &amp; penghapusan</div>
+            </div>
+            <span class="maintainer-arrow">↗</span>
+          </a>
+        </div>
+        <div class="modal-section">
+          <h3>2. Proyek Open-Source Sumber &amp; Pengembangan Berkelanjutan</h3>
+          <p>Berkas gambar dan metadata murid multibahasa dikurasi dari proyek open-source <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a> (<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>), yang merupakan turunan dari <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>. Ke depannya, arsip ini juga akan terus menghimpun paket ekspresi buatan penggemar dari kreator dan sumber komunitas lainnya.</p>
+        </div>
+        <div class="modal-section">
+          <h3>3. Penafian Hak Kekayaan Intelektual Resmi</h3>
+          <p>Seluruh hak kekayaan intelektual resmi atas game <em>Blue Archive</em>—termasuk dunia cerita, desain karakter, nama, lambang sekolah, aset seni, dan merek dagang—sepenuhnya milik eksklusif <strong>NEXON Games</strong> dan <strong>Yostar</strong> (beserta entitas operasional regional terkait). Situs ini tidak mengklaim hak kekayaan intelektual resmi apa pun.</p>
+          <p>Situs ini dijalankan secara independen sebagai arsip komunitas penggemar non-profit. Seluruh ekspresi yang dimuat adalah karya turunan tidak resmi buatan kreator komunitas, <strong>bukan aset resmi game serta tidak berafiliasi, disetujui, atau disponsori oleh pihak resmi mana pun</strong>.</p>
+          <p>Harap patuhi pedoman karya turunan (fan-work) resmi saat menggunakan gambar ini. Jika pemegang hak resmi menghendaki penghapusan konten apa pun, silakan hubungi pengelola melalui X (<strong>@cabal312512_</strong>) di atas dan konten terkait akan segera dihapus tanpa syarat.</p>
+        </div>`,
     };
 
     els.modalBody.innerHTML = `
@@ -4271,6 +4473,37 @@
 
   const CHANGELOG_ENTRIES = [
     {
+      date: "2026-11-26",
+      title: {
+        zh_cn: "新增印尼语支持与 IP 自动切换",
+        zh_tw: "新增印尼語支援與 IP 自動切換",
+        en: "Indonesian Language & IP Auto-Switch",
+        jp: "インドネシア語対応と IP 自動切替を追加",
+        kr: "인도네시아어 지원 및 IP 자동 전환 추가",
+        id: "Dukungan Bahasa Indonesia & Deteksi IP Otomatis",
+      },
+      items: {
+        zh_cn: [
+          "全站界面、版权免责弹窗、线路说明与更新日志现已完整支持印尼语（Indonesia），并支持根据印尼 IP 自动切换。",
+        ],
+        zh_tw: [
+          "全站介面、版權免責彈窗、線路說明與更新日誌現已完整支援印尼語（Indonesia），並支援依據印尼 IP 自動切換。",
+        ],
+        en: [
+          "Added full Indonesian (Bahasa Indonesia) UI, disclaimer, route details, and changelog translations with automatic IP detection for Indonesia.",
+        ],
+        jp: [
+          "画面全体・免責事項・ルート案内・更新履歴のインドネシア語翻訳を追加し、インドネシア IP での自動切替に対応しました。",
+        ],
+        kr: [
+          "전체 인터페이스·면책 조항·경로 안내·업데이트 로그에 인도네시아어를 추가하고 인도네시아 IP 자동 전환을 지원합니다.",
+        ],
+        id: [
+          "Menambahkan dukungan penuh Bahasa Indonesia untuk antarmuka, penafian hak cipta, info jalur CDN, dan log pembaruan beserta deteksi otomatis berdasarkan IP Indonesia.",
+        ],
+      },
+    },
+    {
       date: "2026-11-25",
       title: {
         zh_cn: "交互体验与按钮细节打磨",
@@ -4278,6 +4511,7 @@
         en: "Interaction & Button Detail Polish",
         jp: "操作性とボタン細部の調整",
         kr: "상호작용 및 버튼 세부 다듬기",
+        id: "Penyempurnaan Interaksi & Detail Tombol",
       },
       items: {
         zh_cn: [
@@ -4300,6 +4534,10 @@
           "학원 필터를 전 기기 한 줄 스크롤(PC 마우스 드래그 지원)로 통일하고 모바일 상단 배치를 정리했습니다.",
           "선택 칩과 주요 파란 버튼 질감을 다듬고 안내 점멸 타이밍을 동기화했습니다.",
         ],
+        id: [
+          "Menyatukan filter sekolah menjadi satu baris gulir di semua perangkat (mendukung seret mouse di PC) serta merapikan header kreator di ponsel.",
+          "Memperhalus tampilan tombol biru utama dan chip sekolah aktif, serta menyinkronkan animasi kilau panduan.",
+        ],
       },
     },
     {
@@ -4310,6 +4548,7 @@
         en: "Sprite Cleanup & UI Polish",
         jp: "差分整理と UI 調整",
         kr: "차분 정리 및 UI 다듬기",
+        id: "Pembersihan Gambar & Penyempurnaan UI",
       },
       items: {
         zh_cn: [
@@ -4332,6 +4571,10 @@
           { text: "공식 원본과 외형이 완전히 일치할 수 있는 이미지 53장을 추가 제외해 총 68,406장으로 갱신.", red: true },
           "제작자 X 카드를 추가하고 상태등·제작자 목록·반응형 세부 표현을 다듬었습니다.",
         ],
+        id: [
+          { text: "Menghapus 53 gambar tambahan yang tampilannya diduga identik sepenuhnya dengan aset resmi, memperbarui total arsip menjadi 68,406.", red: true },
+          "Menambahkan kartu ikuti X kreator serta memperhalus lampu status, sorotan kreator, dan detail responsif.",
+        ],
       },
     },
     {
@@ -4342,6 +4585,7 @@
         en: "Layout & Notice Copy Polish",
         jp: "レイアウトと案内文言の調整",
         kr: "레이아웃 및 안내 문구 개선",
+        id: "Perbaikan Tata Letak & Teks Pemberitahuan",
       },
       items: {
         zh_cn: [
@@ -4364,6 +4608,10 @@
           { text: "공식과 외형이 완전히 일치할 수 있는 이미지 총 211장을 검수·제외하여 총 68,459장으로 갱신했습니다.", red: true },
           "데스크톱 안내·X 카드 배치와 다국어 면책 및 이용 문구를 다듬었습니다.",
         ],
+        id: [
+          { text: "Meninjau dan menghapus 211 gambar yang tampilannya diduga identik sepenuhnya dengan aset resmi, memperbarui total arsip menjadi 68,459.", red: true },
+          "Merapikan tata letak pengumuman & kartu X di desktop serta menyempurnakan penafian multibahasa.",
+        ],
       },
     },
     {
@@ -4374,6 +4622,7 @@
         en: "Security Hardening & API Stability",
         jp: "セキュリティ保護と API 安定性の強化",
         kr: "보안 보호 및 API 안정성 강화",
+        id: "Penguatan Keamanan Situs & Stabilitas API",
       },
       items: {
         zh_cn: [
@@ -4391,6 +4640,9 @@
         kr: [
           "엣지 방화벽 보호, 리소스 경로 검증 및 API 게이트웨이 보안을 강화하여 탐색과 일괄 내보내기 안정성을 높였습니다.",
         ],
+        id: [
+          "Memperkuat aturan firewall edge, validasi jalur berkas gambar, dan isolasi gateway API agar penjelajahan dan ekspor massal lebih stabil.",
+        ],
       },
     },
     {
@@ -4401,6 +4653,7 @@
         en: "New Kei & Seia Sets + Live Telemetry Lights",
         jp: "ケイ・セイア新規差分とリンク表示灯の刷新",
         kr: "케이·세이아 신규 차분 및 상태 표시등 개선",
+        id: "Set Baru Kei & Seia + Lampu Telemetri Langsung",
       },
       items: {
         zh_cn: [
@@ -4423,6 +4676,10 @@
           { text: "케이(수영복) 321장·세이아 276장 차분을 추가하여 총 68,670장이 되었습니다.", red: true },
           "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거했습니다.",
         ],
+        id: [
+          { text: "Menambahkan 321 gambar baru Kei (Baju Renang) dan 276 gambar baru Seia, menjadikan total arsip 68,670.", red: true },
+          "Keempat lampu telemetri kini menampilkan sinyal asli (API / D1 / CDN gambar / latensi edge) tanpa permintaan ganda.",
+        ],
       },
     },
     {
@@ -4433,6 +4690,7 @@
         en: "Sprite Likes, Download Popover & Creator Notice",
         jp: "差分いいね・ダウンロード詳細・制作者案内更新",
         kr: "표정 차분 좋아요 · 다운로드 팝오버 및 제작자 안내 업데이트",
+        id: "Suka Gambar, Popover Unduhan & Pemberitahuan Kreator",
       },
       items: {
         zh_cn: [
@@ -4455,6 +4713,10 @@
           "차분별 하트 좋아요 및 애니메이션 카운터, 누적 다운로드 상세 팝오버를 추가했습니다.",
           "자체 미러 우선 페일오버 순서를 적용하고 제작자 스포트라이트 안내 배너를 갱신했습니다.",
         ],
+        id: [
+          "Menambahkan tombol suka per gambar dengan animasi penghitung serta popover rincian total unduhan.",
+          "Memprioritaskan mirror mandiri pada jalur cadangan dan memperbarui spanduk kredit serta catatan AI kreator.",
+        ],
       },
     },
     {
@@ -4465,6 +4727,7 @@
         en: "6-Tier Route Failover & UI Polish",
         jp: "6段階ルート冗長化・UI改善",
         kr: "6단계 이미지 경로 및 UI 개선",
+        id: "Cadangan Jalur CDN 6-Tingkat & Penyempurnaan UI",
       },
       items: {
         zh_cn: [
@@ -4487,6 +4750,10 @@
           "6단계 자동 페일오버 전송 및 상태 표시등 경로 패널과 자체 미러 저장소를 연동했습니다.",
           "제작자 스포트라이트 반응형 배치, 상업 이용 금지 배지, 업데이트 로그 및 누적 다운로드 카운터를 추가했습니다.",
         ],
+        id: [
+          "Menambahkan pengiriman cadangan otomatis 6-tingkat dengan panel pemilih jalur dan repositori mirror GitHub mandiri.",
+          "Menyempurnakan tata letak responsif Sorotan Kreator, lencana non-komersial, log pembaruan, dan penghitung unduhan.",
+        ],
       },
     },
     {
@@ -4497,6 +4764,7 @@
         en: "Mobile Save Flow & In-App WebView Fixes",
         jp: "モバイル保存対応・アプリ内ブラウザ最適化",
         kr: "모바일 저장 및 인앱 브라우저 개선",
+        id: "Adaptasi Simpan Ponsel & Perbaikan Browser Dalam Aplikasi",
       },
       items: {
         zh_cn: [
@@ -4519,6 +4787,10 @@
           "X·인앱 브라우저용 저장 안내 시트 및 프록시 첨부 다운로드를 구현했습니다.",
           "모바일 스크롤과 스테이지 분할 바 조작성을 개선하고 GPU 부하를 낮췄습니다.",
         ],
+        id: [
+          "Menambahkan lembar panduan simpan untuk browser dalam aplikasi (X/WeChat, dll.), unduhan proksi, serta berbagi bawaan.",
+          "Memperhalus guliran ponsel, bilah geser pratinjau, dan mengurangi beban GPU di perangkat seluler.",
+        ],
       },
     },
     {
@@ -4529,6 +4801,7 @@
         en: "Initial Archive Launch",
         jp: "アーカイブ初版公開",
         kr: "아카이브 첫 공개",
+        id: "Peluncuran Perdana Arsip",
       },
       items: {
         zh_cn: [
@@ -4545,6 +4818,9 @@
         ],
         kr: [
           "11명 제작자의 145명 학생·68,073장 차분 수록, 5개 언어 검색, 무손실 PNG 변환 및 ZIP 일괄 저장을 지원합니다.",
+        ],
+        id: [
+          "Diluncurkan dengan 68,073 gambar ekspresi dari 145 murid karya 11 kreator, mendukung pencarian multibahasa, konversi PNG, dan paket ZIP.",
         ],
       },
     },
@@ -6027,6 +6303,8 @@
     const openModal = () => {
       state.modalTab = state.lang.startsWith("zh")
         ? "zh"
+        : state.lang === "id"
+        ? "id"
         : state.lang === "jp"
         ? "jp"
         : state.lang === "kr"

@@ -7,6 +7,7 @@ const COUNTRY_TO_LANG = {
   MO: "zh_tw",
   JP: "jp",
   KR: "kr",
+  ID: "id",
 };
 
 export async function handleGeo(request) {

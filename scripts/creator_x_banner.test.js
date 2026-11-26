@@ -41,11 +41,12 @@ check("banner has X svg", HTML.includes('<svg viewBox="0 0 24 24"'), true);
 // ---- i18n coverage ----
 for (const key of ["creatorNewsTag", "creatorNewsTitle", "creatorNewsDesc", "creatorNewsCta"]) {
   const count = (APP.match(new RegExp(key + ":", "g")) || []).length;
-  check(`${key} in 5 languages`, count, 5);
+  check(`${key} in 6 languages`, count, 6);
 }
 check("zh_cn announcement copy", APP.includes("人名or朽神RM 开通 X 啦！"), true);
 check("en announcement copy", APP.includes("人名or朽神RM is now on X!"), true);
-check("desc uses {pct} placeholder", (APP.match(/creatorNewsDesc: "[^"]*\{pct\}[^"]*"/g) || []).length, 5);
+check("id announcement copy", APP.includes("人名or朽神RM kini hadir di X!"), true);
+check("desc uses {pct} placeholder", (APP.match(/creatorNewsDesc: "[^"]*\{pct\}[^"]*"/g) || []).length, 6);
 check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的图片都出自他手"), true);
 
 // ---- pure share helper ----

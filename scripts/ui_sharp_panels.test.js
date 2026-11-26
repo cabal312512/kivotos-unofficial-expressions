@@ -183,7 +183,7 @@ check("notices row side-by-side on desktop (MomoTalk peeking avatar + speech bub
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261125-07", HTML.includes("style.css?v=20261125-07") && HTML.includes("app.js?v=20261125-07"), true);
+check("version 20261126-01", HTML.includes("style.css?v=20261126-01") && HTML.includes("app.js?v=20261126-01"), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
@@ -194,10 +194,10 @@ check("parenthetical official-appearance caveats removed", !HTML.includes("accid
 check("updated 68,406 sprite count across UI", HTML.includes("68,406") && !HTML.includes("68,448") && !HTML.includes("68,459") && !HTML.includes("68,670") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,448") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,459") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,670"), true);
 const cdnMetaBlock = (APP.match(/const CDN_TIER_META = \{[\s\S]*?\n  \};/) || [""])[0];
 const cdnLockedLines = APP.match(/cdnLockedBanner:\s*"[^"]*"/g) || [];
-check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaBlock) && cdnLockedLines.length === 5 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);
+check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaBlock) && cdnLockedLines.length === 6 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);
 check("cdn redacted question marks styled red", APP.includes("function formatCdnRedactedHtml(") && CSS.includes(".cdn-redacted-q {") && /\.cdn-redacted-q\s*\{[^}]*color:\s*#dc2626/.test(CSS), true);
 check("cdn route manual tip in html & css", HTML.includes('class="cdn-route-footer-tip"') && HTML.includes('data-i18n="cdnRouteManualTip"') && CSS.includes(".cdn-route-footer-tip {") && CSS.includes("border-left: 3px solid var(--azure);") && !HTML.includes("telemetry-switch-route-btn"), true);
-check("cdn route manual tip i18n 5 langs", (APP.match(/cdnRouteManualTip:/g) || []).length === 5, true);
+check("cdn route manual tip i18n 6 langs", (APP.match(/cdnRouteManualTip:/g) || []).length === 6, true);
 check("no quota wording in UI", ["quota", "额度", "額度", "无限额", "無限額", "永不受限", "No limits", "制限なし", "무제한", "1,000 万", "10M/mo"].every((k) => !APP.includes(k)), true);
 check("prod prefers free /cdn-cgi/trace before /api/geo", APP.indexOf('fetch("/cdn-cgi/trace"') < APP.indexOf('apiUrl("/api/geo")'), true);
 check("429 rate-limit does not condemn tier", APP.includes("err.status !== 429") && APP.includes("resp.status !== 429"), true);
@@ -220,6 +220,11 @@ check("spotlight removes swipe pill, moves collapse to top row with icon, deskto
 check("mobile collapse hides subtitle, WebP copy syncs button & Ctrl+C does not hijack text copy", compactHeader.includes(".spotlight-section.is-collapsed .section-hint") && APP.includes('section.classList.toggle("is-collapsed"') && APP.includes("function canCopyWebp()") && APP.includes("t(\"copyImage\")") && APP.includes("if (e.ctrlKey || e.metaKey || e.altKey) {") && APP.includes("window.getSelection"), true);
 check("hint dots breathe slowly in synced phase with scoped will-change & on-demand school drag listeners", cssLf.includes("@keyframes hintDotCorePulse") && cssLf.includes("@keyframes hintDotAuraPulse") && cssLf.includes("--hint-dot-delay") && APP.includes("function syncHintDotBreathPhase(") && APP.includes('window.removeEventListener("mousemove", onMouseMove)') && APP.includes("if (w === nextW && h === nextH) return;") && cssLf.includes(".lang-cluster.lang-flash::after,\n.control-group-box.hint-flash::after"), true);
 check("UI copy accurately describes lossless PNG instead of transparent PNG", ["transparent PNG", "Transparent Checkerboard", "无损转透明", "保留透明背景", "透過PNG", "透過 PNG", "투명 PNG"].every((s) => !HTML.includes(s) && !APP.includes(s)), true);
+const i18nObjMatch = APP.match(/const I18N = (\{[\s\S]*?\n  \});/);
+const i18nObj = i18nObjMatch ? new Function("return " + i18nObjMatch[1])() : null;
+const enKeys = i18nObj ? Object.keys(i18nObj.en) : [];
+const idMissingKeys = i18nObj && i18nObj.id ? enKeys.filter((k) => !(k in i18nObj.id) || !String(i18nObj.id[k]).trim()) : ["MISSING_I18N_ID"];
+check("Indonesian i18n complete & wired with IP auto-detection", idMissingKeys.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
