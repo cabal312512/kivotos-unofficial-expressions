@@ -202,7 +202,7 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 | 7.7 | 无构建、无 CI；有本地 Node 测试脚本（`scripts/*.test.js`，手动运行，含 UI 直角面板/CSS 完整性守卫）；`app.js` 单文件 5,662 行 | 回归风险靠人工 | 改动小步化：每次只动一个功能块 + 跑测试脚本 + 本地/线上抽样验证 + 更新版本号 |
 | 7.8 | 下载计数口径 = 导出次数累计（含 ZIP 内张数），非访客数 | 指标易被误读 | 对外表述统一为「累计导出」 |
 | 7.9 | `.cache\` 内有历史残留（chrome 配置、debug json、npm 缓存等） | 占空间/易混淆 | 清理前确认无引用；清理不影响仓库 |
-| 7.10 | `CHANGELOG_ENTRIES` 是手写 5 语数组（11-21 已补一条） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（5 语齐全） |
+| 7.10 | `CHANGELOG_ENTRIES` 是手写 6 语数组（11-26 已新增印尼语） | 发版忘记更新会显示旧日志 | 后续照旧：有面向用户的改动时同步加一条（6 语齐全） |
 | 7.11 | **上游更新识别口径**：只认 `GameData/BLDA/Version/Version.json`（数据版本）；`MoeData/Version/Version.json`（App 版本）可能长期不变；GitHub 提交信息可能只是一个 `.`；GitLab 已停更；`moetalk.xiyihan.cn` 是旧快照 | 容易误判「上游没更新」 | 先比数据版本 → 再 diff `Char.json` 找新增页 → 按「页面首字段=目录后缀、第二字段+1=张数」定位目录与数量 |
 | 7.12 | **R2 + API 全链路防刷架构（2026-11-22 第二批已落地）**：zone `somethingnicehere.com` 现已用满 **5/5 条免费自定义 WAF 规则**（规则 1–3 护 `ba-cdn`：脚本/空 UA、盗链、query 拦截；规则 4–5 护 `ba-api`：脚本/空 UA、伪造 Referer、未知路径、非 GET/POST/OPTIONS 及无/跨域 Origin 的 POST）+ 1 条限速（`ba-cdn` 每 IP 600 req/10s）；`r2.dev` 公共访问与 Worker `workers.dev`/`preview_urls` 均已关闭；Pages 已移除 `functions/` 实现 **100% 纯静态**。Cloudflare 免费 Zone Cache Rules 不会在 Worker Custom Domain 前生效，GET 由 Worker 内 `caches.default` 缓冲。预算提醒（$1）Cloudflare 无公开 API，仍需在 Dashboard → Billing → Billable Usage → Budget alerts 手动创建（**唯一未完成的手动待办**）。 | 防 `pages.dev` 裸奔刷配额、防 cache-busting 刷 R2 账单、防盗链、防脚本扫图与伪造请求 | **图片 URL 以后绝对不能加 query 参数**，否则会被 WAF 403；`r2.dev` 与 `workers.dev` 保持关闭；改 WAF 规则前先看 `.cache/zone-security-backup/*_waf_batch2_final.json`（已占满 5/5 配额，新增规则须合并旧规则） |
 
@@ -220,6 +220,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 ---
 
 ## 9. 状态日志（最新在最上）
+
+- **2026-11-26 17:19 +08（批次 51，代码 `5b6baf5` / Pages `a6705e75` / Worker `f254dcd7` / 版本 `20261126-01`）**：
+  - 全站新增印度尼西亚语（`id` / Bahasa Indonesia）完整本地化 + 印尼 IP 自动切换：
+    - 前后端 IP 映射同步加入 `ID: "id"`（[app.js](public/js/app.js) `/cdn-cgi/trace` + [geo.js](worker/src/geo.js) `/api/geo`）；新增 `#lang-select` `Indonesia` 选项与 `#credits-modal` `Indonesia` Tab；补齐 `I18N.id` 全部键值、11 条情绪标签、`Extra -> Lainnya` 学院名、6 层 `CDN_TIER_META` 说明、3 层印尼语免责声明、全部 9 条历史日志译文及 6 语 `2026-11-26` 新日志，同步更新 `README.md` 及测试守卫，版本号升至 `20261126-01`。
+    - 验证与线上验收：8 组单测 **333 passed, 0 failed**，`geo.js` 7/7 映射断言与桌面/手机 `?country=ID` 浏览器实测全通过；已同步部署 Worker `f254dcd7-ebc7-43db-81c2-833a0f65b854` 与 Pages `a6705e75`，线上 `/`、`css`、`js` SHA256 逐字节一致（`8CD2406DC9C05752` / `A50796B2E15F807B` / `2E48FD811EBBB0AD`），`/api/geo` 返回 HTTP `200`。
 
 - **2026-11-25 20:53 +08（批次 50，代码 `e111ca9` / Pages `4b45fd63` / Worker `c99b63ba` / 版本 `20261125-07`）**：
   - 全站 5 语与 README 修正「透明 PNG」误导表述：

@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261125-07` / `app.js?v=20261125-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `4b45fd63`（`v=20261125-07`）；账号唯一 Worker `kivotos-archive-api` Version `c99b63ba-99af-45d4-8e4a-efc6823312c5`
+- 线上版本：`style.css?v=20261126-01` / `app.js?v=20261126-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `a6705e75`（`v=20261126-01`）；账号唯一 Worker `kivotos-archive-api` Version `f254dcd7-ebc7-43db-81c2-833a0f65b854`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261125-07`；首页与 css/js SHA256 逐字节一致，2026-11-25 20:53 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261126-01`；首页与 css/js SHA256 逐字节一致，2026-11-26 17:19 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-26 17:19 · 批次 51：全站新增印度尼西亚语（Bahasa Indonesia）本地化与印尼 IP 自动切换（版本 `20261126-01`）
+- 完成了什么：基于 Cloudflare Web Analytics 显示印度尼西亚为第二大访客地区（`5,560` 次访问），在前端（[app.js](public/js/app.js) `/cdn-cgi/trace` 映射 `ID: "id"`）与后端 Worker（[geo.js](worker/src/geo.js) `COUNTRY_TO_LANG` 新增 `ID: "id"`）同步支持印尼 IP 自动切换印尼语；新增完整 `I18N.id`（与 `I18N.en` 100% 键对齐）、11 个情绪标签（`MOOD_RULES`）、`Extra` 学院名译为 `Lainnya`、6 层图床说明（`CDN_TIER_META`）、3 层 Credits & 免责声明（含 `#credits-modal` `Indonesia` Tab）、全部 9 条历史日志的印尼语翻译及 `2026-11-26` 6 语新日志、标题 `Tidak Resmi` 高亮、窄屏非商用尾句换行、列表副标题 `JP · ZH` 显示与 `README.md` 6 语更新；版本升至 `20261126-01`。
+- 关键文件/组件：`worker/src/geo.js`、`public/index.html`、`public/js/app.js`、`README.md`、`scripts/changelog_pill.test.js`、`scripts/creator_x_banner.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **333 passed, 0 failed**，`worker/src/geo.js` ESM 7/7 国家映射测试通过，桌面（`1440×900`）与手机（`390×844`）浏览器 `?country=ID` 全流程实测通过（0 应用 JS 报错）；提交 `5b6baf5` 已推送并部署 Worker `f254dcd7-ebc7-43db-81c2-833a0f65b854` 与 Pages `a6705e75`，线上 `/`、`css`、`js` SHA256 逐字节一致且 `/api/geo` 返回 HTTP `200`。
 
 ## 2026-11-25 20:53 · 批次 50：全站 5 语与 README 去除「透明 PNG」误导表述（版本 `20261125-07`）
 - 完成了什么：抽样核验 MoeTalk 上游源（`1,205` 张）与全 11 位作者目录（`1,071` 张）均为纯白底 `RGB` 图片（无 Alpha 通道）后，将 [index.html](public/index.html)、[app.js](public/js/app.js) 5 语简介/保存提示/日韩 Credits/11.18 日志以及 [README.md](README.md) 中的「无损转透明 PNG / transparent PNG / 保留透明背景 / 透過 PNG / 투명 PNG」与 `Transparent Checkerboard` 统一修正为准确的无损 PNG（Lossless PNG / Checkerboard Grid）表述（同时将 README 旧计数顺手更新为 `68,406`）；版本升至 `20261125-07`。
