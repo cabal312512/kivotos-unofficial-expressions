@@ -240,7 +240,7 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
         if req_path == "/api/geo":
             qs = urllib.parse.parse_qs(parsed.query)
             mock_cc = (qs.get("country", [""])[0] or "").upper()
-            cc_map = {"CN": "zh_cn", "TW": "zh_tw", "HK": "zh_tw", "MO": "zh_tw", "JP": "jp", "KR": "kr"}
+            cc_map = {"CN": "zh_cn", "TW": "zh_tw", "HK": "zh_tw", "MO": "zh_tw", "JP": "jp", "KR": "kr", "ID": "id"}
             valid_cc = mock_cc if mock_cc and mock_cc not in {"XX", "T1"} else None
             payload = json.dumps({
                 "country": valid_cc,

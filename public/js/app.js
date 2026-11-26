@@ -479,7 +479,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持 6 语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -791,7 +791,7 @@
       heroEyebrow: "ARSIP SCHALE · SPRITE BUATAN KOMUNITAS",
       heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
       heroDesc:
-        "Menghimpun 68,406 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar ulang secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian 6 bahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
+        "Menghimpun 68,406 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
       heroNcTag: "NON-KOMERSIAL",
       heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
       changelogBtn: "Log Pembaruan",
@@ -802,7 +802,7 @@
       changelogTotalDownloads: "Total Unduhan",
       changelogSourceGlobal: "Global",
       changelogSourceLocal: "Lokal",
-      changelogSourcePending: "D1 Menunggu",
+      changelogSourcePending: "Menunggu D1",
       downloadsModalTitle: "Total Ekspor Kumulatif",
       downloadsUnitLabel: "ekspor",
       downloadsModalDesc:
@@ -842,7 +842,7 @@
       setsBubble: "Ganti kostum & set ekspresi",
       clearCreatorFilter: "Tampilkan Semua Kreator ✕",
       collapseBtn: "Ciutkan",
-      expandBtn: "Bentangkan",
+      expandBtn: "Perluas",
       searchPlaceholder: "Cari Yuuka, 优香, ユウカ, 유우카, Seminar...",
       sortShortSprites: "Terbanyak",
       sortShortName: "A–Z",
@@ -860,8 +860,8 @@
       splitterRestore: "Tarik atau Ketuk untuk Buka Pratinjau",
       splitterBubble: "↕ Tarik ke atas untuk perluas grid",
       stageShortcuts: "Klik Miniatur · ← → Ganti · Gulir untuk Zoom",
-      selectSprite: "+ Keranjang",
-      selectedSprite: "✓ Di Keranjang",
+      selectSprite: "+ Pilih",
+      selectedSprite: "✓ Dipilih",
       copyPng: "Salin PNG",
       copyWebp: "Salin WebP",
       copyImage: "Salin Gambar",
@@ -869,7 +869,7 @@
       downloadPng: "Unduh PNG",
       downloadWebp: "Unduh WebP",
       selectAllVisible: "☑ Pilih Semua",
-      deselectAllVisible: "☐ Batal",
+      deselectAllVisible: "☐ Batal Pilih",
       filterLabelPlaceholder: "Filter # atau emosi...",
       allMoods: "Semua Emosi",
       footerTitle: "Kivotos Expression Archive (Etalase Open-Source MIT)",
@@ -952,7 +952,7 @@
     { match: ["阴沉", "黑脸", "负面", "战损"], en: "Gloomy / Dark", jp: "陰鬱・闇", kr: "어두움/흑화", id: "Murung / Gelap" },
     { match: ["涩涩", "好康", "舔嘴", "暴露"], en: "Teasing / Flirty", jp: "誘惑・いたずら", kr: "장난/유혹", id: "Menggoda / Jahil" },
     { match: ["眼镜", "无眼镜", "去眼镜"], en: "Glasses Variant", jp: "メガネ差分", kr: "안경 차분", id: "Varian Kacamata" },
-    { match: ["怪", "整活", "头套", "屑"], en: "Meme / Smug", jp: "ネタ・ドヤ顔", kr: "개그/능글", id: "Meme / Sombong" },
+    { match: ["怪", "整活", "头套", "屑"], en: "Meme / Smug", jp: "ネタ・ドヤ顔", kr: "개그/능글", id: "Meme / Tengil" },
     { match: ["惊", "慌乱", "烦恼", "呆", "失神"], en: "Shocked / Dazed", jp: "驚き・呆然", kr: "놀람/멍함", id: "Terkejut / Bengong" },
     { match: ["常态", "常规", "平常", "基础"], en: "Normal / Base", jp: "通常", kr: "기본", id: "Normal / Dasar" },
   ];
@@ -4417,7 +4417,7 @@
       id: `
         <div class="modal-section">
           <h3>1. Hak Kreator Komunitas &amp; Pencantuman Kredit</h3>
-          <p>Seluruh 68,406 gambar ekspresi kustom buatan penggemar ini merupakan hak milik 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
+          <p>Seluruh 68,406 gambar ekspresi kustom buatan penggemar ini merupakan hak cipta 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
           <ul>
             <li><strong>Diperbolehkan:</strong> Video fan non-komersial, konten YouTube/TikTok, cerita MomoTalk, dan meme komunitas.</li>
             <li><strong>Dilarang:</strong> Penjualan ulang komersial, distribusi paket aset berbayar, atau pelatihan model AI generatif tanpa izin tertulis dari kreator aslinya.</li>
@@ -4436,7 +4436,7 @@
           </a>
         </div>
         <div class="modal-section">
-          <h3>2. Proyek Open-Source Sumber &amp; Pengembangan Berkelanjutan</h3>
+          <h3>2. Proyek Open-Source Sumber &amp; Koleksi Berkelanjutan</h3>
           <p>Berkas gambar dan metadata murid multibahasa dikurasi dari proyek open-source <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a> (<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>), yang merupakan turunan dari <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>. Ke depannya, arsip ini juga akan terus menghimpun paket ekspresi buatan penggemar dari kreator dan sumber komunitas lainnya.</p>
         </div>
         <div class="modal-section">
@@ -4677,7 +4677,7 @@
           "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거했습니다.",
         ],
         id: [
-          { text: "Menambahkan 321 gambar baru Kei (Baju Renang) dan 276 gambar baru Seia, menjadikan total arsip 68,670.", red: true },
+          { text: "Menambahkan 321 gambar baru Kei (Swimsuit) dan 276 gambar baru Seia, menjadikan total arsip 68,670.", red: true },
           "Keempat lampu telemetri kini menampilkan sinyal asli (API / D1 / CDN gambar / latensi edge) tanpa permintaan ganda.",
         ],
       },
@@ -4727,7 +4727,7 @@
         en: "6-Tier Route Failover & UI Polish",
         jp: "6段階ルート冗長化・UI改善",
         kr: "6단계 이미지 경로 및 UI 개선",
-        id: "Cadangan Jalur CDN 6-Tingkat & Penyempurnaan UI",
+        id: "Cadangan Jalur CDN 6 Tingkat & Penyempurnaan UI",
       },
       items: {
         zh_cn: [
@@ -4751,7 +4751,7 @@
           "제작자 스포트라이트 반응형 배치, 상업 이용 금지 배지, 업데이트 로그 및 누적 다운로드 카운터를 추가했습니다.",
         ],
         id: [
-          "Menambahkan pengiriman cadangan otomatis 6-tingkat dengan panel pemilih jalur dan repositori mirror GitHub mandiri.",
+          "Menambahkan pengiriman cadangan otomatis 6 tingkat dengan panel pemilih jalur dan repositori mirror GitHub mandiri.",
           "Menyempurnakan tata letak responsif Sorotan Kreator, lencana non-komersial, log pembaruan, dan penghitung unduhan.",
         ],
       },

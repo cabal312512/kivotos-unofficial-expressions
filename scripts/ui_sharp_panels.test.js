@@ -183,7 +183,7 @@ check("notices row side-by-side on desktop (MomoTalk peeking avatar + speech bub
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261126-01", HTML.includes("style.css?v=20261126-01") && HTML.includes("app.js?v=20261126-01"), true);
+check("version 20261126-02", HTML.includes("style.css?v=20261126-02") && HTML.includes("app.js?v=20261126-02"), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
@@ -224,7 +224,15 @@ const i18nObjMatch = APP.match(/const I18N = (\{[\s\S]*?\n  \});/);
 const i18nObj = i18nObjMatch ? new Function("return " + i18nObjMatch[1])() : null;
 const enKeys = i18nObj ? Object.keys(i18nObj.en) : [];
 const idMissingKeys = i18nObj && i18nObj.id ? enKeys.filter((k) => !(k in i18nObj.id) || !String(i18nObj.id[k]).trim()) : ["MISSING_I18N_ID"];
-check("Indonesian i18n complete & wired with IP auto-detection", idMissingKeys.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali"), true);
+const DEV_SERVER = fs.readFileSync(path.join(__dirname, "dev_server.py"), "utf8");
+const idPlaceholderMismatch = i18nObj && i18nObj.id
+  ? enKeys.filter((k) => {
+      const enPh = (String(i18nObj.en[k] || "").match(/\{[^}]+\}/g) || []).sort().join(",");
+      const idPh = (String(i18nObj.id[k] || "").match(/\{[^}]+\}/g) || []).sort().join(",");
+      return enPh !== idPh;
+    })
+  : ["MISSING_I18N_ID"];
+check("Indonesian i18n complete, unambiguous & wired with IP auto-detection", idMissingKeys.length === 0 && idPlaceholderMismatch.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && DEV_SERVER.includes('"ID": "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali") && APP.includes("digambar dari nol") && !APP.includes("digambar ulang") && !APP.includes("Keranjang") && !APP.includes("pencarian 6 bahasa") && !APP.includes("支持 6 语搜索"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
