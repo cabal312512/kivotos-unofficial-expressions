@@ -221,6 +221,12 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-26 17:29 +08（批次 52，代码 `a745fdc` / Pages `1be635cb` / Worker `f254dcd7` / 版本 `20261126-02`）**：
+  - 印尼语深度复查消歧 + 本地开发服 `/api/geo` 补齐：
+    - 消除 [app.js](public/js/app.js) 印尼语与简中描述中的事实/语义歧义：`digambar ulang` → `digambar dari nol`（避免「重绘临摹」误解）、`pencarian 6 bahasa` / `支持 6 语搜索` → `pencarian multibahasa` / `支持多语搜索`、`+ Keranjang` / `✓ Di Keranjang` → `+ Pilih` / `✓ Dipilih`（避免非商用站出现电商购物车歧义）、`Batal` → `Batal Pilih`、`D1 Menunggu` → `Menunggu D1`、`Bentangkan` → `Perluas`、`Meme / Sombong` → `Meme / Tengil`、`hak milik` → `hak cipta`、`Pengembangan Berkelanjutan` → `Koleksi Berkelanjutan`、`Kei (Baju Renang)` → `Kei (Swimsuit)`、`6-Tingkat` → `6 Tingkat`。
+    - [dev_server.py](scripts/dev_server.py) `/api/geo` 补齐 `"ID": "id"`；[ui_sharp_panels.test.js](scripts/ui_sharp_panels.test.js) 增加占位符一致性与防回归守卫；版本升至 `20261126-02`。
+    - 验证与线上验收：8 组单测 **333 passed, 0 failed**；Pages `1be635cb` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致（`6F14CB1E9F89902B` / `A50796B2E15F807B` / `5CEFCB90DAB5FC0C`）。
+
 - **2026-11-26 17:19 +08（批次 51，代码 `5b6baf5` / Pages `a6705e75` / Worker `f254dcd7` / 版本 `20261126-01`）**：
   - 全站新增印度尼西亚语（`id` / Bahasa Indonesia）完整本地化 + 印尼 IP 自动切换：
     - 前后端 IP 映射同步加入 `ID: "id"`（[app.js](public/js/app.js) `/cdn-cgi/trace` + [geo.js](worker/src/geo.js) `/api/geo`）；新增 `#lang-select` `Indonesia` 选项与 `#credits-modal` `Indonesia` Tab；补齐 `I18N.id` 全部键值、11 条情绪标签、`Extra -> Lainnya` 学院名、6 层 `CDN_TIER_META` 说明、3 层印尼语免责声明、全部 9 条历史日志译文及 6 语 `2026-11-26` 新日志，同步更新 `README.md` 及测试守卫，版本号升至 `20261126-01`。
