@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261126-02` / `app.js?v=20261126-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `1be635cb`（`v=20261126-02`）；账号唯一 Worker `kivotos-archive-api` Version `f254dcd7-ebc7-43db-81c2-833a0f65b854`
+- 线上版本：`style.css?v=20261127-01` / `app.js?v=20261127-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `08bcef48`（`v=20261127-01`）；账号唯一 Worker `kivotos-archive-api` Version `f254dcd7-ebc7-43db-81c2-833a0f65b854`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261126-02`；首页与 css/js SHA256 逐字节一致，2026-11-26 17:29 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261127-01`；首页与 css/js SHA256 逐字节一致，2026-11-27 12:49 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-27 12:49 · 批次 53：提示栏三栏对称排版 + 翡翠 HUD 绿卡装饰 + 手机提示卡合并与 11.27 更新日志（版本 `20261127-01`）
+- 完成了什么：桌面端（`>=1025px`）将公告区改为「使用声明—朽神 X 关注卡—AI 提示」居中三栏等高对称排版，左右两卡统一样式与尺寸并去除左侧蓝线，改用夏莱四角 L 形角标、内嵌双线蓝图框、顶底双色饰条、左下斜纹饰带、`MEMO // 01`·`MEMO // 02` 头部修饰及光环水印；正中绿色卡同步去除左侧绿色竖线，保持内部图文不变下补齐同系翡翠 L 形角标、薄荷双线内框、斜纹点阵与背景光环；手机端（`<=699px`）将两张蓝色提示卡合二为一为单张无缝 HUD 卡（保留单表头与内部分隔线）；保留三组弹窗原样不变，新增 6 语 `2026-11-27` 更新日志与 `11.27` 徽标，版本升至 `20261127-01`。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`scripts/changelog_pill.test.js`、`scripts/creator_x_banner.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：8 组单测 **334 passed, 0 failed**，无头浏览器实测桌面（`1440×900` & `1200×800` 多语）三栏等高对称（`97.73px` / `450.4px` 双翼 + 中心误差 `0px`）、手机（`390×844`）两蓝卡 `0px` 无缝合并且 0 应用报错；提交 `6f064b8` 已推送并部署 Pages `08bcef48`，线上 `/`、`css`、`js` SHA256 逐字节一致。
 
 ## 2026-11-26 17:29 · 批次 52：印尼语全量复检消歧与本地 dev_server Geo 补齐（版本 `20261126-02`）
 - 完成了什么：逐项复查全部语言分支、占位符与印尼语自然表达，消除多处潜在歧义并补齐本地开发服映射：① `heroDesc` 修正 `digambar ulang`（易误解为临摹重绘）为 `digambar dari nol`（独立绘制），并将 `pencarian 6 bahasa` / 简中 `支持 6 语搜索` 统一修正为准确的 `pencarian multibahasa` / `支持多语搜索`（角色检索底库为 5 语脚本+拼音）；② `selectSprite` / `selectedSprite` 去除易产生电商「购物车」联想的 `Keranjang`，改为 `+ Pilih` / `✓ Dipilih`，`deselectAllVisible` 由 `Batal` 改为更明确的 `Batal Pilih`；③ 润色 `Menunggu D1`、`Perluas`、`Meme / Tengil`、`hak cipta`、`Koleksi Berkelanjutan`、`Kei (Swimsuit)` 及 EYD `6 Tingkat`；④ [dev_server.py](scripts/dev_server.py) `/api/geo` 补齐 `"ID": "id"`；版本升至 `20261126-02` 并扩充单测守卫。

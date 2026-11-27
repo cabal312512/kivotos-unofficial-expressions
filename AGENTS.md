@@ -221,6 +221,11 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-27 12:49 +08（批次 53，代码 `6f064b8` / Pages `08bcef48` / Worker `f254dcd7` / 版本 `20261127-01`）**：
+  - 公告栏桌面三栏对称排版 + 翡翠绿卡 HUD 装饰 + 手机端双蓝卡合并（三组弹窗按要求回退原样）：
+    - [index.html](public/index.html) & [style.css](public/css/style.css)：桌面端 `.notices-dock-row` 为 `minmax(0, 1fr) clamp(416px, 32vw, 466px) minmax(0, 1fr)` 三栏等高居中（左使用声明、中绿卡、右 AI 提示），统一去除左竖线并以静态渐变/轻量 SVG 装饰四角 L 标、双线内框、头部刻度与背景光环水印（含 `contain: layout paint style`）；`<=699px` 手机端隐藏下卡重复头与上卡水印并将渐变衔接为 `#fcfdff`，合并成单张卡片；新增 6 语 `2026-11-27` [app.js](public/js/app.js) 日志，版本号升至 `20261127-01`。
+    - 验证与线上验收：8 组单测 **334 passed, 0 failed**，桌面与手机实测零截断、零横向溢出、三弹窗回退完整无异常；Pages `08bcef48` 上线后 `/`、`css`、`js` SHA256 与本地逐字节一致（`E73F534C54C4F69B` / `4E5D463F68767C88` / `40A8EE017D281AC5`），`/api/downloads` 返回 HTTP `200`（D1 `362,681`）。
+
 - **2026-11-26 17:29 +08（批次 52，代码 `a745fdc` / Pages `1be635cb` / Worker `f254dcd7` / 版本 `20261126-02`）**：
   - 印尼语深度复查消歧 + 本地开发服 `/api/geo` 补齐：
     - 消除 [app.js](public/js/app.js) 印尼语与简中描述中的事实/语义歧义：`digambar ulang` → `digambar dari nol`（避免「重绘临摹」误解）、`pencarian 6 bahasa` / `支持 6 语搜索` → `pencarian multibahasa` / `支持多语搜索`、`+ Keranjang` / `✓ Di Keranjang` → `+ Pilih` / `✓ Dipilih`（避免非商用站出现电商购物车歧义）、`Batal` → `Batal Pilih`、`D1 Menunggu` → `Menunggu D1`、`Bentangkan` → `Perluas`、`Meme / Sombong` → `Meme / Tengil`、`hak milik` → `hak cipta`、`Pengembangan Berkelanjutan` → `Koleksi Berkelanjutan`、`Kei (Baju Renang)` → `Kei (Swimsuit)`、`6-Tingkat` → `6 Tingkat`。
