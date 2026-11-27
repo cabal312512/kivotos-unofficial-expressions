@@ -1639,64 +1639,133 @@ body {
   flex-wrap: wrap;
 }
 
-/* Calm Flat Kivotos Creator Respect & Attribution Ribbon */
+/* Schale Daylight Architectural HUD Twin Notice Cards */
 .spotlight-respect-banner {
   position: relative;
-  display: grid;
-  grid-template-columns: 3px minmax(0, 1fr);
-  align-items: stretch;
-  gap: 0 11px;
-  width: 100%;
-  margin: 0 0 12px;
-  padding: 10px 14px 10px 12px;
-  border-radius: 0 !important;
-  background: linear-gradient(100deg, rgba(241, 248, 255, 0.94) 0%, rgba(252, 254, 255, 0.97) 100%);
-  border: 1px solid rgba(18, 138, 250, 0.22);
-  box-shadow: none;
-}
-
-.respect-accent-line {
-  width: 3px;
-  border-radius: 0 !important;
-  background: linear-gradient(180deg, #38bdf8 0%, #128afa 100%);
-  opacity: 0.85;
-}
-
-.respect-text {
-  margin: 0;
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.55;
-  letter-spacing: 0.01em;
-  color: #2f4d73;
+  justify-content: flex-start;
+  gap: 6px;
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px 11px 14px;
+  border-radius: 0 !important;
+  overflow: hidden;
+  contain: layout paint style;
+  background-color: #f6fbff;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 174, 239, 0.16) 0 3px,
+      transparent 3px 6px
+    ),
+    linear-gradient(90deg, rgba(0, 174, 239, 0.62) 0%, rgba(18, 138, 250, 0.16) 100%),
+    linear-gradient(90deg, rgba(18, 138, 250, 0.16) 0%, rgba(0, 174, 239, 0.62) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 32%),
+    radial-gradient(rgba(18, 138, 250, 0.14) 0.75px, transparent 0.75px),
+    linear-gradient(135deg, rgba(243, 249, 255, 0.96) 0%, rgba(255, 255, 255, 0.99) 50%, rgba(234, 245, 255, 0.95) 100%);
+  background-size:
+    56px 5px,
+    38px 2px,
+    38px 2px,
+    100% 100%,
+    11px 11px,
+    100% 100%;
+  background-position:
+    bottom 4px left 12px,
+    top 0 left 16px,
+    bottom 0 right 16px,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+  border: 1px solid rgba(18, 138, 250, 0.25);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 4px 14px -9px rgba(14, 72, 160, 0.18);
+  transition: border-color 0.18s ease;
 }
 
-.respect-clause-main {
-  display: block;
+.spotlight-respect-banner:hover {
+  border-color: rgba(0, 174, 239, 0.44);
+}
+
+/* Precision 4-corner Schale L-brackets + side drafting ticks in a single static paint layer */
+.spotlight-respect-banner::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    linear-gradient(#00aeef, #00aeef),
+    linear-gradient(#00aeef, #00aeef),
+    linear-gradient(#128afa, #128afa),
+    linear-gradient(#128afa, #128afa),
+    linear-gradient(#128afa, #128afa),
+    linear-gradient(#128afa, #128afa),
+    linear-gradient(#00aeef, #00aeef),
+    linear-gradient(#00aeef, #00aeef),
+    linear-gradient(rgba(0, 174, 239, 0.48), rgba(0, 174, 239, 0.48)),
+    linear-gradient(rgba(0, 174, 239, 0.48), rgba(0, 174, 239, 0.48));
+  background-size:
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    4px 1.5px,
+    4px 1.5px;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right,
+    left 0 top 50%,
+    right 0 top 50%;
+  background-repeat: no-repeat;
+}
+
+/* Delicate inset blueprint double-frame hairline */
+.spotlight-respect-banner::after {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border: 1px solid rgba(18, 138, 250, 0.11);
+  border-radius: 0 !important;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.notice-card-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
 }
 
 .respect-tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  margin-right: 6px;
-  padding: 0 6px;
+  padding: 1px 6px;
   border-radius: 0 !important;
-  background: #0ea5e9;
+  background: linear-gradient(135deg, #0ea5e9 0%, #128afa 100%);
   border: 0;
   color: #ffffff;
-  font-size: 0.6rem;
+  font-size: 0.59rem;
   font-weight: 800;
-  line-height: 1.6;
+  line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: none;
-  vertical-align: 1px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
   user-select: none;
   flex-shrink: 0;
 }
@@ -1709,64 +1778,89 @@ body {
   background: #ffffff;
 }
 
-.respect-text-body {
-  color: #33517a;
-  font-weight: 600;
+.notice-hud-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: rgba(18, 92, 178, 0.68);
+  white-space: nowrap;
+  user-select: none;
+  flex-shrink: 0;
 }
 
-.respect-credit-line {
+.notice-head-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  min-width: 12px;
+  background: linear-gradient(90deg, rgba(18, 138, 250, 0.28) 0%, rgba(0, 174, 239, 0.08) 100%);
+}
+
+.notice-head-glyph {
   display: block;
-  width: 100%;
-  padding-top: 5px;
-  border-top: 1px solid rgba(18, 138, 250, 0.16);
-  color: #0b5cab;
-  font-weight: 600;
+  flex-shrink: 0;
+  color: #0ea5e9;
+  opacity: 0.85;
 }
 
-.respect-clause-credit,
-.respect-clause-illegal {
+.respect-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  min-width: 0;
+  display: block;
+  text-align: left;
+  font-size: 0.725rem;
+  font-weight: 600;
+  line-height: 1.58;
+  letter-spacing: 0.01em;
+  color: #294a73;
+}
+
+.respect-text-body,
+.respect-clause-credit {
   color: inherit;
   font-weight: inherit;
 }
 
 .respect-clause-illegal {
-  margin-left: 8px;
+  display: inline;
+  margin-left: 6px;
+  color: #0b5cab;
+  font-weight: 700;
 }
 
-.respect-filigree {
-  display: none;
+.notice-card-watermark {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  z-index: 0;
+  color: #128afa;
+  opacity: 0.17;
+  pointer-events: none;
 }
 
 @media (max-width: 768px) {
   .spotlight-respect-banner {
-    grid-template-columns: 2px minmax(0, 1fr);
-    gap: 0 10px;
-    padding: 10px 12px 10px 10px;
-    margin-bottom: 10px;
-  }
-
-  .respect-tag {
-    display: flex;
-    width: fit-content;
-    margin: 0 0 5px;
+    padding: 9px 11px 10px;
+    gap: 5px;
   }
 
   .respect-text {
-    align-items: flex-start;
     text-align: left;
     font-size: 0.71rem;
-    line-height: 1.6;
-    gap: 6px;
-  }
-
-  .respect-credit-line {
-    padding-top: 5px;
-    text-align: left;
+    line-height: 1.58;
   }
 
   .respect-clause-illegal {
     display: inline;
-    margin-left: 0;
+    margin-left: 5px;
+  }
+
+  .notice-card-watermark {
+    width: 44px;
+    height: 44px;
+    opacity: 0.12;
   }
 }
 
@@ -2932,7 +3026,7 @@ body {
   color: #ffffff;
 }
 
-/* ==================== Creator X Announcement Banner (sharp HUD, centered) ==================== */
+/* ==================== Creator X Announcement Banner (Schale Emerald HUD, centered) ==================== */
 .creator-news-banner {
   position: relative;
   align-self: center;
@@ -2942,31 +3036,108 @@ body {
   width: auto;
   max-width: min(920px, 100%);
   margin: 0 auto;
-  padding: 11px 16px 11px 15px;
-  border-radius: 0;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 46%),
-    linear-gradient(112deg, #ecfdf5 0%, #f2fdf8 48%, #dcfce7 100%);
-  border: 1px solid rgba(16, 185, 129, 0.38);
+  padding: 10px 15px 11px 15px;
+  border-radius: 0 !important;
+  contain: layout paint style;
+  background-color: #f3fef9;
+  background-image:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(16, 185, 129, 0.16) 0 3px,
+      transparent 3px 6px
+    ),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.62) 0%, rgba(5, 150, 105, 0.16) 100%),
+    linear-gradient(90deg, rgba(5, 150, 105, 0.16) 0%, rgba(16, 185, 129, 0.62) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 34%),
+    radial-gradient(rgba(16, 185, 129, 0.14) 0.75px, transparent 0.75px),
+    linear-gradient(135deg, rgba(242, 253, 248, 0.97) 0%, rgba(252, 255, 254, 0.99) 50%, rgba(220, 250, 236, 0.95) 100%);
+  background-size:
+    56px 5px,
+    38px 2px,
+    38px 2px,
+    100% 100%,
+    11px 11px,
+    100% 100%;
+  background-position:
+    bottom 4px left 12px,
+    top 0 left 16px,
+    bottom 0 right 16px,
+    0 0,
+    0 0,
+    0 0;
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+  border: 1px solid rgba(16, 185, 129, 0.34);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 6px 18px -14px rgba(5, 150, 105, 0.5);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 4px 14px -9px rgba(5, 150, 105, 0.24);
   overflow: hidden;
+  transition: border-color 0.18s ease;
 }
 
+.creator-news-banner:hover {
+  border-color: rgba(16, 185, 129, 0.56);
+}
+
+/* Precision 4-corner emerald L-brackets + side drafting ticks (left vertical bar removed) */
 .creator-news-banner::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 3px;
-  background: linear-gradient(180deg, #34d399 0%, #10b981 55%, #059669 100%);
+  inset: -1px;
+  pointer-events: none;
+  z-index: 2;
+  background-image:
+    linear-gradient(#10b981, #10b981),
+    linear-gradient(#10b981, #10b981),
+    linear-gradient(#059669, #059669),
+    linear-gradient(#059669, #059669),
+    linear-gradient(#059669, #059669),
+    linear-gradient(#059669, #059669),
+    linear-gradient(#10b981, #10b981),
+    linear-gradient(#10b981, #10b981),
+    linear-gradient(rgba(16, 185, 129, 0.5), rgba(16, 185, 129, 0.5)),
+    linear-gradient(rgba(16, 185, 129, 0.5), rgba(16, 185, 129, 0.5));
+  background-size:
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    4px 1.5px,
+    4px 1.5px;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right,
+    left 0 top 50%,
+    right 0 top 50%;
+  background-repeat: no-repeat;
 }
 
-/* Corner ticks intentionally removed (clean edge). */
+/* Delicate inset mint blueprint double-frame hairline */
 .creator-news-banner::after {
-  display: none;
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  border: 1px solid rgba(16, 185, 129, 0.14);
+  border-radius: 0 !important;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.creator-news-watermark {
+  position: absolute;
+  right: 54px;
+  top: 2px;
+  z-index: 0;
+  color: #10b981;
+  opacity: 0.14;
+  pointer-events: none;
 }
 
 .creator-news-avatar-slot {
@@ -3307,8 +3478,12 @@ body {
     height: 32px;
   }
 
-  .creator-news-banner::after {
-    display: none;
+  .creator-news-watermark {
+    right: 6px;
+    top: 4px;
+    width: 44px;
+    height: 44px;
+    opacity: 0.12;
   }
 }
 
@@ -3321,55 +3496,206 @@ body {
   }
 }
 
-/* ==================== Notices Side-by-Side Row (Desktop: Notice Left, MomoTalk X Card Right) ==================== */
+/* ==================== Tri-Panel Notices Row (Desktop: Credit Left | Green X Center | AI Right) ==================== */
 .notices-dock-row {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   width: 100%;
 }
 
-.notices-dock-row .spotlight-respect-banner {
-  margin: 0;
+.notices-dock-row .creator-news-banner {
+  order: 1;
+}
+
+.notices-dock-row .notice-card-ai {
+  order: 2;
+}
+
+.notices-dock-row .notice-card-credit {
+  order: 3;
+}
+
+/* Mobile (<= 699px): Merge the two blue notice cards seamlessly into ONE unified Schale HUD card */
+@media (max-width: 699px) {
+  .notices-dock-row {
+    gap: 0;
+  }
+
+  .notices-dock-row .notice-card-ai {
+    margin-top: 9px;
+    padding: 9px 11px 7px;
+    border-bottom: 0;
+    box-shadow: none;
+    background-image:
+      linear-gradient(90deg, rgba(0, 174, 239, 0.62) 0%, rgba(18, 138, 250, 0.16) 100%),
+      radial-gradient(rgba(18, 138, 250, 0.14) 0.75px, transparent 0.75px),
+      linear-gradient(180deg, #f4faff 0%, #fcfdff 100%);
+    background-size:
+      38px 2px,
+      11px 11px,
+      100% 100%;
+    background-position:
+      top 0 left 16px,
+      0 0,
+      0 0;
+    background-repeat:
+      no-repeat,
+      repeat,
+      no-repeat;
+  }
+
+  .notices-dock-row .notice-card-ai::before {
+    background-image:
+      linear-gradient(#00aeef, #00aeef),
+      linear-gradient(#00aeef, #00aeef),
+      linear-gradient(#128afa, #128afa),
+      linear-gradient(#128afa, #128afa);
+    background-size:
+      12px 2px, 2px 12px,
+      12px 2px, 2px 12px;
+    background-position:
+      top left, top left,
+      top right, top right;
+  }
+
+  .notices-dock-row .notice-card-ai::after {
+    bottom: 0;
+    border-bottom: 0;
+  }
+
+  .notices-dock-row .notice-card-ai .notice-hud-code,
+  .notices-dock-row .notice-card-ai .notice-card-watermark,
+  .notices-dock-row .notice-card-credit .notice-card-head {
+    display: none;
+  }
+
+  .notices-dock-row .notice-card-credit {
+    padding: 0 11px 10px;
+    border-top: 0;
+    box-shadow: none;
+    background-image:
+      repeating-linear-gradient(
+        -45deg,
+        rgba(0, 174, 239, 0.16) 0 3px,
+        transparent 3px 6px
+      ),
+      linear-gradient(90deg, rgba(18, 138, 250, 0.16) 0%, rgba(0, 174, 239, 0.62) 100%),
+      radial-gradient(rgba(18, 138, 250, 0.14) 0.75px, transparent 0.75px),
+      linear-gradient(180deg, #fcfdff 0%, #ebf5ff 100%);
+    background-size:
+      56px 5px,
+      38px 2px,
+      11px 11px,
+      100% 100%;
+    background-position:
+      bottom 4px left 12px,
+      bottom 0 right 16px,
+      0 0,
+      0 0;
+    background-repeat:
+      no-repeat,
+      no-repeat,
+      repeat,
+      no-repeat;
+  }
+
+  .notices-dock-row .notice-card-credit::before {
+    background-image:
+      linear-gradient(#128afa, #128afa),
+      linear-gradient(#128afa, #128afa),
+      linear-gradient(#00aeef, #00aeef),
+      linear-gradient(#00aeef, #00aeef);
+    background-size:
+      12px 2px, 2px 12px,
+      12px 2px, 2px 12px;
+    background-position:
+      bottom left, bottom left,
+      bottom right, bottom right;
+  }
+
+  .notices-dock-row .notice-card-credit::after {
+    top: 0;
+    border-top: 0;
+  }
+
+  .notices-dock-row .notice-card-credit .respect-text {
+    padding-top: 7px;
+    border-top: 1px solid rgba(18, 138, 250, 0.16);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1024px) {
+  .notices-dock-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .notices-dock-row .creator-news-banner {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    order: 0;
+  }
+
+  .notices-dock-row .notice-card-credit {
+    grid-column: 1;
+    grid-row: 2;
+    order: 0;
+    height: 100%;
+  }
+
+  .notices-dock-row .notice-card-ai {
+    grid-column: 2;
+    grid-row: 2;
+    order: 0;
+    height: 100%;
+  }
 }
 
 @media (min-width: 1025px) {
   .notices-dock-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(420px, 33vw, 470px);
+    grid-template-columns: minmax(0, 1fr) clamp(416px, 32vw, 466px) minmax(0, 1fr);
     gap: 12px;
     align-items: stretch;
   }
 
-  .notices-dock-row .spotlight-respect-banner {
+  .notices-dock-row .notice-card-credit {
     grid-column: 1;
     grid-row: 1;
+    order: 0;
     height: 100%;
-  }
-
-  .notices-dock-row .respect-text {
-    justify-content: center;
   }
 
   .notices-dock-row .creator-news-banner {
     grid-column: 2;
     grid-row: 1;
+    order: 0;
     width: 100%;
     max-width: none;
     margin: 0;
     height: 100%;
     align-self: stretch;
-    background-image:
-      radial-gradient(rgba(16, 185, 129, 0.14) 0.8px, transparent 0.8px),
-      linear-gradient(125deg, #f3fef9 0%, #eafcf3 56%, #d8faea 100%);
-    background-size: 11px 11px, 100% 100%;
-    padding: 7px 11px 7px 13px;
+    padding: 9px 13px 10px 13px;
     display: grid;
     grid-template-columns: 50px minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
     align-items: center;
     align-content: center;
     gap: 3px 9px;
+  }
+
+  .notices-dock-row .notice-card-ai {
+    grid-column: 3;
+    grid-row: 1;
+    order: 0;
+    height: 100%;
+  }
+
+  .notices-dock-row .spotlight-respect-banner {
+    padding: 9px 13px 10px 13px;
   }
 
   .notices-dock-row .creator-news-avatar-slot {
@@ -3385,11 +3711,12 @@ body {
   }
 
   .notices-dock-row .creator-news-head {
-    grid-column: 2;
+    grid-column: 2 / 4;
     grid-row: 1;
     flex-wrap: nowrap;
     gap: 6px;
     margin-left: 4px;
+    padding-right: 60px;
     min-width: 0;
   }
 
@@ -3425,6 +3752,8 @@ body {
     grid-row: 1;
     justify-self: end;
     align-self: center;
+    position: relative;
+    z-index: 2;
   }
 
   .notices-dock-row .creator-news-cta {
@@ -7537,14 +7866,9 @@ body {
   }
 
   .spotlight-respect-banner {
-    padding: 6.5px 11px 6.5px 9px;
-    gap: 7.5px;
-    margin: 0 0 9px;
-    border-radius: 10px;
-  }
-
-  .respect-accent-line {
-    width: 2.5px;
+    gap: 5px;
+    margin: 0;
+    border-radius: 0 !important;
   }
 
   .respect-icon {
@@ -7552,22 +7876,18 @@ body {
   }
 
   .respect-tag {
-    display: flex;
-    width: fit-content;
-    font-size: 0.6rem;
-    padding: 0 6px;
-    margin: 0 0 5px;
+    font-size: 0.58rem;
+    padding: 1px 5.5px;
     gap: 3px;
-    vertical-align: 0.5px;
   }
 
   .respect-tag::before {
-    width: 3.5px;
-    height: 3.5px;
+    width: 3px;
+    height: 3px;
   }
 
   .respect-text {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     line-height: 1.58;
     gap: 6px;
   }

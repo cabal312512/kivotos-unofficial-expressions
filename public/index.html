@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
   <link rel="dns-prefetch" href="https://ba-api.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261126-02" />
+  <link rel="stylesheet" href="css/style.css?v=20261127-01" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -144,7 +144,7 @@
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
                 <span class="hero-mini-dot" aria-hidden="true"></span>
                 <span data-i18n="changelogBtn">Changelog</span>
-                <span class="hero-mini-ver">11.26</span>
+                <span class="hero-mini-ver">11.27</span>
               </button>
               <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -193,10 +193,40 @@
       </div>
     </section>
 
-    <!-- Notice + Creator X Row (Side-by-side on desktop: Notice left, Green X right; stacked on mobile) -->
+    <!-- Tri-Panel Notices Row (Desktop: Credit Left | Green Creator X Center | AI Respect Right; Stacked on Tablet/Mobile) -->
     <div class="notices-dock-row">
-      <!-- Creator X Announcement Banner (MomoTalk Artist Peeking & Bubble Card) -->
+      <!-- Left Wing: Attribution & Usage Notice -->
+      <aside class="spotlight-respect-banner notice-side-card notice-card-credit" role="note">
+        <div class="notice-card-head">
+          <span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span>
+          <span class="notice-hud-code" aria-hidden="true">MEMO // 01</span>
+          <span class="notice-head-rule" aria-hidden="true"></span>
+          <svg class="notice-head-glyph" width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true">
+            <path d="M1 8.5L5 1.5H7.2L3.2 8.5H1ZM6.5 8.5L10.5 1.5H12.7L8.7 8.5H6.5ZM12 8.5L16 1.5H18.2L14.2 8.5H12Z" fill="currentColor" opacity="0.45"/>
+            <rect x="21" y="3" width="4" height="4" transform="rotate(45 23 5)" fill="currentColor" opacity="0.72"/>
+          </svg>
+        </div>
+        <p class="respect-text">
+          <span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When using these images for more formal public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.</span><span class="respect-clause-illegal" data-i18n="spotlightIllegalNotice">Strictly prohibited for any unlawful use.</span>
+        </p>
+        <svg class="notice-card-watermark" width="54" height="54" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+          <circle cx="32" cy="32" r="11" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+          <path d="M32 10V17M32 47V54M10 32H17M47 32H54" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+          <path d="M32 25.5L33.8 30.2L38.5 32L33.8 33.8L32 38.5L30.2 33.8L25.5 32L30.2 30.2L32 25.5Z" fill="currentColor" opacity="0.65"/>
+          <path d="M14 14L15 16.8L17.8 17.8L15 18.8L14 21.6L13 18.8L10.2 17.8L13 16.8L14 14Z" fill="currentColor" opacity="0.5"/>
+        </svg>
+      </aside>
+
+      <!-- Center: Creator X Announcement Banner (MomoTalk Artist Peeking & Bubble Card) -->
       <section class="creator-news-banner" role="note" aria-labelledby="creator-news-title">
+        <svg class="creator-news-watermark" width="52" height="52" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+          <circle cx="28" cy="24" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.52"/>
+          <circle cx="28" cy="24" r="10" stroke="currentColor" stroke-width="1" opacity="0.68"/>
+          <path d="M28 4V11M28 37V44M8 24H15M41 24H48" stroke="currentColor" stroke-width="1" opacity="0.48"/>
+          <path d="M28 17.5L29.8 22.2L34.5 24L29.8 25.8L28 30.5L26.2 25.8L21.5 24L26.2 22.2L28 17.5Z" fill="currentColor" opacity="0.62"/>
+          <path d="M11 38L12 40.5L14.5 41.5L12 42.5L11 45L10 42.5L7.5 41.5L10 40.5L11 38Z" fill="currentColor" opacity="0.48"/>
+        </svg>
         <div class="creator-news-avatar-slot">
           <img class="creator-news-avatar" src="assets/creators/CFID_6.jpg" alt="人名or朽神RM" loading="lazy" decoding="async" draggable="false" />
           <span class="creator-news-online" aria-hidden="true"></span>
@@ -222,20 +252,28 @@
         </div>
       </section>
 
-      <!-- Calm Flat Kivotos Creator Respect & Attribution Notice -->
-      <div class="spotlight-respect-banner" role="note">
-        <span class="respect-accent-line" aria-hidden="true"></span>
+      <!-- Right Wing: AI Assistance & Creator Respect Notice -->
+      <aside class="spotlight-respect-banner notice-side-card notice-card-ai" role="note">
+        <div class="notice-card-head">
+          <span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span>
+          <span class="notice-hud-code" aria-hidden="true">MEMO // 02</span>
+          <span class="notice-head-rule" aria-hidden="true"></span>
+          <svg class="notice-head-glyph" width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true">
+            <path d="M1 8.5L5 1.5H7.2L3.2 8.5H1ZM6.5 8.5L10.5 1.5H12.7L8.7 8.5H6.5ZM12 8.5L16 1.5H18.2L14.2 8.5H12Z" fill="currentColor" opacity="0.45"/>
+            <rect x="21" y="3" width="4" height="4" transform="rotate(45 23 5)" fill="currentColor" opacity="0.72"/>
+          </svg>
+        </div>
         <p class="respect-text">
-          <span class="respect-clause-main"><span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span><span class="respect-text-body" data-i18n="spotlightRespectNotice">Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.</span></span>
-          <span class="respect-credit-line"><span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When using these images for more formal public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.</span><span class="respect-clause-illegal" data-i18n="spotlightIllegalNotice">Strictly prohibited for any unlawful use.</span></span>
+          <span class="respect-text-body" data-i18n="spotlightRespectNotice">Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.</span>
         </p>
-        <svg class="respect-filigree" width="38" height="20" viewBox="0 0 38 20" fill="none" aria-hidden="true">
-          <path d="M29 2.5L30.2 5.8L33.5 7L30.2 8.2L29 11.5L27.8 8.2L24.5 7L27.8 5.8L29 2.5Z" fill="currentColor" opacity="0.55"/>
-          <path d="M17 9.5L17.8 11.7L20 12.5L17.8 13.3L17 15.5L16.2 13.3L14 12.5L16.2 11.7L17 9.5Z" fill="currentColor" opacity="0.38"/>
-          <circle cx="8" cy="6.5" r="1.3" fill="currentColor" opacity="0.32"/>
-          <circle cx="34.5" cy="15" r="1.1" fill="currentColor" opacity="0.4"/>
+        <svg class="notice-card-watermark" width="54" height="54" viewBox="0 0 54 54" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+          <circle cx="32" cy="32" r="11" stroke="currentColor" stroke-width="1" opacity="0.7"/>
+          <path d="M32 10V17M32 47V54M10 32H17M47 32H54" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+          <path d="M32 25.5L33.8 30.2L38.5 32L33.8 33.8L32 38.5L30.2 33.8L25.5 32L30.2 30.2L32 25.5Z" fill="currentColor" opacity="0.65"/>
+          <path d="M14 14L15 16.8L17.8 17.8L15 18.8L14 21.6L13 18.8L10.2 17.8L13 16.8L14 14Z" fill="currentColor" opacity="0.5"/>
         </svg>
-      </div>
+      </aside>
     </div>
 
     <!-- Creator Spotlight Wall -->
@@ -724,7 +762,7 @@
     </div>
   </div>
   <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261126-02"></script>
+  <script src="js/app.js?v=20261127-01"></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

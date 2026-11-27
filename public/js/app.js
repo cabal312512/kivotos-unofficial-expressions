@@ -4473,6 +4473,43 @@
 
   const CHANGELOG_ENTRIES = [
     {
+      date: "2026-11-27",
+      title: {
+        zh_cn: "提示栏三栏排版与饰纹优化",
+        zh_tw: "提示欄三欄排版與飾紋最佳化",
+        en: "Tri-Panel Notice Layout & Frame Ornaments",
+        jp: "注意案内 3 カラム化とフレーム装飾の調整",
+        kr: "안내 배너 3단 배치 및 프레임 장식 개선",
+        id: "Tata Letak Pemberitahuan 3 Panel & Ornamen Bingkai",
+      },
+      items: {
+        zh_cn: [
+          "桌面端改为「使用声明—朽神 X 关注卡—AI 创作提示」居中三栏对称排版，手机端将两条蓝色声明合二为一。",
+          "移除提示卡片与绿色关注卡左侧竖线，统一补充夏莱直角边角饰纹与细框层次。",
+        ],
+        zh_tw: [
+          "桌面端改為「使用聲明—朽神 X 追蹤卡—AI 創作提示」置中三欄對稱排版，手機端將兩條藍色聲明合二為一。",
+          "移除提示卡片與綠色追蹤卡左側直線，統一補充夏萊直角邊角飾紋與細框層次。",
+        ],
+        en: [
+          "Rearranged desktop notices into a centered 3-panel row (Credit left, X card center, AI note right) and merged both notices into one card on mobile.",
+          "Replaced the left vertical accent bars with matching Schale sharp corner brackets, inset hairlines, and subtle watermark ornaments.",
+        ],
+        jp: [
+          "PC 版は緑色の X カードを中央、表記案内を左、AI 補足案内を右に並べた対称 3 カラム構成へ変更し、モバイルでは 2 つの案内を 1 枚に統合しました。",
+          "左側の縦線を廃し、共通の角フレーム・二重細枠・透かし装飾を施して統一感を高めました。",
+        ],
+        kr: [
+          "데스크톱에서는 X 카드를 중앙에 두고 출처 안내와 AI 안내를 좌우 대칭 3단으로 배치했으며, 모바일에서는 두 안내 카드를 하나로 통합했습니다.",
+          "왼쪽 세로선을 제거하고 공통 직각 모서리·이중 세선·워터마크 장식으로 통일감을 높였습니다.",
+        ],
+        id: [
+          "Menata pemberitahuan desktop menjadi 3 kolom simetris (kredit di kiri, kartu X di tengah, catatan AI di kanan) dan menggabungkan kedua catatan menjadi satu kartu di ponsel.",
+          "Menghapus garis vertikal kiri dan menambahkan ornamen sudut siku, bingkai garis tipis, serta watermark halus yang seragam.",
+        ],
+      },
+    },
+    {
       date: "2026-11-26",
       title: {
         zh_cn: "新增印尼语支持与 IP 自动切换",

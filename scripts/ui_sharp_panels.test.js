@@ -74,15 +74,15 @@ check("downloads number size refined", dl.includes("font-size: 1.14rem"), true);
 check("exact-sub removed from html", !HTML.includes("downloads-exact-sub"), true);
 check("exact-sub removed from js", !APP.includes("downloadsExactSub"), true);
 
-// ---- D. respect banner tidy + sharp ----
+// ---- D. respect twin HUD cards (no left vertical bar, sharp decorated frames) ----
 const rb = slice(CSS, ".spotlight-respect-banner {", ".section-title-wrap {");
 check("respect block found", rb.length > 400, true);
 check("respect sharp frame", rb.includes("border-radius: 0 !important"), true);
 check("respect no rounded leftovers", radiusFree(rb).length, 0);
 check("respect tag square", rb.includes(".respect-tag {") && rb.includes("border-radius: 0 !important"), true);
-check("respect credit line separated", rb.includes(".respect-credit-line {") && rb.includes("border-top: 1px solid"), true);
-check("respect filigree hidden", rb.includes(".respect-filigree {") && rb.includes("display: none"), true);
-check("respect grid layout", rb.includes("grid-template-columns: 3px minmax(0, 1fr)"), true);
+check("respect left vertical blue bar removed", !HTML.includes("respect-accent-line") && !rb.includes(".respect-accent-line"), true);
+check("respect Schale decorative layers & paint containment", rb.includes("contain: layout paint style;") && rb.includes(".spotlight-respect-banner::before") && rb.includes(".spotlight-respect-banner::after") && rb.includes(".notice-card-watermark"), true);
+check("respect twin side cards in HTML (credit left, AI right)", HTML.includes("notice-card-credit") && HTML.includes("notice-card-ai") && HTML.indexOf("notice-card-credit") < HTML.indexOf("creator-news-banner") && HTML.indexOf("creator-news-banner") < HTML.indexOf("notice-card-ai"), true);
 
 // ---- E. credits / disclaimer modal refit ----
 const cmBlock = slice(CSS, "/* ==================== Credits / Disclaimer Modal (Sharp HUD) ====================", "/* ==================== Compact Mobile Spotlight Header ====================");
@@ -98,8 +98,10 @@ check("credits hud tick removed", cmBlock.includes(".credits-modal-card.hud-fram
 check("credits maintainer square", cmBlock.includes(".credits-modal-card .maintainer-avatar") && cmBlock.includes("border-radius: 0 !important"), true);
 check("credits mobile overrides", cmBlock.includes("@media (max-width: 679px)") && cmBlock.includes("@media (max-width: 520px)") && cmBlock.includes(".credits-modal-card .modal-table td {\n    padding: 0;\n    border-bottom: none;\n  }"), true);
 
-// ---- E2. green banner corner ticks removed ----
-check("banner corner ticks removed", CSS.includes(".creator-news-banner::after {") && /\.creator-news-banner::after \{[^}]*display: none/.test(CSS), true);
+// ---- E2. green banner upgraded to emerald HUD ornaments + mobile twin cards merged ----
+const cssNormalizedE2 = CSS.replace(/\r\n/g, "\n");
+check("banner emerald HUD ornaments without left green bar", cssNormalizedE2.includes(".creator-news-banner::before {") && cssNormalizedE2.includes("inset: 3.5px;\n  border: 1px solid rgba(16, 185, 129, 0.14);") && cssNormalizedE2.includes(".creator-news-watermark {") && !cssNormalizedE2.includes("width: 3px;\n  background: linear-gradient(180deg, #34d399"), true);
+check("mobile merges AI & credit cards into one seamless frame", cssNormalizedE2.includes("@media (max-width: 699px)") && cssNormalizedE2.includes(".notices-dock-row .notice-card-credit .notice-card-head {\n    display: none;\n  }") && cssNormalizedE2.includes(".notices-dock-row .notice-card-ai {\n    margin-top: 9px;"), true);
 
 // ---- E3. compact mobile spotlight header ----
 const compactHeader = slice(CSS, "/* ==================== Compact Mobile Spotlight Header ====================", "/* ==================== Single-Row Nav");
@@ -117,10 +119,10 @@ for (let idx = CSS.indexOf("@media (max-width: 768px) {"); idx !== -1; idx = CSS
 }
 const rbMobile = rbMediaStart >= 0 ? CSS.slice(rbMediaStart, CSS.indexOf(".section-title-wrap {", rbMediaStart)) : "";
 check("mobile respect block found", rbMobile.length > 100, true);
-check("mobile tag on own line", rbMobile.includes(".respect-tag {") && rbMobile.includes("display: flex") && rbMobile.includes("width: fit-content"), true);
+check("mobile respect text left aligned", rbMobile.includes(".respect-text {") && rbMobile.includes("text-align: left;"), true);
 check("mobile illegal stays inline", rbMobile.includes(".respect-clause-illegal {") && rbMobile.includes("display: inline"), true);
 check("star divider removed", !HTML.includes("respect-divider") && !HTML.includes("✦</span>"), true);
-check("mobile credit separation", rbMobile.includes(".respect-credit-line {") && rbMobile.includes("padding-top: 5px"), true);
+check("mobile watermark scaled cleanly", rbMobile.includes(".notice-card-watermark {") && rbMobile.includes("width: 44px;"), true);
 
 // ---- G. brand UE (attached, normal letter spacing) ----
 check("brand UE attached in html", HTML.includes('KIVOTOS<span class="brand-ue">UE</span>'), true);
@@ -178,12 +180,12 @@ check("downloads POST origin guard", APP.includes("Origin not allowed") === fals
 check("css braces balanced", braceBalance, 0);
 check("css no glued selectors ({.)", (CSS.match(/\{\./g) || []).length, 0);
 check("css no glued selectors (}.)", (CSS.match(/\}\./g) || []).length, 0);
-check("respect text left aligned", rb.includes("align-items: flex-start;") && !rb.includes("text-align: center;"), true);
-check("notices row side-by-side on desktop (MomoTalk peeking avatar + speech bubble X card)", HTML.includes('class="notices-dock-row"') && HTML.includes('class="creator-news-avatar"') && HTML.includes('class="creator-news-bubble"') && CSS.includes(".notices-dock-row .creator-news-body") && CSS.includes("display: contents;") && CSS.includes("clamp(420px, 33vw, 470px)") && !/creatorNewsTitle:[^\n]*(\(Twitter\)|（推特）)/.test(APP) && !HTML.includes("开通 X（推特）"), true);
+check("respect text left aligned", rb.includes("text-align: left;") && !rb.includes("text-align: center;"), true);
+check("notices row tri-panel on desktop (Credit Left | Green X Center | AI Right)", HTML.includes('class="notices-dock-row"') && HTML.includes('class="creator-news-avatar"') && HTML.includes('class="creator-news-bubble"') && CSS.includes(".notices-dock-row .creator-news-body") && CSS.includes("display: contents;") && CSS.includes("grid-template-columns: minmax(0, 1fr) clamp(416px, 32vw, 466px) minmax(0, 1fr);") && CSS.includes(".notices-dock-row .notice-card-credit") && CSS.includes(".notices-dock-row .notice-card-ai") && !/creatorNewsTitle:[^\n]*(\(Twitter\)|（推特）)/.test(APP) && !HTML.includes("开通 X（推特）"), true);
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261126-02", HTML.includes("style.css?v=20261126-02") && HTML.includes("app.js?v=20261126-02"), true);
+check("version 20261127-01", HTML.includes("style.css?v=20261127-01") && HTML.includes("app.js?v=20261127-01"), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
