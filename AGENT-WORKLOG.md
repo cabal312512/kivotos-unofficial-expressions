@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261127-01` / `app.js?v=20261127-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `08bcef48`（`v=20261127-01`）；账号唯一 Worker `kivotos-archive-api` Version `f254dcd7-ebc7-43db-81c2-833a0f65b854`
+- 线上版本：`style.css?v=20261129-01` / `app.js?v=20261129-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `2a876255`（`v=20261129-01`）；账号唯一 Worker `kivotos-archive-api` Version `f254dcd7-ebc7-43db-81c2-833a0f65b854`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261127-01`；首页与 css/js SHA256 逐字节一致，2026-11-27 12:49 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261129-01`；首页与 css/js/字体/头像 SHA256 逐字节一致，2026-11-29 13:00 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-11-29 13:00 · 批次 54：桌面端滚动掉帧根治 + 字体/图片极致瘦身与加载优化（版本 `20261129-01`）
+- 完成了什么：全链路排查并落地 8 项性能与滚动掉帧优化（零外观破坏）：① 移除 `.top-nav.glass-panel`、`.stage-arrow`、`.stage-kbd-tip` 的高开销 `backdrop-filter`（微调高白不透明度保持观感一致）；② 新增轻量 `initPageScrollGuard()` 被动滚动守卫，页面滚动期间自动暂停 `#bg-particles` 重绘与 `.char-card` 3D 悬停 `getBoundingClientRect()` 计算（停滑 `140ms` 后自动恢复），并给 `#bg-particles` 独立分层、去除 `.hexa-pattern` `mix-blend-mode: multiply`；③ 移除 `.char-card` 滚动唤醒时的 `cardReveal` 动画与 `.char-school-dot img` 无意义的 `mix-blend-mode: multiply`，升级 `contain-intrinsic-size: auto 165px auto 215px` 并补齐卡片头像尺寸与首屏优先级；④ `Blueaka.woff2` 子集化为 Basic Latin ASCII（`5,762.8 KB → 7.4 KB`，原件备份于 `.cache/perf_backup_20261129/`），11 张超大创作者头像统一压缩至 `256×256`（`1,107 KB → 202 KB`），`maintainer.jpg` 压至 `160×160`（`8.9 KB`），`hexa_back_01.webp` 压至 `720×318`（`3.6 KB`）；⑤ `index.html` 预加载 `data/catalog.json` 并为 `fflate.min.js`/`app.js` 添加 `defer`，非关键初始化错峰至下一帧；⑥ 将 `pulseCue`/`shimmer`/`spritePop` 全部改为纯合成层 `opacity` 动画，新增 `2026-11-29` 6 语更新日志，版本升至 `20261129-01`。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/assets/fonts/Blueaka.woff2`、`public/assets/creators/*.jpg`、`public/assets/ui/maintainer.jpg`、`public/assets/ui/hexa_back_01.webp`、`scripts/changelog_pill.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 8 组单测 **335 passed, 0 failed**；桌面（`1440×900` 滚轮遍历全 145 张角色卡、`301` 张图零破图、字体与弹窗全检）与手机（`390×844` 零横向溢出）实测通过，0 应用报错；提交 `70a471f` 已推送并部署 Pages `2a876255`，线上 `/`、`css`、`js`、`Blueaka.woff2`（`7,624B`）、`CFID_6.jpg`（`21,464B`）SHA256 逐字节一致。
 
 ## 2026-11-27 12:49 · 批次 53：提示栏三栏对称排版 + 翡翠 HUD 绿卡装饰 + 手机提示卡合并与 11.27 更新日志（版本 `20261127-01`）
 - 完成了什么：桌面端（`>=1025px`）将公告区改为「使用声明—朽神 X 关注卡—AI 提示」居中三栏等高对称排版，左右两卡统一样式与尺寸并去除左侧蓝线，改用夏莱四角 L 形角标、内嵌双线蓝图框、顶底双色饰条、左下斜纹饰带、`MEMO // 01`·`MEMO // 02` 头部修饰及光环水印；正中绿色卡同步去除左侧绿色竖线，保持内部图文不变下补齐同系翡翠 L 形角标、薄荷双线内框、斜纹点阵与背景光环；手机端（`<=699px`）将两张蓝色提示卡合二为一为单张无缝 HUD 卡（保留单表头与内部分隔线）；保留三组弹窗原样不变，新增 6 语 `2026-11-27` 更新日志与 `11.27` 徽标，版本升至 `20261127-01`。

@@ -221,6 +221,13 @@ python scripts/sync_r2.py --verify 5                     # 主图床 HEAD 抽查
 
 ## 9. 状态日志（最新在最上）
 
+- **2026-11-29 13:00 +08（批次 54，代码 `70a471f` / Pages `2a876255` / Worker `f254dcd7` / 版本 `20261129-01`）**：
+  - 桌面端滚动掉帧根治 + 字体/图片资源极致瘦身 + 加载优化：
+    - [style.css](public/css/style.css)：移除 `.top-nav.glass-panel`/`.stage-arrow`/`.stage-kbd-tip` 的 `backdrop-filter`，给 `#bg-particles` 加 `transform: translateZ(0)` 独立分层，去掉 `.hexa-pattern` 与 `.char-school-dot img` 的冗余 `mix-blend-mode: multiply`，移除 `.char-card` 滚动唤醒时的 `cardReveal` 动画并改为 `contain-intrinsic-size: auto 165px auto 215px`，并将 `pulseCue`/`shimmer`/`spritePop` 全部改为纯 `opacity` 合成层动画。
+    - [app.js](public/js/app.js) & [index.html](public/index.html)：新增 `initPageScrollGuard()` 在页面滚动期间自动暂停 `#bg-particles` 与 3D 悬停 `getBoundingClientRect()`，`<head>` 预加载 `data/catalog.json`，脚本加 `defer`，非关键初始化错峰至 `requestAnimationFrame`，新增 `2026-11-29` 6 语更新日志与 `11.29` 徽标，版本升至 `20261129-01`。
+    - 资源瘦身（原件已备份至 `.cache/perf_backup_20261129/`）：`Blueaka.woff2` 子集化至 Basic Latin ASCII（`5,762.8 KB → 7.4 KB`），11 张超大创作者头像统一优化至 `256×256`（`1,107 KB → 202 KB`），`maintainer.jpg` → `160×160`（`8.9 KB`），`hexa_back_01.webp` → `720×318`（`3.6 KB`）。
+    - 验证与线上验收：8 组单测 **335 passed, 0 failed**，桌面（`1440×900` 全滚遍历 145 卡 301 图零破图）与手机（`390×844`）浏览器实测 0 应用报错；Pages `2a876255` 上线后 `/`、`css`、`js`、`Blueaka.woff2`、`CFID_6.jpg` SHA256 与本地逐字节一致（`C7413B5D7A9B2275` / `A25C5B4A255E8848` / `609E46F53F8E8959` / `A207F4AA02DF8756` / `FCFB8B9778C3F718`），`/api/downloads` HTTP `200`（D1 `382,703`）。
+
 - **2026-11-27 12:49 +08（批次 53，代码 `6f064b8` / Pages `08bcef48` / Worker `f254dcd7` / 版本 `20261127-01`）**：
   - 公告栏桌面三栏对称排版 + 翡翠绿卡 HUD 装饰 + 手机端双蓝卡合并（三组弹窗按要求回退原样）：
     - [index.html](public/index.html) & [style.css](public/css/style.css)：桌面端 `.notices-dock-row` 为 `minmax(0, 1fr) clamp(416px, 32vw, 466px) minmax(0, 1fr)` 三栏等高居中（左使用声明、中绿卡、右 AI 提示），统一去除左竖线并以静态渐变/轻量 SVG 装饰四角 L 标、双线内框、头部刻度与背景光环水印（含 `contain: layout paint style`）；`<=699px` 手机端隐藏下卡重复头与上卡水印并将渐变衔接为 `#fcfdff`，合并成单张卡片；新增 6 语 `2026-11-27` [app.js](public/js/app.js) 日志，版本号升至 `20261127-01`。
