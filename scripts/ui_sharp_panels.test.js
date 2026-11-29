@@ -185,7 +185,7 @@ check("notices row tri-panel on desktop (Credit Left | Green X Center | AI Right
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261127-01", HTML.includes("style.css?v=20261127-01") && HTML.includes("app.js?v=20261127-01"), true);
+check("version 20261129-01", HTML.includes("style.css?v=20261129-01") && HTML.includes("app.js?v=20261129-01"), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
@@ -235,6 +235,8 @@ const idPlaceholderMismatch = i18nObj && i18nObj.id
     })
   : ["MISSING_I18N_ID"];
 check("Indonesian i18n complete, unambiguous & wired with IP auto-detection", idMissingKeys.length === 0 && idPlaceholderMismatch.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && DEV_SERVER.includes('"ID": "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali") && APP.includes("digambar dari nol") && !APP.includes("digambar ulang") && !APP.includes("Keranjang") && !APP.includes("pencarian 6 bahasa") && !APP.includes("支持 6 语搜索"), true);
+const blueakaSize = fs.statSync(path.join(ROOT, "public", "assets", "fonts", "Blueaka.woff2")).size;
+check("desktop scroll & load performance guards (subset font, no sticky nav blur, scroll pause, no char-card reveal/multiply)", blueakaSize < 80 * 1024 && HTML.includes('<link rel="preload" href="data/catalog.json" as="fetch" crossorigin />') && HTML.includes('vendor/fflate.min.js" defer') && APP.includes("function initPageScrollGuard()") && APP.includes("state.isPageScrolling") && cssLf.includes("contain-intrinsic-size: auto 165px auto 215px;") && !cssLf.includes("animation: cardReveal 0.36s") && !cssLf.includes("filter: blur(1px)") && !cssLf.includes("background-position: 200% 0") && /\.top-nav\.glass-panel\s*\{\s*background:[^}]*contain: layout style;\s*\}/.test(cssLf), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

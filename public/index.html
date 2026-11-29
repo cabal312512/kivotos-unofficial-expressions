@@ -25,7 +25,8 @@
   <link rel="preconnect" href="https://ba-cdn.somethingnicehere.com" crossorigin />
   <link rel="dns-prefetch" href="https://ba-api.somethingnicehere.com" />
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=20261127-01" />
+  <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=20261129-01" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -144,7 +145,7 @@
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
                 <span class="hero-mini-dot" aria-hidden="true"></span>
                 <span data-i18n="changelogBtn">Changelog</span>
-                <span class="hero-mini-ver">11.27</span>
+                <span class="hero-mini-ver">11.29</span>
               </button>
               <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -228,7 +229,7 @@
           <path d="M11 38L12 40.5L14.5 41.5L12 42.5L11 45L10 42.5L7.5 41.5L10 40.5L11 38Z" fill="currentColor" opacity="0.48"/>
         </svg>
         <div class="creator-news-avatar-slot">
-          <img class="creator-news-avatar" src="assets/creators/CFID_6.jpg" alt="人名or朽神RM" loading="lazy" decoding="async" draggable="false" />
+          <img class="creator-news-avatar" src="assets/creators/CFID_6.jpg" alt="人名or朽神RM" width="50" height="50" decoding="async" draggable="false" />
           <span class="creator-news-online" aria-hidden="true"></span>
           <span class="creator-news-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
@@ -761,8 +762,8 @@
       </button>
     </div>
   </div>
-  <script src="vendor/fflate.min.js"></script>
-  <script src="js/app.js?v=20261127-01"></script>
+  <script src="vendor/fflate.min.js" defer></script>
+  <script src="js/app.js?v=20261129-01" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

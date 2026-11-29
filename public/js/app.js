@@ -1016,6 +1016,7 @@
     stageCollapsed: false,
     customStageHeight: null,
     isDraggingStage: false,
+    isPageScrolling: false,
     basketShownOnce: false,
     inspectorGuideRuns: 0,
     creatorBubbleDismissed: false,
@@ -2238,7 +2239,7 @@
           <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
-    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68448;
+    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68406;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
       ? `<div class="creator-vip-share"><span class="vip-star" aria-hidden="true">✦</span><span>${t("vipShareLine").replace("{pct}", String(sharePct))}</span><span class="vip-star" aria-hidden="true">✦</span></div>`
@@ -2246,13 +2247,15 @@
     const formerHtml = c.formerName
       ? `<div class="creator-former" title="${escapeHtmlText(c.formerName)}"><span class="creator-former-tag">${t("akaLabel")}</span><span class="creator-former-text">${escapeHtmlText(c.formerName)}</span></div>`
       : "";
+    const avatarDim = isVipGold ? 72 : 48;
+    const avatarLoadAttr = isClone ? 'loading="lazy"' : "";
     return `
       <article class="creator-card ${active} ${goldCls} ${cloneCls}" data-cfid="${c.id}" style="animation-delay:${Math.min(idx * 24, 240)}ms" tabindex="${isClone ? "-1" : "0"}" role="button" aria-pressed="${Boolean(active)}" ${isClone ? 'aria-hidden="true"' : ""}>
         ${cardDeco}
         <div class="creator-card-row">
           <div class="creator-avatar-wrap">
             ${crownSvg}
-            <img class="creator-avatar-img ring-${c.platform}" src="${avatarSrc}" alt="${c.name}" loading="lazy" decoding="async" draggable="false" />
+            <img class="creator-avatar-img ring-${c.platform}" src="${avatarSrc}" alt="${c.name}" width="${avatarDim}" height="${avatarDim}" ${avatarLoadAttr} decoding="async" draggable="false" />
           </div>
           <div class="creator-info">
             <div class="creator-badges">
@@ -2707,12 +2710,12 @@
           const mainName = getCharName(ch);
           const subName = state.lang === "en" || state.lang === "id" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
           const active = ch.cid === state.selectedCid ? "active" : "";
-          const delay = Math.min(idx * 10, 200);
+          const imgAttrs = idx < 12 ? (idx < 6 ? 'fetchpriority="high"' : "") : 'loading="lazy"';
           return `
-          <article class="char-card ${active}" data-cid="${ch.cid}" style="animation-delay:${delay}ms" tabindex="0">
+          <article class="char-card ${active}" data-cid="${ch.cid}" tabindex="0">
             <div class="char-avatar-box">
-              <img src="${ch.avatar}" alt="${mainName}" loading="lazy" decoding="async" draggable="false" />
-              ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
+              <img src="${ch.avatar}" alt="${mainName}" width="160" height="160" ${imgAttrs} decoding="async" draggable="false" />
+              ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" width="22" height="22" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
               <div class="char-count-pill"><span>${count.toLocaleString()}</span></div>
             </div>
             <div class="char-name-main" title="${mainName}">${mainName}</div>
@@ -2749,7 +2752,7 @@
     function applyTiltFrame() {
       tiltRaf = 0;
       const ev = pendingEvent;
-      if (!ev) return;
+      if (!ev || state.isPageScrolling) return;
       const card = ev.card;
       if (!card || !card.isConnected) {
         activeCard = null;
@@ -2772,7 +2775,7 @@
     }
 
     container.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
+      if (e.pointerType !== "mouse" || state.isPageScrolling) return;
       const card = e.target.closest(selector);
       if (!card) return;
       pendingEvent = { card, clientX: e.clientX, clientY: e.clientY };
@@ -4473,6 +4476,43 @@
 
   const CHANGELOG_ENTRIES = [
     {
+      date: "2026-11-29",
+      title: {
+        zh_cn: "桌面端滚动与加载性能优化",
+        zh_tw: "桌面端捲動與載入效能最佳化",
+        en: "Desktop Scroll & Loading Performance Optimization",
+        jp: "PC スクロール・読み込みパフォーマンス最適化",
+        kr: "데스크톱 스크롤 및 로딩 성능 최적화",
+        id: "Optimasi Performa Gulir Desktop & Kecepatan Muat",
+      },
+      items: {
+        zh_cn: [
+          "优化桌面端下滑帧率：移除顶栏高频重绘模糊、滚动期间自动暂停背景粒子与卡片悬停计算，并消除角色卡滚动唤醒时的动画与冗余混合层。",
+          "子集化标题字体（5.76 MB → 7.4 KB）、轻量化超大头像纹理并预加载角色索引，显著加快首次进站与滚动流畅度。",
+        ],
+        zh_tw: [
+          "最佳化桌面端下滑幀率：移除頂欄高頻重繪模糊、捲動期間自動暫停背景粒子與卡片懸停計算，並消除角色卡捲動喚醒時的動畫與冗餘混合層。",
+          "子集化標題字體（5.76 MB → 7.4 KB）、輕量化超大頭像紋理並預載入角色索引，顯著加快首次進站與捲動流暢度。",
+        ],
+        en: [
+          "Smoothed desktop scrolling by removing sticky-header backdrop blur repaints, pausing background particles and card tilt during active scroll, and eliminating mid-scroll card reveal bursts.",
+          "Subsetted the brand font (5.76 MB → 7.4 KB), resized oversized creator/UI assets, and preloaded catalog data for faster initial load.",
+        ],
+        jp: [
+          "PC スクロール時のフレーム落ちを改善：固定ヘッダーのブラー再描画を廃止し、スクロール中は背景パーティクルとカード傾斜計算を自動一時停止しました。",
+          "ロゴフォントをサブセット化（5.76 MB → 7.4 KB）し、過大な画像素材の最適化とカタログ先読みで初期表示とスクロールを高速化しました。",
+        ],
+        kr: [
+          "데스크톱 스크롤 프레임 드롭 개선: 상단 바 블러 재렌더링을 제거하고 스크롤 중 배경 파티클·카드 틸트 계산을 일시 정지했습니다.",
+          "브랜드 폰트 서브셋 경량화(5.76 MB → 7.4 KB), 과대 이미지 리사이즈 및 카탈로그 프리로드로 초기 로딩과 스크롤을 더욱 부드럽게 만들었습니다.",
+        ],
+        id: [
+          "Meningkatkan kelancaran gulir desktop dengan menghapus blur ulang pada header tetap, menjeda partikel latar serta efek miring kartu saat menggulir, dan menghilangkan lonjakan animasi kartu.",
+          "Meringankan font judul (5,76 MB → 7,4 KB), menyesuaikan ukuran gambar kreator/UI, serta memuat awal indeks karakter agar lebih cepat dibuka.",
+        ],
+      },
+    },
+    {
       date: "2026-11-27",
       title: {
         zh_cn: "提示栏三栏排版与饰纹优化",
@@ -5467,6 +5507,31 @@
       .catch(() => {});
   }
 
+  /* ==================== Passive Page Scroll Activity Guard ==================== */
+  const scrollIdleCallbacks = [];
+  let pageScrollIdleTimer = 0;
+  let pageScrollWatcherBound = false;
+
+  function initPageScrollGuard() {
+    if (pageScrollWatcherBound) return;
+    pageScrollWatcherBound = true;
+    window.addEventListener(
+      "scroll",
+      () => {
+        state.isPageScrolling = true;
+        if (pageScrollIdleTimer) clearTimeout(pageScrollIdleTimer);
+        pageScrollIdleTimer = setTimeout(() => {
+          pageScrollIdleTimer = 0;
+          state.isPageScrolling = false;
+          for (let i = 0; i < scrollIdleCallbacks.length; i++) {
+            scrollIdleCallbacks[i]();
+          }
+        }, 140);
+      },
+      { passive: true }
+    );
+  }
+
   /* ==================== Creative Sky Halos & Geometric Particle Canvas ==================== */
   function initParticles() {
     const canvas = $("bg-particles");
@@ -5557,7 +5622,7 @@
     }
 
     function shouldRunParticles() {
-      return !document.hidden && !reducedMotionMq.matches && window.innerWidth > 1024;
+      return !document.hidden && !reducedMotionMq.matches && window.innerWidth > 1024 && !state.isPageScrolling;
     }
 
     function frame(ts) {
@@ -5656,6 +5721,7 @@
 
     document.addEventListener("visibilitychange", syncParticleLoop);
     reducedMotionMq.addEventListener?.("change", syncParticleLoop);
+    scrollIdleCallbacks.push(syncParticleLoop);
     syncParticleLoop();
   }
 
@@ -6622,7 +6688,7 @@
       modalBody: $("modal-body"),
     });
 
-    initParticles();
+    initPageScrollGuard();
 
     const [, catalogData] = await Promise.all([
       detectVisitorLanguage(),
@@ -6673,10 +6739,13 @@
       const defaultCid = state.charByCid.has(175) ? 175 : state.catalog.characters[0].cid;
       selectCharacter(defaultCid, false, { creatorTab: "CFID_1", setIdx: 0, spriteIdx: 35 });
     }
-    initCreatorMarquee();
     refreshAllScrollAffordances();
     triggerLangAttention();
-    refreshDownloadsAndTelemetry(false);
+    requestAnimationFrame(() => {
+      initParticles();
+      initCreatorMarquee();
+      refreshDownloadsAndTelemetry(false);
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);
