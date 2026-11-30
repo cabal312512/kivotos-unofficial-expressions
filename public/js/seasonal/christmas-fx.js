@@ -1,6 +1,6 @@
 /* Kivotos Seasonal Module — Christmas Falling Snow & Interactive Exploding Items
  * Completely isolated from app.js & style.css. Safe to remove by deleting public/js/seasonal/
- * and the two <script defer> lines in public/index.html.
+ * and the <script defer> lines in public/index.html.
  *
  * Active window (local date, inclusive): 12-01 ~ 12-28
  * Query overrides for preview: ?xmas=1 (force on), ?xmas=0 (force off)
@@ -14,7 +14,7 @@
     startDay: 1,
     endMonth: 12,
     endDay: 28,
-    // 3-phase choreography (active seconds; pauses while scrolling/hidden/modal open)
+    // 3-phase choreography (exact 7383f60 pacing; pauses while scrolling/hidden/modal open)
     itemsStartSec: 1.5,     // Phase 1 (0 -> 1.5s): Snowflakes only
     itemsTaperStart: 16.0,  // Phase 2 (1.5 -> 16.0s): Lively snow + 10 festive items
     itemsStopSec: 19.5,     // Phase 3a: Festive item spawn rate tapers smoothly to 0
@@ -64,23 +64,31 @@
     const lowCpu = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
 
     if (isMobile) {
-      const scale = lowMem || lowCpu ? 0.78 : 1;
+      const lowTier = lowMem || lowCpu;
+      const scale = lowTier ? 0.78 : 1;
+      // Mobile-only tuning: larger crisp items (38-52px), ~25% slower fall than desktop,
+      // and Little's-Law matched cap/rate so items flow evenly from 1.5s to 19.5s without gaps.
       return {
         isMobile: true,
-        isLowTier: lowMem || lowCpu,
-        maxSnow: Math.round(24 * scale),
-        maxItems: Math.round(9 * scale),
-        snowRate: 6.2 * scale,
-        itemRate: 1.9 * scale,
-        seedCount: Math.round(6 * scale),
+        isLowTier: lowTier,
+        maxSnow: Math.round(32 * scale),
+        maxItems: Math.round(14 * scale),
+        snowRate: 4.0 * scale,
+        itemRate: 1.65 * scale,
+        seedCount: Math.round(8 * scale),
         snowSize: [10, 22],
-        itemSize: [30, 42],
-        burstCount: lowMem || lowCpu ? 9 : 12,
-        dprCap: lowMem || lowCpu ? 1 : 1.25,
-        frameIntervalMs: 24,
+        itemSize: [38, 52],
+        snowVyBase: [30, 62],
+        snowVyDepth: [20, 44],
+        itemVy: [54, 120],
+        burstCount: lowTier ? 9 : 12,
+        dprCap: lowTier ? 1 : 1.25,
+        baseFrameSkip: lowTier ? 2 : 1,
       };
     }
 
+    // Desktop: exact 7383f60 visual density, speed, rotation & rhythm,
+    // paired with 1.5x DPR cap + integer VSync <=60fps divider for cool, silent GPU load.
     const scale = lowCpu ? 0.78 : 1;
     return {
       isMobile: false,
@@ -92,9 +100,12 @@
       seedCount: Math.round(14 * scale),
       snowSize: [12, 30],
       itemSize: [38, 54],
+      snowVyBase: [40, 82],
+      snowVyDepth: [28, 62],
+      itemVy: [68, 168],
       burstCount: 22,
-      dprCap: 2,
-      frameIntervalMs: 16,
+      dprCap: 1.5,
+      baseFrameSkip: 1,
     };
   }
 
@@ -112,8 +123,11 @@
 
   let running = false;
   let rafId = 0;
+  let rafCount = 0;
+  let resolvedFrameSkip = 1;
+  let prevRafTs = 0;
+  let hzDeltas = [];
   let lastTs = 0;
-  let lastDrawTs = 0;
   let elapsedSec = 0;
   let snowSpawnCarry = 0;
   let itemSpawnCarry = 0;
@@ -167,7 +181,9 @@
   function spawnSnowflake(initialDrop) {
     const size = rand(budget.snowSize[0], budget.snowSize[1]);
     const depth = (size - budget.snowSize[0]) / Math.max(1, budget.snowSize[1] - budget.snowSize[0]);
-    const vy = rand(40, 82) + depth * rand(28, 62);
+    const vy =
+      rand(budget.snowVyBase[0], budget.snowVyBase[1]) +
+      depth * rand(budget.snowVyDepth[0], budget.snowVyDepth[1]);
     snow.push({
       sprite: snowSprites[Math.floor(Math.random() * snowSprites.length)],
       x: rand(-12, viewW + 12),
@@ -185,6 +201,24 @@
     });
   }
 
+  function pickUniformNonOverlappingX(minX, maxX, size) {
+    // Pure uniform random across full width; only retries if literally overlapping an item still entering at top
+    let x = rand(minX, maxX);
+    const minDist = size * 0.85;
+    for (let attempt = 0; attempt < 4; attempt++) {
+      let overlap = false;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].y < size && Math.abs(items[i].x - x) < minDist) {
+          overlap = true;
+          break;
+        }
+      }
+      if (!overlap) return x;
+      x = rand(minX, maxX);
+    }
+    return x;
+  }
+
   function spawnItem() {
     const sprite = nextItemSprite();
     const size = rand(budget.itemSize[0], budget.itemSize[1]);
@@ -193,10 +227,10 @@
     const maxX = Math.max(margin + 10, viewW - margin);
     items.push({
       sprite,
-      x: rand(minX, maxX),
+      x: pickUniformNonOverlappingX(minX, maxX, size),
       y: -size - rand(6, 26),
       size,
-      vy: rand(68, 168),
+      vy: rand(budget.itemVy[0], budget.itemVy[1]),
       vx: rand(-22, 22),
       swayAmp: rand(10, 32),
       swayFreq: rand(1.0, 2.4),
@@ -249,6 +283,7 @@
       return;
     }
     budget = detectBudget();
+    resolvedFrameSkip = Math.max(budget.baseFrameSkip, resolvedFrameSkip);
     viewW = nextW;
     viewH = nextH;
     dpr = Math.min(window.devicePixelRatio || 1, budget.dprCap);
@@ -283,6 +318,9 @@
         explodedCount += 1;
         spawnBurst(it.x, it.y, it.sprite.palette, it.size);
         triggerHapticPop(e);
+        if (window.KivotosChristmasSound) {
+          window.KivotosChristmasSound.playPop(it.sprite.id);
+        }
         e.preventDefault();
         e.stopPropagation();
         suppressClickUntil = performance.now() + 360;
@@ -322,9 +360,11 @@
         rafId = 0;
       }
       lastTs = 0;
+      prevRafTs = 0;
     } else if (!rafId) {
       lastTs = 0;
-      lastDrawTs = 0;
+      prevRafTs = 0;
+      rafCount = 0;
       rafId = window.requestAnimationFrame(tick);
     }
   }
@@ -389,7 +429,7 @@
       }
     }
 
-    // Update snowflakes
+    // Update snowflakes (O(1) swap-and-pop removal)
     for (let i = snow.length - 1; i >= 0; i--) {
       const f = snow[i];
       f.age += dt;
@@ -397,7 +437,8 @@
       f.x += (f.vx + Math.sin(f.age * f.swayFreq + f.swayPhase) * f.swayAmp) * dt;
       f.rot += f.vrot * dt;
       if (f.y > viewH + f.size + 12 || f.x < -f.size - 40 || f.x > viewW + f.size + 40) {
-        snow.splice(i, 1);
+        const last = snow.pop();
+        if (i < snow.length) snow[i] = last;
       }
     }
 
@@ -527,11 +568,46 @@
     }
   }
 
+  function calibrateRefreshRate(ts) {
+    if (hzDeltas.length >= 15) return;
+    if (elapsedSec < 0.4) {
+      prevRafTs = ts;
+      return;
+    }
+    if (prevRafTs) {
+      const delta = ts - prevRafTs;
+      if (delta >= 4 && delta <= 40) {
+        hzDeltas.push(delta);
+        if (hzDeltas.length === 15) {
+          const sorted = hzDeltas.slice().sort((a, b) => a - b);
+          const medianMs = sorted[7];
+          const hz = Math.round(1000 / medianMs);
+          // Safe discrete integer VSync dividers keeping GPU <= 60fps on high-refresh displays
+          let autoSkip = 1;
+          if (hz >= 210) {
+            autoSkip = 4;
+          } else if (hz >= 135) {
+            autoSkip = 3;
+          } else if (hz >= 100) {
+            autoSkip = 2;
+          } else if (budget.isMobile && hz >= 80) {
+            autoSkip = 2;
+          }
+          resolvedFrameSkip = Math.max(budget.baseFrameSkip, autoSkip);
+        }
+      }
+    }
+    prevRafTs = ts;
+  }
+
   function tick(ts) {
     if (!running) return;
     rafId = window.requestAnimationFrame(tick);
 
-    if (lastDrawTs && ts - lastDrawTs < budget.frameIntervalMs) {
+    calibrateRefreshRate(ts);
+
+    rafCount += 1;
+    if (resolvedFrameSkip > 1 && rafCount % resolvedFrameSkip !== 0) {
       return;
     }
 
@@ -540,11 +616,10 @@
       return;
     }
 
-    lastDrawTs = ts;
     const rawDt = lastTs ? Math.max(0.001, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
-    // Keep physics smooth without teleports (<=100ms) while timeline tracks real wall-clock even on low-FPS mobile
-    const dt = Math.min(0.1, rawDt);
+    // Cap visual step at 50ms (smooth against GC hiccups) while timeline tracks real wall-clock
+    const dt = Math.min(0.05, rawDt);
     const clockDt = Math.min(0.5, rawDt);
 
     step(dt, clockDt);
@@ -572,7 +647,7 @@
     canvas.id = "xmas-fx-canvas";
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.cssText =
-      "position:fixed;inset:0;width:100%;height:100%;z-index:68;pointer-events:none;contain:strict;transform:translateZ(0);";
+      "position:fixed;inset:0;width:100%;height:100%;z-index:68;pointer-events:none;contain:strict;";
     document.body.appendChild(canvas);
     ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) {
@@ -580,6 +655,7 @@
       return;
     }
 
+    resolvedFrameSkip = 1;
     applyCanvasSize(true);
 
     snow.length = 0;
@@ -591,7 +667,10 @@
     itemSpawnCarry = 0;
     explodedCount = 0;
     lastTs = 0;
-    lastDrawTs = 0;
+    rafCount = 0;
+    prevRafTs = 0;
+    hzDeltas = [];
+    resolvedFrameSkip = budget.baseFrameSkip;
     isScrolling = false;
     running = true;
 
@@ -605,6 +684,9 @@
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
+    if (window.KivotosChristmasSound && window.KivotosChristmasSound.armUnlock) {
+      window.KivotosChristmasSound.armUnlock();
+    }
 
     if (!document.hidden) {
       rafId = window.requestAnimationFrame(tick);
@@ -643,6 +725,9 @@
     }
     canvas = null;
     ctx = null;
+    if (window.KivotosChristmasSound) {
+      window.KivotosChristmasSound.cleanup();
+    }
   }
 
   function replay() {
@@ -661,7 +746,7 @@
             maxSnow: budget.maxSnow,
             maxItems: budget.maxItems,
             dprCap: budget.dprCap,
-            frameIntervalMs: budget.frameIntervalMs,
+            frameSkip: resolvedFrameSkip,
           }
         : null,
       snowCount: snow.length,

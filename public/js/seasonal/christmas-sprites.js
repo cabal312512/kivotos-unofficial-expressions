@@ -317,6 +317,9 @@
         // Bow loops
         ctx.beginPath();
         ctx.ellipse(-9, -20, 8.5, 5, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
         ctx.ellipse(9, -20, 8.5, 5, 0.35, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
@@ -368,6 +371,9 @@
         ctx.lineWidth = 1.6;
         ctx.beginPath();
         ctx.ellipse(-11, -18, 8, 4.2, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
         ctx.ellipse(11, -18, 8, 4.2, 0.45, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
@@ -453,18 +459,25 @@
         ctx.fillStyle = "#ef4444";
         ctx.fillRect(-8.5, -23, 17, 3);
 
-        // Eyes, rosy cheeks, carrot nose & buttons
+        // Eyes, rosy cheeks, carrot nose & buttons (each circle in its own path so no connecting lines appear)
         ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(-4.2, -9.5, 1.8, 0, Math.PI * 2);
-        ctx.arc(4.2, -9.5, 1.8, 0, Math.PI * 2);
-        ctx.arc(0, 12, 1.8, 0, Math.PI * 2);
-        ctx.arc(0, 18.5, 1.8, 0, Math.PI * 2);
-        ctx.fill();
+        const dots = [
+          [-4.2, -9.5, 1.8],
+          [4.2, -9.5, 1.8],
+          [0, 12, 1.8],
+          [0, 18.5, 1.8],
+        ];
+        for (let i = 0; i < dots.length; i++) {
+          ctx.beginPath();
+          ctx.arc(dots[i][0], dots[i][1], dots[i][2], 0, Math.PI * 2);
+          ctx.fill();
+        }
 
         ctx.fillStyle = "rgba(251, 113, 133, 0.55)";
         ctx.beginPath();
         ctx.arc(-7.5, -6, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
         ctx.arc(7.5, -6, 2.5, 0, Math.PI * 2);
         ctx.fill();
 
@@ -549,6 +562,8 @@
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
         ctx.arc(-4.5, -16, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
         ctx.arc(4.5, -16, 2, 0, Math.PI * 2);
         ctx.fill();
         ctx.strokeStyle = "#ffffff";
@@ -614,6 +629,9 @@
         ctx.lineWidth = 1.7;
         ctx.beginPath();
         ctx.ellipse(-8.5, 19, 8, 4.8, -0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
         ctx.ellipse(8.5, 19, 8, 4.8, 0.25, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
@@ -651,6 +669,9 @@
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.ellipse(-18, -7, 6.5, 4, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
         ctx.ellipse(18, -7, 6.5, 4, 0.4, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
@@ -672,6 +693,8 @@
         ctx.fillStyle = "#1e293b";
         ctx.beginPath();
         ctx.arc(-6.5, -2, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
         ctx.arc(6.5, -2, 2.4, 0, Math.PI * 2);
         ctx.fill();
 
