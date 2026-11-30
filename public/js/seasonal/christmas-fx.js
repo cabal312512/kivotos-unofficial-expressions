@@ -1,0 +1,701 @@
+/* Kivotos Seasonal Module — Christmas Falling Snow & Interactive Exploding Items
+ * Completely isolated from app.js & style.css. Safe to remove by deleting public/js/seasonal/
+ * and the two <script defer> lines in public/index.html.
+ *
+ * Active window (local date, inclusive): 12-01 ~ 12-28
+ * Query overrides for preview: ?xmas=1 (force on), ?xmas=0 (force off)
+ */
+(() => {
+  "use strict";
+
+  const CONFIG = {
+    // Active Christmas window (local date, inclusive): Dec 1 – Dec 28
+    startMonth: 12,
+    startDay: 1,
+    endMonth: 12,
+    endDay: 28,
+    // 3-phase choreography (active seconds; pauses while scrolling/hidden/modal open)
+    itemsStartSec: 1.5,     // Phase 1 (0 -> 1.5s): Snowflakes only
+    itemsTaperStart: 16.0,  // Phase 2 (1.5 -> 16.0s): Lively snow + 10 festive items
+    itemsStopSec: 19.5,     // Phase 3a: Festive item spawn rate tapers smoothly to 0
+    snowTaperStart: 17.5,   // Phase 3b: Snow spawn rate tapers smoothly to 0
+    snowStopSec: 21.5,
+    fadeStartSec: 24.0,     // Gentle fade tail for any remaining slow flakes
+    fadeEndSec: 27.0,
+    // Mobile haptic feedback on item pop (ms; gracefully ignored on iOS Safari / unsupported browsers)
+    hapticPopMs: 14,
+    hapticCooldownMs: 55,
+  };
+
+  function isWithinChristmasWindow(now) {
+    const cur = (now.getMonth() + 1) * 100 + now.getDate();
+    const start = CONFIG.startMonth * 100 + CONFIG.startDay;
+    const end = CONFIG.endMonth * 100 + CONFIG.endDay;
+    return start <= end ? cur >= start && cur <= end : cur >= start || cur <= end;
+  }
+
+  function shouldAutoStart(now) {
+    try {
+      const p = (new URLSearchParams(window.location.search).get("xmas") || "").toLowerCase();
+      if (p === "0" || p === "false" || p === "off") return false;
+      if (p === "1" || p === "true") return true;
+    } catch (_) {}
+
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return false;
+    }
+
+    return isWithinChristmasWindow(now || new Date());
+  }
+
+  function rand(min, max) {
+    return min + Math.random() * (max - min);
+  }
+
+  function clamp01(v) {
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+
+  function detectBudget() {
+    const w = window.innerWidth || 1280;
+    const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    const isMobile = w <= 1024 || coarse;
+    const lowMem = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 3;
+    const lowCpu = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
+
+    if (isMobile) {
+      const scale = lowMem || lowCpu ? 0.78 : 1;
+      return {
+        isMobile: true,
+        isLowTier: lowMem || lowCpu,
+        maxSnow: Math.round(24 * scale),
+        maxItems: Math.round(9 * scale),
+        snowRate: 6.2 * scale,
+        itemRate: 1.9 * scale,
+        seedCount: Math.round(6 * scale),
+        snowSize: [10, 22],
+        itemSize: [30, 42],
+        burstCount: lowMem || lowCpu ? 9 : 12,
+        dprCap: lowMem || lowCpu ? 1 : 1.25,
+        frameIntervalMs: 24,
+      };
+    }
+
+    const scale = lowCpu ? 0.78 : 1;
+    return {
+      isMobile: false,
+      isLowTier: lowCpu,
+      maxSnow: Math.round(72 * scale),
+      maxItems: Math.round(24 * scale),
+      snowRate: 16.0 * scale,
+      itemRate: 4.8 * scale,
+      seedCount: Math.round(14 * scale),
+      snowSize: [12, 30],
+      itemSize: [38, 54],
+      burstCount: 22,
+      dprCap: 2,
+      frameIntervalMs: 16,
+    };
+  }
+
+  // Runtime state
+  let canvas = null;
+  let ctx = null;
+  let snowSprites = null;
+  let itemSprites = null;
+  let modalOverlays = null;
+  let itemBag = [];
+  let budget = null;
+  let viewW = 0;
+  let viewH = 0;
+  let dpr = 1;
+
+  let running = false;
+  let rafId = 0;
+  let lastTs = 0;
+  let lastDrawTs = 0;
+  let elapsedSec = 0;
+  let snowSpawnCarry = 0;
+  let itemSpawnCarry = 0;
+  let explodedCount = 0;
+  let lastVibrateAt = 0;
+
+  let isScrolling = false;
+  let scrollResumeTimer = 0;
+  let resizeTimer = 0;
+  let suppressClickUntil = 0;
+  let suppressClickX = 0;
+  let suppressClickY = 0;
+
+  const snow = [];
+  const items = [];
+  const bursts = [];
+
+  function isModalOpen() {
+    if (!modalOverlays) return false;
+    for (let i = 0; i < modalOverlays.length; i++) {
+      if (!modalOverlays[i].classList.contains("hidden")) return true;
+    }
+    return false;
+  }
+
+  function triggerHapticPop(e) {
+    if (!budget || !budget.isMobile) return;
+    if (e && e.pointerType === "mouse") return;
+    if (typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+    const now = performance.now();
+    if (now - lastVibrateAt < CONFIG.hapticCooldownMs) return;
+    lastVibrateAt = now;
+    try {
+      navigator.vibrate(CONFIG.hapticPopMs);
+    } catch (_) {}
+  }
+
+  function nextItemSprite() {
+    if (!itemBag.length) {
+      itemBag = itemSprites.slice();
+      for (let i = itemBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = itemBag[i];
+        itemBag[i] = itemBag[j];
+        itemBag[j] = tmp;
+      }
+    }
+    return itemBag.pop();
+  }
+
+  function spawnSnowflake(initialDrop) {
+    const size = rand(budget.snowSize[0], budget.snowSize[1]);
+    const depth = (size - budget.snowSize[0]) / Math.max(1, budget.snowSize[1] - budget.snowSize[0]);
+    const vy = rand(40, 82) + depth * rand(28, 62);
+    snow.push({
+      sprite: snowSprites[Math.floor(Math.random() * snowSprites.length)],
+      x: rand(-12, viewW + 12),
+      y: initialDrop ? rand(-size, viewH * 0.25) : -size - rand(4, 24),
+      size,
+      vy,
+      vx: rand(-18, 18),
+      swayAmp: rand(8, 28),
+      swayFreq: rand(0.8, 2.2),
+      swayPhase: rand(0, Math.PI * 2),
+      rot: rand(0, Math.PI * 2),
+      vrot: rand(-1.3, 1.3),
+      alpha: rand(0.72, 0.98),
+      age: 0,
+    });
+  }
+
+  function spawnItem() {
+    const sprite = nextItemSprite();
+    const size = rand(budget.itemSize[0], budget.itemSize[1]);
+    const margin = Math.max(28, size * 0.7);
+    const minX = margin;
+    const maxX = Math.max(margin + 10, viewW - margin);
+    items.push({
+      sprite,
+      x: rand(minX, maxX),
+      y: -size - rand(6, 26),
+      size,
+      vy: rand(68, 168),
+      vx: rand(-22, 22),
+      swayAmp: rand(10, 32),
+      swayFreq: rand(1.0, 2.4),
+      swayPhase: rand(0, Math.PI * 2),
+      rot: rand(-0.32, 0.32),
+      vrot: rand(-1.25, 1.25),
+      age: 0,
+    });
+  }
+
+  function spawnBurst(x, y, palette, baseSize) {
+    const particles = [];
+    const count = budget.burstCount;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + rand(-0.22, 0.22);
+      const speed = rand(95, 295) * (budget.isMobile ? 0.85 : 1);
+      const kindRoll = Math.random();
+      particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - rand(25, 85),
+        size: rand(3.2, 7.6),
+        rot: rand(0, Math.PI * 2),
+        vrot: rand(-9, 9),
+        color: palette[i % palette.length],
+        kind: kindRoll < 0.45 ? "star" : kindRoll < 0.8 ? "diamond" : "dot",
+        life: 0,
+        maxLife: rand(0.42, 0.78),
+      });
+    }
+    bursts.push({
+      x,
+      y,
+      ringColor: palette[0] || "#fbbf24",
+      ringRadius: baseSize * 0.25,
+      ringMax: baseSize * 1.48,
+      life: 0,
+      maxLife: 0.78,
+      particles,
+    });
+  }
+
+  function applyCanvasSize(force) {
+    if (!canvas) return;
+    const nextW = window.innerWidth || 1280;
+    const nextH = window.innerHeight || 800;
+    // Ignore minor vertical-only jitter from mobile URL bar show/hide to prevent GPU texture reallocation
+    if (!force && budget && budget.isMobile && nextW === viewW && Math.abs(nextH - viewH) < 130) {
+      return;
+    }
+    budget = detectBudget();
+    viewW = nextW;
+    viewH = nextH;
+    dpr = Math.min(window.devicePixelRatio || 1, budget.dprCap);
+    canvas.width = Math.max(1, Math.round(viewW * dpr));
+    canvas.height = Math.max(1, Math.round(viewH * dpr));
+    if (ctx) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function onResize() {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      resizeTimer = 0;
+      applyCanvasSize(false);
+    }, 150);
+  }
+
+  function onPointerDown(e) {
+    if (!running || !items.length || isModalOpen()) return;
+    if (typeof e.button === "number" && e.button !== 0) return;
+
+    const px = e.clientX;
+    const py = e.clientY;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      const hitR = it.size * 0.56 + 10;
+      const dx = px - it.x;
+      const dy = py - it.y;
+      if (dx * dx + dy * dy <= hitR * hitR) {
+        items.splice(i, 1);
+        explodedCount += 1;
+        spawnBurst(it.x, it.y, it.sprite.palette, it.size);
+        triggerHapticPop(e);
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClickUntil = performance.now() + 360;
+        suppressClickX = px;
+        suppressClickY = py;
+        return;
+      }
+    }
+  }
+
+  function onClickCapture(e) {
+    if (performance.now() <= suppressClickUntil) {
+      const dx = e.clientX - suppressClickX;
+      const dy = e.clientY - suppressClickY;
+      if (dx * dx + dy * dy <= 900) {
+        e.preventDefault();
+        e.stopPropagation();
+        suppressClickUntil = 0;
+      }
+    }
+  }
+
+  function onScroll() {
+    isScrolling = true;
+    if (scrollResumeTimer) window.clearTimeout(scrollResumeTimer);
+    scrollResumeTimer = window.setTimeout(() => {
+      isScrolling = false;
+      lastTs = 0;
+    }, 130);
+  }
+
+  function onVisibilityChange() {
+    if (!running) return;
+    if (document.hidden) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTs = 0;
+    } else if (!rafId) {
+      lastTs = 0;
+      lastDrawTs = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
+  function drawStar(c, r) {
+    c.beginPath();
+    c.moveTo(0, -r);
+    c.quadraticCurveTo(0, 0, r, 0);
+    c.quadraticCurveTo(0, 0, 0, r);
+    c.quadraticCurveTo(0, 0, -r, 0);
+    c.quadraticCurveTo(0, 0, 0, -r);
+    c.closePath();
+    c.fill();
+  }
+
+  function getPhaseName() {
+    if (!running) return "stopped";
+    if (elapsedSec < CONFIG.itemsStartSec) return "snow_intro";
+    if (elapsedSec < CONFIG.itemsTaperStart) return "festive_peak";
+    if (elapsedSec < CONFIG.snowStopSec) return "tapering";
+    return "draining";
+  }
+
+  function step(dt, clockDt) {
+    elapsedSec += clockDt;
+
+    // Snow spawn multiplier: gentle ramp in (0 -> 2.0s), steady, smooth taper (17.5 -> 21.5s)
+    let snowMult = 0;
+    if (elapsedSec < CONFIG.snowStopSec) {
+      const rampIn = clamp01(0.4 + (elapsedSec / 2.0) * 0.6);
+      const rampOut =
+        elapsedSec > CONFIG.snowTaperStart
+          ? 1 - clamp01((elapsedSec - CONFIG.snowTaperStart) / (CONFIG.snowStopSec - CONFIG.snowTaperStart))
+          : 1;
+      snowMult = rampIn * rampOut;
+    }
+
+    // Item spawn multiplier: starts at 1.5s, ramps in 1.2s, tapers out 16.0 -> 19.5s
+    let itemMult = 0;
+    if (elapsedSec >= CONFIG.itemsStartSec && elapsedSec < CONFIG.itemsStopSec) {
+      const rampIn = clamp01((elapsedSec - CONFIG.itemsStartSec) / 1.2);
+      const rampOut =
+        elapsedSec > CONFIG.itemsTaperStart
+          ? 1 - clamp01((elapsedSec - CONFIG.itemsTaperStart) / (CONFIG.itemsStopSec - CONFIG.itemsTaperStart))
+          : 1;
+      itemMult = rampIn * rampOut;
+    }
+
+    if (snowMult > 0 && snow.length < budget.maxSnow) {
+      snowSpawnCarry = Math.min(3, snowSpawnCarry + clockDt * budget.snowRate * snowMult);
+      while (snowSpawnCarry >= 1 && snow.length < budget.maxSnow) {
+        snowSpawnCarry -= 1;
+        spawnSnowflake(false);
+      }
+    }
+
+    if (itemMult > 0 && items.length < budget.maxItems) {
+      itemSpawnCarry = Math.min(2, itemSpawnCarry + clockDt * budget.itemRate * itemMult);
+      while (itemSpawnCarry >= 1 && items.length < budget.maxItems) {
+        itemSpawnCarry -= 1;
+        spawnItem();
+      }
+    }
+
+    // Update snowflakes
+    for (let i = snow.length - 1; i >= 0; i--) {
+      const f = snow[i];
+      f.age += dt;
+      f.y += f.vy * dt;
+      f.x += (f.vx + Math.sin(f.age * f.swayFreq + f.swayPhase) * f.swayAmp) * dt;
+      f.rot += f.vrot * dt;
+      if (f.y > viewH + f.size + 12 || f.x < -f.size - 40 || f.x > viewW + f.size + 40) {
+        snow.splice(i, 1);
+      }
+    }
+
+    // Update festive items
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.age += dt;
+      it.y += it.vy * dt;
+      it.x += (it.vx + Math.sin(it.age * it.swayFreq + it.swayPhase) * it.swayAmp) * dt;
+      it.rot += it.vrot * dt;
+      if (it.y > viewH + it.size + 16 || it.x < -it.size - 50 || it.x > viewW + it.size + 50) {
+        items.splice(i, 1);
+      }
+    }
+
+    // Update explosion bursts
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.life += dt;
+      let alive = 0;
+      for (let j = 0; j < b.particles.length; j++) {
+        const p = b.particles[j];
+        p.life += dt;
+        if (p.life < p.maxLife) {
+          alive += 1;
+          p.vy += 320 * dt;
+          p.vx *= 1 - 1.9 * dt;
+          p.vy *= 1 - 0.9 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.vrot * dt;
+        }
+      }
+      if (b.life >= b.maxLife && alive === 0) {
+        bursts.splice(i, 1);
+      }
+    }
+  }
+
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, viewW, viewH);
+
+    // Global gentle fade tail after fadeStartSec
+    let tailFade = 1;
+    if (elapsedSec > CONFIG.fadeStartSec) {
+      tailFade = 1 - clamp01((elapsedSec - CONFIG.fadeStartSec) / (CONFIG.fadeEndSec - CONFIG.fadeStartSec));
+    }
+
+    // 1. Snowflakes (direct setTransform — zero ctx.save/restore state cloning per particle)
+    if (tailFade > 0.01) {
+      for (let i = 0; i < snow.length; i++) {
+        const f = snow[i];
+        const a = f.alpha * tailFade;
+        if (a <= 0.01) continue;
+        const c = Math.cos(f.rot) * dpr;
+        const s = Math.sin(f.rot) * dpr;
+        const half = f.size * 0.5;
+        ctx.globalAlpha = a;
+        ctx.setTransform(c, s, -s, c, f.x * dpr, f.y * dpr);
+        ctx.drawImage(f.sprite, -half, -half, f.size, f.size);
+      }
+
+      // 2. Interactive festive items (foreground layer)
+      if (items.length) {
+        ctx.globalAlpha = tailFade;
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const enterScale = it.age < 0.25 ? 0.72 + (it.age / 0.25) * 0.28 : 1;
+          const drawSize = it.size * enterScale;
+          const half = drawSize * 0.5;
+          const c = Math.cos(it.rot) * dpr;
+          const s = Math.sin(it.rot) * dpr;
+          ctx.setTransform(c, s, -s, c, it.x * dpr, it.y * dpr);
+          ctx.drawImage(it.sprite.canvas, -half, -half, drawSize, drawSize);
+        }
+      }
+    }
+
+    // 3. Click explosion VFX (always stays full brightness even during tail fade)
+    if (bursts.length) {
+      for (let i = 0; i < bursts.length; i++) {
+        const b = bursts[i];
+        const ringProgress = clamp01(b.life / 0.34);
+        if (ringProgress < 1) {
+          const ease = 1 - Math.pow(1 - ringProgress, 3);
+          const radius = b.ringRadius + (b.ringMax - b.ringRadius) * ease;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.globalAlpha = (1 - ringProgress) * 0.82;
+          ctx.strokeStyle = b.ringColor;
+          ctx.lineWidth = Math.max(1.2, 3.6 * (1 - ringProgress));
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, radius, 0, Math.PI * 2);
+          ctx.stroke();
+          if (ringProgress < 0.45) {
+            ctx.globalAlpha = (1 - ringProgress / 0.45) * 0.75;
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, radius * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        for (let j = 0; j < b.particles.length; j++) {
+          const p = b.particles[j];
+          if (p.life >= p.maxLife) continue;
+          const progress = p.life / p.maxLife;
+          const sc = 1 - progress * 0.35;
+          const c = Math.cos(p.rot) * dpr;
+          const s = Math.sin(p.rot) * dpr;
+          ctx.globalAlpha = 1 - progress * progress;
+          ctx.fillStyle = p.color;
+          ctx.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr);
+          if (p.kind === "star") {
+            drawStar(ctx, p.size * sc);
+          } else if (p.kind === "diamond") {
+            const sz = p.size * 0.72 * sc;
+            ctx.fillRect(-sz, -sz * 0.65, sz * 2, sz * 1.3);
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.55 * sc, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+  }
+
+  function tick(ts) {
+    if (!running) return;
+    rafId = window.requestAnimationFrame(tick);
+
+    if (lastDrawTs && ts - lastDrawTs < budget.frameIntervalMs) {
+      return;
+    }
+
+    if (document.hidden || isScrolling || isModalOpen()) {
+      lastTs = 0;
+      return;
+    }
+
+    lastDrawTs = ts;
+    const rawDt = lastTs ? Math.max(0.001, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    // Keep physics smooth without teleports (<=100ms) while timeline tracks real wall-clock even on low-FPS mobile
+    const dt = Math.min(0.1, rawDt);
+    const clockDt = Math.min(0.5, rawDt);
+
+    step(dt, clockDt);
+    render();
+
+    const finishedDrain =
+      elapsedSec >= CONFIG.snowStopSec &&
+      bursts.length === 0 &&
+      ((snow.length === 0 && items.length === 0) || elapsedSec >= CONFIG.fadeEndSec);
+
+    if (finishedDrain) {
+      stop();
+    }
+  }
+
+  function start() {
+    if (running) return;
+    if (!window.KivotosChristmasSprites) return;
+
+    if (!snowSprites) snowSprites = window.KivotosChristmasSprites.buildSnowSprites();
+    if (!itemSprites) itemSprites = window.KivotosChristmasSprites.buildItemSprites();
+    modalOverlays = document.querySelectorAll(".modal-overlay");
+
+    canvas = document.createElement("canvas");
+    canvas.id = "xmas-fx-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.cssText =
+      "position:fixed;inset:0;width:100%;height:100%;z-index:68;pointer-events:none;contain:strict;transform:translateZ(0);";
+    document.body.appendChild(canvas);
+    ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) {
+      stop();
+      return;
+    }
+
+    applyCanvasSize(true);
+
+    snow.length = 0;
+    items.length = 0;
+    bursts.length = 0;
+    itemBag = [];
+    elapsedSec = 0;
+    snowSpawnCarry = 0;
+    itemSpawnCarry = 0;
+    explodedCount = 0;
+    lastTs = 0;
+    lastDrawTs = 0;
+    isScrolling = false;
+    running = true;
+
+    // Seed gentle snowflakes near the top so snowfall begins immediately
+    for (let i = 0; i < budget.seedCount; i++) {
+      spawnSnowflake(true);
+    }
+
+    window.addEventListener("pointerdown", onPointerDown, true);
+    window.addEventListener("click", onClickCapture, true);
+    window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+
+    if (!document.hidden) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
+  function stop() {
+    running = false;
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    if (scrollResumeTimer) {
+      window.clearTimeout(scrollResumeTimer);
+      scrollResumeTimer = 0;
+    }
+    if (resizeTimer) {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = 0;
+    }
+    window.removeEventListener("pointerdown", onPointerDown, true);
+    window.removeEventListener("click", onClickCapture, true);
+    window.removeEventListener("resize", onResize);
+    window.removeEventListener("scroll", onScroll);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    snow.length = 0;
+    items.length = 0;
+    bursts.length = 0;
+    itemBag = [];
+    modalOverlays = null;
+    // Free offscreen sprite canvases from mobile RAM once seasonal animation completes
+    snowSprites = null;
+    itemSprites = null;
+    if (canvas && canvas.parentNode) {
+      canvas.parentNode.removeChild(canvas);
+    }
+    canvas = null;
+    ctx = null;
+  }
+
+  function replay() {
+    stop();
+    start();
+  }
+
+  function getDebugState() {
+    return {
+      running,
+      phase: getPhaseName(),
+      elapsedSec: Number(elapsedSec.toFixed(2)),
+      isMobile: budget ? budget.isMobile : null,
+      budget: budget
+        ? {
+            maxSnow: budget.maxSnow,
+            maxItems: budget.maxItems,
+            dprCap: budget.dprCap,
+            frameIntervalMs: budget.frameIntervalMs,
+          }
+        : null,
+      snowCount: snow.length,
+      itemCount: items.length,
+      burstCount: bursts.length,
+      explodedCount,
+      hapticSupported: typeof navigator !== "undefined" && typeof navigator.vibrate === "function",
+    };
+  }
+
+  window.KivotosChristmasFx = {
+    CONFIG,
+    isWithinChristmasWindow,
+    shouldAutoStart,
+    start,
+    stop,
+    replay,
+    isActive: () => running,
+    getDebugState,
+  };
+
+  function boot() {
+    if (!shouldAutoStart(new Date())) return;
+    // Defer sprite rasterization until after critical page paint / idle on mobile
+    if (typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(start, { timeout: 650 });
+    } else {
+      window.setTimeout(start, 420);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, { once: true });
+  } else {
+    boot();
+  }
+})();
