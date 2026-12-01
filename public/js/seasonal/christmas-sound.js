@@ -52,8 +52,8 @@
     [[N.A5, 0.0, 0.19], [N.G5, 0.118, 0.25], [N.C6, 0.245, 0.42]],
   ];
 
-  // Auto-played Finale Tempo: relaxed, buoyant music-box (~148 BPM, 1 quarter beat = 0.405s)
-  const BEAT = 0.405;
+  // Auto-played Finale Tempo: brisker, joyful music-box (~164 BPM, 1 quarter beat = 0.365s)
+  const BEAT = 0.365;
 
   // Reusable rich 2-voice Chorus blocks (F Major, 4/4)
   const CHORUS_LINE_1 = {
@@ -275,9 +275,17 @@
   let finalePlaying = false;
   let finaleTriggered = false;
   let finaleGain = null;
+  let finaleOriginAudioTime = 0;
   let finaleTimers = [];
   let finaleNodes = [];
   let fireworkCallback = null;
+  let finaleEndCallback = null;
+  let lastCascadeSoundAt = 0;
+
+  // Exact count of regular 2/4 musical beats (each real beat = 2 internal subdivisions = 0.730s,
+  // e.g. "3 3 | 3-" = 1 bar = 2 beats) before the final ritardando tonic chord (subdivision 156.25)
+  const SUBDIVISIONS_PER_PULSE = 2;
+  const FINALE_REGULAR_PULSES = 156 / SUBDIVISIONS_PER_PULSE;
 
   function createContextIfNeeded() {
     if (closeTimer) {
@@ -513,6 +521,7 @@
     }
     finaleNodes.length = 0;
     finaleGain = null;
+    finaleOriginAudioTime = 0;
     finalePlaying = false;
   }
 
@@ -533,13 +542,14 @@
     harmBus.Q.value = 0.6;
     harmBus.connect(bus);
 
-    // Celebratory 2 opening bursts right after Pop #9 ("hey!") resolves, then launch full concert
+    // Celebratory 2-beat in-tempo count-in bursts right after Pop #9 ("hey!"),
+    // spaced by exactly 1 BEAT (365ms) leading straight into Beat 0 of the full concert!
     finaleTimers.push(
       window.setTimeout(() => {
         if (!finalePlaying || !audioCtx) return;
         fireVisualFirework("intro_left");
         schedulePuff(audioCtx, bus, null, audioCtx.currentTime + 0.005, 0.052, 2800);
-      }, 380)
+      }, 430)
     );
 
     finaleTimers.push(
@@ -547,7 +557,7 @@
         if (!finalePlaying || !audioCtx) return;
         fireVisualFirework("intro_right");
         schedulePuff(audioCtx, bus, null, audioCtx.currentTime + 0.005, 0.052, 3300);
-      }, 740)
+      }, 795)
     );
 
     let originAudioTime = 0;
@@ -560,6 +570,7 @@
           window.setTimeout(() => {
             finalePlaying = false;
             finaleGain = null;
+            finaleOriginAudioTime = 0;
             finaleNodes.length = 0;
           }, 1600)
         );
@@ -599,7 +610,7 @@
         }
       }
 
-      // Grand twin firework right on the final tonic chord!
+      // Grand twin firework right on the final tonic chord, followed by cascading pop of all remaining items!
       if (blk.isFinalBlock && windowOffsetBeat <= 12.25 && winEnd > 12.25) {
         const fwAudioTime = blockAudioStart + 12.25 * BEAT;
         const fwWaitMs = Math.max(0, Math.round((fwAudioTime - audioCtx.currentTime) * 1000));
@@ -607,6 +618,18 @@
           window.setTimeout(() => {
             if (finalePlaying) fireVisualFirework("finale_grand");
           }, fwWaitMs)
+        );
+        // Trigger cascading staggered explosion of all remaining items right as the final chord resolves
+        const cascadeWaitMs = fwWaitMs + 1350;
+        finaleTimers.push(
+          window.setTimeout(() => {
+            if (!finalePlaying) return;
+            if (typeof finaleEndCallback === "function") {
+              try {
+                finaleEndCallback();
+              } catch (_) {}
+            }
+          }, cascadeWaitMs)
         );
       }
 
@@ -630,6 +653,7 @@
       window.setTimeout(() => {
         if (!finalePlaying || !audioCtx || audioCtx.state === "closed") return;
         originAudioTime = audioCtx.currentTime + 0.04;
+        finaleOriginAudioTime = originAudioTime;
         scheduleBlockWindow(0, 0, 0);
       }, 1120)
     );
@@ -726,6 +750,32 @@
     fireworkCallback = typeof fn === "function" ? fn : null;
   }
 
+  function setFinaleEndHandler(fn) {
+    finaleEndCallback = typeof fn === "function" ? fn : null;
+  }
+
+  function playCascadePop() {
+    if (!audioCtx || audioCtx.state !== "running" || !masterOut) return;
+    const nowMs = performance.now();
+    if (nowMs - lastCascadeSoundAt < 75) return;
+    lastCascadeSoundAt = nowMs;
+    const t = audioCtx.currentTime + 0.005;
+    schedulePuff(audioCtx, masterOut, null, t, 0.045, 2900 + Math.random() * 1100);
+  }
+
+  function getFinaleBeatInfo() {
+    if (!finalePlaying || !audioCtx || !finaleOriginAudioTime) return null;
+    const rawPulse = (audioCtx.currentTime - finaleOriginAudioTime) / (BEAT * SUBDIVISIONS_PER_PULSE);
+    if (rawPulse < 0 || rawPulse >= FINALE_REGULAR_PULSES) return null;
+    const beatIndex = Math.floor(rawPulse);
+    return {
+      beatIndex,
+      frac: rawPulse - beatIndex,
+      beatInBar: beatIndex & 1,
+      barIndex: beatIndex >> 1,
+    };
+  }
+
   function resetSession() {
     stopFinale(40);
     phraseIdx = 0;
@@ -738,6 +788,7 @@
     stopFinale(60);
     pendingPlay = false;
     fireworkCallback = null;
+    finaleEndCallback = null;
     if (!audioCtx || audioCtx.state === "closed") return;
     if (closeTimer) window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => {
@@ -763,7 +814,10 @@
     BEAT,
     armUnlock,
     setFireworkHandler,
+    setFinaleEndHandler,
     playPop,
+    playCascadePop,
+    getFinaleBeatInfo,
     isFinalePlaying: () => finalePlaying,
     isActivelyPlayingOpening,
     onVisibilityHidden,

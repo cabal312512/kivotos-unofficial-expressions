@@ -22,8 +22,8 @@
     snowStopSec: 21.5,
     fadeStartSec: 24.0,     // Gentle fade tail for any remaining slow flakes
     fadeEndSec: 27.0,
-    // Mobile haptic feedback on item pop (ms; gracefully ignored on iOS Safari / unsupported browsers)
-    hapticPopMs: 14,
+    // Mobile haptic feedback on item pop (32ms crisp tap for Android motors; safe no-op on iOS Safari)
+    hapticPopMs: 32,
     hapticCooldownMs: 55,
   };
 
@@ -133,7 +133,9 @@
   let itemSpawnCarry = 0;
   let explodedCount = 0;
   let fireworkCount = 0;
-  let nextAmbientFireworkIn = 0;
+  let lastBeatFired = -1;
+  let lastBeatZone = -1;
+  let cascadeActive = false;
   let lastVibrateAt = 0;
 
   let isScrolling = false;
@@ -243,9 +245,9 @@
     });
   }
 
-  function spawnBurst(x, y, palette, baseSize) {
+  function spawnBurst(x, y, palette, baseSize, customCount) {
     const particles = [];
-    const count = budget.burstCount;
+    const count = customCount || budget.burstCount;
     for (let i = 0; i < count; i++) {
       const angle = (Math.PI * 2 * i) / count + rand(-0.22, 0.22);
       const speed = rand(95, 295) * (budget.isMobile ? 0.85 : 1);
@@ -284,28 +286,139 @@
   ];
 
   function spawnCelebrationFirework(kind) {
-    if (!running || document.hidden || !viewW || !viewH) return;
-    const maxConcurrent = budget.isMobile ? 2 : 3;
-    if (kind !== "intro_left" && kind !== "intro_right" && kind !== "finale_grand" && bursts.length >= maxConcurrent) {
-      return;
-    }
+    if (!running || document.hidden || isScrolling || isModalOpen() || !viewW || !viewH) return;
     const baseSize = budget.isMobile ? 46 : 58;
     const pal = FIREWORK_PALETTES[fireworkCount % FIREWORK_PALETTES.length];
     fireworkCount += 1;
 
     if (kind === "intro_left") {
-      spawnBurst(viewW * rand(0.24, 0.38), viewH * rand(0.2, 0.36), pal, baseSize);
+      spawnBurst(viewW * rand(0.22, 0.38), viewH * rand(0.2, 0.36), pal, baseSize);
     } else if (kind === "intro_right") {
-      spawnBurst(viewW * rand(0.62, 0.76), viewH * rand(0.18, 0.34), pal, baseSize);
+      spawnBurst(viewW * rand(0.62, 0.78), viewH * rand(0.18, 0.34), pal, baseSize);
     } else if (kind === "finale_grand") {
       const pal2 = FIREWORK_PALETTES[(fireworkCount + 1) % FIREWORK_PALETTES.length];
-      spawnBurst(viewW * rand(0.26, 0.4), viewH * rand(0.2, 0.34), pal, baseSize * 1.1);
-      spawnBurst(viewW * rand(0.6, 0.74), viewH * rand(0.22, 0.36), pal2, baseSize * 1.1);
+      const pal3 = FIREWORK_PALETTES[(fireworkCount + 2) % FIREWORK_PALETTES.length];
+      spawnBurst(viewW * rand(0.2, 0.34), viewH * rand(0.2, 0.34), pal, baseSize * 1.12);
+      spawnBurst(viewW * rand(0.66, 0.8), viewH * rand(0.2, 0.34), pal2, baseSize * 1.12);
+      if (!budget.isMobile) {
+        spawnBurst(viewW * rand(0.44, 0.56), viewH * rand(0.14, 0.26), pal3, baseSize * 1.18);
+      }
     } else {
-      // Gentle random festive sky explosion distributed across the viewport (never too many at once)
-      const x = viewW * rand(0.16, 0.84);
-      const y = viewH * rand(0.15, 0.56);
-      spawnBurst(x, y, pal, baseSize * rand(0.86, 1.08));
+      const x = viewW * rand(0.14, 0.86);
+      const y = viewH * rand(0.14, 0.62);
+      spawnBurst(x, y, pal, baseSize * rand(0.84, 1.1));
+    }
+  }
+
+  function spawnBeatFirework(beatInfo) {
+    if (!running || document.hidden || isScrolling || isModalOpen() || !viewW || !viewH) return;
+    const maxConcurrent = budget.isMobile ? (budget.isLowTier ? 4 : 6) : 10;
+    if (bursts.length >= maxConcurrent) return;
+
+    const { beatInBar, barIndex } = beatInfo;
+    // 2/4 musical meter: 2 beats per bar (beatInBar 0 = downbeat "Jin-gle", 1 = upbeat "bells!")
+    const isDownbeat = beatInBar === 0;
+    const isPhraseAccent = isDownbeat && barIndex % 4 === 0;
+
+    const baseSize = budget.isMobile ? 45 : 58;
+    const normParticles = budget.isMobile ? (budget.isLowTier ? 7 : 10) : 16;
+    const accentParticles = budget.isMobile ? (budget.isLowTier ? 9 : 11) : 18;
+
+    // Pick contrasting palettes per burst so simultaneous explosions read vividly
+    const palA = FIREWORK_PALETTES[fireworkCount % FIREWORK_PALETTES.length];
+    const palB = FIREWORK_PALETTES[(fireworkCount + 1) % FIREWORK_PALETTES.length];
+    const palC = FIREWORK_PALETTES[(fireworkCount + 2) % FIREWORK_PALETTES.length];
+
+    if (isPhraseAccent && !budget.isMobile && bursts.length + 3 <= maxConcurrent) {
+      // Every 4-bar musical phrase start: grand 3-point concurrent fan (left + high-center + right)
+      fireworkCount += 3;
+      spawnBurst(viewW * rand(0.14, 0.30), viewH * rand(0.20, 0.42), palA, baseSize * 1.06, accentParticles);
+      spawnBurst(viewW * rand(0.43, 0.57), viewH * rand(0.13, 0.30), palB, baseSize * 1.14, accentParticles);
+      spawnBurst(viewW * rand(0.70, 0.86), viewH * rand(0.20, 0.42), palC, baseSize * 1.06, accentParticles);
+      lastBeatZone = 1;
+      return;
+    }
+
+    if (isDownbeat && bursts.length + 2 <= maxConcurrent) {
+      // Beat 1 of every 2/4 bar: twin simultaneous bursts on opposite sides of the viewport
+      fireworkCount += 2;
+      const leftHigh = (barIndex & 1) === 0;
+      spawnBurst(
+        viewW * rand(0.14, 0.40),
+        viewH * (leftHigh ? rand(0.15, 0.36) : rand(0.36, 0.58)),
+        palA,
+        baseSize * rand(0.96, 1.08),
+        accentParticles
+      );
+      spawnBurst(
+        viewW * rand(0.60, 0.86),
+        viewH * (leftHigh ? rand(0.34, 0.58) : rand(0.15, 0.36)),
+        palB,
+        baseSize * rand(0.96, 1.08),
+        accentParticles
+      );
+      lastBeatZone = -1;
+      return;
+    }
+
+    if (!budget.isLowTier && bursts.length + 2 <= maxConcurrent) {
+      // Beat 2 of every 2/4 bar: twin concurrent diagonal bursts (reversed height vs Beat 1)
+      fireworkCount += 2;
+      const flip = (barIndex & 1) === 1;
+      spawnBurst(
+        viewW * rand(0.16, 0.44),
+        viewH * (flip ? rand(0.18, 0.38) : rand(0.34, 0.56)),
+        palA,
+        baseSize * rand(0.86, 1.0),
+        normParticles
+      );
+      spawnBurst(
+        viewW * rand(0.56, 0.84),
+        viewH * (flip ? rand(0.34, 0.56) : rand(0.18, 0.38)),
+        palB,
+        baseSize * rand(0.86, 1.0),
+        normParticles
+      );
+      lastBeatZone = -1;
+      return;
+    }
+
+    // Low-tier mobile fallback on Beat 2: crisp rotating burst across Left / Center / Right sky bands
+    let zone = Math.floor(Math.random() * 3);
+    if (zone === lastBeatZone) zone = (zone + 1 + Math.floor(Math.random() * 2)) % 3;
+    lastBeatZone = zone;
+
+    const xMin = zone === 0 ? 0.13 : zone === 1 ? 0.38 : 0.65;
+    const xMax = zone === 0 ? 0.35 : zone === 1 ? 0.62 : 0.87;
+    fireworkCount += 1;
+    spawnBurst(
+      viewW * rand(xMin, xMax),
+      viewH * rand(0.15, 0.58),
+      palA,
+      baseSize * rand(0.84, 1.0),
+      normParticles
+    );
+  }
+
+  function triggerCascadePopAll() {
+    if (!running) return;
+    cascadeActive = true;
+    // Stop spawning new items right as the concert finishes, while snow gently finishes fading out
+    if (elapsedSec < CONFIG.itemsStopSec) {
+      elapsedSec = CONFIG.itemsStopSec;
+    }
+    if (!items.length) return;
+    // Shuffle order so all remaining items burst immediately in a tight, slightly staggered popcorn wave (~0.75s)
+    const order = items.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    const stepSec = Math.min(0.055, 0.72 / Math.max(1, order.length));
+    for (let k = 0; k < order.length; k++) {
+      items[order[k]].cascadePopAt = elapsedSec + 0.015 + k * stepSec + rand(0, 0.02);
     }
   }
 
@@ -480,13 +593,22 @@
       }
     }
 
-    // Update festive items
+    // Update festive items (including staggered end-of-concert cascading bursts)
     for (let i = items.length - 1; i >= 0; i--) {
       const it = items[i];
       it.age += dt;
       it.y += it.vy * dt;
       it.x += (it.vx + Math.sin(it.age * it.swayFreq + it.swayPhase) * it.swayAmp) * dt;
       it.rot += it.vrot * dt;
+      if (it.cascadePopAt && elapsedSec >= it.cascadePopAt) {
+        items.splice(i, 1);
+        fireworkCount += 1;
+        spawnBurst(it.x, it.y, it.sprite.palette, it.size * 1.04, Math.max(7, Math.round(budget.burstCount * 0.72)));
+        if (window.KivotosChristmasSound && window.KivotosChristmasSound.playCascadePop) {
+          window.KivotosChristmasSound.playCascadePop();
+        }
+        continue;
+      }
       if (it.y > viewH + it.size + 16 || it.x < -it.size - 50 || it.x > viewW + it.size + 50) {
         items.splice(i, 1);
       }
@@ -668,34 +790,43 @@
 
     // Keep snow & Christmas items falling continuously while the full concert is playing
     // (or while the user is actively popping through the 9 opening phrases), then smoothly
-    // transition into the normal taper & fade-out once the concert finishes!
-    if (finaleActive || openingActive) {
+    // release the timeline once the end-of-concert cascade begins!
+    if ((finaleActive || openingActive) && !cascadeActive) {
       if (elapsedSec > CONFIG.itemsTaperStart - 0.5) {
         elapsedSec = CONFIG.itemsTaperStart - 0.5;
       }
     }
 
-    // During the auto-played concert, randomly pop gentle celebratory fireworks across the screen
-    // with a strict concurrency cap (max 2 mobile / 3 desktop) so it feels festive without clutter or lag.
-    if (finaleActive) {
-      if (nextAmbientFireworkIn <= 0) {
-        nextAmbientFireworkIn = budget.isMobile ? rand(2.0, 3.6) : rand(1.4, 2.8);
-      } else {
-        nextAmbientFireworkIn -= clockDt;
-        if (nextAmbientFireworkIn <= 0) {
-          spawnCelebrationFirework("ambient");
-          nextAmbientFireworkIn = budget.isMobile ? rand(2.1, 3.8) : rand(1.4, 2.9);
+    // Audio-clock-locked beat fireworks during the auto-concert:
+    // Reads the live Web Audio hardware clock directly (never drifts if modals open or page scrolls!).
+    // If beats were skipped while paused (modal open / scrolling), fast-forwards cleanly without
+    // firing stale off-beat bursts, then snaps right back onto the very next exact beat!
+    if (finaleActive && !cascadeActive) {
+      const beatInfo = sound && sound.getFinaleBeatInfo ? sound.getFinaleBeatInfo() : null;
+      if (beatInfo && beatInfo.beatIndex > lastBeatFired) {
+        if (beatInfo.frac <= 0.16) {
+          spawnBeatFirework(beatInfo);
         }
+        lastBeatFired = beatInfo.beatIndex;
       }
     } else {
-      nextAmbientFireworkIn = 0;
+      lastBeatFired = -1;
     }
 
     render();
 
+    let hasPendingCascade = false;
+    for (let i = 0; i < items.length; i++) {
+      if (items[i].cascadePopAt) {
+        hasPendingCascade = true;
+        break;
+      }
+    }
+
     const finishedDrain =
       !finaleActive &&
       !openingActive &&
+      !hasPendingCascade &&
       elapsedSec >= CONFIG.snowStopSec &&
       bursts.length === 0 &&
       ((snow.length === 0 && items.length === 0) || elapsedSec >= CONFIG.fadeEndSec);
@@ -737,7 +868,9 @@
     itemSpawnCarry = 0;
     explodedCount = 0;
     fireworkCount = 0;
-    nextAmbientFireworkIn = 0;
+    lastBeatFired = -1;
+    lastBeatZone = -1;
+    cascadeActive = false;
     lastTs = 0;
     rafCount = 0;
     prevRafTs = 0;
@@ -761,6 +894,9 @@
       if (window.KivotosChristmasSound.setFireworkHandler) {
         window.KivotosChristmasSound.setFireworkHandler(spawnCelebrationFirework);
       }
+      if (window.KivotosChristmasSound.setFinaleEndHandler) {
+        window.KivotosChristmasSound.setFinaleEndHandler(triggerCascadePopAll);
+      }
       if (window.KivotosChristmasSound.armUnlock) window.KivotosChristmasSound.armUnlock();
     }
 
@@ -771,6 +907,9 @@
 
   function stop() {
     running = false;
+    cascadeActive = false;
+    lastBeatFired = -1;
+    lastBeatZone = -1;
     if (rafId) {
       window.cancelAnimationFrame(rafId);
       rafId = 0;
@@ -846,8 +985,61 @@
     getDebugState,
   };
 
+  function shouldShowStaticSeasonal(now) {
+    try {
+      const p = (new URLSearchParams(window.location.search).get("xmas") || "").toLowerCase();
+      if (p === "0" || p === "false" || p === "off") return false;
+      if (p === "1" || p === "true") return true;
+    } catch (_) {}
+    return isWithinChristmasWindow(now || new Date());
+  }
+
+  function mountGreenCardHat() {
+    const slot = document.querySelector(".creator-news-banner .creator-news-avatar-slot");
+    if (!slot || slot.querySelector(".xmas-green-hat")) return;
+
+    if (!document.getElementById("xmas-green-hat-style")) {
+      const style = document.createElement("style");
+      style.id = "xmas-green-hat-style";
+      style.textContent = `
+        .xmas-green-hat {
+          position: absolute;
+          width: 72%;
+          height: auto;
+          left: 37%;
+          top: -2%;
+          pointer-events: none;
+          user-select: none;
+          z-index: 5;
+          transform-origin: 18% 72%;
+          transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .creator-news-banner:hover .xmas-green-hat {
+          transform: translateY(-2px) scale(1.06);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .xmas-green-hat { transition: none; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    const hat = document.createElement("img");
+    hat.className = "xmas-green-hat";
+    hat.src = "js/seasonal/xmas-green-hat.webp?v=20261201-12";
+    hat.alt = "";
+    hat.setAttribute("aria-hidden", "true");
+    hat.decoding = "async";
+    hat.draggable = false;
+    slot.appendChild(hat);
+  }
+
   function boot() {
-    if (!shouldAutoStart(new Date())) return;
+    const now = new Date();
+    if (shouldShowStaticSeasonal(now)) {
+      mountGreenCardHat();
+    }
+    if (!shouldAutoStart(now)) return;
     // Defer sprite rasterization until after critical page paint / idle on mobile
     if (typeof window.requestIdleCallback === "function") {
       window.requestIdleCallback(start, { timeout: 650 });
