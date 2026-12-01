@@ -132,6 +132,8 @@
   let snowSpawnCarry = 0;
   let itemSpawnCarry = 0;
   let explodedCount = 0;
+  let fireworkCount = 0;
+  let nextAmbientFireworkIn = 0;
   let lastVibrateAt = 0;
 
   let isScrolling = false;
@@ -274,6 +276,39 @@
     });
   }
 
+  const FIREWORK_PALETTES = [
+    ["#ef4444", "#fbbf24", "#ffffff", "#fda4af"],
+    ["#38bdf8", "#fbbf24", "#ffffff", "#bae6fd"],
+    ["#22c55e", "#facc15", "#ffffff", "#ef4444"],
+    ["#f43f5e", "#f59e0b", "#38bdf8", "#ffffff"],
+  ];
+
+  function spawnCelebrationFirework(kind) {
+    if (!running || document.hidden || !viewW || !viewH) return;
+    const maxConcurrent = budget.isMobile ? 2 : 3;
+    if (kind !== "intro_left" && kind !== "intro_right" && kind !== "finale_grand" && bursts.length >= maxConcurrent) {
+      return;
+    }
+    const baseSize = budget.isMobile ? 46 : 58;
+    const pal = FIREWORK_PALETTES[fireworkCount % FIREWORK_PALETTES.length];
+    fireworkCount += 1;
+
+    if (kind === "intro_left") {
+      spawnBurst(viewW * rand(0.24, 0.38), viewH * rand(0.2, 0.36), pal, baseSize);
+    } else if (kind === "intro_right") {
+      spawnBurst(viewW * rand(0.62, 0.76), viewH * rand(0.18, 0.34), pal, baseSize);
+    } else if (kind === "finale_grand") {
+      const pal2 = FIREWORK_PALETTES[(fireworkCount + 1) % FIREWORK_PALETTES.length];
+      spawnBurst(viewW * rand(0.26, 0.4), viewH * rand(0.2, 0.34), pal, baseSize * 1.1);
+      spawnBurst(viewW * rand(0.6, 0.74), viewH * rand(0.22, 0.36), pal2, baseSize * 1.1);
+    } else {
+      // Gentle random festive sky explosion distributed across the viewport (never too many at once)
+      const x = viewW * rand(0.16, 0.84);
+      const y = viewH * rand(0.15, 0.56);
+      spawnBurst(x, y, pal, baseSize * rand(0.86, 1.08));
+    }
+  }
+
   function applyCanvasSize(force) {
     if (!canvas) return;
     const nextW = window.innerWidth || 1280;
@@ -358,6 +393,9 @@
       if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
+      }
+      if (window.KivotosChristmasSound && window.KivotosChristmasSound.onVisibilityHidden) {
+        window.KivotosChristmasSound.onVisibilityHidden();
       }
       lastTs = 0;
       prevRafTs = 0;
@@ -622,10 +660,42 @@
     const dt = Math.min(0.05, rawDt);
     const clockDt = Math.min(0.5, rawDt);
 
+    const sound = window.KivotosChristmasSound;
+    const finaleActive = !!(sound && sound.isFinalePlaying && sound.isFinalePlaying());
+    const openingActive = !!(sound && sound.isActivelyPlayingOpening && sound.isActivelyPlayingOpening());
+
     step(dt, clockDt);
+
+    // Keep snow & Christmas items falling continuously while the full concert is playing
+    // (or while the user is actively popping through the 9 opening phrases), then smoothly
+    // transition into the normal taper & fade-out once the concert finishes!
+    if (finaleActive || openingActive) {
+      if (elapsedSec > CONFIG.itemsTaperStart - 0.5) {
+        elapsedSec = CONFIG.itemsTaperStart - 0.5;
+      }
+    }
+
+    // During the auto-played concert, randomly pop gentle celebratory fireworks across the screen
+    // with a strict concurrency cap (max 2 mobile / 3 desktop) so it feels festive without clutter or lag.
+    if (finaleActive) {
+      if (nextAmbientFireworkIn <= 0) {
+        nextAmbientFireworkIn = budget.isMobile ? rand(2.0, 3.6) : rand(1.4, 2.8);
+      } else {
+        nextAmbientFireworkIn -= clockDt;
+        if (nextAmbientFireworkIn <= 0) {
+          spawnCelebrationFirework("ambient");
+          nextAmbientFireworkIn = budget.isMobile ? rand(2.1, 3.8) : rand(1.4, 2.9);
+        }
+      }
+    } else {
+      nextAmbientFireworkIn = 0;
+    }
+
     render();
 
     const finishedDrain =
+      !finaleActive &&
+      !openingActive &&
       elapsedSec >= CONFIG.snowStopSec &&
       bursts.length === 0 &&
       ((snow.length === 0 && items.length === 0) || elapsedSec >= CONFIG.fadeEndSec);
@@ -666,6 +736,8 @@
     snowSpawnCarry = 0;
     itemSpawnCarry = 0;
     explodedCount = 0;
+    fireworkCount = 0;
+    nextAmbientFireworkIn = 0;
     lastTs = 0;
     rafCount = 0;
     prevRafTs = 0;
@@ -684,8 +756,12 @@
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("visibilitychange", onVisibilityChange);
-    if (window.KivotosChristmasSound && window.KivotosChristmasSound.armUnlock) {
-      window.KivotosChristmasSound.armUnlock();
+    if (window.KivotosChristmasSound) {
+      if (window.KivotosChristmasSound.resetSession) window.KivotosChristmasSound.resetSession();
+      if (window.KivotosChristmasSound.setFireworkHandler) {
+        window.KivotosChristmasSound.setFireworkHandler(spawnCelebrationFirework);
+      }
+      if (window.KivotosChristmasSound.armUnlock) window.KivotosChristmasSound.armUnlock();
     }
 
     if (!document.hidden) {
@@ -753,6 +829,8 @@
       itemCount: items.length,
       burstCount: bursts.length,
       explodedCount,
+      fireworkCount,
+      finalePlaying: !!(window.KivotosChristmasSound && window.KivotosChristmasSound.isFinalePlaying()),
       hapticSupported: typeof navigator !== "undefined" && typeof navigator.vibrate === "function",
     };
   }
