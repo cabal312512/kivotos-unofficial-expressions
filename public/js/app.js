@@ -987,7 +987,7 @@
     creatorById: new Map(),
     schoolById: new Map(),
     charByCid: new Map(),
-    lang: "jp",
+    lang: "en",
     langMode: "auto",
     geoCountry: null,
     exportFormat: "png",
@@ -1059,11 +1059,11 @@
   }
 
   function t(key) {
-    const dict = I18N[state.lang] || I18N.jp;
+    const dict = I18N[state.lang] || I18N.en;
     return dict[key] || I18N.en[key] || key;
   }
 
-  /* ==================== Cloudflare IP Geolocation -> Language (JP Default Fallback) ==================== */
+  /* ==================== Cloudflare IP Geolocation -> Language (EN Default Fallback) ==================== */
   function mapCountryToLang(countryCode) {
     const cc = (countryCode || "").toUpperCase();
     if (!cc || cc === "XX" || cc === "T1") return null;
@@ -1106,8 +1106,8 @@
         state.lang = mapped;
         els.geoBadge.textContent = `IP: ${cc}`;
       } else {
-        state.lang = "jp";
-        els.geoBadge.textContent = "JP";
+        state.lang = "en";
+        els.geoBadge.textContent = "EN";
       }
       return;
     }
@@ -1145,9 +1145,9 @@
             } catch {}
             return;
           }
-          // Cloudflare trace succeeded but country is XX/T1/unknown -> default to jp directly
-          state.lang = "jp";
-          els.geoBadge.textContent = "JP";
+          // Cloudflare trace succeeded but country is XX/T1/unknown -> default to en directly
+          state.lang = "en";
+          els.geoBadge.textContent = "EN";
           return;
         }
       } catch {
@@ -1174,9 +1174,9 @@
       // Fallback below
     }
 
-    // Undetected IP or error -> Default to Japanese per site preference
-    state.lang = "jp";
-    els.geoBadge.textContent = "JP";
+    // Undetected IP or error -> Default to English per site preference
+    state.lang = "en";
+    els.geoBadge.textContent = "EN";
   }
 
   /* LANG_HINT_PURE_START */

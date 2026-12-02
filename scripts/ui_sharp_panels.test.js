@@ -35,15 +35,15 @@ function radiusFree(block) {
   });
 }
 
-// ---- A. default language fallback = Japanese ----
-check("html lang is ja", HTML.includes('<html lang="ja">'), true);
-check("state default lang jp", /lang: "jp",\s+langMode: "auto",/.test(APP), true);
-check("detect fallback jp", APP.includes('state.lang = "jp";') && APP.includes('els.geoBadge.textContent = "JP";'), true);
-check("old KR fallback comment gone", !APP.includes("Default to Korean per requirement"), true);
-check("i18n dict fallback jp", APP.includes("const dict = I18N[state.lang] || I18N.jp;"), true);
-check("geo.js unknown fallback jp", GEO.includes('// Unknown / undetectable IP country defaults to Japanese'), true);
-check("geo.js both fallbacks jp", (GEO.match(/lang\s*[:=]\s*"jp"/g) || []).length >= 2, true);
-check("geo.js no kr fallback", !GEO.includes('lang = "kr"') && !GEO.includes('lang: "kr"'), true);
+// ---- A. default language fallback = English ----
+check("html lang is en", HTML.includes('<html lang="en">'), true);
+check("state default lang en", /lang: "en",\s+langMode: "auto",/.test(APP), true);
+check("detect fallback en", APP.includes('state.lang = "en";') && APP.includes('els.geoBadge.textContent = "EN";'), true);
+check("old JP/KR fallback comments gone", !APP.includes("Default to Korean per requirement") && !APP.includes("Default to Japanese per site preference"), true);
+check("i18n dict fallback en", APP.includes("const dict = I18N[state.lang] || I18N.en;"), true);
+check("geo.js unknown fallback en", GEO.includes('// Unknown / undetectable IP country defaults to English'), true);
+check("geo.js both fallbacks en", (GEO.match(/lang\s*[:=]\s*"en"/g) || []).length >= 3, true);
+check("geo.js no kr or jp fallback", !GEO.includes('lang = "kr"') && !GEO.includes('lang: "kr"') && !GEO.includes('lang = "jp"') && !GEO.includes('lang: "jp"'), true);
 
 // ---- B. changelog modal refit ----
 const cl = slice(CSS, ".changelog-modal-card {", "/* ==================== Anchored Exact Cumulative Downloads Popover");
@@ -185,7 +185,7 @@ check("notices row tri-panel on desktop (Credit Left | Green X Center | AI Right
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261129-01", HTML.includes("style.css?v=20261129-01") && HTML.includes("app.js?v=20261129-01"), true);
+check("version 20261202-01", HTML.includes("style.css?v=20261129-01") && HTML.includes("app.js?v=20261202-01"), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);

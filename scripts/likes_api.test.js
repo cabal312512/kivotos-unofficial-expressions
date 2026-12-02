@@ -170,6 +170,7 @@ async function main() {
   // 5. geo.js method & query guards
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "GET" }));
   check("geo GET 200", res.status, 200);
+  check("geo undetected IP defaults to en", await res.json(), { country: null, lang: "en", source: "cloudflare-cf" });
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "HEAD" }));
   check("geo HEAD 200", res.status, 200);
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo?country=JP`, { method: "GET" }));

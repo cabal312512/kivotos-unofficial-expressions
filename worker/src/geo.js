@@ -37,8 +37,8 @@ export async function handleGeo(request) {
 
     let lang = null;
     if (!country || country === "XX" || country === "T1") {
-      // Unknown / undetectable IP country defaults to Japanese per site preference
-      lang = "jp";
+      // Unknown / undetectable IP country defaults to English per site preference
+      lang = "en";
     } else if (COUNTRY_TO_LANG[country]) {
       lang = COUNTRY_TO_LANG[country];
     } else if (country === "SG" || country === "MY") {
@@ -63,7 +63,7 @@ export async function handleGeo(request) {
       request,
       {
         country: null,
-        lang: "jp",
+        lang: "en",
         source: "cloudflare-fallback",
       },
       200,

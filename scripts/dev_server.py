@@ -244,7 +244,7 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
             valid_cc = mock_cc if mock_cc and mock_cc not in {"XX", "T1"} else None
             payload = json.dumps({
                 "country": valid_cc,
-                "lang": cc_map.get(valid_cc, "en") if valid_cc else "jp",
+                "lang": cc_map.get(valid_cc, "en") if valid_cc else "en",
                 "source": "local-mock" if mock_cc else "local-dev",
             }).encode("utf-8")
             self.send_response(200)
