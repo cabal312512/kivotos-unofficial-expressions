@@ -4488,27 +4488,21 @@
       items: {
         zh_cn: [
           { text: "新增朽神「美代」182 张与「日鞠」711 张全新二创差分，全库总数更新至 69,299。", red: true },
-          "未识别访问地区或定位异常时的默认兜底语言调整为英语；12 月期间进站可体验冬季飘雪与互动彩蛋。",
         ],
         zh_tw: [
           { text: "新增朽神「美代」182 張與「陽葵」711 張全新二創差分，全庫總數更新至 69,299。", red: true },
-          "未識別造訪地區或定位異常時的預設語言調整為英語；12 月期間進站可體驗冬季飄雪與互動彩蛋。",
         ],
         en: [
           { text: "Added 182 new Miyo and 711 new Himari fan-crafted sprites (+893), bringing the archive total to 69,299.", red: true },
-          "Updated the fallback language to English when IP region is unavailable, and enabled December snow & interactive holiday effects.",
         ],
         jp: [
           { text: "ミヨ 182 枚・ヒマリ 711 枚の新規ファン制作差分（計 893 枚）を追加し、総数 69,299 枚に更新。", red: true },
-          "IP 地域が判別できない場合のデフォルト言語を英語に変更し、12 月限定の降雪＆インタラクティブ演出を追加しました。",
         ],
         kr: [
           { text: "미요 182장·히마리 711장의 신규 2차 창작 차분(총 893장)을 추가하여 전체 69,299장으로 갱신.", red: true },
-          "IP 지역을 판별할 수 없을 때의 기본 언어를 영어로 변경하고, 12월 한정 눈 내림·인터랙티브 효과를 추가했습니다.",
         ],
         id: [
           { text: "Menambahkan 182 gambar baru Miyo dan 711 gambar baru Himari (+893), menjadikan total arsip 69,299.", red: true },
-          "Mengubah bahasa bawaan saat wilayah IP tidak terdeteksi menjadi bahasa Inggris, serta menambahkan efek salju interaktif khusus bulan Desember.",
         ],
       },
     },
