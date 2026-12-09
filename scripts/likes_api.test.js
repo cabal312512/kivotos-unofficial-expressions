@@ -167,6 +167,16 @@ async function main() {
   check("cold table bootstrap 200", res.status, 200);
   check("cold table issued CREATE TABLE", coldSqls.some((s) => /CREATE TABLE/i.test(s)), true);
 
+  // 4b. newly added Dec 9 Miyo (250-352) & Himari (99-353) sprites accepted by valid_sprites.js
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_250-352/181.webp"), { STATS_DB: db });
+  check("new Miyo-352 max sprite 200", res.status, 200);
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_250-352/182.webp"), { STATS_DB: db });
+  check("new Miyo-352 out-of-range 400", res.status, 400);
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_99-353/710.webp"), { STATS_DB: db });
+  check("new Himari-353 max sprite 200", res.status, 200);
+  res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_99-353/711.webp"), { STATS_DB: db });
+  check("new Himari-353 out-of-range 400", res.status, 400);
+
   // 5. geo.js method & query guards
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "GET" }));
   check("geo GET 200", res.status, 200);

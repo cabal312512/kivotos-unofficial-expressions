@@ -9,7 +9,7 @@
       heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
-        "Indexing 68,406 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+        "Indexing 69,299 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
       heroNcTag: "NO COMMERCIAL",
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
@@ -166,7 +166,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全68,406点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
+        "中華圏の有志クリエイター11名による145生徒・全69,299点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
       heroNcTag: "商用厳禁",
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
@@ -323,7 +323,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 68,406개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+        "11명의 크리에이터가 제작한 145명 학생의 69,299개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
       heroNcTag: "상업 금지",
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
@@ -479,7 +479,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 68,406 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
+        "收录来自 11 位中文社区画师/作者的 145 位学生、共 69,299 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
@@ -635,7 +635,7 @@
       heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 68,406 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
+        "收錄 11 位社群作者繪製的 145 位學生、共 69,299 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
       heroNcTag: "禁止商用",
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
@@ -791,7 +791,7 @@
       heroEyebrow: "ARSIP SCHALE · SPRITE BUATAN KOMUNITAS",
       heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
       heroDesc:
-        "Menghimpun 68,406 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
+        "Menghimpun 69,299 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
       heroNcTag: "NON-KOMERSIAL",
       heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
       changelogBtn: "Log Pembaruan",
@@ -1625,10 +1625,10 @@
       why: {
         zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
         zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
-        en: "Routes through jsDelivr multi-CDN over our self-hosted 68,406-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
-        jp: "独自に保有する全68,406枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
-        kr: "자체 유지 중인 68,406장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
-        id: "Menyalurkan repositori mirror GitHub mandiri berisi 68,406 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
+        en: "Routes through jsDelivr multi-CDN over our self-hosted 69,299-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+        jp: "独自に保有する全69,299枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+        kr: "자체 유지 중인 69,299장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+        id: "Menyalurkan repositori mirror GitHub mandiri berisi 69,299 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
       },
       risk: {
         zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
@@ -2048,7 +2048,7 @@
   function formatHeroDescWithNums(rawText) {
     const escaped = escapeHtmlText(rawText);
     return escaped.replace(
-      /(^|[^\w,])(68,406|145|11|6|5)(?=[^\w]|$)/g,
+      /(^|[^\w,])(69,299|145|11|6|5)(?=[^\w]|$)/g,
       '$1<span class="hero-num">$2</span>'
     );
   }
@@ -2239,7 +2239,7 @@
           <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
-    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 68406;
+    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 69299;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
       ? `<div class="creator-vip-share"><span class="vip-star" aria-hidden="true">✦</span><span>${t("vipShareLine").replace("{pct}", String(sharePct))}</span><span class="vip-star" aria-hidden="true">✦</span></div>`
@@ -4296,7 +4296,7 @@
       en: `
         <div class="modal-section">
           <h3>1. Community Creators' Rights &amp; Attribution</h3>
-          <p>All 68,406 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
+          <p>All 69,299 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
           <ul>
             <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
             <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
@@ -4327,7 +4327,7 @@
       zh: `
         <div class="modal-section">
           <h3>1. 同人二创作者署名与使用规范</h3>
-          <p>本站展示的 68,406 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
+          <p>本站展示的 69,299 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
           <ul>
             <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
             <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
@@ -4358,7 +4358,7 @@
       jp: `
         <div class="modal-section">
           <h3>1. 制作者の権利とクレジット表記について</h3>
-          <p>収録されている 68,406 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での PNG 変換を提供する非営利アーカイブです。</p>
+          <p>収録されている 69,299 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での PNG 変換を提供する非営利アーカイブです。</p>
           <ul>
             <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
             <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
@@ -4389,7 +4389,7 @@
       kr: `
         <div class="modal-section">
           <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-          <p>본 아카이브에 수록된 68,406점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 무손실 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+          <p>본 아카이브에 수록된 69,299점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 무손실 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
           <ul>
             <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
             <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
@@ -4420,7 +4420,7 @@
       id: `
         <div class="modal-section">
           <h3>1. Hak Kreator Komunitas &amp; Pencantuman Kredit</h3>
-          <p>Seluruh 68,406 gambar ekspresi kustom buatan penggemar ini merupakan hak cipta 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
+          <p>Seluruh 69,299 gambar ekspresi kustom buatan penggemar ini merupakan hak cipta 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
           <ul>
             <li><strong>Diperbolehkan:</strong> Video fan non-komersial, konten YouTube/TikTok, cerita MomoTalk, dan meme komunitas.</li>
             <li><strong>Dilarang:</strong> Penjualan ulang komersial, distribusi paket aset berbayar, atau pelatihan model AI generatif tanpa izin tertulis dari kreator aslinya.</li>
@@ -4475,6 +4475,43 @@
   }
 
   const CHANGELOG_ENTRIES = [
+    {
+      date: "2026-12-09",
+      title: {
+        zh_cn: "美代与日鞠新增 893 张差分",
+        zh_tw: "美代與陽葵新增 893 張差分",
+        en: "893 New Miyo & Himari Sprites",
+        jp: "ミヨ・ヒマリ新規差分 893 枚を追加",
+        kr: "미요·히마리 신규 차분 893장 추가",
+        id: "893 Ekspresi Baru Miyo & Himari",
+      },
+      items: {
+        zh_cn: [
+          { text: "新增朽神「美代」182 张与「日鞠」711 张全新二创差分，全库总数更新至 69,299。", red: true },
+          "未识别访问地区或定位异常时的默认兜底语言调整为英语；12 月期间进站可体验冬季飘雪与互动彩蛋。",
+        ],
+        zh_tw: [
+          { text: "新增朽神「美代」182 張與「陽葵」711 張全新二創差分，全庫總數更新至 69,299。", red: true },
+          "未識別造訪地區或定位異常時的預設語言調整為英語；12 月期間進站可體驗冬季飄雪與互動彩蛋。",
+        ],
+        en: [
+          { text: "Added 182 new Miyo and 711 new Himari fan-crafted sprites (+893), bringing the archive total to 69,299.", red: true },
+          "Updated the fallback language to English when IP region is unavailable, and enabled December snow & interactive holiday effects.",
+        ],
+        jp: [
+          { text: "ミヨ 182 枚・ヒマリ 711 枚の新規ファン制作差分（計 893 枚）を追加し、総数 69,299 枚に更新。", red: true },
+          "IP 地域が判別できない場合のデフォルト言語を英語に変更し、12 月限定の降雪＆インタラクティブ演出を追加しました。",
+        ],
+        kr: [
+          { text: "미요 182장·히마리 711장의 신규 2차 창작 차분(총 893장)을 추가하여 전체 69,299장으로 갱신.", red: true },
+          "IP 지역을 판별할 수 없을 때의 기본 언어를 영어로 변경하고, 12월 한정 눈 내림·인터랙티브 효과를 추가했습니다.",
+        ],
+        id: [
+          { text: "Menambahkan 182 gambar baru Miyo dan 711 gambar baru Himari (+893), menjadikan total arsip 69,299.", red: true },
+          "Mengubah bahasa bawaan saat wilayah IP tidak terdeteksi menjadi bahasa Inggris, serta menambahkan efek salju interaktif khusus bulan Desember.",
+        ],
+      },
+    },
     {
       date: "2026-11-29",
       title: {

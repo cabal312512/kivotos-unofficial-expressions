@@ -28,7 +28,7 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
 ## 📖 Overview / 项目简介
 
 - **English**: Built for global *Blue Archive* content creators (YouTube, X/Twitter, TikTok, Reddit, MomoTalk stories) to quickly search expressions across **6 languages**, compare variants side-by-side, convert `.webp` to lossless `.png` right inside the browser, and copy formatted creator attribution in one click.
-- **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、68,406 张非官方拓展差分**，免登录、纯浏览器端无损转 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
+- **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、69,299 张非官方拓展差分**，免登录、纯浏览器端无损转 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
 
 ---
 
@@ -68,7 +68,7 @@ A **Schale Daylight Glass** web archive, 5-language search index, and lossless P
       <h3>🌍 6-Language Edge IP Detection</h3>
       <ul>
         <li>Supports <code>English</code>, <code>Bahasa Indonesia</code>, <code>日本語</code>, <code>한국어</code>, <code>简体中文</code>, and <code>繁體中文</code> across UI, school tabs, search keywords, mood tags, and copyright modals.</li>
-        <li>Primary language detection uses Cloudflare's zero-cost <code>/cdn-cgi/trace</code> with fallback to the standalone Worker edge API (<code>worker/src/geo.js</code>), defaulting to Korean <code>kr</code> in legacy config or Japanese <code>jp</code> when undetected.</li>
+        <li>Primary language detection uses Cloudflare's zero-cost <code>/cdn-cgi/trace</code> with fallback to the standalone Worker edge API (<code>worker/src/geo.js</code>), defaulting to English <code>en</code> when undetected.</li>
         <li>Every download displays a 1-click English attribution snippet with links back to the original creator.</li>
       </ul>
     </td>
@@ -99,7 +99,7 @@ flowchart LR
 ```
 
 - **Integrity Guards**: The retired direct `r2.dev` route no longer participates in failover. WAF blocks cache-busting query strings and hotlinking, and `POST /api/downloads` is same-origin validated + rate limited.
-- **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 68,406-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
+- **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 69,299-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
 - **Isolated 404 Protection**: A single missing sprite triggers fallback only for that request without falsely switching the entire site; if an entire origin fails the lightweight CORS health probe (`CFID_6/CharID_104/0.webp`), `autoTierIdx` atomically advances across **preview stage**, **virtual grid**, **PNG export**, and **ZIP packaging**.
 - **Offline Safeguard**: Brief client-side offline blips where all active sources fail leave `autoTierIdx` untouched so the app stays on the fastest tier once connectivity returns.
 
@@ -109,11 +109,11 @@ flowchart LR
 
 ## 🎨 Community Creators (11 位原作者致谢)
 
-> **Usage Rights Notice**: All 68,406 fan-made expression sprites belong to the 11 Chinese community creators below. Non-commercial fan works (videos, MomoTalk stories, memes) are welcome with clear attribution; **commercial resale, paid packs, and generative AI training are prohibited**.
+> **Usage Rights Notice**: All 69,299 fan-made expression sprites belong to the 11 Chinese community creators below. Non-commercial fan works (videos, MomoTalk stories, memes) are welcome with clear attribution; **commercial resale, paid packs, and generative AI training are prohibited**.
 
 | CFID | Creator (Live) | Former / Alias | Sprites | Students | Homepages |
 |---|---|---|---:|---:|---|
-| `CFID_6` | **人名or朽神RM** | 朽神氵人名 | 61,435 | 131 | [Bilibili ↗](https://space.bilibili.com/31541520) · [X ↗](https://x.com/RMorXS) |
+| `CFID_6` | **人名or朽神RM** | 朽神氵人名 | 62,328 | 131 | [Bilibili ↗](https://space.bilibili.com/31541520) · [X ↗](https://x.com/RMorXS) |
 | `CFID_10` | **MiMi黑巧芭菲电台** | 栗子味面包的TE工坊 | 3,384 | 19 | [Bilibili ↗](https://space.bilibili.com/3546791131745163) |
 | `CFID_1` | **-Velstadt-** | Velstadt- / YunlGo- | 1,916 | 34 | [Bilibili ↗](https://space.bilibili.com/12171325) · [Tieba ↗](https://tieba.baidu.com/home/main?id=tb.1.dab25569.tTQcu91BN6o2ExQyQxr5KA) |
 | `CFID_4` | **巴啦啦小凉蛋** | — | 893 | 25 | [Bilibili ↗](https://space.bilibili.com/249137912) |
@@ -143,7 +143,7 @@ kivotos-unofficial-expressions/
 ├─ wrangler.toml            # Cloudflare Pages config + D1 binding (STATS_DB)
 ├─ .gitignore               # Excludes local caches, wrangler state, logs & token files
 ├─ shared/
-│  └─ valid_sprites.js     # Generated 357-set / 68,670-sprite whitelist (imported by Worker & tests)
+│  └─ valid_sprites.js     # Generated 359-set / 69,299-sprite whitelist (imported by Worker & tests)
 ├─ worker/                  # Standalone Cloudflare Worker (ba-api.somethingnicehere.com)
 │  ├─ wrangler.toml         # Worker config (workers_dev=false, preview_urls=false, D1 binding)
 │  └─ src/
@@ -165,7 +165,7 @@ kivotos-unofficial-expressions/
    ├─ css/style.css         # Schale Daylight Glass styling & responsive Bottom Sheet layouts
    ├─ js/app.js             # Virtual grid, 5-tier active CDN failover, PNG/ZIP exporter & i18n
    ├─ vendor/fflate.min.js  # In-browser zero-overhead ZIP builder
-   ├─ data/catalog.json     # Indexed metadata for 145 students, 357 sets & 68,670 sprites
+   ├─ data/catalog.json     # Indexed metadata for 145 students, 359 sets & 69,299 sprites
    └─ assets/               # Blueaka.woff2, school icons, creator & student avatars, audio
 ```
 
