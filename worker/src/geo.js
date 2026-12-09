@@ -47,7 +47,7 @@ export async function handleGeo(request) {
       lang = "en";
     }
 
-    return jsonResponse(
+    const res = jsonResponse(
       request,
       {
         country: country && country !== "XX" && country !== "T1" ? country : null,
@@ -55,11 +55,14 @@ export async function handleGeo(request) {
         source: "cloudflare-cf",
       },
       200,
-      "private, max-age=300, s-maxage=3600",
+      "private, max-age=300",
       "GET, HEAD, OPTIONS"
     );
-  } catch {
-    return jsonResponse(
+    res.headers.append("Vary", "Accept-Language");
+    return res;
+  } catch (err) {
+    console.error("[geo] unhandled error:", err);
+    const res = jsonResponse(
       request,
       {
         country: null,
@@ -67,8 +70,10 @@ export async function handleGeo(request) {
         source: "cloudflare-fallback",
       },
       200,
-      "private, max-age=300, s-maxage=3600",
+      "private, max-age=300",
       "GET, HEAD, OPTIONS"
     );
+    res.headers.append("Vary", "Accept-Language");
+    return res;
   }
 }

@@ -177,10 +177,24 @@ async function main() {
   res = await likesMod.handleLikes(getReq("?path=CFID_6/CharID_99-353/711.webp"), { STATS_DB: db });
   check("new Himari-353 out-of-range 400", res.status, 400);
 
-  // 5. geo.js method & query guards
+  // 5. geo.js method, headers, country matrix & query guards
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "GET" }));
   check("geo GET 200", res.status, 200);
+  check("geo Cache-Control private max-age=300 (no s-maxage)", res.headers.get("cache-control"), "private, max-age=300");
+  check("geo Vary includes Origin & Accept-Language", (res.headers.get("vary") || "").includes("Origin") && (res.headers.get("vary") || "").includes("Accept-Language"), true);
   check("geo undetected IP defaults to en", await res.json(), { country: null, lang: "en", source: "cloudflare-cf" });
+  const cfGeoReq = (cc, al = "") => {
+    const r = new Request(`${API_HOST}/api/geo`, { method: "GET", headers: al ? { "Accept-Language": al } : {} });
+    Object.defineProperty(r, "cf", { value: { country: cc } });
+    return r;
+  };
+  check("geo cf.country=JP -> jp", (await (await geoMod.handleGeo(cfGeoReq("JP"))).json()).lang, "jp");
+  check("geo cf.country=CN -> zh_cn", (await (await geoMod.handleGeo(cfGeoReq("CN"))).json()).lang, "zh_cn");
+  check("geo cf.country=TW -> zh_tw", (await (await geoMod.handleGeo(cfGeoReq("TW"))).json()).lang, "zh_tw");
+  check("geo cf.country=ID -> id", (await (await geoMod.handleGeo(cfGeoReq("ID"))).json()).lang, "id");
+  check("geo cf.country=SG zh -> zh_cn", (await (await geoMod.handleGeo(cfGeoReq("SG", "zh-CN,zh;q=0.9"))).json()).lang, "zh_cn");
+  check("geo cf.country=SG en -> en", (await (await geoMod.handleGeo(cfGeoReq("SG", "en-US"))).json()).lang, "en");
+  check("geo cf.country=XX -> en", (await (await geoMod.handleGeo(cfGeoReq("XX"))).json()).lang, "en");
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo`, { method: "HEAD" }));
   check("geo HEAD 200", res.status, 200);
   res = await geoMod.handleGeo(new Request(`${API_HOST}/api/geo?country=JP`, { method: "GET" }));

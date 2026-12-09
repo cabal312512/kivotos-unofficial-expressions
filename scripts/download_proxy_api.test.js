@@ -109,19 +109,26 @@ async function main() {
   res = await handleDownloadProxy(makeRequest("GET", VALID));
   check("rate limit status", res.status, 429);
 
-  // Upstream fallback: first 404, second 200
+  // Upstream fallback: first 404 (body cancelled), second 200 text/html (rejected & cancelled), third 200 image/webp
   globalThis.caches = makeCaches(null);
   let calls = 0;
+  let canceled = 0;
   globalThis.fetch = async () => {
     calls++;
-    return new Response(new Uint8Array([0x52, 0x49, 0x46, 0x46]), {
-      status: calls === 1 ? 404 : 200,
-      headers: { "Content-Type": "image/webp" },
+    const stream = new ReadableStream({
+      start(controller) { controller.enqueue(new Uint8Array([0x52, 0x49, 0x46, 0x46])); controller.close(); },
+      cancel() { canceled++; },
     });
+    if (calls === 1) return new Response(stream, { status: 404, headers: { "Content-Type": "text/plain" } });
+    if (calls === 2) return new Response(stream, { status: 200, headers: { "Content-Type": "text/html" } });
+    return new Response(stream, { status: 200, headers: { "Content-Type": "image/webp", "Content-Length": "4" } });
   };
-  res = await handleDownloadProxy(makeRequest("GET", VALID));
+  res = await handleDownloadProxy(makeRequest("GET", "?path=CFID_6/CharID_104/0.webp&name=%E6%97%A5%E5%A5%88.webp"));
   check("upstream fallback status", res.status, 200);
-  check("upstream fallback calls", calls, 2);
+  check("upstream fallback skips 404 & 200-HTML", calls, 3);
+  check("failed upstream bodies canceled", canceled, 2);
+  check("preserves Content-Length", res.headers.get("content-length"), "4");
+  check("pure CJK filename falls back cleanly to ASCII default", (res.headers.get("content-disposition") || "").includes('filename="0.webp"'), true);
 
   // Static wiring: no r2.dev in proxy upstream list, timeout & rate limit configured
   const src = fs.readFileSync(path.join(__dirname, "..", "worker", "src", "download.js"), "utf8");

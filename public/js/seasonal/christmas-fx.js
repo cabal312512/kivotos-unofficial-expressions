@@ -224,6 +224,7 @@
   }
 
   function spawnItem() {
+    if (!ensureItemSpritesReady()) return;
     const sprite = nextItemSprite();
     const size = rand(budget.itemSize[0], budget.itemSize[1]);
     const margin = Math.max(28, size * 0.7);
@@ -703,25 +704,33 @@
           }
         }
 
+        let hasIdentityDotTransform = false;
         for (let j = 0; j < b.particles.length; j++) {
           const p = b.particles[j];
           if (p.life >= p.maxLife) continue;
           const progress = p.life / p.maxLife;
           const sc = 1 - progress * 0.35;
-          const c = Math.cos(p.rot) * dpr;
-          const s = Math.sin(p.rot) * dpr;
           ctx.globalAlpha = 1 - progress * progress;
           ctx.fillStyle = p.color;
+          if (p.kind === "dot") {
+            if (!hasIdentityDotTransform) {
+              ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+              hasIdentityDotTransform = true;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.55 * sc, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+          hasIdentityDotTransform = false;
+          const c = Math.cos(p.rot) * dpr;
+          const s = Math.sin(p.rot) * dpr;
           ctx.setTransform(c, s, -s, c, p.x * dpr, p.y * dpr);
           if (p.kind === "star") {
             drawStar(ctx, p.size * sc);
-          } else if (p.kind === "diamond") {
+          } else {
             const sz = p.size * 0.72 * sc;
             ctx.fillRect(-sz, -sz * 0.65, sz * 2, sz * 1.3);
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size * 0.55 * sc, 0, Math.PI * 2);
-            ctx.fill();
           }
         }
       }
@@ -760,8 +769,37 @@
     prevRafTs = ts;
   }
 
+  let modalObserver = null;
+  let itemBakeTimer = 0;
+
+  function ensureItemSpritesReady() {
+    if (!itemSprites && window.KivotosChristmasSprites) {
+      itemSprites = window.KivotosChristmasSprites.buildItemSprites();
+    }
+    return itemSprites;
+  }
+
+  function syncModalRafState() {
+    if (!running) return;
+    if (document.hidden || isModalOpen()) {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lastTs = 0;
+    } else if (!rafId) {
+      lastTs = 0;
+      rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
   function tick(ts) {
     if (!running) return;
+    if (document.hidden || isModalOpen()) {
+      rafId = 0;
+      lastTs = 0;
+      return;
+    }
     rafId = window.requestAnimationFrame(tick);
 
     calibrateRefreshRate(ts);
@@ -771,7 +809,7 @@
       return;
     }
 
-    if (document.hidden || isScrolling || isModalOpen()) {
+    if (isScrolling) {
       lastTs = 0;
       return;
     }
@@ -841,8 +879,27 @@
     if (!window.KivotosChristmasSprites) return;
 
     if (!snowSprites) snowSprites = window.KivotosChristmasSprites.buildSnowSprites();
-    if (!itemSprites) itemSprites = window.KivotosChristmasSprites.buildItemSprites();
+    // Defer baking the 10 shadow-blurred item canvases into the 0 -> 1.5s snow-only intro window
+    if (!itemSprites && !itemBakeTimer) {
+      const scheduleBake = () => {
+        itemBakeTimer = 0;
+        if (running) ensureItemSpritesReady();
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        itemBakeTimer = window.setTimeout(() => {
+          window.requestIdleCallback(scheduleBake, { timeout: 650 });
+        }, 280);
+      } else {
+        itemBakeTimer = window.setTimeout(scheduleBake, 420);
+      }
+    }
     modalOverlays = document.querySelectorAll(".modal-overlay");
+    if (typeof MutationObserver !== "undefined" && modalOverlays.length) {
+      modalObserver = new MutationObserver(syncModalRafState);
+      for (let i = 0; i < modalOverlays.length; i++) {
+        modalObserver.observe(modalOverlays[i], { attributes: true, attributeFilter: ["class"] });
+      }
+    }
 
     canvas = document.createElement("canvas");
     canvas.id = "xmas-fx-canvas";
@@ -897,10 +954,9 @@
       if (window.KivotosChristmasSound.setFinaleEndHandler) {
         window.KivotosChristmasSound.setFinaleEndHandler(triggerCascadePopAll);
       }
-      if (window.KivotosChristmasSound.armUnlock) window.KivotosChristmasSound.armUnlock();
     }
 
-    if (!document.hidden) {
+    if (!document.hidden && !isModalOpen()) {
       rafId = window.requestAnimationFrame(tick);
     }
   }
@@ -913,6 +969,14 @@
     if (rafId) {
       window.cancelAnimationFrame(rafId);
       rafId = 0;
+    }
+    if (itemBakeTimer) {
+      window.clearTimeout(itemBakeTimer);
+      itemBakeTimer = 0;
+    }
+    if (modalObserver) {
+      modalObserver.disconnect();
+      modalObserver = null;
     }
     if (scrollResumeTimer) {
       window.clearTimeout(scrollResumeTimer);
@@ -1026,10 +1090,13 @@
 
     const hat = document.createElement("img");
     hat.className = "xmas-green-hat";
-    hat.src = "js/seasonal/xmas-green-hat.webp?v=20261201-12";
+    hat.src = "js/seasonal/xmas-green-hat.webp?v=20261209-01";
+    hat.width = 108;
+    hat.height = 101;
     hat.alt = "";
     hat.setAttribute("aria-hidden", "true");
     hat.decoding = "async";
+    hat.fetchPriority = "low";
     hat.draggable = false;
     slot.appendChild(hat);
   }

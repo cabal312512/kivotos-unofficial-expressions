@@ -6,11 +6,6 @@ const ALLOWED_HTTPS_HOSTS = new Set([
 ]);
 const LOCAL_DEV_HOSTS = new Set(["localhost:8080", "127.0.0.1:8080"]);
 
-export function isAllowedHost(host) {
-  const h = String(host || "").toLowerCase();
-  return ALLOWED_HTTPS_HOSTS.has(h) || LOCAL_DEV_HOSTS.has(h) || PREVIEW_HOST_RE.test(h);
-}
-
 function isAllowedEndpointUrl(parsed, reqHost) {
   const host = parsed.host.toLowerCase();
   const proto = parsed.protocol.toLowerCase();
@@ -39,8 +34,8 @@ export function applyCorsHeaders(headers, request, methods = "GET, POST, OPTIONS
   const allowedOrigin = getAllowedOrigin(request);
   if (allowedOrigin) {
     headers.set("Access-Control-Allow-Origin", allowedOrigin);
-    headers.set("Vary", "Origin");
   }
+  headers.append("Vary", "Origin");
   headers.set("Access-Control-Allow-Methods", methods);
   headers.set("Access-Control-Allow-Headers", "Content-Type");
   headers.set("Access-Control-Max-Age", "86400");
@@ -68,6 +63,7 @@ export function jsonResponse(request, data, status = 200, cacheControl = "no-sto
   headers.set("Content-Type", "application/json; charset=utf-8");
   headers.set("Cache-Control", cacheControl);
   headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   return new Response(JSON.stringify(data), { status, headers });
 }
 
@@ -98,13 +94,58 @@ export function isAuthorizedReferer(request) {
   }
 }
 
+export function cacheOriginFor(request) {
+  try {
+    const u = new URL(request.url);
+    if (u.protocol === "https:" || u.protocol === "http:") {
+      return u.origin;
+    }
+  } catch {
+    // fallback below
+  }
+  return "https://ba-api.somethingnicehere.com";
+}
+
+export function runInBackground(ctx, promise) {
+  if (ctx && typeof ctx.waitUntil === "function") {
+    ctx.waitUntil(Promise.resolve(promise).catch((err) => console.error("[worker-bg]", err)));
+    return;
+  }
+  Promise.resolve(promise).catch((err) => console.error("[worker-bg]", err));
+}
+
 export async function readBoundedJson(request, maxBytes = 2048) {
   const cl = parseInt(request.headers.get("content-length") || "", 10);
   if (Number.isFinite(cl) && cl > maxBytes) {
     return null;
   }
-  const raw = await request.text();
-  if (!raw || raw.length > maxBytes) {
+  let raw = "";
+  if (request.body && typeof request.body.getReader === "function") {
+    const reader = request.body.getReader();
+    const decoder = new TextDecoder();
+    let totalBytes = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        totalBytes += value.byteLength;
+        if (totalBytes > maxBytes) {
+          await reader.cancel().catch(() => {});
+          return null;
+        }
+        raw += decoder.decode(value, { stream: true });
+      }
+      raw += decoder.decode();
+    } catch {
+      return null;
+    }
+  } else {
+    raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > maxBytes) {
+      return null;
+    }
+  }
+  if (!raw) {
     return null;
   }
   try {

@@ -3,19 +3,30 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ba-cdn.somethingnicehere.com https://cdn.jsdelivr.net https://raw.githubusercontent.com; connect-src 'self' https://ba-api.somethingnicehere.com https://ba-cdn.somethingnicehere.com https://cdn.jsdelivr.net https://raw.githubusercontent.com https://cloudflareinsights.com; font-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
 
 /assets/*
   Cache-Control: public, max-age=2592000
 
 /vendor/*
-  Cache-Control: public, max-age=2592000
+  Cache-Control: public, max-age=31536000, immutable
 
 /css/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /js/*
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /data/catalog.json
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/data/labels.json
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400

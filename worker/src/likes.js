@@ -1,5 +1,12 @@
 import { isValidSpritePath } from "../../shared/valid_sprites.js";
-import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin, readBoundedJson } from "./cors.js";
+import {
+  jsonResponse,
+  corsPreflightResponse,
+  isAuthorizedOrigin,
+  readBoundedJson,
+  cacheOriginFor,
+  runInBackground,
+} from "./cors.js";
 
 const COOLDOWN_SEC = 20;
 const IP_WINDOW_SEC = 60;
@@ -37,37 +44,43 @@ async function readSpriteLikes(db, relPath) {
   return row && typeof row.likes === "number" ? Math.max(0, row.likes) : 0;
 }
 
-function getCacheKey(relPath) {
-  return new Request(`https://cache.local/api/likes?path=${encodeURIComponent(relPath)}`);
+function getCacheKey(request, relPath) {
+  return new Request(`${cacheOriginFor(request)}/__cache/api/likes?path=${encodeURIComponent(relPath)}`);
 }
 
-async function checkEdgeRateLimit(request, relPath) {
+async function checkEdgeRateLimit(request, relPath, ctx) {
   try {
     if (typeof caches === "undefined" || !caches.default) return false;
     const cache = caches.default;
+    const origin = cacheOriginFor(request);
     const ip = request.headers.get("CF-Connecting-IP") || "anon";
 
-    const spriteCacheKey = new Request(`https://rate.local/like-cd/${encodeURIComponent(ip)}/${encodeURIComponent(relPath)}`);
+    const spriteCacheKey = new Request(`${origin}/__rate/like-cd/${encodeURIComponent(ip)}/${encodeURIComponent(relPath)}`);
     const hitSprite = await cache.match(spriteCacheKey);
     if (hitSprite) return true;
 
     const bucket = Math.floor(Date.now() / (IP_WINDOW_SEC * 1000));
-    const bucketKey = new Request(`https://rate.local/like-win/${encodeURIComponent(ip)}/${bucket}`);
+    const bucketKey = new Request(`${origin}/__rate/like-win/${encodeURIComponent(ip)}/${bucket}`);
     const hitBucket = await cache.match(bucketKey);
     const count = hitBucket ? parseInt(await hitBucket.text(), 10) || 0 : 0;
     if (count >= MAX_LIKES_PER_IP_WINDOW) return true;
 
-    await Promise.all([
+    const putOp = Promise.all([
       cache.put(spriteCacheKey, new Response("1", { headers: { "Cache-Control": `public, max-age=${COOLDOWN_SEC}` } })),
       cache.put(bucketKey, new Response(String(count + 1), { headers: { "Cache-Control": `public, max-age=${IP_WINDOW_SEC}` } })),
     ]);
-  } catch {
-    // Graceful pass if edge cache API is unavailable
+    if (ctx && typeof ctx.waitUntil === "function") {
+      runInBackground(ctx, putOp);
+    } else {
+      await putOp;
+    }
+  } catch (err) {
+    console.error("[likes] edge rate limit error:", err);
   }
   return false;
 }
 
-export async function handleLikes(request, env) {
+export async function handleLikes(request, env, ctx) {
   if (request.method === "OPTIONS") {
     return corsPreflightResponse(request, "GET, POST, OPTIONS");
   }
@@ -102,32 +115,42 @@ export async function handleLikes(request, env) {
           request,
           { ok: true, likes: 0, persisted: false, source: "unconfigured" },
           200,
-          "public, max-age=15, s-maxage=30, stale-while-revalidate=60"
+          "no-store"
         );
       }
 
+      const cacheKey = getCacheKey(request, relPath);
       try {
         if (typeof caches !== "undefined" && caches.default) {
-          const hit = await caches.default.match(getCacheKey(relPath));
+          const hit = await caches.default.match(cacheKey);
           if (hit) {
             const payload = await hit.json();
             return jsonResponse(request, payload, 200, "public, max-age=15, s-maxage=30, stale-while-revalidate=60");
           }
         }
-      } catch {}
+      } catch (err) {
+        console.error("[likes] cache match error:", err);
+      }
 
       const likes = await withLikesTable(db, () => readSpriteLikes(db, relPath));
       const payload = { ok: true, likes, persisted: true, source: "d1" };
       try {
         if (typeof caches !== "undefined" && caches.default) {
-          await caches.default.put(
-            getCacheKey(relPath),
+          const putOp = caches.default.put(
+            cacheKey,
             new Response(JSON.stringify(payload), {
               headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=20" },
             })
           );
+          if (ctx && typeof ctx.waitUntil === "function") {
+            runInBackground(ctx, putOp);
+          } else {
+            await putOp;
+          }
         }
-      } catch {}
+      } catch (err) {
+        console.error("[likes] cache put error:", err);
+      }
       return jsonResponse(request, payload, 200, "public, max-age=15, s-maxage=30, stale-while-revalidate=60");
     }
 
@@ -150,11 +173,12 @@ export async function handleLikes(request, env) {
       return jsonResponse(request, { ok: true, likes: 1, persisted: false, source: "unconfigured" });
     }
 
-    const throttled = await checkEdgeRateLimit(request, relPath);
+    const cacheKey = getCacheKey(request, relPath);
+    const throttled = await checkEdgeRateLimit(request, relPath, ctx);
     if (throttled) {
       try {
         if (typeof caches !== "undefined" && caches.default) {
-          const hit = await caches.default.match(getCacheKey(relPath));
+          const hit = await caches.default.match(cacheKey);
           if (hit) {
             const cached = await hit.json();
             if (cached && typeof cached.likes === "number") {
@@ -162,7 +186,9 @@ export async function handleLikes(request, env) {
             }
           }
         }
-      } catch {}
+      } catch (err) {
+        console.error("[likes] throttled cache read error:", err);
+      }
       const likes = await withLikesTable(db, () => readSpriteLikes(db, relPath));
       return jsonResponse(request, { ok: true, likes, persisted: true, throttled: true, source: "d1" });
     }
@@ -178,11 +204,19 @@ export async function handleLikes(request, env) {
     const likes = row && typeof row.likes === "number" ? Math.max(0, row.likes) : 1;
     try {
       if (typeof caches !== "undefined" && caches.default && typeof caches.default.delete === "function") {
-        await caches.default.delete(getCacheKey(relPath));
+        const delOp = caches.default.delete(cacheKey);
+        if (ctx && typeof ctx.waitUntil === "function") {
+          runInBackground(ctx, delOp);
+        } else {
+          await delOp;
+        }
       }
-    } catch {}
+    } catch (err) {
+      console.error("[likes] cache delete error:", err);
+    }
     return jsonResponse(request, { ok: true, likes, persisted: true, source: "d1" });
-  } catch {
+  } catch (err) {
+    console.error("[likes] unhandled error:", err);
     return jsonResponse(request, { ok: false, likes: 0, persisted: false, error: "internal" }, 500);
   }
 }

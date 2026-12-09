@@ -6,7 +6,6 @@
     en: {
       brandTag: "EXPRESSION ARCHIVE",
       creditsBtn: "Copyright & Disclaimer",
-      heroEyebrow: "SCHALE ARCHIVE · COMMUNITY FAN-MADE SPRITES",
       heroTitle: "Blue Archive Unofficial Expression Archive",
       heroDesc:
         "Indexing 69,299 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
@@ -14,26 +13,18 @@
       heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
       changelogBtn: "Changelog",
       heroDownloadsLabel: "Downloads",
-      siteAuthorLabel: "Author",
       heroFeedbackText: "Got suggestions or spotted a bug? Feel free to reach out on X anytime!",
       changelogTitle: "Changelog",
       changelogTotalDownloads: "Total Downloads",
-      changelogSourceGlobal: "Global",
-      changelogSourceLocal: "Local",
-      changelogSourcePending: "D1 Pending",
       downloadsModalTitle: "Cumulative Exports",
       downloadsUnitLabel: "exports",
       downloadsModalDesc:
         "Tracks single PNG/WebP downloads alongside sprites bundled inside batch saves and ZIP packs across all visitors.",
-      downloadsApproxPrefix: "Badge display",
       telemetryTitle: "System Telemetry",
       telemetryFncTitle: "API Functions",
-      telemetryFncDesc: "Likes & stats counters",
       telemetryDbTitle: "Cloud D1",
-      telemetryDbDesc: "Database storage",
       telemetryCdnTitle: "Sprite CDN",
       telemetryEdgeTitle: "Edge Latency",
-      telemetryEdgeDesc: "330+ global PoPs",
       telemetryRecheckBtn: "Ping",
       likeTooltipPrefix: "Likes",
       upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
@@ -101,18 +92,15 @@
       downloadZip: "Download ZIP",
       copyCreditToast: "Copy Credit",
       modalTitle: "Creators, Open-Source Credits & Disclaimer",
-      namedTag: "Named Moods",
       vipShareLine: "~{pct}% of Archive Sprites",
       charsUnit: "chars",
       spritesUnit: "sprites",
-      akaPrefix: "aka: ",
       akaLabel: "aka",
       groupDefault: "Default",
       groupOld: "Legacy",
       groupSetPrefix: "Set ",
       clipboardFail: "Clipboard blocked by browser; use Download PNG.",
       creatorFilterPrefix: "Creator: ",
-      toastSavePhoto: "Save to Photos",
       saveModalTitle: "Save Image to Device",
       zipModalTitle: "Open in Browser for Batch / ZIP",
       tipBadgeLabel: "TIP",
@@ -143,15 +131,9 @@
       copyManualPrompt: "Copy this page URL and open it in Chrome / Safari:",
       zipInAppNotice:
         "This notice only appears in in-app browsers (X, WeChat, etc.), which block ZIP & batch downloads. Copy the link or tap ⋯ → Open in Chrome / Safari — once there, downloading is super easy: one click downloads all selected sprites or whole ZIPs at once without long-pressing one by one!",
-      cdnModalEyebrow: "IMAGE ROUTING",
-      cdnModalTitle: "Image Delivery Routes",
-      cdnModeCascade: "Primary Route Active",
-      cdnModePinned: "Manually Selected",
       cdnCauseLabel: "Routing Mechanism",
       cdnRiskLabel: "Limitations & Risks",
       cdnStateActive: "Active",
-      cdnStateReady: "Standby",
-      cdnStateLocked: "Protected",
       cdnStateDown: "Unavailable",
       cdnLockedBanner: "This direct ??? route is retired and no longer carries traffic.",
       cdnDownBanner: "Health check failed. This node is unavailable and traffic has automatically fallen back.",
@@ -163,7 +145,6 @@
     jp: {
       brandTag: "表情差分アーカイブ",
       creditsBtn: "著作権・免責事項",
-      heroEyebrow: "SCHALE ARCHIVE · 非公式ファンメイド表情差分",
       heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
       heroDesc:
         "中華圏の有志クリエイター11名による145生徒・全69,299点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
@@ -171,26 +152,18 @@
       heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
       changelogBtn: "更新履歴",
       heroDownloadsLabel: "累計DL",
-      siteAuthorLabel: "サイト作者",
       heroFeedbackText: "ご要望やバグを見つけた際は、いつでもX(Twitter)でお気軽にお声がけください！",
       changelogTitle: "更新履歴",
       changelogTotalDownloads: "累計ダウンロード数",
-      changelogSourceGlobal: "全体集計",
-      changelogSourceLocal: "ローカル集計",
-      changelogSourcePending: "D1未接続",
       downloadsModalTitle: "累計エクスポート数",
       downloadsUnitLabel: "回",
       downloadsModalDesc:
         "全ユーザーの単体PNG/WebP保存および一括保存・ZIP書き出しに含まれた差分の累計総数です。",
-      downloadsApproxPrefix: "バッジ略称",
       telemetryTitle: "システム状態",
       telemetryFncTitle: "動的 API",
-      telemetryFncDesc: "いいね・集計処理",
       telemetryDbTitle: "クラウド D1",
-      telemetryDbDesc: "データベース同期",
       telemetryCdnTitle: "スプライト CDN",
       telemetryEdgeTitle: "エッジ遅延",
-      telemetryEdgeDesc: "330+ 拠点高速配信",
       telemetryRecheckBtn: "測定",
       likeTooltipPrefix: "いいね",
       upstreamLabel: "元のオープンソースプロジェクト",
@@ -258,18 +231,15 @@
       downloadZip: "ZIP一括保存",
       copyCreditToast: "表記をコピー",
       modalTitle: "制作者一覧・クレジット・免責事項",
-      namedTag: "表情名付き",
       vipShareLine: "収録差分の約 {pct}%",
       charsUnit: "名",
       spritesUnit: "枚",
-      akaPrefix: "旧名: ",
       akaLabel: "旧名",
       groupDefault: "メイン",
       groupOld: "旧版",
       groupSetPrefix: "セット ",
       clipboardFail: "クリップボード権限がありません。PNG保存をご利用ください。",
       creatorFilterPrefix: "制作者: ",
-      toastSavePhoto: "写真に保存",
       saveModalTitle: "画像を端末に保存",
       zipModalTitle: "一括・ZIP保存は外部ブラウザで",
       tipBadgeLabel: "ヒント",
@@ -300,15 +270,9 @@
       copyManualPrompt: "このURLをコピーして Chrome / Safari で開いてください:",
       zipInAppNotice:
         "この案内はアプリ内ブラウザ（X・LINE等）検出時のみ表示されます。アプリ内ではZIP・一括保存がブロックされるため、URLをコピーして Chrome / Safari で開いてください。ブラウザで開けば1枚ずつ長押しせずに全差分を一括・ZIP保存できます！",
-      cdnModalEyebrow: "IMAGE ROUTING",
-      cdnModalTitle: "画像配信ルート",
-      cdnModeCascade: "標準ルート稼働中",
-      cdnModePinned: "手動選択中",
       cdnCauseLabel: "ルーティング仕様",
       cdnRiskLabel: "制限・留意事項",
       cdnStateActive: "使用中",
-      cdnStateReady: "待機中",
-      cdnStateLocked: "保護ロック",
       cdnStateDown: "応答不可",
       cdnLockedBanner: "この ??? 直結経路は廃止済みで、現在はトラフィックを処理しません。",
       cdnDownBanner: "疎通確認に失敗したため選択できません。有効な経路へ自動切替済みです。",
@@ -320,7 +284,6 @@
     kr: {
       brandTag: "표정 아카이브",
       creditsBtn: "저작권 및 면책조항",
-      heroEyebrow: "SCHALE ARCHIVE · 비공식 팬메이드 표정 차분",
       heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
       heroDesc:
         "11명의 크리에이터가 제작한 145명 학생의 69,299개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
@@ -328,26 +291,18 @@
       heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
       changelogBtn: "업데이트 로그",
       heroDownloadsLabel: "누적 다운",
-      siteAuthorLabel: "사이트 운영",
       heroFeedbackText: "건의사항이나 버그를 발견하시면 언제든 X(트위터)로 편하게 알려주세요!",
       changelogTitle: "업데이트 로그",
       changelogTotalDownloads: "누적 다운로드",
-      changelogSourceGlobal: "전체 집계",
-      changelogSourceLocal: "로컬 집계",
-      changelogSourcePending: "D1 미연결",
       downloadsModalTitle: "누적 다운로드 수",
       downloadsUnitLabel: "회",
       downloadsModalDesc:
         "모든 방문자의 단일 PNG/WebP 저장 및 일괄·ZIP 내보내기에 포함된 차분 총횟수를 합산합니다.",
-      downloadsApproxPrefix: "배지 축약 표시",
       telemetryTitle: "시스템 상태",
       telemetryFncTitle: "동적 API",
-      telemetryFncDesc: "좋아요 및 집계",
       telemetryDbTitle: "클라우드 D1",
-      telemetryDbDesc: "데이터베이스 동기화",
       telemetryCdnTitle: "스프라이트 CDN",
       telemetryEdgeTitle: "엣지 지연",
-      telemetryEdgeDesc: "330+ 글로벌 노드",
       telemetryRecheckBtn: "측정",
       likeTooltipPrefix: "좋아요",
       upstreamLabel: "원본 오픈소스 프로젝트",
@@ -414,18 +369,15 @@
       downloadZip: "ZIP 다운로드",
       copyCreditToast: "출처 복사",
       modalTitle: "제작자 목록 · 출처 · 면책 조항",
-      namedTag: "표정명 포함",
       vipShareLine: "전체 차분의 약 {pct}%",
       charsUnit: "명",
       spritesUnit: "장",
-      akaPrefix: "구 닉네임: ",
       akaLabel: "이전",
       groupDefault: "기본",
       groupOld: "구버전",
       groupSetPrefix: "세트 ",
       clipboardFail: "클립보드 복사가 차단되었습니다. PNG 저장을 이용해 주세요.",
       creatorFilterPrefix: "제작자: ",
-      toastSavePhoto: "앨범에 저장",
       saveModalTitle: "이미지를 기기에 저장",
       zipModalTitle: "일괄·ZIP은 기본 브라우저에서",
       tipBadgeLabel: "TIP",
@@ -456,15 +408,9 @@
       copyManualPrompt: "이 주소를 복사해서 Chrome / Safari로 열어주세요:",
       zipInAppNotice:
         "이 안내는 인앱 브라우저 감지 시에만 표시됩니다. 인앱 브라우저에서는 ZIP·일괄 저장이 차단되므로 링크를 복사해 Chrome / Safari로 열어주세요. 기본 브라우저로 열면 하나씩 길게 누를 필요 없이 선택한 이미지나 전체 ZIP을 한 번에 간편하게 내려받을 수 있습니다!",
-      cdnModalEyebrow: "IMAGE ROUTING",
-      cdnModalTitle: "이미지 전송 경로",
-      cdnModeCascade: "기본 경로 가동 중",
-      cdnModePinned: "수동 선택됨",
       cdnCauseLabel: "라우팅 방식",
       cdnRiskLabel: "제한 및 유의사항",
       cdnStateActive: "사용 중",
-      cdnStateReady: "대기 중",
-      cdnStateLocked: "보호 잠금",
       cdnStateDown: "연결 불가",
       cdnLockedBanner: "이 ??? 직접 경로는 종료되어 더 이상 트래픽을 처리하지 않습니다.",
       cdnDownBanner: "상태 확인에 실패하여 선택할 수 없으며, 다음 가용 경로로 자동 전환되었습니다.",
@@ -476,7 +422,6 @@
     zh_cn: {
       brandTag: "拓展差分档案馆",
       creditsBtn: "版权与免责声明",
-      heroEyebrow: "SCHALE ARCHIVE · 社区同人拓展差分展示馆",
       heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
       heroDesc:
         "收录来自 11 位中文社区画师/作者的 145 位学生、共 69,299 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
@@ -484,26 +429,18 @@
       heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
       changelogBtn: "更新日志",
       heroDownloadsLabel: "累计下载",
-      siteAuthorLabel: "网站作者",
       heroFeedbackText: "如果有建议或发现 Bug，欢迎随时来推特向我反馈哦～",
       changelogTitle: "更新日志",
       changelogTotalDownloads: "累计下载次数",
-      changelogSourceGlobal: "全站统计",
-      changelogSourceLocal: "本地统计",
-      changelogSourcePending: "待绑定 D1",
       downloadsModalTitle: "累计下载次数",
       downloadsUnitLabel: "次",
       downloadsModalDesc:
         "统计全站所有单张 PNG/WebP 导出以及批量下载、ZIP 打包中包含的立绘总张数。",
-      downloadsApproxPrefix: "首页胶囊缩写",
       telemetryTitle: "系统链路",
       telemetryFncTitle: "动态 API",
-      telemetryFncDesc: "点赞与导出统计",
       telemetryDbTitle: "云端 D1",
-      telemetryDbDesc: "数据库读写",
       telemetryCdnTitle: "图床链路",
       telemetryEdgeTitle: "边缘延迟",
-      telemetryEdgeDesc: "330+ 节点全球直连",
       telemetryRecheckBtn: "测速",
       likeTooltipPrefix: "获赞",
       upstreamLabel: "上游开源项目致谢",
@@ -570,18 +507,15 @@
       downloadZip: "打包下载 ZIP",
       copyCreditToast: "复制英文署名",
       modalTitle: "原作者名单 · 开源致谢 · 版权与免责声明",
-      namedTag: "含表情命名",
       vipShareLine: "全站约 {pct}% 差分",
       charsUnit: "角色",
       spritesUnit: "张",
-      akaPrefix: "原名/别名: ",
       akaLabel: "曾用",
       groupDefault: "默认",
       groupOld: "旧版",
       groupSetPrefix: "组 ",
       clipboardFail: "浏览器限制了剪贴板写入图片，请使用下载 PNG。",
       creatorFilterPrefix: "作者筛选: ",
-      toastSavePhoto: "存入相册",
       saveModalTitle: "保存图片到手机相册",
       zipModalTitle: "请到系统浏览器批量/下 ZIP",
       tipBadgeLabel: "提示",
@@ -612,15 +546,9 @@
       copyManualPrompt: "请长按全选复制下方链接，再到 Safari / Chrome 打开：",
       zipInAppNotice:
         "说明：本提示仅在检测到 App 内置浏览器（如 X / 推特、微信等）时才会出现，这类内置环境通常会拦截批量下载与 ZIP 打包。请点击上方复制链接（或点 ⋯ → 在浏览器中打开）前往 Safari / Chrome 下载——到了系统浏览器后非常方便，可以一口气全下、整组 ZIP 一键打包保存，完全不用一张一张长按！",
-      cdnModalEyebrow: "IMAGE ROUTING",
-      cdnModalTitle: "图像分发链路",
-      cdnModeCascade: "默认主链路运行中",
-      cdnModePinned: "已手动指定",
       cdnCauseLabel: "路由机制",
       cdnRiskLabel: "局限与风险",
       cdnStateActive: "使用中",
-      cdnStateReady: "待命",
-      cdnStateLocked: "保护锁定",
       cdnStateDown: "不可用",
       cdnLockedBanner: "该 ??? 直连线路已停用，不再承接流量。",
       cdnDownBanner: "该节点探测异常，当前不可选择，已自动切换至下一可用节点。",
@@ -632,7 +560,6 @@
     zh_tw: {
       brandTag: "擴展差分檔案館",
       creditsBtn: "版權與免責聲明",
-      heroEyebrow: "SCHALE ARCHIVE · 社群同人擴展差分展示館",
       heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
       heroDesc:
         "收錄 11 位社群作者繪製的 145 位學生、共 69,299 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
@@ -640,26 +567,18 @@
       heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
       changelogBtn: "更新日誌",
       heroDownloadsLabel: "累計下載",
-      siteAuthorLabel: "網站作者",
       heroFeedbackText: "如果有建議或發現 Bug，歡迎隨時來推特向我反饋哦～",
       changelogTitle: "更新日誌",
       changelogTotalDownloads: "累計下載次數",
-      changelogSourceGlobal: "全站統計",
-      changelogSourceLocal: "本地統計",
-      changelogSourcePending: "待綁定 D1",
       downloadsModalTitle: "累計下載次數",
       downloadsUnitLabel: "次",
       downloadsModalDesc:
         "統計全站所有單張 PNG/WebP 匯出以及批次下載、ZIP 打包中包含的立繪總張數。",
-      downloadsApproxPrefix: "首頁膠囊縮寫",
       telemetryTitle: "系統鏈路",
       telemetryFncTitle: "動態 API",
-      telemetryFncDesc: "點讚與匯出統計",
       telemetryDbTitle: "雲端 D1",
-      telemetryDbDesc: "資料庫讀寫",
       telemetryCdnTitle: "圖床鏈路",
       telemetryEdgeTitle: "邊緣延遲",
-      telemetryEdgeDesc: "330+ 節點全球直連",
       telemetryRecheckBtn: "測速",
       likeTooltipPrefix: "獲讚",
       upstreamLabel: "上游開源專案致謝",
@@ -726,18 +645,15 @@
       downloadZip: "打包下載 ZIP",
       copyCreditToast: "複製英文署名",
       modalTitle: "原作者名單 · 開源致謝 · 版權與免責聲明",
-      namedTag: "含表情命名",
       vipShareLine: "全站約 {pct}% 差分",
       charsUnit: "角色",
       spritesUnit: "張",
-      akaPrefix: "原名/別名: ",
       akaLabel: "曾用",
       groupDefault: "預設",
       groupOld: "舊版",
       groupSetPrefix: "組 ",
       clipboardFail: "瀏覽器限制寫入剪貼簿圖片，請使用下載 PNG。",
       creatorFilterPrefix: "作者篩選: ",
-      toastSavePhoto: "存入相簿",
       saveModalTitle: "儲存圖片到手機相簿",
       zipModalTitle: "請至系統瀏覽器批次/下載 ZIP",
       tipBadgeLabel: "提示",
@@ -768,15 +684,9 @@
       copyManualPrompt: "請全選複製下方連結，再到 Safari / Chrome 開啟：",
       zipInAppNotice:
         "說明：此提示僅於偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現，內建環境會攔截批次與 ZIP 下載。請複製連結（或點 ⋯ → 在瀏覽器中開啟）前往 Safari / Chrome 下載——到系統瀏覽器後即可一口氣全下、一鍵打包整組 ZIP，完全不用一張一張長按！",
-      cdnModalEyebrow: "IMAGE ROUTING",
-      cdnModalTitle: "圖像分發鏈路",
-      cdnModeCascade: "預設主鏈路運行中",
-      cdnModePinned: "已手動指定",
       cdnCauseLabel: "路由機制",
       cdnRiskLabel: "局限與風險",
       cdnStateActive: "使用中",
-      cdnStateReady: "待命",
-      cdnStateLocked: "保護鎖定",
       cdnStateDown: "不可用",
       cdnLockedBanner: "該 ??? 直連線路已停用，不再承接流量。",
       cdnDownBanner: "此節點探測異常，目前無法選取，已自動切換至下一可用節點。",
@@ -788,7 +698,6 @@
     id: {
       brandTag: "ARSIP EKSPRESI",
       creditsBtn: "Hak Cipta & Penafian",
-      heroEyebrow: "ARSIP SCHALE · SPRITE BUATAN KOMUNITAS",
       heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
       heroDesc:
         "Menghimpun 69,299 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
@@ -796,26 +705,18 @@
       heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
       changelogBtn: "Log Pembaruan",
       heroDownloadsLabel: "Total Unduhan",
-      siteAuthorLabel: "Pengelola",
       heroFeedbackText: "Punya saran atau menemukan bug? Hubungi saya di X kapan saja!",
       changelogTitle: "Log Pembaruan",
       changelogTotalDownloads: "Total Unduhan",
-      changelogSourceGlobal: "Global",
-      changelogSourceLocal: "Lokal",
-      changelogSourcePending: "Menunggu D1",
       downloadsModalTitle: "Total Ekspor Kumulatif",
       downloadsUnitLabel: "ekspor",
       downloadsModalDesc:
         "Mencatat total unduhan PNG/WebP satuan serta gambar di dalam unduhan massal dan paket ZIP dari seluruh pengunjung.",
-      downloadsApproxPrefix: "Tampilan lencana",
       telemetryTitle: "Telemetri Sistem",
       telemetryFncTitle: "Fungsi API",
-      telemetryFncDesc: "Penghitung suka & statistik",
       telemetryDbTitle: "Cloud D1",
-      telemetryDbDesc: "Penyimpanan basis data",
       telemetryCdnTitle: "CDN Gambar",
       telemetryEdgeTitle: "Latensi Edge",
-      telemetryEdgeDesc: "330+ PoP global",
       telemetryRecheckBtn: "Cek Ulang",
       likeTooltipPrefix: "Suka",
       upstreamLabel: "PROYEK OPEN-SOURCE SUMBER",
@@ -882,18 +783,15 @@
       downloadZip: "Unduh ZIP",
       copyCreditToast: "Salin Kredit",
       modalTitle: "Kreator, Kredit Open-Source & Penafian",
-      namedTag: "Berlabel Emosi",
       vipShareLine: "~{pct}% dari Total Arsip",
       charsUnit: "karakter",
       spritesUnit: "gambar",
-      akaPrefix: "alias: ",
       akaLabel: "alias",
       groupDefault: "Bawaan",
       groupOld: "Lama",
       groupSetPrefix: "Set ",
       clipboardFail: "Clipboard diblokir browser; silakan gunakan tombol Unduh.",
       creatorFilterPrefix: "Kreator: ",
-      toastSavePhoto: "Simpan ke Galeri",
       saveModalTitle: "Simpan Gambar ke Perangkat",
       zipModalTitle: "Buka di Browser untuk Unduh Massal / ZIP",
       tipBadgeLabel: "TIPS",
@@ -924,15 +822,9 @@
       copyManualPrompt: "Salin tautan halaman ini lalu buka di Chrome / Safari:",
       zipInAppNotice:
         "Pemberitahuan ini hanya muncul di browser dalam aplikasi (X, WeChat, dll.) yang memblokir unduhan ZIP & massal. Salin tautan atau ketuk ⋯ → Buka di Chrome / Safari agar bisa mengunduh seluruh gambar pilihan atau paket ZIP sekali klik!",
-      cdnModalEyebrow: "RUTE GAMBAR",
-      cdnModalTitle: "Jalur Pengiriman Gambar",
-      cdnModeCascade: "Jalur Utama Aktif",
-      cdnModePinned: "Dipilih Manual",
       cdnCauseLabel: "Mekanisme Rute",
       cdnRiskLabel: "Batasan & Risiko",
       cdnStateActive: "Aktif",
-      cdnStateReady: "Siaga",
-      cdnStateLocked: "Terproteksi",
       cdnStateDown: "Tidak Tersedia",
       cdnLockedBanner: "Jalur langsung ??? ini telah dipensiunkan dan tidak lagi melayani trafik.",
       cdnDownBanner: "Pemeriksaan kesehatan gagal. Node ini tidak tersedia dan trafik otomatis dialihkan ke jalur cadangan.",
@@ -1053,6 +945,63 @@
   let rareAudioBuffer = null;
   let rareAudioLoading = false;
   let confettiRaf = 0;
+  let stageFoldGridTimer = 0;
+  let labelsMap = null;
+  let labelsLoadPromise = null;
+  let fflateLoadPromise = null;
+  const pngCanvasPool = [];
+
+  function isAnyOverlayModalOpen() {
+    return Boolean(
+      (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
+      (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
+      (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
+      (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
+      (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) ||
+      (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"))
+    );
+  }
+
+  function ensureFflate() {
+    if (window.fflate) return Promise.resolve(window.fflate);
+    if (fflateLoadPromise) return fflateLoadPromise;
+    fflateLoadPromise = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "vendor/fflate.min.js";
+      s.onload = () => (window.fflate ? resolve(window.fflate) : reject(new Error("fflate unavailable")));
+      s.onerror = () => {
+        fflateLoadPromise = null;
+        reject(new Error("Failed to load ZIP library"));
+      };
+      document.head.appendChild(s);
+    });
+    return fflateLoadPromise;
+  }
+
+  function ensureSetLabels(set) {
+    if (!set || !set.hasLabels || set.labels) return Promise.resolve(set ? set.labels || {} : {});
+    const key = `${set.cfid}/${set.folder}`;
+    if (labelsMap) {
+      set.labels = labelsMap[key] || {};
+      return Promise.resolve(set.labels);
+    }
+    if (!labelsLoadPromise) {
+      labelsLoadPromise = fetch("data/labels.json")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((data) => {
+          labelsMap = data && typeof data === "object" ? data : {};
+          return labelsMap;
+        })
+        .catch(() => {
+          labelsLoadPromise = null;
+          return {};
+        });
+    }
+    return labelsLoadPromise.then((map) => {
+      set.labels = map[key] || {};
+      return set.labels;
+    });
+  }
 
   function $(id) {
     return document.getElementById(id);
@@ -1063,7 +1012,7 @@
     return dict[key] || I18N.en[key] || key;
   }
 
-  /* ==================== Cloudflare IP Geolocation -> Language (EN Default Fallback) ==================== */
+  /* ==================== Browser/System Language Detection (EN Default Fallback) ==================== */
   function mapCountryToLang(countryCode) {
     const cc = (countryCode || "").toUpperCase();
     if (!cc || cc === "XX" || cc === "T1") return null;
@@ -1074,7 +1023,32 @@
     return "en";
   }
 
-  async function detectVisitorLanguage() {
+  /* LANG_DETECT_PURE_START */
+  function mapBrowserLangTag(tag) {
+    const norm = String(tag || "").trim().toLowerCase().replace(/_/g, "-");
+    if (!norm) return null;
+    if (norm.startsWith("zh")) {
+      if (/(^|-)(hant|tw|hk|mo)($|-)/.test(norm)) return "zh_tw";
+      return "zh_cn";
+    }
+    if (norm.startsWith("ja") || norm === "jp") return "jp";
+    if (norm.startsWith("ko") || norm === "kr") return "kr";
+    if (norm === "id" || norm.startsWith("id-") || norm === "in" || norm.startsWith("in-")) return "id";
+    if (norm.startsWith("en")) return "en";
+    return null;
+  }
+
+  function detectBrowserLanguage(langList, fallbackTag) {
+    const candidates = Array.isArray(langList) && langList.length ? langList : [fallbackTag];
+    for (const tag of candidates) {
+      const mapped = mapBrowserLangTag(tag);
+      if (mapped) return mapped;
+    }
+    return "en";
+  }
+  /* LANG_DETECT_PURE_END */
+
+  function detectVisitorLanguage() {
     const params = new URLSearchParams(window.location.search);
     const paramLang = params.get("lang");
     if (paramLang && I18N[paramLang]) {
@@ -1112,71 +1086,9 @@
       return;
     }
 
-    try {
-      const cachedGeo = sessionStorage.getItem("kea_session_geo");
-      if (cachedGeo) {
-        const mapped = mapCountryToLang(cachedGeo);
-        if (mapped) {
-          state.geoCountry = cachedGeo.toUpperCase();
-          state.lang = mapped;
-          els.geoBadge.textContent = `IP: ${state.geoCountry}`;
-          return;
-        }
-      }
-    } catch {}
-
-    const isLocalHost = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "");
-
-    // Production uses Cloudflare's built-in /cdn-cgi/trace first (0 Function invocations).
-    if (!isLocalHost) {
-      try {
-        const traceResp = await fetch("/cdn-cgi/trace", { cache: "no-store" });
-        if (traceResp.ok) {
-          const txt = await traceResp.text();
-          const m = txt.match(/^loc=([A-Z]{2})/m);
-          const cc = m && m[1] ? m[1].toUpperCase() : "";
-          const mapped = mapCountryToLang(cc);
-          if (mapped) {
-            state.geoCountry = cc;
-            state.lang = mapped;
-            els.geoBadge.textContent = `IP: ${cc}`;
-            try {
-              sessionStorage.setItem("kea_session_geo", cc);
-            } catch {}
-            return;
-          }
-          // Cloudflare trace succeeded but country is XX/T1/unknown -> default to en directly
-          state.lang = "en";
-          els.geoBadge.textContent = "EN";
-          return;
-        }
-      } catch {
-        // Fallback to /api/geo below only when /cdn-cgi/trace is unreachable
-      }
-    }
-
-    try {
-      const resp = await fetch(apiUrl("/api/geo"));
-      if (resp.ok) {
-        const data = await resp.json();
-        const mapped = data && data.country ? mapCountryToLang(data.country) : null;
-        if (mapped) {
-          state.geoCountry = data.country.toUpperCase();
-          state.lang = mapped;
-          els.geoBadge.textContent = `IP: ${state.geoCountry}`;
-          try {
-            sessionStorage.setItem("kea_session_geo", state.geoCountry);
-          } catch {}
-          return;
-        }
-      }
-    } catch {
-      // Fallback below
-    }
-
-    // Undetected IP or error -> Default to English per site preference
-    state.lang = "en";
-    els.geoBadge.textContent = "EN";
+    const detected = detectBrowserLanguage(navigator.languages, navigator.language);
+    state.lang = detected || "en";
+    els.geoBadge.textContent = state.lang === "zh_cn" ? "简" : state.lang === "zh_tw" ? "繁" : state.lang.toUpperCase();
   }
 
   /* LANG_HINT_PURE_START */
@@ -1473,7 +1385,7 @@
 
       if (curAlpha !== 1) ctx.globalAlpha = 1;
 
-      if (alive) {
+      if (alive && !document.hidden) {
         prevDirtyX = Math.max(0, Math.floor(minX));
         prevDirtyY = Math.max(0, Math.floor(minY));
         prevDirtyW = Math.min(targetW, Math.ceil(maxX)) - prevDirtyX;
@@ -1485,6 +1397,8 @@
         prevDirtyH = 0;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.clearRect(0, 0, targetW, targetH);
+        canvas.width = 0;
+        canvas.height = 0;
         canvas.style.display = "none";
       }
     }
@@ -2201,7 +2115,7 @@
     const linkPills = links
       .map(
         (l) =>
-          `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer"${l.platform === "x" ? ' aria-label="X"' : ""} onclick="event.stopPropagation()">${platformLabelHtml(l.platform)} ↗</a>`
+          `<a class="creator-home-link" href="${l.url}" target="_blank" rel="noopener noreferrer"${l.platform === "x" ? ' aria-label="X"' : ""}>${platformLabelHtml(l.platform)} ↗</a>`
       )
       .join("");
     const cardDeco = isVipGold
@@ -2954,7 +2868,11 @@
 
     els.toggleStageFoldBtn.setAttribute("aria-expanded", String(!collapsed));
     els.splitterDragLabel.textContent = collapsed ? t("splitterRestore") : t("splitterExpand");
-    setTimeout(() => renderVirtualGrid(false), 380);
+    if (stageFoldGridTimer) clearTimeout(stageFoldGridTimer);
+    stageFoldGridTimer = setTimeout(() => {
+      stageFoldGridTimer = 0;
+      if (!state.isDraggingStage) renderVirtualGrid(false);
+    }, 380);
   }
 
   function initStageSplitter() {
@@ -3226,7 +3144,7 @@
           ${avatarImg}
           <span class="creator-tab-name">${cr ? cr.name : cfid}</span>
           <span>(${sum.toLocaleString()})</span>
-          ${primaryUrl ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Homepage">↗</a>` : ""}
+          ${primaryUrl ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" title="Homepage">↗</a>` : ""}
         </div>`;
       })
       .join("");
@@ -3245,6 +3163,19 @@
 
     const activeSet = getActiveSet();
     els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${activeSet.count})`;
+
+    if (activeSet.hasLabels && !activeSet.labels) {
+      const targetKey = `${activeSet.cfid}/${activeSet.folder}`;
+      ensureSetLabels(activeSet).then(() => {
+        const cur = getActiveSet();
+        if (cur && `${cur.cfid}/${cur.folder}` === targetKey) {
+          renderMoodChips(cur);
+          rebuildVisibleItems(cur);
+          renderVirtualGrid(false);
+          updateStageSprite(state.activeSpriteIdx, false, false);
+        }
+      });
+    }
 
     renderMoodChips(activeSet);
     rebuildVisibleItems(activeSet);
@@ -3334,6 +3265,10 @@
     syncActiveSpriteLike(rel);
 
     const cached = preloadCache.get(url);
+    if (cached) {
+      preloadCache.delete(url);
+      preloadCache.set(url, cached);
+    }
     const alreadyShown = els.stageImg.src === url && els.stageImg.complete && els.stageImg.naturalWidth > 0;
     if ((!cached || !cached.complete) && !alreadyShown) {
       els.stageSpinner.classList.remove("hidden");
@@ -3429,7 +3364,9 @@
     const ch = getActiveChar();
     const set = getActiveSet();
     const activeTier = getActiveEffectiveTier();
-    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${state.activeMoodFilter}|${state.labelFilter}|${state.lang}|${state.cdnMode}|${activeTier}`;
+    const hasSetLabels = Boolean(set.hasLabels || (set.labels && Object.keys(set.labels).length > 0));
+    const langKey = hasSetLabels ? state.lang : "_";
+    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${state.activeMoodFilter}|${state.labelFilter}|${langKey}|${state.cdnMode}|${activeTier}`;
     const sig = `${datasetKey}|${vCols}|${startRow}|${endRow}`;
 
     if (lastSpacerHeight !== totalHeight) {
@@ -3440,6 +3377,13 @@
     lastGridSignature = sig;
 
     if (resetScroll || datasetKey !== lastDatasetKey) {
+      for (const child of els.thumbGrid.children) {
+        const img = child._imgEl;
+        if (img) {
+          img._evicted = true;
+          img.removeAttribute("src");
+        }
+      }
       els.thumbGrid.innerHTML = "";
       lastDatasetKey = datasetKey;
     }
@@ -3502,6 +3446,7 @@
         cell._chkBtn = cell.querySelector(".thumb-check");
         const imgWrap = cell.querySelector(".thumb-img-wrap");
         const imgEl = cell.querySelector("img");
+        cell._imgEl = imgEl;
         imgEl.dataset.rel = itemRel;
         imgEl.dataset.tier = activeTier;
         if (imgEl.complete && imgEl.naturalWidth > 0) {
@@ -3510,12 +3455,14 @@
           if (imgEl.dataset.tier) markTierHealth(imgEl.dataset.tier, "ok");
         } else {
           imgEl.addEventListener("load", () => {
+            if (imgEl._evicted) return;
             state.cdnChainDown = false;
             imgWrap.classList.add("loaded");
             if (imgEl.dataset.tier) markTierHealth(imgEl.dataset.tier, "ok");
           }, { once: true });
         }
         imgEl.addEventListener("error", () => {
+          if (imgEl._evicted) return;
           const failedTier = imgEl.dataset.tier;
           if (state.cdnMode !== "auto") {
             if (failedTier) probeTierHealth(failedTier);
@@ -3535,6 +3482,7 @@
           } else {
             state.cdnChainDown = true;
             imgWrap.classList.add("loaded");
+            if (typeof renderTelemetryLights === "function") renderTelemetryLights();
           }
         });
         frag.appendChild(cell);
@@ -3542,7 +3490,13 @@
     }
 
     for (const [idx, node] of existing.entries()) {
-      if (!needed.has(idx)) node.remove();
+      if (!needed.has(idx)) {
+        if (node._imgEl) {
+          node._imgEl._evicted = true;
+          node._imgEl.removeAttribute("src");
+        }
+        node.remove();
+      }
     }
     if (frag.childNodes.length) {
       els.thumbGrid.appendChild(frag);
@@ -3623,6 +3577,7 @@
 
   async function blobToPngBlob(webpBlob) {
     const bitmapUrl = URL.createObjectURL(webpBlob);
+    const canvas = pngCanvasPool.pop() || document.createElement("canvas");
     try {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -3631,15 +3586,18 @@
         img.onerror = reject;
         img.src = bitmapUrl;
       });
-      const canvas = document.createElement("canvas");
       canvas.width = img.naturalWidth;
       canvas.height = img.naturalHeight;
       const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(img, 0, 0);
       return await new Promise((resolve, reject) =>
         canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Canvas toBlob failed"))), "image/png")
       );
     } finally {
+      canvas.width = 0;
+      canvas.height = 0;
+      if (pngCanvasPool.length < 4) pngCanvasPool.push(canvas);
       URL.revokeObjectURL(bitmapUrl);
     }
   }
@@ -3777,6 +3735,10 @@
 
   function closeSaveSheetModal() {
     clearSaveActionStatus();
+    activeSaveModalEntries = [];
+    activeZipContext = null;
+    if (els.saveSheetImg) els.saveSheetImg.removeAttribute("src");
+    if (els.saveSheetGallery) els.saveSheetGallery.innerHTML = "";
     if (els.saveSheetModal) els.saveSheetModal.classList.add("hidden");
   }
 
@@ -3936,9 +3898,6 @@
         return;
       }
 
-      if (isTouchMobile()) {
-        entry.dataUrl = await blobToDataUrl(blob);
-      }
       triggerDownload(blob, filename);
       trackDownloadCount(1);
       celebrateDownload();
@@ -3991,10 +3950,20 @@
   }
 
   async function buildZipBlob(items, progressCb) {
-    if (!window.fflate || !items.length) return null;
+    if (!items.length) return null;
+    const fflate = await ensureFflate();
+    if (!fflate) return null;
     const format = state.exportFormat;
-    const filesObj = {};
+    const useStreaming = typeof fflate.Zip === "function" && typeof fflate.ZipPassThrough === "function";
+    const zipChunks = [];
+    const filesObj = useStreaming ? null : {};
+    const zipper = useStreaming
+      ? new fflate.Zip((err, chunk) => {
+          if (!err && chunk && chunk.length) zipChunks.push(chunk);
+        })
+      : null;
     const usedCreators = new Map();
+    const seenPaths = new Set();
     let done = 0;
     const concurrency = 4;
     const paceBatchFetch = createBatchPacer(items.length);
@@ -4007,12 +3976,23 @@
         const set = item.set;
         const cr = state.creatorById.get(set.cfid);
         if (cr) usedCreators.set(cr.id, cr);
+        if (set.hasLabels && !set.labels) await ensureSetLabels(set);
         await paceBatchFetch();
         const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
         const buf = new Uint8Array(await blob.arrayBuffer());
         const folderName = sanitizeFilename(ch.names.en || `CharID_${ch.cid}`);
         const fname = buildExportFilename(ch, set, item.index, format);
-        filesObj[`${folderName}/${fname}`] = buf;
+        const zipPath = `${folderName}/${fname}`;
+        if (!seenPaths.has(zipPath)) {
+          seenPaths.add(zipPath);
+          if (zipper) {
+            const entry = new fflate.ZipPassThrough(zipPath);
+            zipper.add(entry);
+            entry.push(buf, true);
+          } else {
+            filesObj[zipPath] = buf;
+          }
+        }
         done++;
         if (progressCb) progressCb(done, items.length);
       }
@@ -4039,9 +4019,16 @@
       "2. Strictly non-commercial. Do NOT resell or use for AI model training.",
       "3. Blue Archive characters & official IP belong to NEXON Games & Yostar.",
     ].join("\n");
-    filesObj["CREDITS.txt"] = window.fflate.strToU8(creditsText);
-
-    const zipped = window.fflate.zipSync(filesObj, { level: 0 });
+    const creditsBytes = fflate.strToU8(creditsText);
+    if (zipper) {
+      const creditEntry = new fflate.ZipPassThrough("CREDITS.txt");
+      zipper.add(creditEntry);
+      creditEntry.push(creditsBytes, true);
+      zipper.end();
+      return new Blob(zipChunks, { type: "application/zip" });
+    }
+    filesObj["CREDITS.txt"] = creditsBytes;
+    const zipped = fflate.zipSync(filesObj, { level: 0 });
     return new Blob([zipped], { type: "application/zip" });
   }
 
@@ -4063,7 +4050,7 @@
     for (const i of getSetIndices(set)) {
       items.push({ cid: ch.cid, set, index: i });
     }
-    const zipName = `${sanitizeFilename(ch.names.en)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${state.exportFormat.toUpperCase()}.zip`;
+    const zipName = `${sanitizeFilename(ch.names.en || `CharID_${ch.cid}`)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${state.exportFormat.toUpperCase()}.zip`;
     if (isInAppWebView()) {
       openSaveSheetModal(null, {
         isInApp: true,
@@ -4087,7 +4074,8 @@
       alert(`ZIP export failed: ${err.message}`);
     } finally {
       els.downloadSetZipBtn.disabled = false;
-      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
+      const curSet = getActiveSet() || set;
+      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${curSet.count})`;
     }
   }
 
@@ -5653,7 +5641,7 @@
     }
 
     function shouldRunParticles() {
-      return !document.hidden && !reducedMotionMq.matches && window.innerWidth > 1024 && !state.isPageScrolling;
+      return !document.hidden && !reducedMotionMq.matches && window.innerWidth > 1024 && !state.isPageScrolling && !isAnyOverlayModalOpen();
     }
 
     function frame(ts) {
@@ -5666,75 +5654,67 @@
         return;
       }
 
-      const modalOpen =
-        (els.creditsModal && !els.creditsModal.classList.contains("hidden")) ||
-        (els.cdnModal && !els.cdnModal.classList.contains("hidden")) ||
-        (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
-        (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
-        (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"));
-      if (!modalOpen) {
-        const dtScale = Math.min(2.5, elapsed / 16.67);
-        lastDraw = ts;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, w, h);
+      const dtScale = Math.min(2.5, elapsed / 16.67);
+      lastDraw = ts;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, w, h);
 
-        // Translucent floating BA Halo rings
-        for (const hl of halos) {
-          hl.phase += hl.speed * dtScale;
-          hl.x += hl.driftX * dtScale;
-          if (hl.x < -120) hl.x = w + 120;
-          if (hl.x > w + 120) hl.x = -120;
-          const dy = Math.sin(hl.phase) * 10;
-          const angle = hl.tilt + Math.sin(hl.phase * 0.6) * 0.06;
-          const cos = Math.cos(angle);
-          const sin = Math.sin(angle);
+      // Translucent floating BA Halo rings
+      for (const hl of halos) {
+        hl.phase += hl.speed * dtScale;
+        hl.x += hl.driftX * dtScale;
+        if (hl.x < -120) hl.x = w + 120;
+        if (hl.x > w + 120) hl.x = -120;
+        const dy = Math.sin(hl.phase) * 10;
+        const angle = hl.tilt + Math.sin(hl.phase * 0.6) * 0.06;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
 
-          ctx.setTransform(cos, sin, -sin, cos, hl.x, hl.y + dy);
-          ctx.strokeStyle = hl.outerStyle;
-          ctx.lineWidth = 2.2;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, hl.rx, hl.ry, 0, 0, Math.PI * 2);
-          ctx.stroke();
+        ctx.setTransform(cos, sin, -sin, cos, hl.x, hl.y + dy);
+        ctx.strokeStyle = hl.outerStyle;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, hl.rx, hl.ry, 0, 0, Math.PI * 2);
+        ctx.stroke();
 
-          ctx.strokeStyle = hl.innerStyle;
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, hl.rx * 0.64, hl.ry * 0.6, 0, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-
-        // Shimmering crystal diamonds & orbs
-        for (const m of motes) {
-          m.x += m.vx * dtScale;
-          m.y += m.vy * dtScale;
-          m.rot += m.vrot * dtScale;
-          if (m.y < -20) {
-            m.y = h + 20;
-            m.x = Math.random() * w;
-          }
-          if (m.x < -20) m.x = w + 20;
-          if (m.x > w + 20) m.x = -20;
-
-          const cos = Math.cos(m.rot);
-          const sin = Math.sin(m.rot);
-          ctx.setTransform(cos, sin, -sin, cos, m.x, m.y);
-          ctx.fillStyle = m.fillStyle;
-          if (m.diamond) {
-            ctx.beginPath();
-            ctx.moveTo(0, -m.r);
-            ctx.lineTo(m.r * 0.75, 0);
-            ctx.lineTo(0, m.r);
-            ctx.lineTo(-m.r * 0.75, 0);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.beginPath();
-            ctx.arc(0, 0, m.r * 0.65, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.strokeStyle = hl.innerStyle;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, hl.rx * 0.64, hl.ry * 0.6, 0, 0, Math.PI * 2);
+        ctx.stroke();
       }
+
+      // Shimmering crystal diamonds & orbs
+      for (const m of motes) {
+        m.x += m.vx * dtScale;
+        m.y += m.vy * dtScale;
+        m.rot += m.vrot * dtScale;
+        if (m.y < -20) {
+          m.y = h + 20;
+          m.x = Math.random() * w;
+        }
+        if (m.x < -20) m.x = w + 20;
+        if (m.x > w + 20) m.x = -20;
+
+        const cos = Math.cos(m.rot);
+        const sin = Math.sin(m.rot);
+        ctx.setTransform(cos, sin, -sin, cos, m.x, m.y);
+        ctx.fillStyle = m.fillStyle;
+        if (m.diamond) {
+          ctx.beginPath();
+          ctx.moveTo(0, -m.r);
+          ctx.lineTo(m.r * 0.75, 0);
+          ctx.lineTo(0, m.r);
+          ctx.lineTo(-m.r * 0.75, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, m.r * 0.65, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       particleRaf = requestAnimationFrame(frame);
     }
 
@@ -5753,6 +5733,12 @@
     document.addEventListener("visibilitychange", syncParticleLoop);
     reducedMotionMq.addEventListener?.("change", syncParticleLoop);
     scrollIdleCallbacks.push(syncParticleLoop);
+    if (typeof MutationObserver !== "undefined") {
+      const modalObs = new MutationObserver(syncParticleLoop);
+      for (const node of [els.creditsModal, els.cdnModal, els.changelogModal, els.downloadsPopover, els.netStatusPopover, els.saveSheetModal]) {
+        if (node) modalObs.observe(node, { attributes: true, attributeFilter: ["class"] });
+      }
+    }
     syncParticleLoop();
   }
 
@@ -5762,11 +5748,11 @@
   }
 
   function bindEvents() {
-    els.langSelect.addEventListener("change", async () => {
+    els.langSelect.addEventListener("change", () => {
       const val = els.langSelect.value;
       if (val === "auto") {
         localStorage.removeItem("kea_lang");
-        await detectVisitorLanguage();
+        detectVisitorLanguage();
       } else {
         localStorage.setItem("kea_lang", val);
         state.lang = val;
@@ -5863,6 +5849,7 @@
     };
 
     els.creatorStrip.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
       const card = e.target.closest(".creator-card");
       if (!card) return;
       const cfid = card.dataset.cfid;
@@ -5957,6 +5944,7 @@
     }
 
     els.inspCreatorTabs.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
       if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
@@ -5970,6 +5958,7 @@
     });
 
     els.inspCreatorTabs.addEventListener("keydown", (e) => {
+      if (e.target.closest("a")) return;
       if (e.key !== "Enter" && e.key !== " ") return;
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
@@ -6539,7 +6528,8 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
+        if (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden")) closeSaveSheetModal();
+        else if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
         else if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) closeChangelogModal();
         else if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) closeDownloadsPopover();
         else if (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) closeNetStatusPopover();
@@ -6557,6 +6547,9 @@
       }
       // Never hijack system/browser modifier shortcuts like Ctrl+C / Cmd+C (text copy) or Ctrl+D.
       if (e.ctrlKey || e.metaKey || e.altKey) {
+        return;
+      }
+      if (isAnyOverlayModalOpen()) {
         return;
       }
       if (e.key === "/") {
@@ -6720,11 +6713,9 @@
     });
 
     initPageScrollGuard();
+    detectVisitorLanguage();
 
-    const [, catalogData] = await Promise.all([
-      detectVisitorLanguage(),
-      fetch("data/catalog.json").then((r) => r.json()),
-    ]);
+    const catalogData = await fetch("data/catalog.json").then((r) => r.json());
 
     state.catalog = catalogData;
     for (const cr of state.catalog.creators) state.creatorById.set(cr.id, cr);
@@ -6779,5 +6770,9 @@
     });
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();

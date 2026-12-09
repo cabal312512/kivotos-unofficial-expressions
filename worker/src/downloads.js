@@ -1,10 +1,20 @@
-import { jsonResponse, corsPreflightResponse, isAuthorizedOrigin, readBoundedJson } from "./cors.js";
+import {
+  jsonResponse,
+  corsPreflightResponse,
+  isAuthorizedOrigin,
+  readBoundedJson,
+  cacheOriginFor,
+  runInBackground,
+} from "./cors.js";
 
 const COUNTER_KEY = "downloads";
-const MAX_DELTA_PER_REQUEST = 2000;
+const MAX_DELTA_PER_REQUEST = 5000;
 const RATE_WINDOW_SEC = 60;
 const MAX_POSTS_PER_IP_WINDOW = 60;
-const GET_CACHE_URL = "https://cache.local/api/downloads";
+
+function getDownloadsCacheKey(request) {
+  return new Request(`${cacheOriginFor(request)}/__cache/api/downloads`);
+}
 
 let tableReady = false;
 
@@ -33,27 +43,32 @@ async function withCounterTable(db, fn) {
   }
 }
 
-async function isPostRateLimited(request) {
+async function isPostRateLimited(request, ctx) {
   try {
     if (typeof caches === "undefined" || !caches.default) return false;
     const cache = caches.default;
     const ip = request.headers.get("CF-Connecting-IP") || "anon";
     const bucket = Math.floor(Date.now() / (RATE_WINDOW_SEC * 1000));
-    const key = new Request(`https://rate.local/dl-win/${encodeURIComponent(ip)}/${bucket}`);
+    const key = new Request(`${cacheOriginFor(request)}/__rate/dl-win/${encodeURIComponent(ip)}/${bucket}`);
     const hit = await cache.match(key);
     const count = hit ? parseInt(await hit.text(), 10) || 0 : 0;
     if (count >= MAX_POSTS_PER_IP_WINDOW) return true;
-    await cache.put(
+    const putOp = cache.put(
       key,
       new Response(String(count + 1), { headers: { "Cache-Control": `public, max-age=${RATE_WINDOW_SEC}` } })
     );
-  } catch {
-    // Graceful pass if edge cache API is unavailable
+    if (ctx && typeof ctx.waitUntil === "function") {
+      runInBackground(ctx, putOp);
+    } else {
+      await putOp;
+    }
+  } catch (err) {
+    console.error("[downloads] edge rate limit error:", err);
   }
   return false;
 }
 
-export async function handleDownloads(request, env) {
+export async function handleDownloads(request, env, ctx) {
   if (request.method === "OPTIONS") {
     return corsPreflightResponse(request, "GET, POST, OPTIONS");
   }
@@ -67,26 +82,28 @@ export async function handleDownloads(request, env) {
     return jsonResponse(request, { ok: false, error: "Invalid query" }, 400);
   }
 
-  if (request.method === "GET" && !isAuthorizedOrigin(request, false)) {
-    return jsonResponse(request, { ok: false, error: "Origin not allowed" }, 403);
-  }
-
   const db = env && env.STATS_DB;
-  if (!db) {
-    return jsonResponse(request, { ok: true, total: 0, persisted: false, source: "unconfigured" });
-  }
 
   try {
     if (request.method === "GET") {
+      if (!isAuthorizedOrigin(request, false)) {
+        return jsonResponse(request, { ok: false, error: "Origin not allowed" }, 403);
+      }
+      if (!db) {
+        return jsonResponse(request, { ok: true, total: 0, persisted: false, source: "unconfigured" });
+      }
+      const cacheKey = getDownloadsCacheKey(request);
       try {
         if (typeof caches !== "undefined" && caches.default) {
-          const hit = await caches.default.match(new Request(GET_CACHE_URL));
+          const hit = await caches.default.match(cacheKey);
           if (hit) {
             const payload = await hit.json();
             return jsonResponse(request, payload, 200, "public, max-age=30, s-maxage=30, stale-while-revalidate=60");
           }
         }
-      } catch {}
+      } catch (err) {
+        console.error("[downloads] cache match error:", err);
+      }
 
       const row = await withCounterTable(db, () =>
         db.prepare("SELECT total FROM site_counters WHERE key = ?1").bind(COUNTER_KEY).first()
@@ -95,14 +112,21 @@ export async function handleDownloads(request, env) {
       const payload = { ok: true, total, persisted: true, source: "d1" };
       try {
         if (typeof caches !== "undefined" && caches.default) {
-          await caches.default.put(
-            new Request(GET_CACHE_URL),
+          const putOp = caches.default.put(
+            cacheKey,
             new Response(JSON.stringify(payload), {
               headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=30" },
             })
           );
+          if (ctx && typeof ctx.waitUntil === "function") {
+            runInBackground(ctx, putOp);
+          } else {
+            await putOp;
+          }
         }
-      } catch {}
+      } catch (err) {
+        console.error("[downloads] cache put error:", err);
+      }
       return jsonResponse(request, payload, 200, "public, max-age=30, s-maxage=30, stale-while-revalidate=60");
     }
 
@@ -113,15 +137,19 @@ export async function handleDownloads(request, env) {
 
     let delta = null;
     const body = await readBoundedJson(request, 1024);
-    const parsed = Number(body && body.delta);
-    if (Number.isFinite(parsed) && parsed >= 1) {
-      delta = Math.max(1, Math.min(MAX_DELTA_PER_REQUEST, Math.round(parsed)));
+    const rawDelta = body && body.delta;
+    if (typeof rawDelta === "number" && Number.isFinite(rawDelta) && rawDelta >= 1) {
+      delta = Math.max(1, Math.min(MAX_DELTA_PER_REQUEST, Math.round(rawDelta)));
     }
     if (delta === null) {
       return jsonResponse(request, { ok: false, error: "Invalid delta" }, 400);
     }
 
-    if (await isPostRateLimited(request)) {
+    if (!db) {
+      return jsonResponse(request, { ok: true, total: 0, persisted: false, source: "unconfigured" });
+    }
+
+    if (await isPostRateLimited(request, ctx)) {
       return jsonResponse(
         request,
         { ok: true, total: 0, persisted: false, throttled: true, source: "rate-limited" },
@@ -141,11 +169,19 @@ export async function handleDownloads(request, env) {
     const total = row && typeof row.total === "number" ? row.total : delta;
     try {
       if (typeof caches !== "undefined" && caches.default && typeof caches.default.delete === "function") {
-        await caches.default.delete(new Request(GET_CACHE_URL));
+        const delOp = caches.default.delete(getDownloadsCacheKey(request));
+        if (ctx && typeof ctx.waitUntil === "function") {
+          runInBackground(ctx, delOp);
+        } else {
+          await delOp;
+        }
       }
-    } catch {}
+    } catch (err) {
+      console.error("[downloads] cache delete error:", err);
+    }
     return jsonResponse(request, { ok: true, total, persisted: true, source: "d1" });
-  } catch {
+  } catch (err) {
+    console.error("[downloads] unhandled error:", err);
     return jsonResponse(request, { ok: false, total: 0, persisted: false, error: "internal" }, 500);
   }
 }

@@ -32,6 +32,7 @@ export default {
             "Content-Type": "text/plain; charset=utf-8",
             "Cache-Control": "no-store",
             "X-Content-Type-Options": "nosniff",
+            "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
           },
         });
     }

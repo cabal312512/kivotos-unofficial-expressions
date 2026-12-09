@@ -1,5 +1,5 @@
 import { isValidSpritePath } from "../../shared/valid_sprites.js";
-import { isAuthorizedOrigin, isAuthorizedReferer } from "./cors.js";
+import { isAuthorizedOrigin, isAuthorizedReferer, cacheOriginFor, runInBackground } from "./cors.js";
 
 const UPSTREAM_BASES = [
   "https://ba-cdn.somethingnicehere.com",
@@ -16,9 +16,17 @@ const MAX_FILENAME_LENGTH = 200;
 function sanitizeDownloadName(rawName, fallbackName) {
   const cleaned = String(rawName || fallbackName)
     .replace(/[\r\n\x00-\x1f"\\;/]+/g, "_")
+    .replace(/^\.+/, "")
     .trim();
   const base = cleaned || fallbackName;
-  return base.toLowerCase().endsWith(".webp") ? base : `${base}.webp`;
+  const withExt = base.toLowerCase().endsWith(".webp") ? base : `${base}.webp`;
+  return withExt === ".webp" ? fallbackName : withExt;
+}
+
+function buildAsciiFallback(finalName, defaultName) {
+  const stem = finalName.replace(/\.webp$/i, "").replace(/[^\x20-\x7e]+/g, "_").replace(/^[_.\s]+|[_.\s]+$/g, "");
+  if (!stem || !/[A-Za-z0-9]/.test(stem)) return defaultName;
+  return `${stem}.webp`;
 }
 
 function isAllowedDownloadCaller(request) {
@@ -34,22 +42,27 @@ function isAllowedDownloadCaller(request) {
   return true;
 }
 
-async function isRateLimited(request) {
+async function isRateLimited(request, ctx) {
   try {
     if (typeof caches === "undefined" || !caches.default) return false;
     const cache = caches.default;
     const ip = request.headers.get("CF-Connecting-IP") || "anon";
     const bucket = Math.floor(Date.now() / (RATE_WINDOW_SEC * 1000));
-    const key = new Request(`https://rate.local/dl-proxy/${encodeURIComponent(ip)}/${bucket}`);
+    const key = new Request(`${cacheOriginFor(request)}/__rate/dl-proxy/${encodeURIComponent(ip)}/${bucket}`);
     const hit = await cache.match(key);
     const count = hit ? parseInt(await hit.text(), 10) || 0 : 0;
     if (count >= MAX_REQUESTS_PER_IP_WINDOW) return true;
-    await cache.put(
+    const putOp = cache.put(
       key,
       new Response(String(count + 1), { headers: { "Cache-Control": `public, max-age=${RATE_WINDOW_SEC}` } })
     );
-  } catch {
-    // Graceful pass if edge cache API is unavailable
+    if (ctx && typeof ctx.waitUntil === "function") {
+      runInBackground(ctx, putOp);
+    } else {
+      await putOp;
+    }
+  } catch (err) {
+    console.error("[download-proxy] edge rate limit error:", err);
   }
   return false;
 }
@@ -57,11 +70,18 @@ async function isRateLimited(request) {
 function errorTextResponse(message, status, extraHeaders = {}) {
   return new Response(message, {
     status,
-    headers: Object.assign({ "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" }, extraHeaders),
+    headers: Object.assign(
+      {
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+      },
+      extraHeaders
+    ),
   });
 }
 
-export async function handleDownloadProxy(request) {
+export async function handleDownloadProxy(request, env, ctx) {
   if (request.method !== "GET") {
     return errorTextResponse("Method not allowed", 405, { Allow: "GET" });
   }
@@ -88,13 +108,13 @@ export async function handleDownloadProxy(request) {
     return errorTextResponse("Invalid filename", 400);
   }
 
-  if (await isRateLimited(request)) {
+  if (await isRateLimited(request, ctx)) {
     return errorTextResponse("Too Many Requests", 429, { "Retry-After": String(RATE_WINDOW_SEC) });
   }
 
   const defaultName = relPath.split("/").pop() || "sprite.webp";
   const finalName = sanitizeDownloadName(rawName, defaultName);
-  const asciiFallback = finalName.replace(/[^\x20-\x7e]+/g, "_") || defaultName;
+  const asciiFallback = buildAsciiFallback(finalName, defaultName);
 
   let upstream = null;
   for (const base of UPSTREAM_BASES) {
@@ -106,12 +126,20 @@ export async function handleDownloadProxy(request) {
           "User-Agent": "KivotosArchive-DownloadProxy/1.0 (+https://kivotos-unofficial-expressions.pages.dev)",
           Referer: "https://kivotos-unofficial-expressions.pages.dev/",
         },
-        cf: { cacheEverything: true, cacheTtl: 604800 },
+        cf: {
+          cacheEverything: true,
+          cacheTtlByStatus: { "200-299": 604800, "404": 60, "500-599": 0 },
+        },
         signal: ctrl ? ctrl.signal : undefined,
       });
-      if (resp.ok) {
+      const ct = String(resp.headers.get("content-type") || "").toLowerCase();
+      const validImageCt = !ct || ct.startsWith("image/") || ct.includes("octet-stream");
+      if (resp.ok && validImageCt) {
         upstream = resp;
         break;
+      }
+      if (resp.body && typeof resp.body.cancel === "function") {
+        await resp.body.cancel().catch(() => {});
       }
     } catch {
       // Try next upstream mirror
@@ -126,12 +154,17 @@ export async function handleDownloadProxy(request) {
 
   const headers = new Headers();
   headers.set("Content-Type", "image/webp");
+  const cl = upstream.headers.get("content-length");
+  if (cl && /^\d+$/.test(cl)) {
+    headers.set("Content-Length", cl);
+  }
   headers.set(
     "Content-Disposition",
     `attachment; filename="${asciiFallback}"; filename*=UTF-8''${encodeURIComponent(finalName)}`
   );
   headers.set("Cache-Control", "public, max-age=86400, s-maxage=604800");
   headers.set("X-Content-Type-Options", "nosniff");
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
 
   return new Response(upstream.body, {
     status: 200,

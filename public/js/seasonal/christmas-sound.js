@@ -561,6 +561,7 @@
     );
 
     let originAudioTime = 0;
+    let prevWindowNodes = [];
 
     // Schedule in small 8-beat windows (~3.2s) so mobile memory stays minimal while timing stays sample-accurate
     function scheduleBlockWindow(blockIdx, blockStartBeat, windowOffsetBeat) {
@@ -633,7 +634,8 @@
         );
       }
 
-      finaleNodes = chunkNodes;
+      finaleNodes = prevWindowNodes.concat(chunkNodes);
+      prevWindowNodes = chunkNodes;
 
       // Advance to next 8-beat window or next block
       const nextBlockIdx = winEnd >= blk.beats ? blockIdx + 1 : blockIdx;
@@ -744,6 +746,11 @@
     if (finalePlaying) {
       stopFinale(80);
     }
+    if (audioCtx && audioCtx.state === "running") {
+      try {
+        audioCtx.suspend();
+      } catch (_) {}
+    }
   }
 
   function setFireworkHandler(fn) {
@@ -763,20 +770,25 @@
     schedulePuff(audioCtx, masterOut, null, t, 0.045, 2900 + Math.random() * 1100);
   }
 
+  const reusableBeatInfo = { beatIndex: 0, frac: 0, beatInBar: 0, barIndex: 0 };
+
   function getFinaleBeatInfo() {
     if (!finalePlaying || !audioCtx || !finaleOriginAudioTime) return null;
     const rawPulse = (audioCtx.currentTime - finaleOriginAudioTime) / (BEAT * SUBDIVISIONS_PER_PULSE);
     if (rawPulse < 0 || rawPulse >= FINALE_REGULAR_PULSES) return null;
     const beatIndex = Math.floor(rawPulse);
-    return {
-      beatIndex,
-      frac: rawPulse - beatIndex,
-      beatInBar: beatIndex & 1,
-      barIndex: beatIndex >> 1,
-    };
+    reusableBeatInfo.beatIndex = beatIndex;
+    reusableBeatInfo.frac = rawPulse - beatIndex;
+    reusableBeatInfo.beatInBar = beatIndex & 1;
+    reusableBeatInfo.barIndex = beatIndex >> 1;
+    return reusableBeatInfo;
   }
 
   function resetSession() {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = 0;
+    }
     stopFinale(40);
     phraseIdx = 0;
     finaleTriggered = false;

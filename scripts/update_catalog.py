@@ -35,9 +35,11 @@ import time
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 CATALOG_PATH = os.path.join(PUBLIC_DIR, "data", "catalog.json")
+LABELS_PATH = os.path.join(PUBLIC_DIR, "data", "labels.json")
 META_DIR = os.environ.get("MOETALK_META_DIR", r"F:\TEST\MoeTalk_BA_Faces\_meta")
 BACKUP_DIR = os.path.join(ROOT_DIR, ".cache")
 EXCLUDED_CFIDS = {"CFID_5"}
+INLINE_LABEL_KEYS = {("CFID_1", "CharID_175")}
 
 
 def load_json(path):
@@ -81,25 +83,30 @@ def build_sets(files_json, labels_json, creator_rank):
         count = len(indices)
         max_idx = max(indices)
         skip = sorted(set(range(max_idx + 1)) - indices)
+        lbls = folder_labels.get((cfid, folder), {})
         entry = {
             "cfid": cfid,
             "folder": folder,
             "group": group,
             "count": count,
-            "labels": folder_labels.get((cfid, folder), {}),
         }
+        if lbls:
+            if (cfid, folder) in INLINE_LABEL_KEYS:
+                entry["labels"] = lbls
+            else:
+                entry["hasLabels"] = True
         if skip:
             entry["skip"] = skip
         char_sets[cid].append(entry)
     for cid, sets in char_sets.items():
         sets.sort(key=lambda s: (creator_rank.get(s["cfid"], 99), s["folder"]))
-    return char_sets
+    return char_sets, folder_labels
 
 
 def rebuild(catalog, files_json, labels_json):
     creators = catalog["creators"]
     creator_rank = {c["id"]: i for i, c in enumerate(creators)}
-    char_sets = build_sets(files_json, labels_json, creator_rank)
+    char_sets, folder_labels = build_sets(files_json, labels_json, creator_rank)
 
     characters = catalog["characters"]
     catalog_cids = {c["cid"] for c in characters}
@@ -147,7 +154,18 @@ def rebuild(catalog, files_json, labels_json):
     result["meta"] = meta
     result["creators"] = new_creators
     result["characters"] = new_characters
-    return result
+
+    active_keys = {
+        (s["cfid"], s["folder"])
+        for ch in new_characters
+        for s in ch["sets"]
+    }
+    split_labels = {
+        f"{cfid}/{folder}": lbls
+        for (cfid, folder), lbls in sorted(folder_labels.items())
+        if (cfid, folder) in active_keys and lbls
+    }
+    return result, split_labels
 
 
 def summarize(old, new):
@@ -207,7 +225,7 @@ def main():
     print(f"[info] catalog : {CATALOG_PATH}")
     print(f"[info] meta dir: {args.meta_dir}")
     print(f"[info] files   : {len(files_json):,} sprite paths")
-    new = rebuild(catalog, files_json, labels_json)
+    new, split_labels = rebuild(catalog, files_json, labels_json)
 
     # invariants
     if sum(len(c["sets"]) for c in new["characters"]) != new["meta"]["totalSets"]:
@@ -219,7 +237,11 @@ def main():
             raise SystemExit(f"[fatal] invariant failed: character {c['cid']} total")
     print()
 
-    up_to_date = summarize(catalog, new)
+    existing_labels = load_json(LABELS_PATH) if os.path.isfile(LABELS_PATH) else None
+    labels_up_to_date = existing_labels == split_labels
+    up_to_date = summarize(catalog, new) and labels_up_to_date
+    if not labels_up_to_date:
+        print(f"labels.json: {len(split_labels)} labeled sets need update")
     print()
 
     if up_to_date:
@@ -236,8 +258,13 @@ def main():
     payload = json.dumps(new, ensure_ascii=False, separators=(",", ":"))
     with open(CATALOG_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(payload)
+    labels_payload = json.dumps(split_labels, ensure_ascii=False, separators=(",", ":"))
+    with open(LABELS_PATH, "w", encoding="utf-8", newline="") as f:
+        f.write(labels_payload)
     size = os.path.getsize(CATALOG_PATH)
+    lsize = os.path.getsize(LABELS_PATH)
     print(f"[ok] wrote {CATALOG_PATH} ({size:,} bytes); backup: {backup}")
+    print(f"[ok] wrote {LABELS_PATH} ({lsize:,} bytes, {len(split_labels)} labeled sets)")
     print(f"[ok] totals: {new['meta']['totalSprites']:,} sprites / {new['meta']['totalCharacters']} chars"
           f" / {new['meta']['totalSets']} sets / {new['meta']['totalCreators']} creators")
 

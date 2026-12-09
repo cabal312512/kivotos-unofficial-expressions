@@ -129,11 +129,70 @@ async function main() {
   res = await handleDownloads(makeRequest("POST", { delta: "abc" }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   check("POST bad delta status", res.status, 400);
 
-  // POST delta clamp
+  // POST delta clamp (5000 cap covers largest character Yuuka 2,874) + reject non-number delta
   globalThis.caches = makeCaches(null);
+  res = await handleDownloads(makeRequest("POST", { delta: true }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
+  check("POST boolean delta rejected 400", res.status, 400);
+  res = await handleDownloads(makeRequest("POST", { delta: "5" }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
+  check("POST string delta rejected 400", res.status, 400);
+  res = await handleDownloads(makeRequest("POST", { delta: 2874 }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
+  data = await res.json();
+  check("POST full Yuuka 2874 delta preserved", data.total, 123 + 2874);
   res = await handleDownloads(makeRequest("POST", { delta: 999999 }, { Origin: SITE_ORIGIN }), { STATS_DB: makeDb() });
   data = await res.json();
-  check("POST delta clamp", data.total, 123 + 2000);
+  check("POST delta clamp 5000", data.total, 123 + 5000);
+
+  // Map-backed caches.default lifecycle + real origin cache keys + ctx.waitUntil + Vary: Origin
+  const store = new Map();
+  const seenUrls = [];
+  globalThis.caches = {
+    default: {
+      async match(req) {
+        const u = typeof req === "string" ? req : req.url;
+        seenUrls.push(u);
+        const v = store.get(u);
+        return v ? v.clone() : null;
+      },
+      async put(req, resp) {
+        const u = typeof req === "string" ? req : req.url;
+        seenUrls.push(u);
+        store.set(u, resp.clone());
+      },
+      async delete(req) {
+        const u = typeof req === "string" ? req : req.url;
+        seenUrls.push(u);
+        return store.delete(u);
+      },
+    },
+  };
+  let bgTasks = [];
+  const ctx = { waitUntil: (p) => bgTasks.push(p) };
+  let d1Reads = 0;
+  const cacheTestDb = {
+    prepare(sql) {
+      return {
+        args: [],
+        bind(...a) { this.args = a; return this; },
+        async run() { return {}; },
+        async first() {
+          if (/SELECT/i.test(sql)) { d1Reads++; return { total: 777 }; }
+          return { total: 778 };
+        },
+      };
+    },
+  };
+  res = await handleDownloads(makeRequest("GET"), { STATS_DB: cacheTestDb }, ctx);
+  await Promise.all(bgTasks);
+  check("unauthenticated GET still emits Vary: Origin", (res.headers.get("vary") || "").includes("Origin"), true);
+  check("GET populates cache via ctx.waitUntil", bgTasks.length >= 1 && d1Reads === 1, true);
+  res = await handleDownloads(makeRequest("GET"), { STATS_DB: cacheTestDb }, ctx);
+  check("second GET hits cache with 0 extra D1 reads", d1Reads === 1 && (await res.json()).total === 777, true);
+  bgTasks = [];
+  res = await handleDownloads(makeRequest("POST", { delta: 1 }, { Origin: SITE_ORIGIN }), { STATS_DB: cacheTestDb }, ctx);
+  await Promise.all(bgTasks);
+  check("POST invalidates cache & uses real origin (no .local)", seenUrls.every((u) => !u.includes(".local")), true);
+  res = await handleDownloads(makeRequest("GET"), { STATS_DB: cacheTestDb }, ctx);
+  check("GET after POST misses invalidated cache", d1Reads, 2);
 
   // POST rate limited
   globalThis.caches = makeCaches(60);
