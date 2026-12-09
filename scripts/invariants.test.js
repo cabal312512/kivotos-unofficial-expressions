@@ -242,6 +242,13 @@ async function main() {
     app.includes('document.readyState === "loading"'),
     true
   );
+  check("lazy labels hydrate on set-pill click, invalidate grid key, and retry after transient failure",
+    app.includes("function hydrateActiveSetLabels(") &&
+    app.includes("hydrateActiveSetLabels(set);") &&
+    app.includes('const labelStateKey = set.labels ? "L1" : "L0";') &&
+    app.includes("if (!map) return {};"),
+    true
+  );
 
   // 10. ES Module version & path integrity (modulepreload + static/dynamic imports)
   const verMatch = app.match(/const MODULE_VER = "([^"]+)"/);

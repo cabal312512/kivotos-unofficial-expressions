@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261209-04";
+} from "./modules/i18n.js?v=20261209-05";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261209-04";
+} from "./modules/telemetry.js?v=20261209-05";
 
-const MODULE_VER = "20261209-04";
+const MODULE_VER = "20261209-05";
 
 (() => {
   "use strict";
@@ -219,19 +219,38 @@ const MODULE_VER = "20261209-04";
     }
     if (!labelsLoadPromise) {
       labelsLoadPromise = fetch("data/labels.json")
-        .then((r) => (r.ok ? r.json() : {}))
+        .then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
         .then((data) => {
           labelsMap = data && typeof data === "object" ? data : {};
           return labelsMap;
         })
         .catch(() => {
           labelsLoadPromise = null;
-          return {};
+          return null;
         });
     }
     return labelsLoadPromise.then((map) => {
+      if (!map) return {};
       set.labels = map[key] || {};
       return set.labels;
+    });
+  }
+
+  function hydrateActiveSetLabels(activeSet) {
+    if (!activeSet || !activeSet.hasLabels || activeSet.labels) return;
+    const targetKey = `${activeSet.cfid}/${activeSet.folder}`;
+    ensureSetLabels(activeSet).then(() => {
+      const cur = getActiveSet();
+      if (cur && cur.labels && `${cur.cfid}/${cur.folder}` === targetKey) {
+        renderMoodChips(cur);
+        rebuildVisibleItems(cur);
+        renderVirtualGrid(false);
+        updateStageSprite(state.activeSpriteIdx, false, false);
+        refreshAllScrollAffordances();
+      }
     });
   }
 
@@ -1944,18 +1963,7 @@ const MODULE_VER = "20261209-04";
     const activeSet = getActiveSet();
     els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${activeSet.count})`;
 
-    if (activeSet.hasLabels && !activeSet.labels) {
-      const targetKey = `${activeSet.cfid}/${activeSet.folder}`;
-      ensureSetLabels(activeSet).then(() => {
-        const cur = getActiveSet();
-        if (cur && `${cur.cfid}/${cur.folder}` === targetKey) {
-          renderMoodChips(cur);
-          rebuildVisibleItems(cur);
-          renderVirtualGrid(false);
-          updateStageSprite(state.activeSpriteIdx, false, false);
-        }
-      });
-    }
+    hydrateActiveSetLabels(activeSet);
 
     renderMoodChips(activeSet);
     rebuildVisibleItems(activeSet);
@@ -2146,7 +2154,8 @@ const MODULE_VER = "20261209-04";
     const activeTier = getActiveEffectiveTier();
     const hasSetLabels = Boolean(set.hasLabels || (set.labels && Object.keys(set.labels).length > 0));
     const langKey = hasSetLabels ? state.lang : "_";
-    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${state.activeMoodFilter}|${state.labelFilter}|${langKey}|${state.cdnMode}|${activeTier}`;
+    const labelStateKey = set.labels ? "L1" : "L0";
+    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${state.activeMoodFilter}|${state.labelFilter}|${langKey}|${labelStateKey}|${state.cdnMode}|${activeTier}`;
     const sig = `${datasetKey}|${vCols}|${startRow}|${endRow}`;
 
     if (lastSpacerHeight !== totalHeight) {
@@ -2663,10 +2672,11 @@ const MODULE_VER = "20261209-04";
     const ext = state.exportFormat;
     const mime = ext === "png" ? "image/png" : "image/webp";
     const creator = state.creatorById.get(set.cfid);
-    const filename = buildExportFilename(ch, set, idx, ext);
 
     els.downloadSingleBtn.disabled = true;
     try {
+      if (set.hasLabels && !set.labels) await ensureSetLabels(set);
+      const filename = buildExportFilename(ch, set, idx, ext);
       const blob = await getSpriteExportBlob(set.cfid, set.folder, idx, ext);
       const rel = getSpriteRel(set.cfid, set.folder, idx);
       const httpsUrl = getUrlForTier(getActiveEffectiveTier(), rel);
@@ -2922,6 +2932,7 @@ const MODULE_VER = "20261209-04";
           const item = items[i];
           const ch = state.charByCid.get(item.cid);
           const set = item.set;
+          if (set.hasLabels && !set.labels) await ensureSetLabels(set);
           await paceBatchFetch();
           const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
           const rel = getSpriteRel(set.cfid, set.folder, item.index);
@@ -3733,6 +3744,7 @@ const MODULE_VER = "20261209-04";
       state.activeSpriteIdx = getSetIndices(set)[0] ?? 0;
       els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
       document.querySelectorAll(".set-pill").forEach((p, idx) => p.classList.toggle("active", idx === state.activeSetIdx));
+      hydrateActiveSetLabels(set);
       renderMoodChips(set);
       rebuildVisibleItems(set);
       updateStageSprite(state.activeSpriteIdx, false, true);
