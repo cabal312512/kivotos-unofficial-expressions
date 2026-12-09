@@ -1,13 +1,14 @@
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
-const src = fs.readFileSync(path.join(__dirname, "..", "public", "js", "app.js"), "utf8");
-const m = src.match(/\/\* TELEMETRY_PURE_START \*\/([\s\S]*?)\/\* TELEMETRY_PURE_END \*\//);
-if (!m) {
-  console.error("FAIL: pure block markers not found");
-  process.exit(1);
-}
-const compute = new Function(m[1] + "; return computeTelemetryLights;")();
+const APP_PATH = path.join(__dirname, "..", "public", "js", "app.js");
+const TELEM_PATH = path.join(__dirname, "..", "public", "js", "modules", "telemetry.js");
+const src = fs.readFileSync(APP_PATH, "utf8");
+const telemSrc = fs.readFileSync(TELEM_PATH, "utf8");
+
+async function main() {
+const { computeTelemetryLights: compute } = await import(pathToFileURL(TELEM_PATH).href);
 
 const TH = { rttOk: 250, rttWarn: 800 };
 let pass = 0;
@@ -111,7 +112,7 @@ const fetchCalls = (src.match(/"\/api\/downloads"|'\/api\/downloads'/g) || []).l
 const initDup = src.includes("fetchDownloadCount();\r\n    probeTelemetryStatus();");
 const cachedPopover = src.includes("probeTelemetryStatus(false)");
 const forcePing = src.includes("probeTelemetryStatus(true)");
-const ttl = src.includes("TELEMETRY_TTL_MS = 60000");
+const ttl = telemSrc.includes("TELEMETRY_TTL_MS = 60000");
 const singleInit = src.includes("refreshDownloadsAndTelemetry(false);");
 
 console.log(`\nstatic: probeTelemetryStatus refs=${probes} fetchApiCalls=${fetchCalls}`);
@@ -124,3 +125,5 @@ if (!cachedPopover || !forcePing || !ttl || !singleInit) { fail++; console.error
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
+}
+main().catch((err) => { console.error(err); process.exit(1); });

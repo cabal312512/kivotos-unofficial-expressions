@@ -1,13 +1,19 @@
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
-const APP = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+const APP_CORE = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+const I18N_MOD_PATH = path.join(ROOT, "public", "js", "modules", "i18n.js");
+const APP = APP_CORE + "\n" + fs.readFileSync(I18N_MOD_PATH, "utf8");
 const CSS = fs.readFileSync(path.join(ROOT, "public", "css", "style.css"), "utf8");
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "data", "catalog.json"), "utf8"));
 const BUILD = fs.readFileSync(path.join(ROOT, "scripts", "build_catalog.py"), "utf8");
 const README = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+
+async function main() {
+const i18nApi = await import(pathToFileURL(I18N_MOD_PATH).href);
 
 const X_URL = "https://x.com/RMorXS";
 let pass = 0;
@@ -50,16 +56,12 @@ check("desc uses {pct} placeholder", (APP.match(/creatorNewsDesc: "[^"]*\{pct\}[
 check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的图片都出自他手"), true);
 
 // ---- pure share helper ----
-const m = APP.match(/\/\* CREATOR_NEWS_PURE_START \*\/([\s\S]*?)\/\* CREATOR_NEWS_PURE_END \*\//);
-check("pure block exists", Boolean(m), true);
-if (m) {
-  const api = new Function(m[1] + "; return { computeCreatorSharePct };")();
-  check("real 62328/69299 rounds to 90", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 62328 }], 69299, "CFID_6", 90), 90);
-  check("synthetic 500/1000 = 50", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 500 }], 1000, "CFID_6", 0), 50);
-  check("rounding 1/3 = 33", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 1 }], 3, "CFID_6", 0), 33);
-  check("missing creator falls back", api.computeCreatorSharePct([], 1000, "CFID_6", 90), 90);
-  check("zero total falls back", api.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 10 }], 0, "CFID_6", 90), 90);
-}
+check("pure share helper exported", typeof i18nApi.computeCreatorSharePct === "function", true);
+check("real 62328/69299 rounds to 90", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 62328 }], 69299, "CFID_6", 90), 90);
+check("synthetic 500/1000 = 50", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 500 }], 1000, "CFID_6", 0), 50);
+check("rounding 1/3 = 33", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 1 }], 3, "CFID_6", 0), 33);
+check("missing creator falls back", i18nApi.computeCreatorSharePct([], 1000, "CFID_6", 90), 90);
+check("zero total falls back", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 10 }], 0, "CFID_6", 90), 90);
 check("banner updater wired into i18n", APP.includes("updateCreatorNewsBanner();"), true);
 check("banner update is called after i18n", /applyChangelogPill\(\);\n\s*updateCreatorNewsBanner\(\);/.test(APP.replace(/\r\n/g, "\n")), true);
 
@@ -86,3 +88,5 @@ check("html cache version", HTML.includes("style.css?v=2026") && HTML.includes("
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
+}
+main().catch((err) => { console.error(err); process.exit(1); });

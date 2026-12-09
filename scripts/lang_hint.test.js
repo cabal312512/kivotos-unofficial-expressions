@@ -1,18 +1,16 @@
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
 const APP = path.join(__dirname, "..", "public", "js", "app.js");
+const I18N_MOD = path.join(__dirname, "..", "public", "js", "modules", "i18n.js");
 const HTML = path.join(__dirname, "..", "public", "index.html");
 
 const src = fs.readFileSync(APP, "utf8");
 const html = fs.readFileSync(HTML, "utf8");
 
-const m = src.match(/\/\* LANG_HINT_PURE_START \*\/([\s\S]*?)\/\* LANG_HINT_PURE_END \*\//);
-if (!m) {
-  console.error("FAIL: LANG_HINT_PURE markers not found");
-  process.exit(1);
-}
-const api = new Function(m[1] + "; return { langHintAutoHideMs };")();
+async function main() {
+const api = await import(pathToFileURL(I18N_MOD).href);
 
 let pass = 0;
 let fail = 0;
@@ -57,3 +55,5 @@ check("css cache version", html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
+}
+main().catch((err) => { console.error(err); process.exit(1); });

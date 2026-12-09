@@ -1,0 +1,118 @@
+/* Lazy-loaded 6-tier CDN modal descriptions (all 6 languages). */
+
+export const CDN_TIER_META = {
+  r2_cdn: {
+    name: "Cloudflare CDN",
+    why: {
+      zh_cn: "主链路通过 Cloudflare 全球边缘节点缓存分发，请求在就近节点响应，降低访问延迟。",
+      zh_tw: "主鏈路透過 Cloudflare 全球邊緣節點快取分發，請求於就近節點回應，降低存取延遲。",
+      en: "Primary route served through the Cloudflare global edge cache, answering requests from nearby PoPs with lower latency.",
+      jp: "Cloudflare のグローバルエッジキャッシュ経由で配信し、最寄りの拠点から応答して遅延を抑えます。",
+      kr: "Cloudflare 글로벌 엣지 캐시를 통해 배포하며, 가장 가까운 거점에서 응답해 지연을 줄입니다.",
+      id: "Jalur utama melalui cache edge global Cloudflare yang melayani permintaan dari node terdekat agar latensi lebih rendah.",
+    },
+    risk: {
+      zh_cn: "部分冷门节点首次回源耗时略长；异常爬虫标识或第三方盗链来源头（Referer）可能触发 WAF 防护拦截（HTTP 403）。",
+      zh_tw: "部分冷門節點首次回源耗時略長；異常爬蟲標頭或第三方盜鏈來源標頭（Referer）可能觸發 WAF 攔截（HTTP 403）。",
+      en: "First cold fetch on less-trafficked edge PoPs is slightly slower; malformed scraper headers or hotlink Referers trigger WAF 403 blocks.",
+      jp: "未キャッシュ地域への初回配信はやや遅延する場合があります。また、不正なクローラUAや外部直リンクは WAF（403）で遮断されます。",
+      kr: "미캐시 지역의 초기 조회는 다소 느릴 수 있으며, 비정상 크롤러 UA 및 외부 핫링크 Referer는 WAF 403으로 차단될 수 있습니다.",
+      id: "Akses pertama pada node yang jarang dikunjungi sedikit lebih lambat; header scraper tidak valid atau hotlink Referer akan diblokir WAF (HTTP 403).",
+    },
+  },
+  r2: {
+    name: "Cloudflare ???",
+    why: {
+      zh_cn: "预留的 ??? 源站直连线路，当前已停用；日常流量始终走前面的边缘缓存链路。",
+      zh_tw: "預留的 ??? 源站直連線路，目前已停用；日常流量皆走前面的邊緣快取鏈路。",
+      en: "Reserved direct ??? origin route, now retired; normal traffic always stays on the edge-cache path above.",
+      jp: "予備の ??? オリジン直結経路です。現在は廃止され、通常の配信は上のエッジキャッシュ経路のみを使用します。",
+      kr: "예비 ??? 원본 직접 경로로, 현재 종료되었습니다. 일반 트래픽은 항상 위의 엣지 캐시 경로를 사용합니다.",
+      id: "Jalur langsung ke origin ??? yang dicadangkan, kini telah dipensiunkan; trafik normal selalu memakai jalur cache edge di atas.",
+    },
+    risk: {
+      zh_cn: "没有边缘缓存加速，跨区访问延迟更高；当前不可用。",
+      zh_tw: "沒有邊緣快取加速，跨區存取延遲更高；目前不可用。",
+      en: "No edge caching, so cross-region latency is higher; currently unavailable.",
+      jp: "エッジキャッシュがないため地域間の遅延が大きくなります。現在は利用できません。",
+      kr: "엣지 캐시가 없어 지역 간 지연이 더 높습니다. 현재 사용할 수 없습니다.",
+      id: "Tanpa percepatan cache edge sehingga latensi lintas wilayah lebih tinggi; saat ini tidak tersedia.",
+    },
+  },
+  mirror_jsdelivr: {
+    name: "Backup · jsDelivr",
+    why: {
+      zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
+      zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
+      en: "Routes through jsDelivr multi-CDN over our self-hosted 69,299-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+      jp: "独自に保有する全69,299枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+      kr: "자체 유지 중인 69,299장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+      id: "Menyalurkan repositori mirror GitHub mandiri berisi 69,299 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
+    },
+    risk: {
+      zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
+      zh_tw: "冷門檔案首次觸發 CDN 快取回源時存在約數百毫秒延遲；極高並發場景下可能觸及 jsDelivr 公共速率限制。",
+      en: "First-access cold files incur ~500ms+ origin pull delay; sustained bursts may encounter jsDelivr public fair-use throttling.",
+      jp: "初回キャッシュ取得時に数百ミリ秒の遅延が生じるほか、高負荷アクセス時には jsDelivr のレート制限に達する場合があります。",
+      kr: "미캐시 파일 첫 조회 시 수백 ms의 지연이 발생할 수 있으며, 과부하 시 jsDelivr 공용 트래픽 제한이 적용될 수 있습니다.",
+      id: "File yang belum ter-cache mengalami jeda penarikan awal sekitar beberapa ratus ms; lonjakan akses tinggi dapat terkena batas laju publik jsDelivr.",
+    },
+  },
+  mirror_github: {
+    name: "Backup · GitHub",
+    why: {
+      zh_cn: "直连独立维护的全量 GitHub 镜像仓库 Raw 源地址，在自有 CDN 与 jsDelivr 均不可达时优先使用本站同步图库，不依赖上游仓库稳定性。",
+      zh_tw: "直連獨立維護的全量 GitHub 鏡像倉庫 Raw 源位址，在自有 CDN 與 jsDelivr 均不可達時優先使用本站同步圖庫，不依賴上游倉庫穩定性。",
+      en: "Direct raw.githubusercontent.com fallback to the self-owned mirror repository, keeping archive-consistent sprites online even without intermediate CDNs.",
+      jp: "仲介 CDN が利用できない場合に自前ミラーの GitHub Raw へ直接接続し、本家リポジトリの状態に左右されず同一差分を取得します。",
+      kr: "중계 CDN 장애 시 원 저장소 상태와 무관하게 자체 미러의 GitHub Raw 원본으로 직접 연결하여 동일한 차분을 수신합니다.",
+      id: "Cadangan langsung ke raw.githubusercontent.com dari repositori mirror mandiri, menjaga konsistensi arsip tetap tersedia meski CDN perantara mengalami gangguan.",
+    },
+    risk: {
+      zh_cn: "单文件下载耗时较高，中国大陆等部分网络环境直连可能受限；高频连续请求时可能受 GitHub Raw 频次限制。",
+      zh_tw: "單檔下載耗時較高，部分網路環境直連可能受限；高頻連續請求時可能受 GitHub Raw 頻次限制。",
+      en: "Slower single-asset transfer rate, prone to regional throttling in mainland China, and subject to GitHub Raw request rate limits.",
+      jp: "単体取得速度が他経路より低く、地域制限によるタイムアウトや高頻度アクセス時の GitHub 側レート制限を受ける恐れがあります。",
+      kr: "단일 파일 전송 속도가 느리고 일부 지역에서 접속이 제한될 수 있으며, 대량 요청 시 GitHub Raw 속도 제한에 걸릴 수 있습니다.",
+      id: "Kecepatan transfer per file lebih lambat, rawan pembatasan di jaringan tertentu, serta tunduk pada batas frekuensi permintaan GitHub Raw.",
+    },
+  },
+  jsdelivr: {
+    name: "MoeTalk · jsDelivr",
+    why: {
+      zh_cn: "借助 jsDelivr 公共多网 CDN 代理上游开源项目 MoeTalk 的 GitHub 仓库，作为自有主源与自有镜像均失效后的外部兜底节点。",
+      zh_tw: "借助 jsDelivr 公共多網 CDN 代理上游開源專案 MoeTalk 的 GitHub 倉庫，作為自有主源與自有鏡像均失效後的外部備援節點。",
+      en: "Secondary external fallback serving upstream MoeTalk via jsDelivr multi-CDN if all self-hosted ??? and mirror routes become unreachable.",
+      jp: "自前 ???・独自ミラーの全系統が不通になった際の外部フェイルオーバーとして、本家 MoeTalk を jsDelivr 経由で配信します。",
+      kr: "자체 ??? 및 자체 미러 회선이 모두 불안정할 경우, 상위 오픈소스 MoeTalk 저장소를 jsDelivr 멀티 CDN으로 중계하는 외부 예비 경로입니다.",
+      id: "Cadangan eksternal melalui multi-CDN jsDelivr ke repositori GitHub sumber MoeTalk apabila seluruh jalur ??? dan mirror mandiri tidak dapat dijangkau.",
+    },
+    risk: {
+      zh_cn: "强依赖上游仓库目录结构；若上游删改或本站后续独家扩充/水印版本与上游不同步，可能存在版本或缺图差异。",
+      zh_tw: "強依賴上游倉庫目錄結構；若上游刪改或本站後續獨家擴充/浮水印版本與上游不同步，可能存在版本或缺圖差異。",
+      en: "Coupled to upstream MoeTalk structure; archive-exclusive packs, watermarked builds, or upstream restructures may cause mismatches.",
+      jp: "本家リポジトリ構成に依存するため、本家側の変更や本サイト独自追加分・透かし版とは差分が生じる場合があります。",
+      kr: "상위 저장소 구조에 의존하므로 원본 변경이나 본 아카이브 독점·워터마크 버전과는 차이가 발생할 수 있습니다.",
+      id: "Bergantung pada struktur repositori MoeTalk; perubahan di sumber atau paket eksklusif arsip ini dapat menimbulkan perbedaan isi.",
+    },
+  },
+  github: {
+    name: "MoeTalk · GitHub",
+    why: {
+      zh_cn: "终极容灾兜底线路，直连上游 MoeTalk 的 GitHub Raw 源文件接口，确保极端情况下仍可调取原始公网底库。",
+      zh_tw: "終極容災備援鏈路，直連上游 MoeTalk 的 GitHub Raw 源檔介面，確保極端情況下仍可調取原始公網底庫。",
+      en: "Final last-resort fallback connecting directly to upstream MoeTalk's GitHub Raw endpoint when every prior CDN and mirror fails.",
+      jp: "全 CDN・ミラー経路が到達不能な極限状態向けの最終バックアップとして、本家 MoeTalk の GitHub Raw へ直接接続します。",
+      kr: "앞선 모든 CDN과 자체 미러가 차단된 극단적 상황에서 원작자 MoeTalk GitHub Raw 원본에 직접 접속하는 최종 비상 경로입니다.",
+      id: "Jalur cadangan terakhir yang terhubung langsung ke GitHub Raw milik MoeTalk jika seluruh CDN dan mirror sebelumnya gagal diakses.",
+    },
+    risk: {
+      zh_cn: "响应延迟最高、中国大陆网络直连受限，且同样受上游结构变动与独占差异同步影响。",
+      zh_tw: "回應延遲最高、部分網路環境直連受限，且同樣受上游結構變動與獨占差異同步影響。",
+      en: "Highest latency, frequently throttled or blocked in mainland China, and subject to upstream structural differences.",
+      jp: "応答速度が最も遅く地域制限を受けやすいほか、本家リポジトリ側の構成変更による影響を受けます。",
+      kr: "응답 지연이 가장 크며 일부 지역에서 차단될 수 있고, 상위 저장소 구조 변동에 따른 차이를 겪을 수 있습니다.",
+      id: "Latensi paling tinggi, mudah dibatasi pada beberapa jaringan regional, serta terdampak jika terjadi perubahan struktur di repositori sumber.",
+    },
+  },
+};

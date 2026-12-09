@@ -8,6 +8,8 @@ import sys
 import threading
 import urllib.parse
 
+from catalog_utils import COUNTRY_TO_LANG
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 FACES_ROOT = os.environ.get("MOETALK_FACES_DIR", r"F:\TEST\MoeTalk_BA_Faces")
@@ -62,7 +64,7 @@ def read_local_downloads():
 
 
 def add_local_downloads(delta):
-    delta = max(1, min(2000, int(delta)))
+    delta = max(1, min(5000, int(delta)))
     with DOWNLOADS_LOCK:
         cur = 0
         try:
@@ -177,8 +179,16 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
         if not os.path.isfile(path):
             self.send_error(404, "File not found")
             return
-        ctype, _ = mimetypes.guess_type(path)
-        ctype = ctype or "application/octet-stream"
+        ext = os.path.splitext(path)[1].lower()
+        if ext in (".js", ".mjs"):
+            ctype = "application/javascript; charset=utf-8"
+        elif ext == ".css":
+            ctype = "text/css; charset=utf-8"
+        elif ext == ".json":
+            ctype = "application/json; charset=utf-8"
+        else:
+            ctype, _ = mimetypes.guess_type(path)
+            ctype = ctype or "application/octet-stream"
         size = os.path.getsize(path)
         self.send_response(200)
         self.send_header("Content-Type", ctype)
@@ -240,11 +250,10 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
         if req_path == "/api/geo":
             qs = urllib.parse.parse_qs(parsed.query)
             mock_cc = (qs.get("country", [""])[0] or "").upper()
-            cc_map = {"CN": "zh_cn", "TW": "zh_tw", "HK": "zh_tw", "MO": "zh_tw", "JP": "jp", "KR": "kr", "ID": "id"}
             valid_cc = mock_cc if mock_cc and mock_cc not in {"XX", "T1"} else None
             payload = json.dumps({
                 "country": valid_cc,
-                "lang": cc_map.get(valid_cc, "en") if valid_cc else "en",
+                "lang": COUNTRY_TO_LANG.get(valid_cc, "en") if valid_cc else "en",
                 "source": "local-mock" if mock_cc else "local-dev",
             }).encode("utf-8")
             self.send_response(200)
@@ -269,8 +278,9 @@ class ArchiveHandler(http.server.SimpleHTTPRequestHandler):
         clean_path = posixpath.normpath(req_path).lstrip("/")
         if clean_path == "" or clean_path == ".":
             clean_path = "index.html"
-        target = os.path.abspath(os.path.join(PUBLIC_DIR, clean_path))
-        if not target.startswith(os.path.abspath(PUBLIC_DIR)):
+        public_abs = os.path.abspath(PUBLIC_DIR)
+        target = os.path.abspath(os.path.join(public_abs, clean_path))
+        if os.path.commonpath([public_abs, target]) != public_abs:
             self.send_error(403, "Forbidden")
             return
         if os.path.isdir(target):

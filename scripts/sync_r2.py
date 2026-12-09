@@ -124,12 +124,13 @@ def load_manifest(manifest_path):
 
 
 def append_manifest(manifest_path, rel):
-    """Append one path (CRLF) and flush to disk before returning."""
-    os.makedirs(os.path.dirname(manifest_path) or ".", exist_ok=True)
-    with open(manifest_path, "a", encoding="utf-8", newline="\r\n") as f:
-        f.write(rel + "\n")
-        f.flush()
-        os.fsync(f.fileno())
+    """Append one path (CRLF) under MANIFEST_LOCK and flush to disk before returning."""
+    with MANIFEST_LOCK:
+        os.makedirs(os.path.dirname(manifest_path) or ".", exist_ok=True)
+        with open(manifest_path, "a", encoding="utf-8", newline="\r\n") as f:
+            f.write(rel + "\n")
+            f.flush()
+            os.fsync(f.fileno())
 
 
 def resolve_wrangler_js(explicit):

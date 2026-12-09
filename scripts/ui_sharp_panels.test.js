@@ -3,7 +3,14 @@ const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "public", "index.html"), "utf8");
-const APP = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+const MODULES_DIR = path.join(ROOT, "public", "js", "modules");
+const APP_CORE = fs.readFileSync(path.join(ROOT, "public", "js", "app.js"), "utf8");
+const APP_MODULES = fs.readdirSync(MODULES_DIR)
+  .filter((f) => f.endsWith(".js"))
+  .sort()
+  .map((f) => fs.readFileSync(path.join(MODULES_DIR, f), "utf8"))
+  .join("\n");
+const APP = APP_CORE + "\n" + APP_MODULES;
 const CSS = fs.readFileSync(path.join(ROOT, "public", "css", "style.css"), "utf8");
 const GEO = fs.readFileSync(path.join(ROOT, "worker", "src", "geo.js"), "utf8");
 const WORKER_TOML = fs.readFileSync(path.join(ROOT, "worker", "wrangler.toml"), "utf8");
@@ -56,7 +63,7 @@ check("changelog custom bullets", cl.includes(".changelog-items li::before"), tr
 check("changelog close square", cl.includes(".changelog-modal-card .close-modal-btn") && cl.includes("border-radius: 0 !important"), true);
 check("changelog mobile tweak", cl.includes("@media (max-width: 679px)"), true);
 
-const renderBlock = slice(APP, "    const latestIso =", "  function openChangelogModal()");
+const renderBlock = fs.readFileSync(path.join(MODULES_DIR, "changelog.js"), "utf8");
 check("renderer date rail", renderBlock.includes('class="cd-md"') && renderBlock.includes('class="cd-y"'), true);
 check("renderer latest class", renderBlock.includes("is-latest"), true);
 check("renderer body wrapper", renderBlock.includes('class="changelog-body"'), true);
@@ -185,7 +192,7 @@ check("notices row tri-panel on desktop (Credit Left | Green X Center | AI Right
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261209-03", HTML.includes("style.css?v=20261209-03") && HTML.includes('type="module" src="js/app.js?v=20261209-03"'), true);
+check("version 20261209-04 with ES modulepreload", HTML.includes("style.css?v=20261209-04") && HTML.includes('type="module" src="js/app.js?v=20261209-04"') && HTML.includes('rel="modulepreload" href="js/modules/i18n.js?v=20261209-04"') && HTML.includes('rel="modulepreload" href="js/modules/telemetry.js?v=20261209-04"'), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
@@ -194,9 +201,9 @@ check("spotlight credit notes more formal public submissions", APP.includes("若
 check("hero-fan-note green highlight removed", !CSS.includes(".hero-fan-note") && !HTML.includes("hero-fan-note") && !APP.includes("hero-fan-note"), true);
 check("parenthetical official-appearance caveats removed", !HTML.includes("accidentally slipped in") && !APP.includes("有可能不小心混入个别和官方的外观一致的图片") && !APP.includes("accidentally slipped in during curation"), true);
 check("updated 69,299 sprite count across UI", HTML.includes("69,299") && !HTML.includes("68,406") && !HTML.includes("68,448") && !HTML.includes("68,459") && !HTML.includes("68,670") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,406") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,448") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,459") && !APP.slice(0, APP.indexOf("const CHANGELOG_ENTRIES")).includes("68,670"), true);
-const cdnMetaBlock = (APP.match(/const CDN_TIER_META = \{[\s\S]*?\n  \};/) || [""])[0];
+const cdnMetaSrc = fs.readFileSync(path.join(MODULES_DIR, "cdn-meta.js"), "utf8");
 const cdnLockedLines = APP.match(/cdnLockedBanner:\s*"[^"]*"/g) || [];
-check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaBlock) && cdnLockedLines.length === 6 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);
+check("no visible R2 label in UI text", !HTML.includes("R2") && !/\bR2\b/.test(cdnMetaSrc) && cdnLockedLines.length === 6 && cdnLockedLines.every((l) => !/\bR2\b/.test(l) && l.includes("???")), true);
 check("cdn redacted question marks styled red", APP.includes("function formatCdnRedactedHtml(") && CSS.includes(".cdn-redacted-q {") && /\.cdn-redacted-q\s*\{[^}]*color:\s*#dc2626/.test(CSS), true);
 check("cdn route manual tip in html & css", HTML.includes('class="cdn-route-footer-tip"') && HTML.includes('data-i18n="cdnRouteManualTip"') && CSS.includes(".cdn-route-footer-tip {") && CSS.includes("border-left: 3px solid var(--azure);") && !HTML.includes("telemetry-switch-route-btn"), true);
 check("cdn route manual tip i18n 6 langs", (APP.match(/cdnRouteManualTip:/g) || []).length === 6, true);
@@ -222,11 +229,12 @@ check("spotlight removes swipe pill, moves collapse to top row with icon, deskto
 check("mobile collapse hides subtitle, WebP copy syncs button & Ctrl+C does not hijack text copy", compactHeader.includes(".spotlight-section.is-collapsed .section-hint") && APP.includes('section.classList.toggle("is-collapsed"') && APP.includes("function canCopyWebp()") && APP.includes("t(\"copyImage\")") && APP.includes("if (e.ctrlKey || e.metaKey || e.altKey) {") && APP.includes("window.getSelection"), true);
 check("hint dots breathe slowly in synced phase with scoped will-change & on-demand school drag listeners", cssLf.includes("@keyframes hintDotCorePulse") && cssLf.includes("@keyframes hintDotAuraPulse") && cssLf.includes("--hint-dot-delay") && APP.includes("function syncHintDotBreathPhase(") && APP.includes('window.removeEventListener("mousemove", onMouseMove)') && APP.includes("if (w === nextW && h === nextH) return;") && cssLf.includes(".lang-cluster.lang-flash::after,\n.control-group-box.hint-flash::after"), true);
 check("UI copy accurately describes lossless PNG instead of transparent PNG", ["transparent PNG", "Transparent Checkerboard", "无损转透明", "保留透明背景", "透過PNG", "透過 PNG", "투명 PNG"].every((s) => !HTML.includes(s) && !APP.includes(s)), true);
-const i18nObjMatch = APP.match(/const I18N = (\{[\s\S]*?\n  \});/);
+const i18nSrc = fs.readFileSync(path.join(MODULES_DIR, "i18n.js"), "utf8");
+const i18nObjMatch = i18nSrc.match(/export const I18N = (\{[\s\S]*?\n\});/);
 const i18nObj = i18nObjMatch ? new Function("return " + i18nObjMatch[1])() : null;
 const enKeys = i18nObj ? Object.keys(i18nObj.en) : [];
 const idMissingKeys = i18nObj && i18nObj.id ? enKeys.filter((k) => !(k in i18nObj.id) || !String(i18nObj.id[k]).trim()) : ["MISSING_I18N_ID"];
-const DEV_SERVER = fs.readFileSync(path.join(__dirname, "dev_server.py"), "utf8");
+const CATALOG_UTILS = fs.readFileSync(path.join(__dirname, "catalog_utils.py"), "utf8");
 const idPlaceholderMismatch = i18nObj && i18nObj.id
   ? enKeys.filter((k) => {
       const enPh = (String(i18nObj.en[k] || "").match(/\{[^}]+\}/g) || []).sort().join(",");
@@ -234,7 +242,7 @@ const idPlaceholderMismatch = i18nObj && i18nObj.id
       return enPh !== idPh;
     })
   : ["MISSING_I18N_ID"];
-check("Indonesian i18n complete, unambiguous & wired with IP auto-detection", idMissingKeys.length === 0 && idPlaceholderMismatch.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && DEV_SERVER.includes('"ID": "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali") && APP.includes("digambar dari nol") && !APP.includes("digambar ulang") && !APP.includes("Keranjang") && !APP.includes("pencarian 6 bahasa") && !APP.includes("支持 6 语搜索"), true);
+check("Indonesian i18n complete, unambiguous & wired with auto-detection", idMissingKeys.length === 0 && idPlaceholderMismatch.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && CATALOG_UTILS.includes('"ID": "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali") && APP.includes("digambar dari nol") && !APP.includes("digambar ulang") && !APP.includes("Keranjang") && !APP.includes("pencarian 6 bahasa") && !APP.includes("支持 6 语搜索"), true);
 const blueakaSize = fs.statSync(path.join(ROOT, "public", "assets", "fonts", "Blueaka.woff2")).size;
 check("desktop scroll & load performance guards (subset font, font preload, lazy fflate, date-gated xmas, no sticky nav blur, scroll pause)", blueakaSize < 80 * 1024 && HTML.includes('<link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />') && HTML.includes('<link rel="preload" href="data/catalog.json" as="fetch" crossorigin />') && !HTML.includes("vendor/fflate.min.js") && APP.includes("function ensureFflate()") && HTML.includes("js/seasonal/christmas-loader.js?v=20261209-01") && APP.includes("function initPageScrollGuard()") && APP.includes("state.isPageScrolling") && cssLf.includes("contain-intrinsic-size: auto 165px auto 215px;") && !cssLf.includes("animation: cardReveal 0.36s") && !cssLf.includes("filter: blur(1px)") && !cssLf.includes("background-position: 200% 0") && /\.top-nav\.glass-panel\s*\{\s*background:[^}]*contain: layout style;\s*\}/.test(cssLf), true);
 

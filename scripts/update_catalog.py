@@ -32,14 +32,20 @@ import shutil
 import sys
 import time
 
+from catalog_utils import (
+    EXCLUDED_CFIDS,
+    INLINE_LABEL_KEYS,
+    build_set_entry,
+    collect_folder_indices,
+    collect_folder_labels,
+)
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 CATALOG_PATH = os.path.join(PUBLIC_DIR, "data", "catalog.json")
 LABELS_PATH = os.path.join(PUBLIC_DIR, "data", "labels.json")
 META_DIR = os.environ.get("MOETALK_META_DIR", r"F:\TEST\MoeTalk_BA_Faces\_meta")
 BACKUP_DIR = os.path.join(ROOT_DIR, ".cache")
-EXCLUDED_CFIDS = {"CFID_5"}
-INLINE_LABEL_KEYS = {("CFID_1", "CharID_175")}
 
 
 def load_json(path):
@@ -49,54 +55,16 @@ def load_json(path):
 
 def build_sets(files_json, labels_json, creator_rank):
     """Group sprite paths into (cid -> sets) using the same rules as build_catalog.py."""
-    folder_indices = collections.defaultdict(set)
-    for item in files_json:
-        rel = item["path"] if isinstance(item, dict) else item
-        parts = rel.split("/")
-        if len(parts) < 3:
-            continue
-        stem, dot, ext = parts[2].rpartition(".")
-        if dot and ext == "webp" and stem.isdigit() and (stem == "0" or not stem.startswith("0")):
-            folder_indices[(parts[0], parts[1])].add(int(stem))
-
-    folder_labels = collections.defaultdict(dict)
-    for key, label in labels_json.items():
-        parts = key.split("/", 2)
-        if len(parts) == 3:
-            folder_labels[(parts[0], parts[1])][parts[2]] = label
+    folder_indices = collect_folder_indices(files_json)
+    folder_labels = collect_folder_labels(labels_json)
 
     char_sets = collections.defaultdict(list)
     for (cfid, folder), indices in sorted(folder_indices.items()):
         if cfid in EXCLUDED_CFIDS or not indices:
             continue
-        m = re.match(r"^CharID_(\d+)(.*)$", folder)
-        if not m:
+        cid, entry = build_set_entry(cfid, folder, indices, folder_labels)
+        if cid is None:
             continue
-        cid = int(m.group(1))
-        suffix = m.group(2)
-        if suffix == "":
-            group = "默认"
-        elif suffix == "_OLD":
-            group = "旧版"
-        else:
-            group = "组" + suffix.lstrip("_-")
-        count = len(indices)
-        max_idx = max(indices)
-        skip = sorted(set(range(max_idx + 1)) - indices)
-        lbls = folder_labels.get((cfid, folder), {})
-        entry = {
-            "cfid": cfid,
-            "folder": folder,
-            "group": group,
-            "count": count,
-        }
-        if lbls:
-            if (cfid, folder) in INLINE_LABEL_KEYS:
-                entry["labels"] = lbls
-            else:
-                entry["hasLabels"] = True
-        if skip:
-            entry["skip"] = skip
         char_sets[cid].append(entry)
     for cid, sets in char_sets.items():
         sets.sort(key=lambda s: (creator_rank.get(s["cfid"], 99), s["folder"]))

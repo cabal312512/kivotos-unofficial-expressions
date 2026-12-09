@@ -4,6 +4,7 @@ const { pathToFileURL } = require("url");
 
 const ROOT = path.join(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public");
+const MODULES_DIR = path.join(PUBLIC_DIR, "js", "modules");
 const CATALOG_PATH = path.join(PUBLIC_DIR, "data", "catalog.json");
 const HTML_PATH = path.join(PUBLIC_DIR, "index.html");
 const APP_PATH = path.join(PUBLIC_DIR, "js", "app.js");
@@ -110,11 +111,12 @@ async function main() {
     true
   );
 
-  // 4. All-6-language I18N key & placeholder parity
-  const i18nMatch = app.match(/const I18N = (\{[\s\S]*?\n  \});/);
-  check("I18N object parseable", Boolean(i18nMatch), true);
-  if (i18nMatch) {
-    const i18n = new Function("return " + i18nMatch[1])();
+  // 4. All-6-language I18N key & placeholder parity (imported directly from ES module)
+  const i18nMod = await import(pathToFileURL(path.join(MODULES_DIR, "i18n.js")).href);
+  const changelogMod = await import(pathToFileURL(path.join(MODULES_DIR, "changelog.js")).href);
+  const i18n = i18nMod.I18N;
+  check("I18N object exported from modules/i18n.js", Boolean(i18n), true);
+  if (i18n) {
     const langs = ["en", "jp", "kr", "zh_cn", "zh_tw", "id"];
     check("all 6 languages present in I18N", langs.every((l) => Boolean(i18n[l])), true);
     const baseKeys = Object.keys(i18n.en).sort();
@@ -131,6 +133,11 @@ async function main() {
       check(`I18N.${lang} placeholders match en`, phMismatch, []);
     }
   }
+  check(
+    "LATEST_CHANGELOG_META in i18n.js matches CHANGELOG_ENTRIES in changelog.js",
+    i18nMod.LATEST_CHANGELOG_META,
+    changelogMod.computeChangelogPillState(changelogMod.CHANGELOG_ENTRIES)
+  );
 
   // 5. On-disk asset referential integrity (catalog.json + index.html)
   const missingAssets = [];
@@ -175,11 +182,10 @@ async function main() {
     check("catalog.json stayed compact (< 115 KB)", fs.statSync(CATALOG_PATH).size < 115 * 1024, true);
   }
 
-  // 7. Browser/system language detection pure function tests
-  const langDetectMatch = app.match(/\/\* LANG_DETECT_PURE_START \*\/([\s\S]*?)\/\* LANG_DETECT_PURE_END \*\//);
-  check("LANG_DETECT_PURE block exists in app.js", Boolean(langDetectMatch), true);
-  if (langDetectMatch) {
-    const detectBrowserLanguage = new Function(langDetectMatch[1] + "\nreturn detectBrowserLanguage;")();
+  // 7. Browser/system language detection pure function tests (imported from modules/i18n.js)
+  const { detectBrowserLanguage } = i18nMod;
+  check("detectBrowserLanguage exported from modules/i18n.js", typeof detectBrowserLanguage === "function", true);
+  if (typeof detectBrowserLanguage === "function") {
     check("browser lang zh-CN -> zh_cn", detectBrowserLanguage(["zh-CN", "en-US"], "zh-CN"), "zh_cn");
     check("browser lang zh-SG -> zh_cn", detectBrowserLanguage(["zh-SG"], "zh-SG"), "zh_cn");
     check("browser lang zh-Hans -> zh_cn", detectBrowserLanguage(["zh-Hans"], "zh-Hans"), "zh_cn");
@@ -224,12 +230,61 @@ async function main() {
     !headersRaw.includes("script-src 'self' 'unsafe-inline'"),
     true
   );
+  const allModulesSrc = fs.readdirSync(MODULES_DIR)
+    .filter((f) => f.endsWith(".js"))
+    .map((f) => fs.readFileSync(path.join(MODULES_DIR, f), "utf8"))
+    .join("\n");
   check("zero inline HTML event handlers (CSP script-src 'self' compliance)",
-    !/\bon[a-z]+\s*=\s*["']/.test(html) && !/\bon[a-z]+\s*=\s*["']/.test(app),
+    !/\bon[a-z]+\s*=\s*["']/.test(html) && !/\bon[a-z]+\s*=\s*["']/.test(app) && !/\bon[a-z]+\s*=\s*["']/.test(allModulesSrc),
     true
   );
   check("app.js ES module safe boot checks document.readyState",
     app.includes('document.readyState === "loading"'),
+    true
+  );
+
+  // 10. ES Module version & path integrity (modulepreload + static/dynamic imports)
+  const verMatch = app.match(/const MODULE_VER = "([^"]+)"/);
+  const modVer = verMatch ? verMatch[1] : "";
+  check("MODULE_VER matches index.html app.js and style.css versions",
+    Boolean(modVer) && html.includes(`app.js?v=${modVer}`) && html.includes(`style.css?v=${modVer}`),
+    true
+  );
+  const badModSpecs = [];
+  for (const m of html.matchAll(/rel="modulepreload"\s+href="([^"]+)"/g)) {
+    const [rel, q] = m[1].split("?");
+    if (q !== `v=${modVer}` || !fs.existsSync(path.join(PUBLIC_DIR, rel))) badModSpecs.push(m[1]);
+  }
+  for (const m of app.matchAll(/from\s+"(\.\/modules\/[^"]+)"/g)) {
+    const [rel, q] = m[1].split("?");
+    if (q !== `v=${modVer}` || !fs.existsSync(path.join(PUBLIC_DIR, "js", rel.slice(2)))) badModSpecs.push(m[1]);
+  }
+  for (const m of app.matchAll(/import\(`(\.\/modules\/[^`]+)`\)/g)) {
+    const resolved = m[1].replace("${MODULE_VER}", modVer);
+    const [rel, q] = resolved.split("?");
+    if (q !== `v=${modVer}` || !fs.existsSync(path.join(PUBLIC_DIR, "js", rel.slice(2)))) badModSpecs.push(m[1]);
+  }
+  check("all ES module imports and modulepreload links resolve on disk with matching version", badModSpecs, []);
+
+  // 11. Python tooling safety invariants (Phase 5)
+  const buildPy = fs.readFileSync(path.join(ROOT, "scripts", "build_catalog.py"), "utf8");
+  const syncR2Py = fs.readFileSync(path.join(ROOT, "scripts", "sync_r2.py"), "utf8");
+  const devServerPy = fs.readFileSync(path.join(ROOT, "scripts", "dev_server.py"), "utf8");
+  const rootWrangler = fs.readFileSync(path.join(ROOT, "wrangler.toml"), "utf8");
+  check("build_catalog.py preserves sparse skips, writes labels.json & syncs valid_sprites",
+    buildPy.includes("from catalog_utils import") && buildPy.includes("build_set_entry") && buildPy.includes("sync_valid_sprites"),
+    true
+  );
+  check("sync_r2.py guards manifest append with MANIFEST_LOCK",
+    syncR2Py.includes("with MANIFEST_LOCK:"),
+    true
+  );
+  check("dev_server.py uses commonpath boundary check and JS module MIME type",
+    devServerPy.includes("os.path.commonpath") && devServerPy.includes("application/javascript; charset=utf-8"),
+    true
+  );
+  check("root wrangler.toml has no stale D1 binding",
+    !rootWrangler.includes("[[d1_databases]]"),
     true
   );
 

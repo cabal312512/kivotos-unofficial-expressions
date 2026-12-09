@@ -1,870 +1,34 @@
 /* Kivotos Expression Archive — Schale Daylight Glass Frontend (MIT License) */
+import {
+  I18N,
+  MOOD_RULES,
+  PLAT_LABELS,
+  LATEST_CHANGELOG_META,
+  mapCountryToLang,
+  detectBrowserLanguage,
+  langHintAutoHideMs,
+  escapeHtmlText,
+  formatHeroTitle,
+  formatHeroDescWithNums,
+  formatNonCommercialHtml,
+  computeCreatorSharePct,
+  formatXBrandHtml,
+  platformLabelHtml,
+  platformBadgeHtml,
+  formatCompactDownloadCount,
+} from "./modules/i18n.js?v=20261209-04";
+import {
+  TELEMETRY_TTL_MS,
+  TELEMETRY_RTT_OK_MS,
+  TELEMETRY_RTT_WARN_MS,
+  computeTelemetryLights,
+  positionAnchoredPopover,
+} from "./modules/telemetry.js?v=20261209-04";
+
+const MODULE_VER = "20261209-04";
+
 (() => {
   "use strict";
-
-  const I18N = {
-    en: {
-      brandTag: "EXPRESSION ARCHIVE",
-      creditsBtn: "Copyright & Disclaimer",
-      heroTitle: "Blue Archive Unofficial Expression Archive",
-      heroDesc:
-        "Indexing 69,299 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
-      heroNcTag: "NO COMMERCIAL",
-      heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
-      changelogBtn: "Changelog",
-      heroDownloadsLabel: "Downloads",
-      heroFeedbackText: "Got suggestions or spotted a bug? Feel free to reach out on X anytime!",
-      changelogTitle: "Changelog",
-      changelogTotalDownloads: "Total Downloads",
-      downloadsModalTitle: "Cumulative Exports",
-      downloadsUnitLabel: "exports",
-      downloadsModalDesc:
-        "Tracks single PNG/WebP downloads alongside sprites bundled inside batch saves and ZIP packs across all visitors.",
-      telemetryTitle: "System Telemetry",
-      telemetryFncTitle: "API Functions",
-      telemetryDbTitle: "Cloud D1",
-      telemetryCdnTitle: "Sprite CDN",
-      telemetryEdgeTitle: "Edge Latency",
-      telemetryRecheckBtn: "Ping",
-      likeTooltipPrefix: "Likes",
-      upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
-      upstreamBased: "Based on Raun0129/MolluTalk",
-      upstreamNote:
-        "All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:",
-      upstreamFuture:
-        "✦ Continuously Updated: Additional fan-made sprite packs from other artists & community sources will also be collected here over time.",
-      spotlightTitle: "Creator Spotlight · 11 Community Artists",
-      spotlightRespectTag: "NOTICE",
-      spotlightRespectNotice:
-        "Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.",
-      spotlightIllegalNotice:
-        "Strictly prohibited for any unlawful use.",
-      creatorNewsTag: "NEW",
-      creatorNewsTitle: "人名or朽神RM is now on X!",
-      creatorNewsDesc: "About {pct}% of the images in this archive come from this artist — follow him on X for the latest updates!",
-      creatorNewsCta: "Follow on X",
-      spotlightCreditNotice:
-        "When using these images for more formal public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.",
-      spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
-      scrollCue: "Swipe / ‹ ›",
-      creatorBubble: "Switch expression creator",
-      setsLabel: "Expression Sets",
-      setsBubble: "Switch outfits & expression sets",
-      clearCreatorFilter: "Show All Creators ✕",
-      collapseBtn: "Collapse",
-      expandBtn: "Expand",
-      searchPlaceholder: "Search Yuuka, 优香, ユウカ, 유우카, Seminar...",
-      sortShortSprites: "Most Sprites",
-      sortShortName: "A–Z",
-      sortShortCid: "CharID",
-      allSchools: "All Schools",
-      noStudentsFound: "No students match the current search or filters.",
-      resetFilters: "Reset Filters",
-      copyCreditShort: "Copy Credit",
-      copied: "Copied!",
-      artistLabel: "Artist:",
-      downloadSetZip: "Set ZIP",
-      autoPlay: "▶ Auto",
-      autoPause: "⏸ Pause",
-      splitterExpand: "Drag Up / Expand Grid",
-      splitterRestore: "Drag or Tap to Unfold Stage",
-      splitterBubble: "↕ Drag up to expand grid",
-      stageShortcuts: "Click Thumbnail · ← → Step · Scroll Zoom",
-      selectSprite: "+ Basket",
-      selectedSprite: "✓ In Basket",
-      copyPng: "Copy PNG",
-      copyWebp: "Copy WebP",
-      copyImage: "Copy Image",
-      copyWebpClipboardHint: "Browser clipboards only accept PNG images; use Download WebP for a .webp file.",
-      downloadPng: "Download PNG",
-      downloadWebp: "Download WebP",
-      selectAllVisible: "☑ All",
-      deselectAllVisible: "☐ Clear",
-      filterLabelPlaceholder: "Filter # or mood...",
-      allMoods: "All Moods",
-      footerTitle: "Kivotos Expression Archive (MIT Open-Source Showcase)",
-      footerDisclaimer:
-        "Non-commercial fan archive. Custom expression sprites belong to the 11 original community creators; upstream metadata from ggg555ttt/MoeTalk; Blue Archive IP belongs to NEXON Games & Yostar.",
-      viewFullTerms: "Credits & Author Notice",
-      basketSelected: "sprites selected",
-      clearBtn: "Clear",
-      downloadDirect: "Direct Batch",
-      downloadZip: "Download ZIP",
-      copyCreditToast: "Copy Credit",
-      modalTitle: "Creators, Open-Source Credits & Disclaimer",
-      vipShareLine: "~{pct}% of Archive Sprites",
-      charsUnit: "chars",
-      spritesUnit: "sprites",
-      akaLabel: "aka",
-      groupDefault: "Default",
-      groupOld: "Legacy",
-      groupSetPrefix: "Set ",
-      clipboardFail: "Clipboard blocked by browser; use Download PNG.",
-      creatorFilterPrefix: "Creator: ",
-      saveModalTitle: "Save Image to Device",
-      zipModalTitle: "Open in Browser for Batch / ZIP",
-      tipBadgeLabel: "TIP",
-      saveInAppBadge: "SHOWN ONLY IN IN-APP BROWSERS",
-      spotlightMobileTip:
-        "X (Twitter) & other in-app browsers often block image or ZIP saving. Tap ⋯ → Open in Safari / Chrome for best downloads!",
-      copyLinkShort: "Copy URL",
-      saveDirectWebpBtn: "Direct HTTPS WebP",
-      inappDownloadStartedTip:
-        "HTTPS direct download started (this helper only shows in in-app browsers). If nothing happens at all, you MUST open this page in Chrome or Safari — once there, you can batch-download everything or ZIPs in one tap without long-pressing one by one!",
-      saveInAppTip:
-        "This panel only appears because an in-app browser (X / Twitter, WeChat, etc.) was detected, whose sandbox often blocks downloads. Try long-pressing the image or buttons below — if nothing reacts at all, you MUST open this site in Chrome / Safari (⋯ → Open in Browser or Copy Link). Once in your browser, you can batch-download everything at once without long-pressing one by one!",
-      saveLongPressTip: "👆 Long-press the image above → Save to Photos (PNG)",
-      saveShareBtn: "Share / Save to Photos",
-      saveCopyLinkBtn: "Copy Page Link",
-      saveTryDownloadBtn: "Try Browser Download",
-      tryZipDownloadBtn: "Try Direct ZIP Download",
-      tryZipShareBtn: "Share / Save ZIP",
-      packingZipBtn: "Packing ZIP…",
-      inappTryingBtn: "Trying download…",
-      inappBlockedBtn: "Blocked by App WebView ✕",
-      inappZipFailedTip:
-        "❌ No ZIP download appeared: this in-app browser (X / Twitter, etc.) blocks client-side ZIP & blob downloads at the app level. Please tap Copy Page Link above (or ⋯ → Open in Browser) and open in Chrome / Safari to download the full ZIP in one tap!",
-      inappFallbackFailedTip:
-        "❌ No download prompt appeared: this in-app browser (X / Twitter, etc.) silently blocks file saving at the app level and cannot be bypassed from a webpage. Don't worry — tap Copy Page Link above (or ⋯ → Open in Browser) and open in Chrome / Safari to batch-download everything effortlessly!",
-      saveShareFailedTip:
-        "❌ System Share / Save to Photos failed or was blocked by this in-app browser. Please tap Copy Page Link above and open in Chrome / Safari — once there you can save or batch-download everything cleanly!",
-      copyManualPrompt: "Copy this page URL and open it in Chrome / Safari:",
-      zipInAppNotice:
-        "This notice only appears in in-app browsers (X, WeChat, etc.), which block ZIP & batch downloads. Copy the link or tap ⋯ → Open in Chrome / Safari — once there, downloading is super easy: one click downloads all selected sprites or whole ZIPs at once without long-pressing one by one!",
-      cdnCauseLabel: "Routing Mechanism",
-      cdnRiskLabel: "Limitations & Risks",
-      cdnStateActive: "Active",
-      cdnStateDown: "Unavailable",
-      cdnLockedBanner: "This direct ??? route is retired and no longer carries traffic.",
-      cdnDownBanner: "Health check failed. This node is unavailable and traffic has automatically fallen back.",
-      cdnOkBanner: "Connected via manual fallback route.",
-      cdnRetryBtn: "Re-probe",
-      cdnRestorePrimaryBtn: "Restore Primary",
-      cdnRouteManualTip: "Tip: If loading or downloads fail, tap any healthy node to switch routes manually.",
-    },
-    jp: {
-      brandTag: "表情差分アーカイブ",
-      creditsBtn: "著作権・免責事項",
-      heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
-      heroDesc:
-        "中華圏の有志クリエイター11名による145生徒・全69,299点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
-      heroNcTag: "商用厳禁",
-      heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
-      changelogBtn: "更新履歴",
-      heroDownloadsLabel: "累計DL",
-      heroFeedbackText: "ご要望やバグを見つけた際は、いつでもX(Twitter)でお気軽にお声がけください！",
-      changelogTitle: "更新履歴",
-      changelogTotalDownloads: "累計ダウンロード数",
-      downloadsModalTitle: "累計エクスポート数",
-      downloadsUnitLabel: "回",
-      downloadsModalDesc:
-        "全ユーザーの単体PNG/WebP保存および一括保存・ZIP書き出しに含まれた差分の累計総数です。",
-      telemetryTitle: "システム状態",
-      telemetryFncTitle: "動的 API",
-      telemetryDbTitle: "クラウド D1",
-      telemetryCdnTitle: "スプライト CDN",
-      telemetryEdgeTitle: "エッジ遅延",
-      telemetryRecheckBtn: "測定",
-      likeTooltipPrefix: "いいね",
-      upstreamLabel: "元のオープンソースプロジェクト",
-      upstreamBased: "Raun0129/MolluTalk 派生",
-      upstreamNote:
-        "すべてのカスタム表情は MoeTalk リポジトリから収集されています。元プロジェクトと制作者を応援しましょう：",
-      upstreamFuture:
-        "✦ 継続アップデート予定：今後も他の制作者やコミュニティからの非公式差分を順次追加予定です。",
-      spotlightTitle: "制作者スポットライト · 11名のコミュニティ作家",
-      spotlightRespectTag: "注意",
-      spotlightRespectNotice:
-        "一部の画像には AI 補助（AI 生成の立ち絵素体をベースに手描きで表情差分を制作など）が用いられています。制作手法にかかわらず各作家の熱意と労力が注がれていますので、クリエイターの成果を尊重していただけますようお願いいたします。",
-      spotlightIllegalNotice:
-        "違法な用途への使用は固く禁止されています。",
-      creatorNewsTag: "NEW",
-      creatorNewsTitle: "人名or朽神RM が X を始めました！",
-      creatorNewsDesc: "当サイトの画像の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
-      creatorNewsCta: "X でフォロー",
-      spotlightCreditNotice:
-        "これらの画像をより本格的な公開投稿に利用する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
-      spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
-      scrollCue: "左右スクロール ‹ ›",
-      creatorBubble: "ここで制作者を切替",
-      setsLabel: "表情セット",
-      setsBubble: "ここで衣装・種類を切替",
-      clearCreatorFilter: "全制作者を表示 ✕",
-      collapseBtn: "折りたたむ",
-      expandBtn: "展開する",
-      searchPlaceholder: "ユウカ, Yuuka, 优香, セミナー, CharID で検索...",
-      sortShortSprites: "枚数順",
-      sortShortName: "名前順",
-      sortShortCid: "CharID",
-      allSchools: "すべての学園",
-      noStudentsFound: "条件に一致する生徒が見つかりません。",
-      resetFilters: "フィルターをリセット",
-      copyCreditShort: "クレジットコピー",
-      copied: "コピー完了!",
-      artistLabel: "制作者:",
-      downloadSetZip: "セットZIP",
-      autoPlay: "▶ 自動再生",
-      autoPause: "⏸ 停止",
-      splitterExpand: "上に引いて一覧拡大",
-      splitterRestore: "下に引く・タップでプレビュー復帰",
-      splitterBubble: "↕ 上に引いて一覧を拡大",
-      stageShortcuts: "クリック切替 · ← → 移動 · ホイール拡大",
-      selectSprite: "+ リスト追加",
-      selectedSprite: "✓ 追加済み",
-      copyPng: "PNGコピー",
-      copyWebp: "WebPコピー",
-      copyImage: "画像コピー",
-      copyWebpClipboardHint: "ブラウザの仕様上クリップボードには PNG としてコピーされます。WebP ファイルが必要な場合は右の保存をご利用ください。",
-      downloadPng: "PNG保存",
-      downloadWebp: "WebP保存",
-      selectAllVisible: "☑ 全選択",
-      deselectAllVisible: "☐ 解除",
-      filterLabelPlaceholder: "番号・表情で絞り込み...",
-      allMoods: "すべて",
-      footerTitle: "Kivotos Expression Archive (MIT オープンソース)",
-      footerDisclaimer:
-        "非営利のファンアーカイブです。表情差分の著作権は11名の原作者に、データは ggg555ttt/MoeTalk に、公式IPは NEXON Games & Yostar に帰属します。",
-      viewFullTerms: "クレジット・ご連絡案内",
-      basketSelected: "点選択中",
-      clearBtn: "クリア",
-      downloadDirect: "一括個別保存",
-      downloadZip: "ZIP一括保存",
-      copyCreditToast: "表記をコピー",
-      modalTitle: "制作者一覧・クレジット・免責事項",
-      vipShareLine: "収録差分の約 {pct}%",
-      charsUnit: "名",
-      spritesUnit: "枚",
-      akaLabel: "旧名",
-      groupDefault: "メイン",
-      groupOld: "旧版",
-      groupSetPrefix: "セット ",
-      clipboardFail: "クリップボード権限がありません。PNG保存をご利用ください。",
-      creatorFilterPrefix: "制作者: ",
-      saveModalTitle: "画像を端末に保存",
-      zipModalTitle: "一括・ZIP保存は外部ブラウザで",
-      tipBadgeLabel: "ヒント",
-      saveInAppBadge: "アプリ内ブラウザ検出時のみ表示",
-      spotlightMobileTip:
-        "X（Twitter）等のアプリ内ブラウザでは保存やZIPダウンロードが制限されることがあります。⋯ から外部ブラウザで開くと快適にご利用いただけます。",
-      copyLinkShort: "URLコピー",
-      saveDirectWebpBtn: "HTTPS 原画直保存 (WebP)",
-      inappDownloadStartedTip:
-        "HTTPS直保存を開始しました（このパネルはアプリ内ブラウザ検出時のみ表示されます）。全く反応がない場合は、リンクをコピーしてChrome / Safariで開いてください。通常ブラウザなら1枚ずつ長押し不要で一括・ZIP保存が快適にできます！",
-      saveInAppTip:
-        "このパネルはアプリ内ブラウザ（X / LINE等）を検出した時のみ表示されます。アプリ内制限により保存や長押しが効かない場合があります。下の長押しやボタンで全く反応しない場合は、必ず ⋯ →「ブラウザで開く」またはURLコピーで Chrome / Safari から開いてください。通常ブラウザなら1枚ずつ長押しせず一括で全保存できます！",
-      saveLongPressTip: "👆 上の画像を長押し →「写真に保存 / 画像を保存」（PNG）",
-      saveShareBtn: "共有 / 写真に保存",
-      saveCopyLinkBtn: "URLをコピー",
-      saveTryDownloadBtn: "通常ダウンロードを試す",
-      tryZipDownloadBtn: "ZIP直接保存を試す",
-      tryZipShareBtn: "共有 / ZIPを保存",
-      packingZipBtn: "ZIP作成中…",
-      inappTryingBtn: "保存を要求中…",
-      inappBlockedBtn: "アプリ側でブロックされました ✕",
-      inappZipFailedTip:
-        "❌ ZIPダウンロードが開きませんでした：X（Twitter）等のアプリ内ブラウザがZIP・blob保存をOSレベルで遮断しています。上の「URLをコピー」から Chrome / Safari で開けばワンタップでZIP保存できます！",
-      inappFallbackFailedTip:
-        "❌ 保存ダイアログが開きませんでした：X（Twitter）等のアプリ内ブラウザがOSレベルで保存を遮断しており、Web側からは回避できません。お手数ですが上の「URLをコピー」から Chrome / Safari で開いていただければ、長押し不要で一括・ZIP保存できます！",
-      saveShareFailedTip:
-        "❌ 共有・写真への保存はこのアプリ内ブラウザに拒否されました。上の「URLをコピー」から Chrome / Safari で開いて保存してください！",
-      copyManualPrompt: "このURLをコピーして Chrome / Safari で開いてください:",
-      zipInAppNotice:
-        "この案内はアプリ内ブラウザ（X・LINE等）検出時のみ表示されます。アプリ内ではZIP・一括保存がブロックされるため、URLをコピーして Chrome / Safari で開いてください。ブラウザで開けば1枚ずつ長押しせずに全差分を一括・ZIP保存できます！",
-      cdnCauseLabel: "ルーティング仕様",
-      cdnRiskLabel: "制限・留意事項",
-      cdnStateActive: "使用中",
-      cdnStateDown: "応答不可",
-      cdnLockedBanner: "この ??? 直結経路は廃止済みで、現在はトラフィックを処理しません。",
-      cdnDownBanner: "疎通確認に失敗したため選択できません。有効な経路へ自動切替済みです。",
-      cdnOkBanner: "手動で選択された代替ルートで通信中です。",
-      cdnRetryBtn: "再計測",
-      cdnRestorePrimaryBtn: "第1経路へ戻す",
-      cdnRouteManualTip: "ヒント：画像の読み込みや保存が不安定な場合は、利用可能なノードから手動で回線を切替えられます。",
-    },
-    kr: {
-      brandTag: "표정 아카이브",
-      creditsBtn: "저작권 및 면책조항",
-      heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
-      heroDesc:
-        "11명의 크리에이터가 제작한 145명 학생의 69,299개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
-      heroNcTag: "상업 금지",
-      heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
-      changelogBtn: "업데이트 로그",
-      heroDownloadsLabel: "누적 다운",
-      heroFeedbackText: "건의사항이나 버그를 발견하시면 언제든 X(트위터)로 편하게 알려주세요!",
-      changelogTitle: "업데이트 로그",
-      changelogTotalDownloads: "누적 다운로드",
-      downloadsModalTitle: "누적 다운로드 수",
-      downloadsUnitLabel: "회",
-      downloadsModalDesc:
-        "모든 방문자의 단일 PNG/WebP 저장 및 일괄·ZIP 내보내기에 포함된 차분 총횟수를 합산합니다.",
-      telemetryTitle: "시스템 상태",
-      telemetryFncTitle: "동적 API",
-      telemetryDbTitle: "클라우드 D1",
-      telemetryCdnTitle: "스프라이트 CDN",
-      telemetryEdgeTitle: "엣지 지연",
-      telemetryRecheckBtn: "측정",
-      likeTooltipPrefix: "좋아요",
-      upstreamLabel: "원본 오픈소스 프로젝트",
-      upstreamBased: "Raun0129/MolluTalk 기반",
-      upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
-      upstreamFuture:
-        "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
-      spotlightTitle: "크리에이터 스포트라이트 · 11명의 제작자",
-      spotlightRespectTag: "안내",
-      spotlightRespectNotice:
-        "일부 이미지에는 AI 보조 창작(AI 생성 바디에 수작업 표정 차분 결합 등)이 활용되었습니다. 제작 방식과 무관하게 모든 작품에는 작가들의 정성과 노력이 담겨 있으므로 창작자들의 노동 결과를 존중해 주시기 바랍니다.",
-      spotlightIllegalNotice:
-        "어떠한 불법적인 용도로의 사용도 엄격히 금지합니다.",
-      creatorNewsTag: "NEW",
-      creatorNewsTitle: "人名or朽神RM 님이 X에 오셨습니다!",
-      creatorNewsDesc: "이 아카이브 이미지의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
-      creatorNewsCta: "X에서 팔로우",
-      spotlightCreditNotice:
-        "이 이미지를 보다 본격적인 공개 투고에 사용할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 창작 만화 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
-      spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
-      scrollCue: "좌우 스크롤 ‹ ›",
-      creatorBubble: "여기서 제작자 전환",
-      setsLabel: "표정 세트",
-      setsBubble: "여기서 의상·종류 전환",
-      clearCreatorFilter: "전체 제작자 보기 ✕",
-      collapseBtn: "접기",
-      expandBtn: "펼치기",
-      searchPlaceholder: "유우카, Yuuka, 优香, 세미나 또는 CharID...",
-      sortShortSprites: "이미지순",
-      sortShortName: "이름순",
-      sortShortCid: "CharID",
-      allSchools: "전체 학원",
-      noStudentsFound: "검색 조건에 맞는 학생이 없습니다.",
-      resetFilters: "필터 초기화",
-      copyCreditShort: "출처 복사",
-      copied: "복사됨!",
-      artistLabel: "제작자:",
-      downloadSetZip: "세트 ZIP",
-      autoPlay: "▶ 자동재생",
-      autoPause: "⏸ 정지",
-      splitterExpand: "위로 끌어 목록 확장",
-      splitterRestore: "눌러서 큰 미리보기 펼치기",
-      splitterBubble: "↕ 위로 끌어 목록 크게 보기",
-      stageShortcuts: "썸네일 클릭 · ← → 이동 · 휠 확대",
-      selectSprite: "+ 담기",
-      selectedSprite: "✓ 담김",
-      copyPng: "PNG 복사",
-      copyWebp: "WebP 복사",
-      copyImage: "이미지 복사",
-      copyWebpClipboardHint: "브라우저 클립보드는 PNG 형식만 지원하여 무손실 PNG로 복사됩니다. WebP 파일은 오른쪽 저장 버튼을 이용해 주세요.",
-      downloadPng: "PNG 저장",
-      downloadWebp: "WebP 저장",
-      selectAllVisible: "☑ 전체 선택",
-      deselectAllVisible: "☐ 해제",
-      filterLabelPlaceholder: "번호/표정 필터...",
-      allMoods: "전체",
-      footerTitle: "Kivotos Expression Archive (MIT 오픈소스)",
-      footerDisclaimer:
-        "비영리 팬 아카이브입니다. 표정 차분의 권리는 11명의 원작자에게, 메타데이터는 MoeTalk에, 원작 IP는 NEXON Games & Yostar에 있습니다.",
-      viewFullTerms: "전체 출처 및 삭제 요청 안내",
-      basketSelected: "개 선택됨",
-      clearBtn: "비우기",
-      downloadDirect: "개별 일괄 저장",
-      downloadZip: "ZIP 다운로드",
-      copyCreditToast: "출처 복사",
-      modalTitle: "제작자 목록 · 출처 · 면책 조항",
-      vipShareLine: "전체 차분의 약 {pct}%",
-      charsUnit: "명",
-      spritesUnit: "장",
-      akaLabel: "이전",
-      groupDefault: "기본",
-      groupOld: "구버전",
-      groupSetPrefix: "세트 ",
-      clipboardFail: "클립보드 복사가 차단되었습니다. PNG 저장을 이용해 주세요.",
-      creatorFilterPrefix: "제작자: ",
-      saveModalTitle: "이미지를 기기에 저장",
-      zipModalTitle: "일괄·ZIP은 기본 브라우저에서",
-      tipBadgeLabel: "TIP",
-      saveInAppBadge: "인앱 브라우저 감지 시에만 표시",
-      spotlightMobileTip:
-        "X(트위터) 등 인앱 브라우저에서는 사진·ZIP 저장이 제한될 수 있습니다. ⋯ 메뉴에서 Chrome·Safari 등 기본 브라우저로 여시면 가장 안정적입니다.",
-      copyLinkShort: "링크 복사",
-      saveDirectWebpBtn: "원본 직접 저장 (WebP)",
-      inappDownloadStartedTip:
-        "HTTPS 직접 다운로드를 요청했습니다 (이 창은 인앱 브라우저에서만 뜹니다). 그래도 아무 반응이 없다면 링크를 복사해 Chrome / Safari에서 열어주세요. 기본 브라우저에서는 하나씩 길게 누를 필요 없이 한 번에 일괄·ZIP 다운로드가 가능합니다!",
-      saveInAppTip:
-        "이 안내 창은 인앱 브라우저(X·트위터·카카오톡 등)가 감지되었을 때만 표시됩니다. 앱 자체 제한으로 다운로드나 길게 누르기가 막힐 수 있습니다. 아래 버튼이나 길게 누르기가 전혀 작동하지 않는다면 반드시 ⋯ → '브라우저로 열기' 또는 링크 복사로 Chrome / Safari에서 열어주세요. 기본 브라우저에서는 일일이 길게 누르지 않고 한꺼번에 모두 저장할 수 있습니다!",
-      saveLongPressTip: "👆 위 이미지를 길게 누르기 → '사진에 저장' (PNG)",
-      saveShareBtn: "공유 / 앨범에 저장",
-      saveCopyLinkBtn: "링크 복사",
-      saveTryDownloadBtn: "직접 다운로드 시도",
-      tryZipDownloadBtn: "ZIP 직접 다운로드 시도",
-      tryZipShareBtn: "공유 / ZIP 저장",
-      packingZipBtn: "ZIP 압축 중…",
-      inappTryingBtn: "다운로드 확인 중…",
-      inappBlockedBtn: "인앱 브라우저에서 차단됨 ✕",
-      inappZipFailedTip:
-        "❌ ZIP 다운로드 창이 뜨지 않았습니다. X(트위터) 등 인앱 브라우저에서 ZIP 및 blob 다운로드를 차단하고 있습니다. 위 '링크 복사'로 Chrome / Safari에서 여시면 한 번에 ZIP 저장이 가능합니다!",
-      inappFallbackFailedTip:
-        "❌ 다운로드 창이 뜨지 않았습니다. X(트위터) 등 인앱 브라우저 자체에서 저장 기능을 차단한 상태로 웹에서 우회할 수 없습니다. 위 '링크 복사'를 눌러 Chrome / Safari로 열면 한 번에 모두 저장할 수 있습니다!",
-      saveShareFailedTip:
-        "❌ 공유 / 앨범 저장 호출이 인앱 브라우저에서 차단되었거나 실패했습니다. 위 '링크 복사'로 Chrome / Safari에서 열어주세요!",
-      copyManualPrompt: "이 주소를 복사해서 Chrome / Safari로 열어주세요:",
-      zipInAppNotice:
-        "이 안내는 인앱 브라우저 감지 시에만 표시됩니다. 인앱 브라우저에서는 ZIP·일괄 저장이 차단되므로 링크를 복사해 Chrome / Safari로 열어주세요. 기본 브라우저로 열면 하나씩 길게 누를 필요 없이 선택한 이미지나 전체 ZIP을 한 번에 간편하게 내려받을 수 있습니다!",
-      cdnCauseLabel: "라우팅 방식",
-      cdnRiskLabel: "제한 및 유의사항",
-      cdnStateActive: "사용 중",
-      cdnStateDown: "연결 불가",
-      cdnLockedBanner: "이 ??? 직접 경로는 종료되어 더 이상 트래픽을 처리하지 않습니다.",
-      cdnDownBanner: "상태 확인에 실패하여 선택할 수 없으며, 다음 가용 경로로 자동 전환되었습니다.",
-      cdnOkBanner: "수동 지정한 보조 경로로 연결되어 있습니다.",
-      cdnRetryBtn: "재측정",
-      cdnRestorePrimaryBtn: "기본 경로 복귀",
-      cdnRouteManualTip: "안내: 이미지 로드나 다운로드가 불안정할 경우 사용 가능한 노드를 눌러 수동으로 경로를 전환할 수 있습니다.",
-    },
-    zh_cn: {
-      brandTag: "拓展差分档案馆",
-      creditsBtn: "版权与免责声明",
-      heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
-      heroDesc:
-        "收录来自 11 位中文社区画师/作者的 145 位学生、共 69,299 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
-      heroNcTag: "禁止商用",
-      heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
-      changelogBtn: "更新日志",
-      heroDownloadsLabel: "累计下载",
-      heroFeedbackText: "如果有建议或发现 Bug，欢迎随时来推特向我反馈哦～",
-      changelogTitle: "更新日志",
-      changelogTotalDownloads: "累计下载次数",
-      downloadsModalTitle: "累计下载次数",
-      downloadsUnitLabel: "次",
-      downloadsModalDesc:
-        "统计全站所有单张 PNG/WebP 导出以及批量下载、ZIP 打包中包含的立绘总张数。",
-      telemetryTitle: "系统链路",
-      telemetryFncTitle: "动态 API",
-      telemetryDbTitle: "云端 D1",
-      telemetryCdnTitle: "图床链路",
-      telemetryEdgeTitle: "边缘延迟",
-      telemetryRecheckBtn: "测速",
-      likeTooltipPrefix: "获赞",
-      upstreamLabel: "上游开源项目致谢",
-      upstreamBased: "基于 Raun0129/MolluTalk 衍生",
-      upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
-      upstreamFuture:
-        "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
-      spotlightTitle: "11 位原作者荣誉墙 · Creator Spotlight",
-      spotlightRespectTag: "注意",
-      spotlightRespectNotice:
-        "部分图片使用了 AI 辅助创作（例如表情为画师手绘、立绘底稿辅以 AI 生成等）。但不论何种形式，每份作品都凝聚着创作者的大量心血，请大家尊重画师们的劳动成果。",
-      spotlightIllegalNotice:
-        "严禁将作品用于任何非法用途。",
-      creatorNewsTag: "NEW",
-      creatorNewsTitle: "人名or朽神RM 开通 X 啦！",
-      creatorNewsDesc: "本站 {pct}% 的图片都出自他手！快去关注他，第一时间看到老师的最新动态。",
-      creatorNewsCta: "前往 X 关注",
-      spotlightCreditNotice:
-        "若将这些图片用于较正式的公开投稿（如 MoeTalk/MomoTalk 剧场、手书动画、配音小剧场、有声漫画、剧情/攻略视频或同人长漫画等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
-      spotlightHint: "点击卡片即可筛选该作者绘制的角色",
-      scrollCue: "可左右滑动 ‹ ›",
-      creatorBubble: "点此切换差分作者",
-      setsLabel: "差分分组",
-      setsBubble: "点此切换服装/差分类型",
-      clearCreatorFilter: "显示全部作者 ✕",
-      collapseBtn: "收起",
-      expandBtn: "展开",
-      searchPlaceholder: "搜索 优香 / Yuuka / ユウカ / 研讨会 / CharID...",
-      sortShortSprites: "差分最多",
-      sortShortName: "名称 A–Z",
-      sortShortCid: "CharID",
-      allSchools: "全部学园",
-      noStudentsFound: "没有找到符合条件的角色。",
-      resetFilters: "重置筛选",
-      copyCreditShort: "复制署名",
-      copied: "已复制!",
-      artistLabel: "差分作者:",
-      downloadSetZip: "整组 ZIP",
-      autoPlay: "▶ 轮播",
-      autoPause: "⏸ 暂停",
-      splitterExpand: "上拉扩大选图 · 拖动调节",
-      splitterRestore: "下拉或点击展开大图预览",
-      splitterBubble: "↕ 上拉收起预览·放大选图",
-      stageShortcuts: "点击缩略图切换 · ← → 步进 · 滚轮缩放",
-      selectSprite: "+ 加入打包",
-      selectedSprite: "✓ 已加入",
-      copyPng: "复制 PNG",
-      copyWebp: "复制 WebP",
-      copyImage: "复制图片",
-      copyWebpClipboardHint: "当前浏览器剪贴板仅支持写入 PNG 格式，点击将写入无损 PNG；如需 .webp 文件请点击右侧「下载 WebP」。",
-      downloadPng: "下载 PNG",
-      downloadWebp: "下载 WebP",
-      selectAllVisible: "☑ 全选本组",
-      deselectAllVisible: "☐ 取消全选",
-      filterLabelPlaceholder: "按编号或表情过滤...",
-      allMoods: "全部情绪",
-      footerTitle: "Kivotos Expression Archive (MIT 开源展示站)",
-      footerDisclaimer:
-        "非盈利同人公益归档站。拓展差分版权归上述 11 位原作者所有，上游数据来自 ggg555ttt/MoeTalk，原游戏 IP 归 NEXON Games & Yostar 所有。",
-      viewFullTerms: "查看完整作者名单与联系说明",
-      basketSelected: "张已选",
-      clearBtn: "清空",
-      downloadDirect: "批量直接下载",
-      downloadZip: "打包下载 ZIP",
-      copyCreditToast: "复制英文署名",
-      modalTitle: "原作者名单 · 开源致谢 · 版权与免责声明",
-      vipShareLine: "全站约 {pct}% 差分",
-      charsUnit: "角色",
-      spritesUnit: "张",
-      akaLabel: "曾用",
-      groupDefault: "默认",
-      groupOld: "旧版",
-      groupSetPrefix: "组 ",
-      clipboardFail: "浏览器限制了剪贴板写入图片，请使用下载 PNG。",
-      creatorFilterPrefix: "作者筛选: ",
-      saveModalTitle: "保存图片到手机相册",
-      zipModalTitle: "请到系统浏览器批量/下 ZIP",
-      tipBadgeLabel: "提示",
-      saveInAppBadge: "仅检测到内置浏览器时出现",
-      spotlightMobileTip:
-        "在 X (推特) / 微信等内置浏览器中可能不方便保存图片或 ZIP 包，建议点右上/底部 ⋯ 选择「在浏览器中打开」使用 Safari / Chrome 下载！",
-      copyLinkShort: "复制链接",
-      saveDirectWebpBtn: "HTTPS 原图直下 (WebP)",
-      inappDownloadStartedTip:
-        "已发起 HTTPS 原图直链下载（说明：本面板仅在检测到内置浏览器时出现）。如果依然没有任何反应，说明当前 App 彻底屏蔽了网页下载，请务必点击上方「复制链接」改用 Safari / Chrome 打开——去系统浏览器后就能一键批量下载或下 ZIP，不用一张张长按！",
-      saveInAppTip:
-        "注意：本面板仅在检测到内置浏览器（如 X / 推特、微信等）时才会出现。由于这类 App 自带浏览器会拦截网页下载甚至屏蔽长按保存，您可以先尝试长按下方图片或点击底部按钮；如果真的还是没有任何反应，那就必须复制链接（或点右上/底部 ⋯）到 Safari / Chrome 浏览器中去下载！到了正常浏览器后下载会非常方便，可以直接一口气全选批量下载或打包 ZIP，不用一张一张长按！",
-      saveLongPressTip: "👆 长按上方立绘图片 → 选择「保存到相册 / 存储图像」（无损 PNG）",
-      saveShareBtn: "系统分享 / 存入相册",
-      saveCopyLinkBtn: "复制链接用浏览器打开",
-      saveTryDownloadBtn: "仍尝试直接下载",
-      tryZipDownloadBtn: "仍尝试直接下载 ZIP",
-      tryZipShareBtn: "系统分享 / 保存 ZIP",
-      packingZipBtn: "正在打包 ZIP…",
-      inappTryingBtn: "正在尝试唤醒下载…",
-      inappBlockedBtn: "已被内置浏览器拦截 ✕",
-      inappZipFailedTip:
-        "❌ 未检测到 ZIP 下载弹出：当前 App 内置浏览器同样拦截了 ZIP 打包下载（属于软件自身的限制，网页端无法绕过）。实在不行请不用再试了，点击上方「复制链接」去 Safari / Chrome 打开，就能一键打包下好整组 ZIP！",
-      inappFallbackFailedTip:
-        "❌ 未检测到任何下载或保存弹窗：当前 App 内置浏览器已在底层彻底屏蔽了网页下载（这是软件自身的限制，网页端无法绕过）。实在不行请不用再试了，直接点击上方「复制链接」到 Safari / Chrome 打开，就能一口气全选批量下载！",
-      saveShareFailedTip:
-        "❌ 系统分享 / 存入相册调用失败：当前 App 内置浏览器拦截了文件分享权限。请点击上方「复制链接」前往 Safari / Chrome 打开即可顺畅保存或批量打包！",
-      copyManualPrompt: "请长按全选复制下方链接，再到 Safari / Chrome 打开：",
-      zipInAppNotice:
-        "说明：本提示仅在检测到 App 内置浏览器（如 X / 推特、微信等）时才会出现，这类内置环境通常会拦截批量下载与 ZIP 打包。请点击上方复制链接（或点 ⋯ → 在浏览器中打开）前往 Safari / Chrome 下载——到了系统浏览器后非常方便，可以一口气全下、整组 ZIP 一键打包保存，完全不用一张一张长按！",
-      cdnCauseLabel: "路由机制",
-      cdnRiskLabel: "局限与风险",
-      cdnStateActive: "使用中",
-      cdnStateDown: "不可用",
-      cdnLockedBanner: "该 ??? 直连线路已停用，不再承接流量。",
-      cdnDownBanner: "该节点探测异常，当前不可选择，已自动切换至下一可用节点。",
-      cdnOkBanner: "当前正通过手动指定的备用链路加载。",
-      cdnRetryBtn: "重新探测",
-      cdnRestorePrimaryBtn: "切回主链路",
-      cdnRouteManualTip: "提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。",
-    },
-    zh_tw: {
-      brandTag: "擴展差分檔案館",
-      creditsBtn: "版權與免責聲明",
-      heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
-      heroDesc:
-        "收錄 11 位社群作者繪製的 145 位學生、共 69,299 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
-      heroNcTag: "禁止商用",
-      heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
-      changelogBtn: "更新日誌",
-      heroDownloadsLabel: "累計下載",
-      heroFeedbackText: "如果有建議或發現 Bug，歡迎隨時來推特向我反饋哦～",
-      changelogTitle: "更新日誌",
-      changelogTotalDownloads: "累計下載次數",
-      downloadsModalTitle: "累計下載次數",
-      downloadsUnitLabel: "次",
-      downloadsModalDesc:
-        "統計全站所有單張 PNG/WebP 匯出以及批次下載、ZIP 打包中包含的立繪總張數。",
-      telemetryTitle: "系統鏈路",
-      telemetryFncTitle: "動態 API",
-      telemetryDbTitle: "雲端 D1",
-      telemetryCdnTitle: "圖床鏈路",
-      telemetryEdgeTitle: "邊緣延遲",
-      telemetryRecheckBtn: "測速",
-      likeTooltipPrefix: "獲讚",
-      upstreamLabel: "上游開源專案致謝",
-      upstreamBased: "基於 Raun0129/MolluTalk 衍生",
-      upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
-      upstreamFuture:
-        "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
-      spotlightTitle: "11 位社群原作者榮譽牆 · Creator Spotlight",
-      spotlightRespectTag: "注意",
-      spotlightRespectNotice:
-        "部分圖片使用了 AI 輔助創作（例如表情為畫師手繪、立繪底稿輔以 AI 生成等）。但不論何種形式，每份作品都凝聚著創作者的大量心血，請大家尊重畫師們的勞動成果。",
-      spotlightIllegalNotice:
-        "嚴禁將作品用於任何非法用途。",
-      creatorNewsTag: "NEW",
-      creatorNewsTitle: "人名or朽神RM 開通 X 啦！",
-      creatorNewsDesc: "本站 {pct}% 的圖片都出自他手！快去追蹤他，第一時間看到老師的最新動態。",
-      creatorNewsCta: "前往 X 追蹤",
-      spotlightCreditNotice:
-        "若將這些圖片用於較正式的公開投稿（如 MoeTalk/MomoTalk 劇場、手書動畫、配音小劇場、有聲漫畫、劇情/攻略影片或同人長漫畫等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
-      spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
-      scrollCue: "可左右滑動 ‹ ›",
-      creatorBubble: "點此切換差分作者",
-      setsLabel: "差分分組",
-      setsBubble: "點此切換服裝/差分類型",
-      clearCreatorFilter: "顯示全部作者 ✕",
-      collapseBtn: "收起",
-      expandBtn: "展開",
-      searchPlaceholder: "搜尋 佑香 / Yuuka / ユウカ / CharID...",
-      sortShortSprites: "差分最多",
-      sortShortName: "名稱 A–Z",
-      sortShortCid: "CharID",
-      allSchools: "全部學園",
-      noStudentsFound: "沒有找到符合條件的角色。",
-      resetFilters: "重設篩選",
-      copyCreditShort: "複製署名",
-      copied: "已複製!",
-      artistLabel: "差分作者:",
-      downloadSetZip: "整組 ZIP",
-      autoPlay: "▶ 輪播",
-      autoPause: "⏸ 暫停",
-      splitterExpand: "上拉擴大選圖 · 拖動調節",
-      splitterRestore: "下拉或點擊展開大圖預覽",
-      splitterBubble: "↕ 上拉收起預覽·放大選圖",
-      stageShortcuts: "點擊縮圖切換 · ← → 步進 · 滾輪縮放",
-      selectSprite: "+ 加入打包",
-      selectedSprite: "✓ 已加入",
-      copyPng: "複製 PNG",
-      copyWebp: "複製 WebP",
-      copyImage: "複製圖片",
-      copyWebpClipboardHint: "瀏覽器剪貼簿僅支援寫入 PNG 格式，點擊將寫入無損 PNG；如需 .webp 檔案請點擊右側「下載 WebP」。",
-      downloadPng: "下載 PNG",
-      downloadWebp: "下載 WebP",
-      selectAllVisible: "☑ 全選本組",
-      deselectAllVisible: "☐ 取消",
-      filterLabelPlaceholder: "按編號或表情篩選...",
-      allMoods: "全部情緒",
-      footerTitle: "Kivotos Expression Archive (MIT 開源展示站)",
-      footerDisclaimer:
-        "非營利同人歸檔站。擴展差分版權歸 11 位原作者所有，上游資料來自 ggg555ttt/MoeTalk，原遊戲 IP 歸 NEXON Games & Yostar 所有。",
-      viewFullTerms: "查看完整作者名單與聯繫說明",
-      basketSelected: "張已選",
-      clearBtn: "清空",
-      downloadDirect: "批次直接下載",
-      downloadZip: "打包下載 ZIP",
-      copyCreditToast: "複製英文署名",
-      modalTitle: "原作者名單 · 開源致謝 · 版權與免責聲明",
-      vipShareLine: "全站約 {pct}% 差分",
-      charsUnit: "角色",
-      spritesUnit: "張",
-      akaLabel: "曾用",
-      groupDefault: "預設",
-      groupOld: "舊版",
-      groupSetPrefix: "組 ",
-      clipboardFail: "瀏覽器限制寫入剪貼簿圖片，請使用下載 PNG。",
-      creatorFilterPrefix: "作者篩選: ",
-      saveModalTitle: "儲存圖片到手機相簿",
-      zipModalTitle: "請至系統瀏覽器批次/下載 ZIP",
-      tipBadgeLabel: "提示",
-      saveInAppBadge: "僅於偵測到內建瀏覽器時顯示",
-      spotlightMobileTip:
-        "在 X (Twitter) / LINE 等 App 內建瀏覽器中可能不便儲存圖片或 ZIP 壓縮檔，建議點選 ⋯「在瀏覽器中開啟」用 Safari / Chrome 下載！",
-      copyLinkShort: "複製連結",
-      saveDirectWebpBtn: "HTTPS 原圖直下 (WebP)",
-      inappDownloadStartedTip:
-        "已發起 HTTPS 原圖直鏈下載（說明：此面板僅於偵測到內建瀏覽器時顯示）。若依然沒有任何反應，表示此 App 封鎖了網頁下載，請務必點擊上方「複製連結」改用 Safari / Chrome 開啟——到正常瀏覽器後即可一鍵批次全下，不用一張一張長按！",
-      saveInAppTip:
-        "說明：此面板僅在偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現。因內建瀏覽器會攔截網頁下載甚至封鎖長按儲存，您可先試著長按下方圖片或點擊底部按鈕；若真的還是沒有任何反應，就必須複製連結（或點 ⋯ → 在瀏覽器中開啟）到 Safari / Chrome 下載！到系統瀏覽器後非常方便，能一口氣全選批次下載或打包 ZIP，不用一張一張慢慢長按！",
-      saveLongPressTip: "👆 長按上方立繪圖片 → 選擇「儲存圖片 / 加入相簿」（無損 PNG）",
-      saveShareBtn: "系統分享 / 存入相簿",
-      saveCopyLinkBtn: "複製連結用瀏覽器開啟",
-      saveTryDownloadBtn: "仍嘗試直接下載",
-      tryZipDownloadBtn: "仍嘗試直接下載 ZIP",
-      tryZipShareBtn: "系統分享 / 儲存 ZIP",
-      packingZipBtn: "正在打包 ZIP…",
-      inappTryingBtn: "正在嘗試喚醒下載…",
-      inappBlockedBtn: "已被內建瀏覽器攔截 ✕",
-      inappZipFailedTip:
-        "❌ 未偵測到 ZIP 下載彈窗：此 App 內建瀏覽器同樣封鎖了 ZIP 打包下載（屬 App 本身限制，網頁無法繞過）。若實在無法儲存請不用再試，點擊上方「複製連結」改用 Safari / Chrome 開啟，即可一鍵打包下載整組 ZIP！",
-      inappFallbackFailedTip:
-        "❌ 未偵測到任何下載或儲存彈窗：此 App 內建瀏覽器已在底層徹底封鎖網頁下載（屬 App 本身限制，網頁無法繞過）。若實在無法儲存請不用再試，直接點擊上方「複製連結」改用 Safari / Chrome 開啟，即可一口氣全選批次下載！",
-      saveShareFailedTip:
-        "❌ 系統分享 / 存入相簿呼叫失敗：此 App 內建瀏覽器封鎖了檔案分享權限。請點擊上方「複製連結」改用 Safari / Chrome 開啟即可順暢儲存或批次打包！",
-      copyManualPrompt: "請全選複製下方連結，再到 Safari / Chrome 開啟：",
-      zipInAppNotice:
-        "說明：此提示僅於偵測到 App 內建瀏覽器（如 X / Twitter、LINE 等）時才會出現，內建環境會攔截批次與 ZIP 下載。請複製連結（或點 ⋯ → 在瀏覽器中開啟）前往 Safari / Chrome 下載——到系統瀏覽器後即可一口氣全下、一鍵打包整組 ZIP，完全不用一張一張長按！",
-      cdnCauseLabel: "路由機制",
-      cdnRiskLabel: "局限與風險",
-      cdnStateActive: "使用中",
-      cdnStateDown: "不可用",
-      cdnLockedBanner: "該 ??? 直連線路已停用，不再承接流量。",
-      cdnDownBanner: "此節點探測異常，目前無法選取，已自動切換至下一可用節點。",
-      cdnOkBanner: "目前正透過手動指定的備用鏈路載入。",
-      cdnRetryBtn: "重新探測",
-      cdnRestorePrimaryBtn: "切回主鏈路",
-      cdnRouteManualTip: "提示：若圖片載入或匯出下載異常，可點擊任意可用節點手動切換備用鏈路。",
-    },
-    id: {
-      brandTag: "ARSIP EKSPRESI",
-      creditsBtn: "Hak Cipta & Penafian",
-      heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
-      heroDesc:
-        "Menghimpun 69,299 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
-      heroNcTag: "NON-KOMERSIAL",
-      heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
-      changelogBtn: "Log Pembaruan",
-      heroDownloadsLabel: "Total Unduhan",
-      heroFeedbackText: "Punya saran atau menemukan bug? Hubungi saya di X kapan saja!",
-      changelogTitle: "Log Pembaruan",
-      changelogTotalDownloads: "Total Unduhan",
-      downloadsModalTitle: "Total Ekspor Kumulatif",
-      downloadsUnitLabel: "ekspor",
-      downloadsModalDesc:
-        "Mencatat total unduhan PNG/WebP satuan serta gambar di dalam unduhan massal dan paket ZIP dari seluruh pengunjung.",
-      telemetryTitle: "Telemetri Sistem",
-      telemetryFncTitle: "Fungsi API",
-      telemetryDbTitle: "Cloud D1",
-      telemetryCdnTitle: "CDN Gambar",
-      telemetryEdgeTitle: "Latensi Edge",
-      telemetryRecheckBtn: "Cek Ulang",
-      likeTooltipPrefix: "Suka",
-      upstreamLabel: "PROYEK OPEN-SOURCE SUMBER",
-      upstreamBased: "Berbasis Raun0129/MolluTalk",
-      upstreamNote:
-        "Seluruh ekspresi kustom dan metadata dikurasi dari repositori MoeTalk. Dukung proyek sumber dan para kreatornya di bawah ini:",
-      upstreamFuture:
-        "✦ Terus Diperbarui: Paket ekspresi buatan penggemar dari kreator dan sumber komunitas lainnya juga akan terus dikumpulkan di sini secara berkala.",
-      spotlightTitle: "Sorotan Kreator · 11 Ilustrator Komunitas",
-      spotlightRespectTag: "PERHATIAN",
-      spotlightRespectNotice:
-        "Sebagian gambar menggunakan bantuan AI (misalnya ekspresi wajah digambar manual di atas pose dasar berbantuan AI). Apa pun prosesnya, setiap karya memuat dedikasi kreatornya—mohon hormati kerja keras para ilustrator.",
-      spotlightIllegalNotice: "Dilarang keras digunakan untuk tujuan melanggar hukum.",
-      creatorNewsTag: "BARU",
-      creatorNewsTitle: "人名or朽神RM kini hadir di X!",
-      creatorNewsDesc: "Sekitar {pct}% gambar di arsip ini merupakan karyanya — ikuti beliau di X untuk pembaruan terbaru!",
-      creatorNewsCta: "Ikuti di X",
-      spotlightCreditNotice:
-        "Saat menggunakan gambar ini untuk unggahan publik yang lebih formal (seperti video MoeTalk/MomoTalk, dubbing komik, PV gambar tangan, atau video panduan/lore), mohon cantumkan kredit kreator aslinya di deskripsi, kredit akhir, atau komentar tersemat.",
-      spotlightHint: "Klik kartu kreator untuk menyaring murid karyanya · Kunjungi halaman mereka untuk mendukung",
-      scrollCue: "Geser / ‹ ›",
-      creatorBubble: "Ganti kreator ekspresi",
-      setsLabel: "Set Ekspresi",
-      setsBubble: "Ganti kostum & set ekspresi",
-      clearCreatorFilter: "Tampilkan Semua Kreator ✕",
-      collapseBtn: "Ciutkan",
-      expandBtn: "Perluas",
-      searchPlaceholder: "Cari Yuuka, 优香, ユウカ, 유우카, Seminar...",
-      sortShortSprites: "Terbanyak",
-      sortShortName: "A–Z",
-      sortShortCid: "CharID",
-      allSchools: "Semua Sekolah",
-      noStudentsFound: "Tidak ada murid yang cocok dengan pencarian atau filter saat ini.",
-      resetFilters: "Reset Filter",
-      copyCreditShort: "Salin Kredit",
-      copied: "Tersalin!",
-      artistLabel: "Kreator:",
-      downloadSetZip: "ZIP Set",
-      autoPlay: "▶ Putar",
-      autoPause: "⏸ Jeda",
-      splitterExpand: "Tarik ke Atas / Perluas Grid",
-      splitterRestore: "Tarik atau Ketuk untuk Buka Pratinjau",
-      splitterBubble: "↕ Tarik ke atas untuk perluas grid",
-      stageShortcuts: "Klik Miniatur · ← → Ganti · Gulir untuk Zoom",
-      selectSprite: "+ Pilih",
-      selectedSprite: "✓ Dipilih",
-      copyPng: "Salin PNG",
-      copyWebp: "Salin WebP",
-      copyImage: "Salin Gambar",
-      copyWebpClipboardHint: "Clipboard browser hanya menerima gambar format PNG sehingga disalin sebagai PNG lossless; untuk file .webp gunakan Unduh WebP di sebelah kanan.",
-      downloadPng: "Unduh PNG",
-      downloadWebp: "Unduh WebP",
-      selectAllVisible: "☑ Pilih Semua",
-      deselectAllVisible: "☐ Batal Pilih",
-      filterLabelPlaceholder: "Filter # atau emosi...",
-      allMoods: "Semua Emosi",
-      footerTitle: "Kivotos Expression Archive (Etalase Open-Source MIT)",
-      footerDisclaimer:
-        "Arsip penggemar non-komersial. Hak cipta sprite ekspresi kustom milik 11 kreator komunitas asli; metadata sumber dari ggg555ttt/MoeTalk; IP Blue Archive milik NEXON Games & Yostar.",
-      viewFullTerms: "Kredit & Pemberitahuan Kreator",
-      basketSelected: "gambar dipilih",
-      clearBtn: "Kosongkan",
-      downloadDirect: "Unduh Massal",
-      downloadZip: "Unduh ZIP",
-      copyCreditToast: "Salin Kredit",
-      modalTitle: "Kreator, Kredit Open-Source & Penafian",
-      vipShareLine: "~{pct}% dari Total Arsip",
-      charsUnit: "karakter",
-      spritesUnit: "gambar",
-      akaLabel: "alias",
-      groupDefault: "Bawaan",
-      groupOld: "Lama",
-      groupSetPrefix: "Set ",
-      clipboardFail: "Clipboard diblokir browser; silakan gunakan tombol Unduh.",
-      creatorFilterPrefix: "Kreator: ",
-      saveModalTitle: "Simpan Gambar ke Perangkat",
-      zipModalTitle: "Buka di Browser untuk Unduh Massal / ZIP",
-      tipBadgeLabel: "TIPS",
-      saveInAppBadge: "HANYA TAMPIL DI BROWSER DALAM APLIKASI",
-      spotlightMobileTip:
-        "Browser bawaan X (Twitter) & aplikasi lain sering memblokir unduhan gambar atau ZIP. Ketuk ⋯ → Buka di Chrome / Safari agar unduhan lancar!",
-      copyLinkShort: "Salin Tautan",
-      saveDirectWebpBtn: "Unduh Langsung WebP",
-      inappDownloadStartedTip:
-        "Unduhan langsung HTTPS telah dimulai (panel ini hanya muncul di browser dalam aplikasi). Jika tidak ada reaksi sama sekali, silakan buka halaman ini di Chrome atau Safari — di sana Anda bisa mengunduh massal atau ZIP sekali ketuk tanpa menahan gambar satu per satu!",
-      saveInAppTip:
-        "Panel ini muncul karena terdeteksi browser dalam aplikasi (X / Twitter, WeChat, dll.) yang kerap memblokir penyimpanan file. Coba tekan lama gambar di atas atau tombol di bawah — jika tetap tidak merespons, buka situs ini di Chrome / Safari (⋯ → Buka di Browser atau Salin Tautan) untuk mengunduh semuanya sekaligus!",
-      saveLongPressTip: "👆 Tekan lama gambar di atas → Simpan ke Galeri / Foto (PNG)",
-      saveShareBtn: "Bagikan / Simpan ke Galeri",
-      saveCopyLinkBtn: "Salin Tautan Halaman",
-      saveTryDownloadBtn: "Coba Unduh via Browser",
-      tryZipDownloadBtn: "Coba Unduh ZIP Langsung",
-      tryZipShareBtn: "Bagikan / Simpan ZIP",
-      packingZipBtn: "Mengemas ZIP…",
-      inappTryingBtn: "Mencoba mengunduh…",
-      inappBlockedBtn: "Diblokir WebView Aplikasi ✕",
-      inappZipFailedTip:
-        "❌ Tidak ada unduhan ZIP yang muncul: browser dalam aplikasi ini (X / Twitter, dll.) memblokir unduhan ZIP & blob dari sisi aplikasi. Ketuk Salin Tautan di atas (atau ⋯ → Buka di Browser) lalu buka di Chrome / Safari untuk mengunduh ZIP penuh sekali ketuk!",
-      inappFallbackFailedTip:
-        "❌ Tidak ada dialog unduhan yang muncul: browser dalam aplikasi ini memblokir penyimpanan file secara diam-diam dan tidak bisa dilewati dari halaman web. Ketuk Salin Tautan di atas (atau ⋯ → Buka di Browser) lalu buka di Chrome / Safari agar bisa mengunduh semuanya dengan mudah!",
-      saveShareFailedTip:
-        "❌ Fitur Bagikan / Simpan ke Galeri gagal atau diblokir browser dalam aplikasi ini. Ketuk Salin Tautan di atas lalu buka di Chrome / Safari untuk menyimpan gambar atau ZIP dengan lancar!",
-      copyManualPrompt: "Salin tautan halaman ini lalu buka di Chrome / Safari:",
-      zipInAppNotice:
-        "Pemberitahuan ini hanya muncul di browser dalam aplikasi (X, WeChat, dll.) yang memblokir unduhan ZIP & massal. Salin tautan atau ketuk ⋯ → Buka di Chrome / Safari agar bisa mengunduh seluruh gambar pilihan atau paket ZIP sekali klik!",
-      cdnCauseLabel: "Mekanisme Rute",
-      cdnRiskLabel: "Batasan & Risiko",
-      cdnStateActive: "Aktif",
-      cdnStateDown: "Tidak Tersedia",
-      cdnLockedBanner: "Jalur langsung ??? ini telah dipensiunkan dan tidak lagi melayani trafik.",
-      cdnDownBanner: "Pemeriksaan kesehatan gagal. Node ini tidak tersedia dan trafik otomatis dialihkan ke jalur cadangan.",
-      cdnOkBanner: "Terhubung melalui jalur cadangan yang dipilih manual.",
-      cdnRetryBtn: "Uji Ulang",
-      cdnRestorePrimaryBtn: "Kembali ke Utama",
-      cdnRouteManualTip: "Tips: Jika gambar gagal dimuat atau diunduh, ketuk node lain yang sehat untuk berpindah jalur secara manual.",
-    },
-  };
-
-  const MOOD_RULES = [
-    { match: ["哭", "哀", "伤心", "难过", "委屈", "可怜"], en: "Crying / Sad", jp: "泣き・悲しみ", kr: "울음/슬픔", id: "Menangis / Sedih" },
-    { match: ["脸红", "害羞", "羞羞", "2-羞", "3-害羞", "2-害羞"], en: "Blush / Shy", jp: "照れ・赤面", kr: "홍조/부끄러움", id: "Tersipu / Malu" },
-    { match: ["猫猫", "猫耳"], en: "Cat Ears (Bonus)", jp: "猫耳（おまけ）", kr: "고양이 귀", id: "Telinga Kucing (Bonus)" },
-    { match: ["怒", "生气", "气鼓鼓", "傲娇"], en: "Angry / Tsundere", jp: "怒り・ツンデレ", kr: "화남/츤데레", id: "Marah / Tsundere" },
-    { match: ["喜", "开心", "高兴", "笑", "可爱", "Wink"], en: "Happy / Smile", jp: "喜び・笑顔", kr: "기쁨/미소", id: "Senang / Senyum" },
-    { match: ["阴沉", "黑脸", "负面", "战损"], en: "Gloomy / Dark", jp: "陰鬱・闇", kr: "어두움/흑화", id: "Murung / Gelap" },
-    { match: ["涩涩", "好康", "舔嘴", "暴露"], en: "Teasing / Flirty", jp: "誘惑・いたずら", kr: "장난/유혹", id: "Menggoda / Jahil" },
-    { match: ["眼镜", "无眼镜", "去眼镜"], en: "Glasses Variant", jp: "メガネ差分", kr: "안경 차분", id: "Varian Kacamata" },
-    { match: ["怪", "整活", "头套", "屑"], en: "Meme / Smug", jp: "ネタ・ドヤ顔", kr: "개그/능글", id: "Meme / Tengil" },
-    { match: ["惊", "慌乱", "烦恼", "呆", "失神"], en: "Shocked / Dazed", jp: "驚き・呆然", kr: "놀람/멍함", id: "Terkejut / Bengong" },
-    { match: ["常态", "常规", "平常", "基础"], en: "Normal / Base", jp: "通常", kr: "기본", id: "Normal / Dasar" },
-  ];
-
-  const COUNTRY_TO_LANG = {
-    CN: "zh_cn",
-    TW: "zh_tw",
-    HK: "zh_tw",
-    MO: "zh_tw",
-    JP: "jp",
-    KR: "kr",
-    ID: "id",
-  };
-
-  const PLAT_LABELS = {
-    bilibili: "Bilibili",
-    tieba: "Tieba",
-    x: "X",
-    wiki: "Kivo.wiki",
-  };
 
   const API_BASE = /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname || "")
     ? ""
@@ -941,15 +105,83 @@
   let vCellH = 124;
   let vGap = 8;
   let audioCtx = null;
-  let popperNoiseBuf = null;
-  let rareAudioBuffer = null;
-  let rareAudioLoading = false;
-  let confettiRaf = 0;
   let stageFoldGridTimer = 0;
   let labelsMap = null;
   let labelsLoadPromise = null;
   let fflateLoadPromise = null;
+  let cdnMetaCache = null;
+  let cdnMetaPromise = null;
+  let changelogModCache = null;
+  let changelogModPromise = null;
+  let creditsModCache = null;
+  let creditsModPromise = null;
+  let celebrationModCache = null;
+  let celebrationModPromise = null;
   const pngCanvasPool = [];
+
+  function ensureCdnMeta() {
+    if (cdnMetaCache) return Promise.resolve(cdnMetaCache);
+    if (!cdnMetaPromise) {
+      cdnMetaPromise = import(`./modules/cdn-meta.js?v=${MODULE_VER}`)
+        .then((m) => {
+          cdnMetaCache = m.CDN_TIER_META;
+          return cdnMetaCache;
+        })
+        .catch((err) => {
+          cdnMetaPromise = null;
+          throw err;
+        });
+    }
+    return cdnMetaPromise;
+  }
+
+  function ensureChangelogMod() {
+    if (changelogModCache) return Promise.resolve(changelogModCache);
+    if (!changelogModPromise) {
+      changelogModPromise = import(`./modules/changelog.js?v=${MODULE_VER}`)
+        .then((m) => {
+          changelogModCache = m;
+          return m;
+        })
+        .catch((err) => {
+          changelogModPromise = null;
+          throw err;
+        });
+    }
+    return changelogModPromise;
+  }
+
+  function ensureCreditsMod() {
+    if (creditsModCache) return Promise.resolve(creditsModCache);
+    if (!creditsModPromise) {
+      creditsModPromise = import(`./modules/credits-content.js?v=${MODULE_VER}`)
+        .then((m) => {
+          creditsModCache = m;
+          return m;
+        })
+        .catch((err) => {
+          creditsModPromise = null;
+          throw err;
+        });
+    }
+    return creditsModPromise;
+  }
+
+  function ensureCelebrationMod() {
+    if (celebrationModCache) return Promise.resolve(celebrationModCache);
+    if (!celebrationModPromise) {
+      celebrationModPromise = import(`./modules/celebration.js?v=${MODULE_VER}`)
+        .then((m) => {
+          celebrationModCache = m;
+          return m;
+        })
+        .catch(() => {
+          celebrationModPromise = null;
+          return null;
+        });
+    }
+    return celebrationModPromise;
+  }
 
   function isAnyOverlayModalOpen() {
     return Boolean(
@@ -1013,41 +245,6 @@
   }
 
   /* ==================== Browser/System Language Detection (EN Default Fallback) ==================== */
-  function mapCountryToLang(countryCode) {
-    const cc = (countryCode || "").toUpperCase();
-    if (!cc || cc === "XX" || cc === "T1") return null;
-    if (COUNTRY_TO_LANG[cc]) return COUNTRY_TO_LANG[cc];
-    if (cc === "SG" || cc === "MY") {
-      return (navigator.language || "").toLowerCase().startsWith("zh") ? "zh_cn" : "en";
-    }
-    return "en";
-  }
-
-  /* LANG_DETECT_PURE_START */
-  function mapBrowserLangTag(tag) {
-    const norm = String(tag || "").trim().toLowerCase().replace(/_/g, "-");
-    if (!norm) return null;
-    if (norm.startsWith("zh")) {
-      if (/(^|-)(hant|tw|hk|mo)($|-)/.test(norm)) return "zh_tw";
-      return "zh_cn";
-    }
-    if (norm.startsWith("ja") || norm === "jp") return "jp";
-    if (norm.startsWith("ko") || norm === "kr") return "kr";
-    if (norm === "id" || norm.startsWith("id-") || norm === "in" || norm.startsWith("in-")) return "id";
-    if (norm.startsWith("en")) return "en";
-    return null;
-  }
-
-  function detectBrowserLanguage(langList, fallbackTag) {
-    const candidates = Array.isArray(langList) && langList.length ? langList : [fallbackTag];
-    for (const tag of candidates) {
-      const mapped = mapBrowserLangTag(tag);
-      if (mapped) return mapped;
-    }
-    return "en";
-  }
-  /* LANG_DETECT_PURE_END */
-
   function detectVisitorLanguage() {
     const params = new URLSearchParams(window.location.search);
     const paramLang = params.get("lang");
@@ -1090,15 +287,6 @@
     state.lang = detected || "en";
     els.geoBadge.textContent = state.lang === "zh_cn" ? "简" : state.lang === "zh_tw" ? "繁" : state.lang.toUpperCase();
   }
-
-  /* LANG_HINT_PURE_START */
-  // Auto-dismiss the first-visit language bubble only on phones / compact mobile
-  // viewports (6s). Desktop keeps the old behavior: the bubble stays until the
-  // visitor interacts with it or the language selector.
-  function langHintAutoHideMs(isMobile) {
-    return isMobile ? 6000 : 0;
-  }
-  /* LANG_HINT_PURE_END */
 
   const HINT_DOT_BREATH_MS = 2400;
 
@@ -1150,264 +338,30 @@
     }
   }
 
-  /* ==================== Confetti Cannon & Web Audio Sound Effect ==================== */
-  function preloadRareAudio() {
-    if (rareAudioBuffer || rareAudioLoading || !audioCtx) return;
-    rareAudioLoading = true;
-    fetch("assets/audio/panpakapan.mp3")
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("audio load failed"))))
-      .then((buf) => audioCtx.decodeAudioData(buf))
-      .then((decoded) => {
-        rareAudioBuffer = decoded;
-      })
-      .catch(() => {
-        rareAudioLoading = false;
-      });
-  }
-
+  /* ==================== Confetti Cannon & Web Audio Sound Effect (Lazy) ==================== */
   function unlockAudio() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    try {
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      preloadRareAudio();
-    } catch {
-      // Ignore if blocked
-    }
-  }
-
-  function playCelebrationSound() {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return;
-    try {
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === "suspended") audioCtx.resume();
-      preloadRareAudio();
-
-      // Rare (~5%) Blue Archive "Panpakapan!" celebration Easter egg
-      if (rareAudioBuffer && Math.random() < 0.05) {
-        const src = audioCtx.createBufferSource();
-        const gain = audioCtx.createGain();
-        src.buffer = rareAudioBuffer;
-        gain.gain.value = 0.8;
-        src.connect(gain).connect(audioCtx.destination);
-        src.start(0);
-        return;
-      }
-
-      const now = audioCtx.currentTime;
-
-      // 1) Crisp party-popper air burst (cached buffer avoids per-click audio synthesis overhead)
-      if (!popperNoiseBuf || popperNoiseBuf.sampleRate !== audioCtx.sampleRate) {
-        const bufferSize = Math.floor(audioCtx.sampleRate * 0.14);
-        popperNoiseBuf = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = popperNoiseBuf.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.28));
-        }
-      }
-      const noiseBuf = popperNoiseBuf;
-      const noiseSrc = audioCtx.createBufferSource();
-      noiseSrc.buffer = noiseBuf;
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = "bandpass";
-      filter.frequency.setValueAtTime(1600, now);
-      filter.Q.value = 1.2;
-      const noiseGain = audioCtx.createGain();
-      noiseGain.gain.setValueAtTime(0.16, now);
-      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      noiseSrc.connect(filter).connect(noiseGain).connect(audioCtx.destination);
-      noiseSrc.start(now);
-
-      // 2) Sparkling Blue-Archive-style bright crystal chime arpeggio
-      const notes = [523.25, 659.25, 783.99, 987.77, 1174.66];
-      notes.forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const start = now + 0.03 + idx * 0.055;
-        osc.type = idx % 2 === 0 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(0.11, start + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.42);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(start);
-        osc.stop(start + 0.45);
-      });
-    } catch {
-      // Ignore audio errors
-    }
-  }
-
-  function launchConfetti() {
-    const canvas = $("confetti-canvas");
-    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    if (confettiRaf) {
-      cancelAnimationFrame(confettiRaf);
-      confettiRaf = 0;
-    }
-
-    canvas.style.display = "block";
-    const ctx = canvas.getContext("2d", { alpha: true });
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    // Cap DPR cleanly on mobile (1x) and desktop (1.5x) to slash full-screen pixel fill cost
-    const dpr = vw <= 1024 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
-    const targetW = Math.floor(vw * dpr);
-    const targetH = Math.floor(vh * dpr);
-    if (canvas.width !== targetW || canvas.height !== targetH) {
-      canvas.width = targetW;
-      canvas.height = targetH;
-    } else {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, targetW, targetH);
-    }
-
-    const colors = ["#00AEEF", "#3AD1FF", "#128AFA", "#FFD166", "#FF6B9D", "#FFFFFF", "#34D399"];
-    const buckets = colors.map(() => []);
-    const total = vw < 640 ? 36 : vw <= 1024 ? 50 : 88;
-    const fadeLine = vh * 0.88;
-
-    for (let i = 0; i < total; i++) {
-      const fromLeft = i % 2 === 0;
-      const originX = fromLeft ? vw * 0.28 : vw * 0.72;
-      const originY = vh * 0.72;
-      const angle = (fromLeft ? -Math.PI * 0.36 : -Math.PI * 0.64) + (Math.random() - 0.5) * 0.85;
-      const speed = 9 + Math.random() * 14;
-      const colorIdx = i % colors.length;
-      buckets[colorIdx].push({
-        x: originX,
-        y: originY,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 3,
-        w: 6 + Math.random() * 6,
-        h: 4 + Math.random() * 5,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.25,
-        tilt: Math.random() * Math.PI,
-        vtilt: 0.08 + Math.random() * 0.12,
-        alpha: 1,
-        star: vw > 1024 && i % 5 === 0,
-      });
-    }
-
-    let lastTs = 0;
-    let prevDirtyX = 0;
-    let prevDirtyY = 0;
-    let prevDirtyW = 0;
-    let prevDirtyH = 0;
-
-    function step(ts) {
-      // Mobile: cap the burst to ~45fps to reduce CPU/GPU pressure.
-      if (vw <= 1024 && lastTs !== 0 && ts - lastTs < 20) {
-        confettiRaf = requestAnimationFrame(step);
-        return;
-      }
-
-      let dtFactor = 1;
-      if (lastTs === 0) {
-        lastTs = ts;
-      } else {
-        dtFactor = Math.min(2.0, Math.max(0.35, (ts - lastTs) / 16.6667));
-        lastTs = ts;
-      }
-
-      if (prevDirtyW > 0 && prevDirtyH > 0) {
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(prevDirtyX, prevDirtyY, prevDirtyW, prevDirtyH);
-      }
-
-      const decay = Math.pow(0.985, dtFactor);
-      const grav = 0.38 * dtFactor;
-      const rotStep = dtFactor;
-      let alive = false;
-      let minX = targetW;
-      let minY = targetH;
-      let maxX = 0;
-      let maxY = 0;
-      let curAlpha = -1;
-
-      for (let b = 0; b < buckets.length; b++) {
-        const list = buckets[b];
-        if (!list.length) continue;
-        ctx.fillStyle = colors[b];
-
-        for (let i = 0; i < list.length; i++) {
-          const p = list[i];
-          if (p.alpha <= 0.02 || p.y >= vh + 40) continue;
-
-          p.vx *= decay;
-          p.vy = p.vy * decay + grav;
-          p.x += p.vx * rotStep;
-          p.y += p.vy * rotStep;
-          p.rot += p.vrot * rotStep;
-          p.tilt += p.vtilt * rotStep;
-          if (p.y > fadeLine) p.alpha -= 0.04 * rotStep;
-          if (p.alpha <= 0.02 || p.y >= vh + 40) continue;
-
-          alive = true;
-          const a = p.alpha >= 0.99 ? 1 : p.alpha < 0 ? 0 : p.alpha;
-          if (a !== curAlpha) {
-            ctx.globalAlpha = a;
-            curAlpha = a;
-          }
-
-          const cos = Math.cos(p.rot);
-          const sin = Math.sin(p.rot);
-          const sy = Math.cos(p.tilt);
-          const tx = p.x * dpr;
-          const ty = p.y * dpr;
-          ctx.setTransform(cos * dpr, sin * dpr, -sin * sy * dpr, cos * sy * dpr, tx, ty);
-
-          if (p.star) {
-            const hw = p.w * 0.6;
-            const hh = p.w * 0.8;
-            ctx.beginPath();
-            ctx.moveTo(0, -hh);
-            ctx.lineTo(hw, 0);
-            ctx.lineTo(0, hh);
-            ctx.lineTo(-hw, 0);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
-          }
-
-          const pad = p.w * dpr + 4;
-          if (tx - pad < minX) minX = tx - pad;
-          if (ty - pad < minY) minY = ty - pad;
-          if (tx + pad > maxX) maxX = tx + pad;
-          if (ty + pad > maxY) maxY = ty + pad;
-        }
-      }
-
-      if (curAlpha !== 1) ctx.globalAlpha = 1;
-
-      if (alive && !document.hidden) {
-        prevDirtyX = Math.max(0, Math.floor(minX));
-        prevDirtyY = Math.max(0, Math.floor(minY));
-        prevDirtyW = Math.min(targetW, Math.ceil(maxX)) - prevDirtyX;
-        prevDirtyH = Math.min(targetH, Math.ceil(maxY)) - prevDirtyY;
-        confettiRaf = requestAnimationFrame(step);
-      } else {
-        confettiRaf = 0;
-        prevDirtyW = 0;
-        prevDirtyH = 0;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, targetW, targetH);
-        canvas.width = 0;
-        canvas.height = 0;
-        canvas.style.display = "none";
+    if (AudioCtx) {
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch {
+        // Ignore if blocked
       }
     }
-    confettiRaf = requestAnimationFrame(step);
+    ensureCelebrationMod().then((m) => {
+      if (m && audioCtx) m.preloadRareAudio(audioCtx);
+    });
   }
 
   function celebrateDownload() {
-    playCelebrationSound();
-    launchConfetti();
+    if (celebrationModCache) {
+      celebrationModCache.celebrateDownload(audioCtx);
+      return;
+    }
+    ensureCelebrationMod().then((m) => {
+      if (m) m.celebrateDownload(audioCtx);
+    });
   }
 
   /* ==================== Localization & Data Helpers ==================== */
@@ -1495,121 +449,13 @@
 
   const tierHealth = new Map();
 
-  const CDN_TIER_META = {
-    r2_cdn: {
-      name: "Cloudflare CDN",
-      why: {
-        zh_cn: "主链路通过 Cloudflare 全球边缘节点缓存分发，请求在就近节点响应，降低访问延迟。",
-        zh_tw: "主鏈路透過 Cloudflare 全球邊緣節點快取分發，請求於就近節點回應，降低存取延遲。",
-        en: "Primary route served through the Cloudflare global edge cache, answering requests from nearby PoPs with lower latency.",
-        jp: "Cloudflare のグローバルエッジキャッシュ経由で配信し、最寄りの拠点から応答して遅延を抑えます。",
-        kr: "Cloudflare 글로벌 엣지 캐시를 통해 배포하며, 가장 가까운 거점에서 응답해 지연을 줄입니다.",
-        id: "Jalur utama melalui cache edge global Cloudflare yang melayani permintaan dari node terdekat agar latensi lebih rendah.",
-      },
-      risk: {
-        zh_cn: "部分冷门节点首次回源耗时略长；异常爬虫标识或第三方盗链来源头（Referer）可能触发 WAF 防护拦截（HTTP 403）。",
-        zh_tw: "部分冷門節點首次回源耗時略長；異常爬蟲標頭或第三方盜鏈來源標頭（Referer）可能觸發 WAF 攔截（HTTP 403）。",
-        en: "First cold fetch on less-trafficked edge PoPs is slightly slower; malformed scraper headers or hotlink Referers trigger WAF 403 blocks.",
-        jp: "未キャッシュ地域への初回配信はやや遅延する場合があります。また、不正なクローラUAや外部直リンクは WAF（403）で遮断されます。",
-        kr: "미캐시 지역의 초기 조회는 다소 느릴 수 있으며, 비정상 크롤러 UA 및 외부 핫링크 Referer는 WAF 403으로 차단될 수 있습니다.",
-        id: "Akses pertama pada node yang jarang dikunjungi sedikit lebih lambat; header scraper tidak valid atau hotlink Referer akan diblokir WAF (HTTP 403).",
-      },
-    },
-    r2: {
-      name: "Cloudflare ???",
-      why: {
-        zh_cn: "预留的 ??? 源站直连线路，当前已停用；日常流量始终走前面的边缘缓存链路。",
-        zh_tw: "預留的 ??? 源站直連線路，目前已停用；日常流量皆走前面的邊緣快取鏈路。",
-        en: "Reserved direct ??? origin route, now retired; normal traffic always stays on the edge-cache path above.",
-        jp: "予備の ??? オリジン直結経路です。現在は廃止され、通常の配信は上のエッジキャッシュ経路のみを使用します。",
-        kr: "예비 ??? 원본 직접 경로로, 현재 종료되었습니다. 일반 트래픽은 항상 위의 엣지 캐시 경로를 사용합니다.",
-        id: "Jalur langsung ke origin ??? yang dicadangkan, kini telah dipensiunkan; trafik normal selalu memakai jalur cache edge di atas.",
-      },
-      risk: {
-        zh_cn: "没有边缘缓存加速，跨区访问延迟更高；当前不可用。",
-        zh_tw: "沒有邊緣快取加速，跨區存取延遲更高；目前不可用。",
-        en: "No edge caching, so cross-region latency is higher; currently unavailable.",
-        jp: "エッジキャッシュがないため地域間の遅延が大きくなります。現在は利用できません。",
-        kr: "엣지 캐시가 없어 지역 간 지연이 더 높습니다. 현재 사용할 수 없습니다.",
-        id: "Tanpa percepatan cache edge sehingga latensi lintas wilayah lebih tinggi; saat ini tidak tersedia.",
-      },
-    },
-    mirror_jsdelivr: {
-      name: "Backup · jsDelivr",
-      why: {
-        zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
-        zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
-        en: "Routes through jsDelivr multi-CDN over our self-hosted 69,299-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
-        jp: "独自に保有する全69,299枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
-        kr: "자체 유지 중인 69,299장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
-        id: "Menyalurkan repositori mirror GitHub mandiri berisi 69,299 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
-      },
-      risk: {
-        zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",
-        zh_tw: "冷門檔案首次觸發 CDN 快取回源時存在約數百毫秒延遲；極高並發場景下可能觸及 jsDelivr 公共速率限制。",
-        en: "First-access cold files incur ~500ms+ origin pull delay; sustained bursts may encounter jsDelivr public fair-use throttling.",
-        jp: "初回キャッシュ取得時に数百ミリ秒の遅延が生じるほか、高負荷アクセス時には jsDelivr のレート制限に達する場合があります。",
-        kr: "미캐시 파일 첫 조회 시 수백 ms의 지연이 발생할 수 있으며, 과부하 시 jsDelivr 공용 트래픽 제한이 적용될 수 있습니다.",
-        id: "File yang belum ter-cache mengalami jeda penarikan awal sekitar beberapa ratus ms; lonjakan akses tinggi dapat terkena batas laju publik jsDelivr.",
-      },
-    },
-    mirror_github: {
-      name: "Backup · GitHub",
-      why: {
-        zh_cn: "直连独立维护的全量 GitHub 镜像仓库 Raw 源地址，在自有 CDN 与 jsDelivr 均不可达时优先使用本站同步图库，不依赖上游仓库稳定性。",
-        zh_tw: "直連獨立維護的全量 GitHub 鏡像倉庫 Raw 源位址，在自有 CDN 與 jsDelivr 均不可達時優先使用本站同步圖庫，不依賴上游倉庫穩定性。",
-        en: "Direct raw.githubusercontent.com fallback to the self-owned mirror repository, keeping archive-consistent sprites online even without intermediate CDNs.",
-        jp: "仲介 CDN が利用できない場合に自前ミラーの GitHub Raw へ直接接続し、本家リポジトリの状態に左右されず同一差分を取得します。",
-        kr: "중계 CDN 장애 시 원 저장소 상태와 무관하게 자체 미러의 GitHub Raw 원본으로 직접 연결하여 동일한 차분을 수신합니다.",
-        id: "Cadangan langsung ke raw.githubusercontent.com dari repositori mirror mandiri, menjaga konsistensi arsip tetap tersedia meski CDN perantara mengalami gangguan.",
-      },
-      risk: {
-        zh_cn: "单文件下载耗时较高，中国大陆等部分网络环境直连可能受限；高频连续请求时可能受 GitHub Raw 频次限制。",
-        zh_tw: "單檔下載耗時較高，部分網路環境直連可能受限；高頻連續請求時可能受 GitHub Raw 頻次限制。",
-        en: "Slower single-asset transfer rate, prone to regional throttling in mainland China, and subject to GitHub Raw request rate limits.",
-        jp: "単体取得速度が他経路より低く、地域制限によるタイムアウトや高頻度アクセス時の GitHub 側レート制限を受ける恐れがあります。",
-        kr: "단일 파일 전송 속도가 느리고 일부 지역에서 접속이 제한될 수 있으며, 대량 요청 시 GitHub Raw 속도 제한에 걸릴 수 있습니다.",
-        id: "Kecepatan transfer per file lebih lambat, rawan pembatasan di jaringan tertentu, serta tunduk pada batas frekuensi permintaan GitHub Raw.",
-      },
-    },
-    jsdelivr: {
-      name: "MoeTalk · jsDelivr",
-      why: {
-        zh_cn: "借助 jsDelivr 公共多网 CDN 代理上游开源项目 MoeTalk 的 GitHub 仓库，作为自有主源与自有镜像均失效后的外部兜底节点。",
-        zh_tw: "借助 jsDelivr 公共多網 CDN 代理上游開源專案 MoeTalk 的 GitHub 倉庫，作為自有主源與自有鏡像均失效後的外部備援節點。",
-        en: "Secondary external fallback serving upstream MoeTalk via jsDelivr multi-CDN if all self-hosted ??? and mirror routes become unreachable.",
-        jp: "自前 ???・独自ミラーの全系統が不通になった際の外部フェイルオーバーとして、本家 MoeTalk を jsDelivr 経由で配信します。",
-        kr: "자체 ??? 및 자체 미러 회선이 모두 불안정할 경우, 상위 오픈소스 MoeTalk 저장소를 jsDelivr 멀티 CDN으로 중계하는 외부 예비 경로입니다.",
-        id: "Cadangan eksternal melalui multi-CDN jsDelivr ke repositori GitHub sumber MoeTalk apabila seluruh jalur ??? dan mirror mandiri tidak dapat dijangkau.",
-      },
-      risk: {
-        zh_cn: "强依赖上游仓库目录结构；若上游删改或本站后续独家扩充/水印版本与上游不同步，可能存在版本或缺图差异。",
-        zh_tw: "強依賴上游倉庫目錄結構；若上游刪改或本站後續獨家擴充/浮水印版本與上游不同步，可能存在版本或缺圖差異。",
-        en: "Coupled to upstream MoeTalk structure; archive-exclusive packs, watermarked builds, or upstream restructures may cause mismatches.",
-        jp: "本家リポジトリ構成に依存するため、本家側の変更や本サイト独自追加分・透かし版とは差分が生じる場合があります。",
-        kr: "상위 저장소 구조에 의존하므로 원본 변경이나 본 아카이브 독점·워터마크 버전과는 차이가 발생할 수 있습니다.",
-        id: "Bergantung pada struktur repositori MoeTalk; perubahan di sumber atau paket eksklusif arsip ini dapat menimbulkan perbedaan isi.",
-      },
-    },
-    github: {
-      name: "MoeTalk · GitHub",
-      why: {
-        zh_cn: "终极容灾兜底线路，直连上游 MoeTalk 的 GitHub Raw 源文件接口，确保极端情况下仍可调取原始公网底库。",
-        zh_tw: "終極容災備援鏈路，直連上游 MoeTalk 的 GitHub Raw 源檔介面，確保極端情況下仍可調取原始公網底庫。",
-        en: "Final last-resort fallback connecting directly to upstream MoeTalk's GitHub Raw endpoint when every prior CDN and mirror fails.",
-        jp: "全 CDN・ミラー経路が到達不能な極限状態向けの最終バックアップとして、本家 MoeTalk の GitHub Raw へ直接接続します。",
-        kr: "앞선 모든 CDN과 자체 미러가 차단된 극단적 상황에서 원작자 MoeTalk GitHub Raw 원본에 직접 접속하는 최종 비상 경로입니다.",
-        id: "Jalur cadangan terakhir yang terhubung langsung ke GitHub Raw milik MoeTalk jika seluruh CDN dan mirror sebelumnya gagal diakses.",
-      },
-      risk: {
-        zh_cn: "响应延迟最高、中国大陆网络直连受限，且同样受上游结构变动与独占差异同步影响。",
-        zh_tw: "回應延遲最高、部分網路環境直連受限，且同樣受上游結構變動與獨占差異同步影響。",
-        en: "Highest latency, frequently throttled or blocked in mainland China, and subject to upstream structural differences.",
-        jp: "応答速度が最も遅く地域制限を受けやすいほか、本家リポジトリ側の構成変更による影響を受けます。",
-        kr: "응답 지연이 가장 크며 일부 지역에서 차단될 수 있고, 상위 저장소 구조 변동에 따른 차이를 겪을 수 있습니다.",
-        id: "Latensi paling tinggi, mudah dibatasi pada beberapa jaringan regional, serta terdampak jika terjadi perubahan struktur di repositori sumber.",
-      },
-    },
+  const CDN_TIER_NAMES = {
+    r2_cdn: "Cloudflare CDN",
+    r2: "Cloudflare ???",
+    mirror_jsdelivr: "Backup · jsDelivr",
+    mirror_github: "Backup · GitHub",
+    jsdelivr: "MoeTalk · jsDelivr",
+    github: "MoeTalk · GitHub",
   };
 
   function getTierHealth(tier) {
@@ -1619,13 +465,13 @@
   function updateCdnTriggerUI() {
     if (!els.cdnTriggerBtn || !els.cdnTriggerLed || !els.cdnTriggerLabel) return;
     const activeTier = getActiveEffectiveTier();
-    const meta = CDN_TIER_META[activeTier] || CDN_TIER_META.r2_cdn;
+    const tierName = CDN_TIER_NAMES[activeTier] || CDN_TIER_NAMES.r2_cdn;
     const isDown = getTierHealth(activeTier) === "down";
     els.cdnTriggerBtn.className = `cdn-trigger-btn nav-cdn tier-${activeTier}${isDown ? " is-down" : ""}`;
     const bezel = els.cdnTriggerBtn.querySelector(".cdn-led-bezel");
     if (bezel) bezel.classList.toggle("is-down-bezel", isDown);
     els.cdnTriggerLed.className = `cdn-led tier-${activeTier} ${isDown ? "is-down" : "is-selected"}`;
-    els.cdnTriggerLabel.textContent = meta.name;
+    els.cdnTriggerLabel.textContent = tierName;
   }
 
   function formatCdnRedactedHtml(str) {
@@ -1634,6 +480,13 @@
 
   function renderCdnModal() {
     if (!els.cdnModal || !els.cdnTierList || !els.cdnDetailPanel) return;
+    const CDN_TIER_META = cdnMetaCache;
+    if (!CDN_TIER_META) {
+      ensureCdnMeta().then(() => {
+        if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) renderCdnModal();
+      }).catch(() => {});
+      return;
+    }
     const activeTier = getActiveEffectiveTier();
     const inspectedTier = CDN_TIER_META[state.cdnInspectedTier] ? state.cdnInspectedTier : activeTier;
 
@@ -1735,7 +588,7 @@
   }
 
   function markTierHealth(tier, status) {
-    if (!tier || !CDN_TIER_META[tier]) return;
+    if (!tier || !CDN_TIER_NAMES[tier]) return;
     if (status === "ok") state.cdnChainDown = false;
     if (tierHealth.get(tier) === status) return;
     tierHealth.set(tier, status);
@@ -1785,9 +638,10 @@
     }
   }
 
-  function openCdnModal() {
+  async function openCdnModal() {
     if (!els.cdnModal) return;
     state.cdnInspectedTier = getActiveEffectiveTier();
+    await ensureCdnMeta().catch(() => {});
     renderCdnModal();
     els.cdnModal.classList.remove("hidden");
     if (els.cdnTriggerBtn) els.cdnTriggerBtn.setAttribute("aria-expanded", "true");
@@ -1801,7 +655,7 @@
   }
 
   function applyTierSelection(tier, rowEl = null) {
-    if (!CDN_TIER_META[tier]) return;
+    if (!CDN_TIER_NAMES[tier]) return;
     const isDown = getTierHealth(tier) === "down";
     const retired = RETIRED_CDN_TIERS.has(tier);
     state.cdnInspectedTier = tier;
@@ -1944,54 +798,6 @@
     ].join("\n");
   }
 
-  function escapeHtmlText(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
-
-  function formatHeroTitle(rawText) {
-    const escaped = escapeHtmlText(rawText);
-    return escaped.replace(
-      /(非官方|非公式|Unofficial|비공식|Tidak Resmi)/g,
-      '<span class="hero-unofficial">$1</span>'
-    );
-  }
-
-  function formatHeroDescWithNums(rawText) {
-    const escaped = escapeHtmlText(rawText);
-    return escaped.replace(
-      /(^|[^\w,])(69,299|145|11|6|5)(?=[^\w]|$)/g,
-      '$1<span class="hero-num">$2</span>'
-    );
-  }
-
-  function formatNonCommercialHtml(rawText) {
-    const match = String(rawText || "").match(
-      /^(.*?\s*)(严禁转售牟利|嚴禁轉售牟利|no resale|転売不可|재판매 금지|dilarang dijual kembali)$/
-    );
-    if (!match) {
-      return `<span class="hero-nc-text">${escapeHtmlText(rawText)}</span>`;
-    }
-    return `<span class="hero-nc-text">${escapeHtmlText(match[1])}<span class="hero-nc-tail">${escapeHtmlText(match[2])}</span></span>`;
-  }
-
-  /* ==================== Language & Static Text Sync ==================== */
-  /* CREATOR_NEWS_PURE_START */
-  // Share of archive sprites made by a given creator, rounded to a whole percent.
-  // Used by the "artist is on X" banner copy ({pct} placeholder); 90 is a safe
-  // fallback for first paint / missing catalog data.
-  function computeCreatorSharePct(creators, totalSprites, creatorId, fallback) {
-    const list = Array.isArray(creators) ? creators : [];
-    const total = Number(totalSprites) || 0;
-    const creator = list.find((c) => c && c.id === creatorId);
-    const count = creator ? Number(creator.spriteCount) || 0 : 0;
-    if (!count || !total) return fallback;
-    return Math.round((count / total) * 100);
-  }
-  /* CREATOR_NEWS_PURE_END */
-
   function updateCreatorNewsBanner() {
     const descEl = document.getElementById("creator-news-desc");
     if (!descEl) return;
@@ -1999,13 +805,6 @@
     const total = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 0;
     const pct = computeCreatorSharePct(creators, total, "CFID_6", 90);
     descEl.textContent = t("creatorNewsDesc").replace("{pct}", String(pct));
-  }
-
-  const X_BRAND_SVG =
-    '<svg class="x-brand-glyph" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>';
-
-  function formatXBrandHtml(rawText) {
-    return escapeHtmlText(rawText).replace(/\bX\b/g, X_BRAND_SVG);
   }
 
   function applyI18n() {
@@ -2086,25 +885,6 @@
   }
 
   /* ==================== Creator Spotlight & Mobile Continuous Marquee ==================== */
-  const PLAT_ICON_SVGS = {
-    bilibili:
-      '<svg class="plat-icon-svg plat-icon-bili" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373z"/></svg>',
-    tieba:
-      '<svg class="plat-icon-svg plat-icon-tieba" viewBox="3 2 18.5 18.5" width="14" height="14" fill="currentColor" aria-hidden="true"><ellipse cx="6.2" cy="8.2" rx="2.1" ry="2.7" transform="rotate(-18 6.2 8.2)"/><ellipse cx="10.2" cy="5.6" rx="2" ry="2.6" transform="rotate(-5 10.2 5.6)"/><ellipse cx="14.7" cy="5.7" rx="2" ry="2.6" transform="rotate(8 14.7 5.7)"/><ellipse cx="18.3" cy="8.6" rx="2.1" ry="2.6" transform="rotate(20 18.3 8.6)"/><path d="M12.2 10.2c-2.6 0-5.4 2.2-5.4 5.1 0 2.3 1.8 3.9 3.7 3.9 1 0 1.4-.4 1.7-.4.3 0 .7.4 1.7.4 1.9 0 3.7-1.6 3.7-3.9 0-2.9-2.8-5.1-5.4-5.1z"/></svg>',
-    x: X_BRAND_SVG,
-  };
-
-  function platformLabelHtml(plat) {
-    if (plat === "x") return X_BRAND_SVG;
-    return escapeHtmlText(PLAT_LABELS[plat] || plat);
-  }
-
-  function platformBadgeHtml(plat) {
-    const label = PLAT_LABELS[plat] || plat;
-    const iconHtml = PLAT_ICON_SVGS[plat] || escapeHtmlText(label);
-    return `<span class="platform-badge plat-${plat}" aria-label="${escapeHtmlText(label)}" title="${escapeHtmlText(label)}">${iconHtml}</span>`;
-  }
-
   function creatorCardHtml(c, idx, isClone = false) {
     const active = state.activeCreatorFilter === c.id ? "active" : "";
     const cloneCls = isClone ? "creator-card-clone" : "";
@@ -4229,221 +3009,17 @@
     els.selectVisibleBtn.textContent = allChecked ? t("deselectAllVisible") : t("selectAllVisible");
   }
 
-  /* ==================== Credits & 3-Layer Disclaimer Modal ==================== */
-  function renderModalContent() {
-    const mtab = state.modalTab;
-    const statLabels = {
-      en: ["Sprites", "Students"],
-      id: ["Gambar", "Murid"],
-      zh: ["差分", "学生"],
-      jp: ["差分", "生徒"],
-      kr: ["표정", "학생"],
-    }[mtab] || ["Sprites", "Students"];
-    const creatorsTable = `
-      <div class="modal-table-wrap">
-        <table class="modal-table">
-          <thead>
-            <tr>
-              <th>Creator</th>
-              <th>Sprites</th>
-              <th>Students</th>
-              <th>Homepages</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${state.catalog.creators
-              .map((c) => {
-                const linksHtml = getCreatorLinks(c)
-                  .map(
-                    (l) =>
-                      `<a href="${l.url}" target="_blank" rel="noopener noreferrer"${l.platform === "x" ? ' aria-label="X"' : ""}>${platformLabelHtml(l.platform)} ↗</a>`
-                  )
-                  .join(" ");
-                return `
-              <tr>
-                <td class="modal-td-creator">
-                  <div class="modal-creator-cell">
-                    <img class="modal-creator-avatar" src="${c.avatar || "assets/creators/moetalk.jpg"}" alt="" loading="lazy" decoding="async" draggable="false" />
-                    <div>
-                      <div><strong>${c.name}</strong>${c.hasNamedLabels ? " ✦" : ""}</div>
-                      ${c.formerName ? `<div style="font-size:0.71rem;color:#6e85ac">${c.formerName}</div>` : ""}
-                    </div>
-                  </div>
-                </td>
-                <td class="modal-td-stat" data-label="${statLabels[0]}">${c.spriteCount.toLocaleString()}</td>
-                <td class="modal-td-stat" data-label="${statLabels[1]}">${c.charCount}</td>
-                <td class="modal-td-links">${linksHtml}</td>
-              </tr>`;
-              })
-              .join("")}
-          </tbody>
-        </table>
-      </div>`;
-
-    const sections = {
-      en: `
-        <div class="modal-section">
-          <h3>1. Community Creators' Rights &amp; Attribution</h3>
-          <p>All 69,299 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
-          <ul>
-            <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
-            <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
-            <li><strong>Creator Notice &amp; Removal:</strong> This archive is built purely out of appreciation to help share community creators' work. If hosting your sprites causes any inconvenience, concern, or copyright issue, we sincerely apologize — please contact me via X (Twitter) below and I will update credits or remove your work immediately.</li>
-          </ul>
-          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
-            <div class="maintainer-meta">
-              <div class="maintainer-title">
-                <span class="maintainer-x-badge">𝕏</span>
-                <strong>@cabal312512_</strong>
-              </div>
-              <div class="maintainer-sub">Contact via X (Twitter) · Credit edits &amp; removal</div>
-            </div>
-            <span class="maintainer-arrow">↗</span>
-          </a>
-        </div>
-        <div class="modal-section">
-          <h3>2. Upstream Open-Source Project &amp; Ongoing Collection</h3>
-          <p>Sprite files and multilingual student metadata are sourced from <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a> (<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>), derived from <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>. We will continue collecting fan-made packs from additional artists &amp; sources over time.</p>
-        </div>
-        <div class="modal-section">
-          <h3>3. Official IP Disclaimer</h3>
-          <p><em>Blue Archive</em>, its original game assets, lore, character designs, names, school emblems, and trademarks are the exclusive intellectual property of <strong>NEXON Games</strong> and <strong>Yostar</strong> (and their regional affiliates). This archive claims no ownership over any official intellectual property.</p>
-          <p>All expression sprites hosted here are unofficial fan-made derivatives crafted by community artists and indexed solely for non-profit fan appreciation. They are <strong>not official game assets and are not authorized, endorsed, or sponsored by NEXON Games or Yostar</strong>, with no affiliation whatsoever.</p>
-          <p>Visitors should follow the official <em>Blue Archive</em> fan-creation guidelines when using derivative works. If official rights holders request the removal or modification of any content, please contact the maintainer via X (<strong>@cabal312512_</strong>) above and it will be removed immediately.</p>
-        </div>`,
-      zh: `
-        <div class="modal-section">
-          <h3>1. 同人二创作者署名与使用规范</h3>
-          <p>本站展示的 69,299 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
-          <ul>
-            <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
-            <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
-            <li><strong>作者联系与移除：</strong>本站纯粹出于对各位作者作品的喜爱而自发整理分享，绝无冒犯或商业意图。若本站的收录给您带来任何困扰、不适或侵权方面的顾虑，在此致以最诚挚的歉意；恳请随时通过下方推特（X）联系我，看到后必将在第一时间无条件配合修改署名或彻底撤下相关内容。</li>
-          </ul>
-          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
-            <div class="maintainer-meta">
-              <div class="maintainer-title">
-                <span class="maintainer-x-badge">𝕏</span>
-                <strong>@cabal312512_</strong>
-              </div>
-              <div class="maintainer-sub">通过我的推特 (X) 联系 · 修改署名 / 下架移除</div>
-            </div>
-            <span class="maintainer-arrow">↗</span>
-          </a>
-        </div>
-        <div class="modal-section">
-          <h3>2. 上游开源项目致谢与持续收录</h3>
-          <p>当前差分资源与多语言角色表提取自开源项目 <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a>（<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">贴吧</a>），衍生自 <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>。本站之后也会持续收集其他渠道的同人差分并保持更新。前端代码采用 <strong>MIT License</strong> 开源。</p>
-        </div>
-        <div class="modal-section">
-          <h3>3. 官方版权免责声明</h3>
-          <p>《碧蓝档案 / 蔚蓝档案（Blue Archive）》游戏原作、世界观设定、角色形象、姓名、校徽、美术设计及商标等所有官方知识产权，均独家归属于 <strong>NEXON Games</strong> 与 <strong>Yostar（悠星）</strong>（含各地区关联运营方）所有；本站不主张任何官方知识产权。</p>
-          <p>本站仅作为民间非营利同人交流索引站运营，所收录的拓展差分均为社区画师制作的非官方二次创作作品，<strong>并非游戏官方素材，亦未获得官方授权、背书或赞助</strong>，与 NEXON Games、Yostar 及任何官方机构均无任何隶属或合作关系。</p>
-          <p>访客使用相关二次创作差分时，请自觉遵守官方二次创作指导方针。若官方版权方认为本站展示或索引的任何内容存在不妥或需要下架，请通过上方 X（Twitter：<strong>@cabal312512_</strong>）联系维护者，收到通知后将第一时间无条件删除并停止展示。</p>
-        </div>`,
-      jp: `
-        <div class="modal-section">
-          <h3>1. 制作者の権利とクレジット表記について</h3>
-          <p>収録されている 69,299 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での PNG 変換を提供する非営利アーカイブです。</p>
-          <ul>
-            <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
-            <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
-            <li><strong>掲載修正・削除のご連絡：</strong>本サイトは制作者様への敬意と非営利ファン活動の一環として運営しており、権利侵害の意図は一切ございません。万が一、掲載によりご迷惑や不利益、著作権上の懸念をおかけしておりましたら心より深くお詫び申し上げます。大変お手数ですが下記の X (Twitter) よりご連絡いただければ、確認次第ただちに表記修正または掲載削除いたします。</li>
-          </ul>
-          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
-            <div class="maintainer-meta">
-              <div class="maintainer-title">
-                <span class="maintainer-x-badge">𝕏</span>
-                <strong>@cabal312512_</strong>
-              </div>
-              <div class="maintainer-sub">X (Twitter) で連絡する · 表記修正・掲載削除</div>
-            </div>
-            <span class="maintainer-arrow">↗</span>
-          </a>
-        </div>
-        <div class="modal-section">
-          <h3>2. 元オープンソースプロジェクト・今後の拡張</h3>
-          <p>差分データおよび多言語生徒リストは <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a>（派生元：<a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>）に由来します。今後も他の制作者や情報源からの非公式差分を順次追加予定です。</p>
-        </div>
-        <div class="modal-section">
-          <h3>3. 公式 IP に関する免責事項</h3>
-          <p>『ブルーアーカイブ（Blue Archive）』の原作ゲーム、世界観、キャラクターデザイン、名称、学園エンブレム、ロゴおよび商標などすべての公式知的財産権は、<strong>NEXON Games</strong> および <strong>Yostar</strong>（各地域の関連運営会社を含む）に独占的に帰属します。当サイトはこれらの権利を一切主張しません。</p>
-          <p>当サイトは非営利のファンコミュニティ向けアーカイブであり、掲載している拡張表情差分はコミュニティ制作者による非公式の二次創作作品です。<strong>公式ゲーム素材ではなく、公式による許諾・推奨・協賛を受けたものではありません。</strong>公式運営・権利元とは一切関係ございません。</p>
-          <p>ご利用の際は公式の二次創作ガイドラインを遵守してください。万が一公式権利者様より掲載内容の修正・削除要請がございましたら、上記の X（<strong>@cabal312512_</strong>）までご連絡いただければ、確認次第ただちに無条件で削除・公開停止いたします。</p>
-        </div>`,
-      kr: `
-        <div class="modal-section">
-          <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-          <p>본 아카이브에 수록된 69,299점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 무손실 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
-          <ul>
-            <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
-            <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
-            <li><strong>원작자 문의 및 삭제 안내:</strong> 본 사이트는 오직 제작자분들의 작품을 향한 애정과 존경에서 자발적으로 정리한 공간이며, 결코 권리를 침해하거나 상업적으로 이용할 의도가 없습니다. 만약 수록으로 인해 조금이라도 불편함이나 피해, 저작권 관련 우려를 끼쳤다면 진심으로 사과드립니다. 아래 X(트위터)로 편하게 연락해 주시면 확인 즉시 무조건 출처 수정 또는 즉시 삭제 조치하겠습니다.</li>
-          </ul>
-          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
-            <div class="maintainer-meta">
-              <div class="maintainer-title">
-                <span class="maintainer-x-badge">𝕏</span>
-                <strong>@cabal312512_</strong>
-              </div>
-              <div class="maintainer-sub">X(트위터)로 연락하기 · 출처 수정 및 삭제</div>
-            </div>
-            <span class="maintainer-arrow">↗</span>
-          </a>
-        </div>
-        <div class="modal-section">
-          <h3>2. 원본 오픈소스 프로젝트 및 지속 업데이트</h3>
-          <p>표정 차분 데이터 및 다국어 학생 정보는 오픈소스 프로젝트 <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a>(<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>)에서 정리되었으며, <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>을 기반으로 합니다. 앞으로도 다른 제작자와 출처의 비공식 표정 차분을 꾸준히 추가해 나갈 예정입니다.</p>
-        </div>
-        <div class="modal-section">
-          <h3>3. 공식 IP 면책 조항</h3>
-          <p>『블루 아카이브(Blue Archive)』의 원작 게임, 세계관, 캐릭터 디자인, 이름, 학원 엠블럼, 로고 및 상표 등 모든 공식 지식재산권은 <strong>NEXON Games</strong> 및 <strong>Yostar</strong>(각 지역 운영 법인 포함)에 독점 귀속됩니다. 본 사이트는 공식 지식재산권에 대해 어떠한 권리도 주장하지 않습니다.</p>
-          <p>본 사이트는 비영리 팬 커뮤니티 아카이브로, 수록된 확장 표정 차분은 커뮤니티 제작자들이 만든 비공식 2차 창작물입니다. <strong>공식 게임 리소스가 아니며 공식 운영사로부터 허가·인증·후원을 받은 바 없는</strong> 완전히 독립적인 팬 프로젝트입니다.</p>
-          <p>2차 창작물 활용 시에는 공식 2차 창작 가이드라인을 준수해 주시기 바랍니다. 공식 권리자로부터 게시 중단이나 삭제 요청이 있을 경우 상단의 X(<strong>@cabal312512_</strong>)로 연락해 주시면 확인 즉시 지체 없이 삭제 조치하겠습니다.</p>
-        </div>`,
-      id: `
-        <div class="modal-section">
-          <h3>1. Hak Kreator Komunitas &amp; Pencantuman Kredit</h3>
-          <p>Seluruh 69,299 gambar ekspresi kustom buatan penggemar ini merupakan hak cipta 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
-          <ul>
-            <li><strong>Diperbolehkan:</strong> Video fan non-komersial, konten YouTube/TikTok, cerita MomoTalk, dan meme komunitas.</li>
-            <li><strong>Dilarang:</strong> Penjualan ulang komersial, distribusi paket aset berbayar, atau pelatihan model AI generatif tanpa izin tertulis dari kreator aslinya.</li>
-            <li><strong>Permintaan Koreksi &amp; Penghapusan:</strong> Arsip ini dibuat murni atas rasa hormat terhadap karya para kreator tanpa niat melanggar hak apa pun. Apabila penayangan karya Anda menimbulkan ketidaknyamanan atau kekhawatiran hak cipta, kami memohon maaf sebesar-besarnya — silakan hubungi saya melalui X (Twitter) di bawah dan kami akan segera memperbarui kredit atau menghapusnya tanpa syarat.</li>
-          </ul>
-          <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-            <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
-            <div class="maintainer-meta">
-              <div class="maintainer-title">
-                <span class="maintainer-x-badge">𝕏</span>
-                <strong>@cabal312512_</strong>
-              </div>
-              <div class="maintainer-sub">Hubungi via X (Twitter) · Koreksi kredit &amp; penghapusan</div>
-            </div>
-            <span class="maintainer-arrow">↗</span>
-          </a>
-        </div>
-        <div class="modal-section">
-          <h3>2. Proyek Open-Source Sumber &amp; Koleksi Berkelanjutan</h3>
-          <p>Berkas gambar dan metadata murid multibahasa dikurasi dari proyek open-source <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer"><strong>ggg555ttt/MoeTalk</strong></a> (<a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer">GitLab</a> · <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer">Bilibili</a> · <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer">Tieba</a>), yang merupakan turunan dari <a href="https://github.com/Raun0129/MolluTalk" target="_blank" rel="noopener noreferrer">Raun0129/MolluTalk</a>. Ke depannya, arsip ini juga akan terus menghimpun paket ekspresi buatan penggemar dari kreator dan sumber komunitas lainnya.</p>
-        </div>
-        <div class="modal-section">
-          <h3>3. Penafian Hak Kekayaan Intelektual Resmi</h3>
-          <p>Seluruh hak kekayaan intelektual resmi atas game <em>Blue Archive</em>—termasuk dunia cerita, desain karakter, nama, lambang sekolah, aset seni, dan merek dagang—sepenuhnya milik eksklusif <strong>NEXON Games</strong> dan <strong>Yostar</strong> (beserta entitas operasional regional terkait). Situs ini tidak mengklaim hak kekayaan intelektual resmi apa pun.</p>
-          <p>Situs ini dijalankan secara independen sebagai arsip komunitas penggemar non-profit. Seluruh ekspresi yang dimuat adalah karya turunan tidak resmi buatan kreator komunitas, <strong>bukan aset resmi game serta tidak berafiliasi, disetujui, atau disponsori oleh pihak resmi mana pun</strong>.</p>
-          <p>Harap patuhi pedoman karya turunan (fan-work) resmi saat menggunakan gambar ini. Jika pemegang hak resmi menghendaki penghapusan konten apa pun, silakan hubungi pengelola melalui X (<strong>@cabal312512_</strong>) di atas dan konten terkait akan segera dihapus tanpa syarat.</p>
-        </div>`,
-    };
-
-    els.modalBody.innerHTML = `
-      ${sections[mtab] || sections.en}
-      <div class="modal-section">
-        <h3>11 Community Creators (${state.catalog.meta.totalSprites.toLocaleString()} Sprites)</h3>
-        ${creatorsTable}
-      </div>`;
+  /* ==================== Credits & 3-Layer Disclaimer Modal (Lazy) ==================== */
+  async function renderModalContent() {
+    if (!els.modalBody || !state.catalog) return;
+    const mod = creditsModCache || (await ensureCreditsMod().catch(() => null));
+    if (!mod) return;
+    els.modalBody.innerHTML = mod.renderCreditsModalHtml({
+      modalTab: state.modalTab,
+      catalog: state.catalog,
+      getCreatorLinks,
+      platformLabelHtml,
+    });
   }
 
   /* ==================== Changelog & Cumulative Download Counter ==================== */
@@ -4462,543 +3038,16 @@
     if (section) section.classList.toggle("is-collapsed", state.spotlightCollapsed);
   }
 
-  const CHANGELOG_ENTRIES = [
-    {
-      date: "2026-12-09",
-      title: {
-        zh_cn: "美代与日鞠新增 893 张差分",
-        zh_tw: "美代與陽葵新增 893 張差分",
-        en: "893 New Miyo & Himari Sprites",
-        jp: "ミヨ・ヒマリ新規差分 893 枚を追加",
-        kr: "미요·히마리 신규 차분 893장 추가",
-        id: "893 Ekspresi Baru Miyo & Himari",
-      },
-      items: {
-        zh_cn: [
-          { text: "新增朽神「美代」182 张与「日鞠」711 张全新二创差分，全库总数更新至 69,299。", red: true },
-        ],
-        zh_tw: [
-          { text: "新增朽神「美代」182 張與「陽葵」711 張全新二創差分，全庫總數更新至 69,299。", red: true },
-        ],
-        en: [
-          { text: "Added 182 new Miyo and 711 new Himari fan-crafted sprites (+893), bringing the archive total to 69,299.", red: true },
-        ],
-        jp: [
-          { text: "ミヨ 182 枚・ヒマリ 711 枚の新規ファン制作差分（計 893 枚）を追加し、総数 69,299 枚に更新。", red: true },
-        ],
-        kr: [
-          { text: "미요 182장·히마리 711장의 신규 2차 창작 차분(총 893장)을 추가하여 전체 69,299장으로 갱신.", red: true },
-        ],
-        id: [
-          { text: "Menambahkan 182 gambar baru Miyo dan 711 gambar baru Himari (+893), menjadikan total arsip 69,299.", red: true },
-        ],
-      },
-    },
-    {
-      date: "2026-11-29",
-      title: {
-        zh_cn: "桌面端滚动与加载性能优化",
-        zh_tw: "桌面端捲動與載入效能最佳化",
-        en: "Desktop Scroll & Loading Performance Optimization",
-        jp: "PC スクロール・読み込みパフォーマンス最適化",
-        kr: "데스크톱 스크롤 및 로딩 성능 최적화",
-        id: "Optimasi Performa Gulir Desktop & Kecepatan Muat",
-      },
-      items: {
-        zh_cn: [
-          "优化桌面端下滑帧率：移除顶栏高频重绘模糊、滚动期间自动暂停背景粒子与卡片悬停计算，并消除角色卡滚动唤醒时的动画与冗余混合层。",
-          "子集化标题字体（5.76 MB → 7.4 KB）、轻量化超大头像纹理并预加载角色索引，显著加快首次进站与滚动流畅度。",
-        ],
-        zh_tw: [
-          "最佳化桌面端下滑幀率：移除頂欄高頻重繪模糊、捲動期間自動暫停背景粒子與卡片懸停計算，並消除角色卡捲動喚醒時的動畫與冗餘混合層。",
-          "子集化標題字體（5.76 MB → 7.4 KB）、輕量化超大頭像紋理並預載入角色索引，顯著加快首次進站與捲動流暢度。",
-        ],
-        en: [
-          "Smoothed desktop scrolling by removing sticky-header backdrop blur repaints, pausing background particles and card tilt during active scroll, and eliminating mid-scroll card reveal bursts.",
-          "Subsetted the brand font (5.76 MB → 7.4 KB), resized oversized creator/UI assets, and preloaded catalog data for faster initial load.",
-        ],
-        jp: [
-          "PC スクロール時のフレーム落ちを改善：固定ヘッダーのブラー再描画を廃止し、スクロール中は背景パーティクルとカード傾斜計算を自動一時停止しました。",
-          "ロゴフォントをサブセット化（5.76 MB → 7.4 KB）し、過大な画像素材の最適化とカタログ先読みで初期表示とスクロールを高速化しました。",
-        ],
-        kr: [
-          "데스크톱 스크롤 프레임 드롭 개선: 상단 바 블러 재렌더링을 제거하고 스크롤 중 배경 파티클·카드 틸트 계산을 일시 정지했습니다.",
-          "브랜드 폰트 서브셋 경량화(5.76 MB → 7.4 KB), 과대 이미지 리사이즈 및 카탈로그 프리로드로 초기 로딩과 스크롤을 더욱 부드럽게 만들었습니다.",
-        ],
-        id: [
-          "Meningkatkan kelancaran gulir desktop dengan menghapus blur ulang pada header tetap, menjeda partikel latar serta efek miring kartu saat menggulir, dan menghilangkan lonjakan animasi kartu.",
-          "Meringankan font judul (5,76 MB → 7,4 KB), menyesuaikan ukuran gambar kreator/UI, serta memuat awal indeks karakter agar lebih cepat dibuka.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-27",
-      title: {
-        zh_cn: "提示栏三栏排版与饰纹优化",
-        zh_tw: "提示欄三欄排版與飾紋最佳化",
-        en: "Tri-Panel Notice Layout & Frame Ornaments",
-        jp: "注意案内 3 カラム化とフレーム装飾の調整",
-        kr: "안내 배너 3단 배치 및 프레임 장식 개선",
-        id: "Tata Letak Pemberitahuan 3 Panel & Ornamen Bingkai",
-      },
-      items: {
-        zh_cn: [
-          "桌面端改为「使用声明—朽神 X 关注卡—AI 创作提示」居中三栏对称排版，手机端将两条蓝色声明合二为一。",
-          "移除提示卡片与绿色关注卡左侧竖线，统一补充夏莱直角边角饰纹与细框层次。",
-        ],
-        zh_tw: [
-          "桌面端改為「使用聲明—朽神 X 追蹤卡—AI 創作提示」置中三欄對稱排版，手機端將兩條藍色聲明合二為一。",
-          "移除提示卡片與綠色追蹤卡左側直線，統一補充夏萊直角邊角飾紋與細框層次。",
-        ],
-        en: [
-          "Rearranged desktop notices into a centered 3-panel row (Credit left, X card center, AI note right) and merged both notices into one card on mobile.",
-          "Replaced the left vertical accent bars with matching Schale sharp corner brackets, inset hairlines, and subtle watermark ornaments.",
-        ],
-        jp: [
-          "PC 版は緑色の X カードを中央、表記案内を左、AI 補足案内を右に並べた対称 3 カラム構成へ変更し、モバイルでは 2 つの案内を 1 枚に統合しました。",
-          "左側の縦線を廃し、共通の角フレーム・二重細枠・透かし装飾を施して統一感を高めました。",
-        ],
-        kr: [
-          "데스크톱에서는 X 카드를 중앙에 두고 출처 안내와 AI 안내를 좌우 대칭 3단으로 배치했으며, 모바일에서는 두 안내 카드를 하나로 통합했습니다.",
-          "왼쪽 세로선을 제거하고 공통 직각 모서리·이중 세선·워터마크 장식으로 통일감을 높였습니다.",
-        ],
-        id: [
-          "Menata pemberitahuan desktop menjadi 3 kolom simetris (kredit di kiri, kartu X di tengah, catatan AI di kanan) dan menggabungkan kedua catatan menjadi satu kartu di ponsel.",
-          "Menghapus garis vertikal kiri dan menambahkan ornamen sudut siku, bingkai garis tipis, serta watermark halus yang seragam.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-26",
-      title: {
-        zh_cn: "新增印尼语支持与 IP 自动切换",
-        zh_tw: "新增印尼語支援與 IP 自動切換",
-        en: "Indonesian Language & IP Auto-Switch",
-        jp: "インドネシア語対応と IP 自動切替を追加",
-        kr: "인도네시아어 지원 및 IP 자동 전환 추가",
-        id: "Dukungan Bahasa Indonesia & Deteksi IP Otomatis",
-      },
-      items: {
-        zh_cn: [
-          "全站界面、版权免责弹窗、线路说明与更新日志现已完整支持印尼语（Indonesia），并支持根据印尼 IP 自动切换。",
-        ],
-        zh_tw: [
-          "全站介面、版權免責彈窗、線路說明與更新日誌現已完整支援印尼語（Indonesia），並支援依據印尼 IP 自動切換。",
-        ],
-        en: [
-          "Added full Indonesian (Bahasa Indonesia) UI, disclaimer, route details, and changelog translations with automatic IP detection for Indonesia.",
-        ],
-        jp: [
-          "画面全体・免責事項・ルート案内・更新履歴のインドネシア語翻訳を追加し、インドネシア IP での自動切替に対応しました。",
-        ],
-        kr: [
-          "전체 인터페이스·면책 조항·경로 안내·업데이트 로그에 인도네시아어를 추가하고 인도네시아 IP 자동 전환을 지원합니다.",
-        ],
-        id: [
-          "Menambahkan dukungan penuh Bahasa Indonesia untuk antarmuka, penafian hak cipta, info jalur CDN, dan log pembaruan beserta deteksi otomatis berdasarkan IP Indonesia.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-25",
-      title: {
-        zh_cn: "交互体验与按钮细节打磨",
-        zh_tw: "互動體驗與按鈕細節打磨",
-        en: "Interaction & Button Detail Polish",
-        jp: "操作性とボタン細部の調整",
-        kr: "상호작용 및 버튼 세부 다듬기",
-        id: "Penyempurnaan Interaksi & Detail Tombol",
-      },
-      items: {
-        zh_cn: [
-          "学院筛选改为全端单行展示并支持电脑鼠标拖拽滑动，同时精简手机端荣誉墙顶部排版。",
-          "打磨学院选中态与主要蓝色按钮质感，优化提示气泡与按钮同步闪烁表现。",
-        ],
-        zh_tw: [
-          "學院篩選改為全端單行顯示並支援電腦滑鼠拖曳滑動，同時精簡手機端榮譽牆頂部排版。",
-          "打磨學院選中態與主要藍色按鈕質感，優化提示氣泡與按鈕同步閃爍表現。",
-        ],
-        en: [
-          "Unified school filters into a single scrollable row with desktop mouse-drag support and refined the mobile spotlight header.",
-          "Polished active school chips and primary blue button finishes, and synchronized onboarding flash animations.",
-        ],
-        jp: [
-          "学園フィルタを全端末 1 行表示（PC マウスドラッグ対応）に統一し、モバイル制作者欄上部の配置を整理しました。",
-          "選択中チップと青い主要ボタンの質感を整え、各種ガイド点滅のタイミングを同期しました。",
-        ],
-        kr: [
-          "학원 필터를 전 기기 한 줄 스크롤(PC 마우스 드래그 지원)로 통일하고 모바일 상단 배치를 정리했습니다.",
-          "선택 칩과 주요 파란 버튼 질감을 다듬고 안내 점멸 타이밍을 동기화했습니다.",
-        ],
-        id: [
-          "Menyatukan filter sekolah menjadi satu baris gulir di semua perangkat (mendukung seret mouse di PC) serta merapikan header kreator di ponsel.",
-          "Memperhalus tampilan tombol biru utama dan chip sekolah aktif, serta menyinkronkan animasi kilau panduan.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-24",
-      title: {
-        zh_cn: "补充剔除与界面调整",
-        zh_tw: "補充剔除與介面調整",
-        en: "Sprite Cleanup & UI Polish",
-        jp: "差分整理と UI 調整",
-        kr: "차분 정리 및 UI 다듬기",
-        id: "Pembersihan Gambar & Penyempurnaan UI",
-      },
-      items: {
-        zh_cn: [
-          { text: "补充剔除 53 张外观疑似和官方原图完全一致的图片，总数更新为 68,406。", red: true },
-          "新增朽神 X 关注卡，优化状态灯、荣誉墙与多端细节。",
-        ],
-        zh_tw: [
-          { text: "補充剔除 53 張外觀疑似與官方原圖完全一致的圖片，總數更新為 68,406。", red: true },
-          "新增朽神 X 追蹤卡，優化狀態燈、榮譽牆與多端細節。",
-        ],
-        en: [
-          { text: "Removed 53 additional sprites appearing identical in appearance to official originals, updating archive total to 68,406.", red: true },
-          "Added creator X follow card and polished status lights, creator wall, and responsive details.",
-        ],
-        jp: [
-          { text: "公式原画と見た目が完全に一致している可能性がある画像 53 枚を追加削除し、総数 68,406 枚に更新。", red: true },
-          "作家 X カードを追加し、状態灯・制作者一覧・表示細部を調整。",
-        ],
-        kr: [
-          { text: "공식 원본과 외형이 완전히 일치할 수 있는 이미지 53장을 추가 제외해 총 68,406장으로 갱신.", red: true },
-          "제작자 X 카드를 추가하고 상태등·제작자 목록·반응형 세부 표현을 다듬었습니다.",
-        ],
-        id: [
-          { text: "Menghapus 53 gambar tambahan yang tampilannya diduga identik sepenuhnya dengan aset resmi, memperbarui total arsip menjadi 68,406.", red: true },
-          "Menambahkan kartu ikuti X kreator serta memperhalus lampu status, sorotan kreator, dan detail responsif.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-23",
-      title: {
-        zh_cn: "界面排版与声明文案优化",
-        zh_tw: "介面排版與聲明文案優化",
-        en: "Layout & Notice Copy Polish",
-        jp: "レイアウトと案内文言の調整",
-        kr: "레이아웃 및 안내 문구 개선",
-        id: "Perbaikan Tata Letak & Teks Pemberitahuan",
-      },
-      items: {
-        zh_cn: [
-          { text: "核验并剔除共 211 张外观疑似与官方完全一致的图片，差分总数更新为 68,459。", red: true },
-          "优化桌面端公告与 X 推荐卡排版，并完善多语言免责与使用说明。",
-        ],
-        zh_tw: [
-          { text: "核驗並剔除共 211 張外觀疑似與官方完全一致的圖片，差分總數更新為 68,459。", red: true },
-          "優化桌面端公告與 X 推薦卡排版，並完善多語言免責與使用說明。",
-        ],
-        en: [
-          { text: "Audited and removed 211 sprites identical in visual appearance to official assets, updating archive total to 68,459.", red: true },
-          "Refined desktop notice/X card layout and polished multi-language disclaimers.",
-        ],
-        jp: [
-          { text: "公式と見た目が完全に一致する可能性のある画像計 211 枚を精査・削除し、総数 68,459 枚に更新しました。", red: true },
-          "デスクトップの案内・X カード配置と多言語の注意事項・免責文を調整しました。",
-        ],
-        kr: [
-          { text: "공식과 외형이 완전히 일치할 수 있는 이미지 총 211장을 검수·제외하여 총 68,459장으로 갱신했습니다.", red: true },
-          "데스크톱 안내·X 카드 배치와 다국어 면책 및 이용 문구를 다듬었습니다.",
-        ],
-        id: [
-          { text: "Meninjau dan menghapus 211 gambar yang tampilannya diduga identik sepenuhnya dengan aset resmi, memperbarui total arsip menjadi 68,459.", red: true },
-          "Merapikan tata letak pengumuman & kartu X di desktop serta menyempurnakan penafian multibahasa.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-22",
-      title: {
-        zh_cn: "站点安全防护与接口稳定性加固",
-        zh_tw: "站點安全防護與介面穩定性加固",
-        en: "Security Hardening & API Stability",
-        jp: "セキュリティ保護と API 安定性の強化",
-        kr: "보안 보호 및 API 안정성 강화",
-        id: "Penguatan Keamanan Situs & Stabilitas API",
-      },
-      items: {
-        zh_cn: [
-          "加强边缘防火墙防护、资源路径校验与独立接口网关隔离，提升浏览与批量导出稳定性。",
-        ],
-        zh_tw: [
-          "加強邊緣防火牆防護、資源路徑校驗與獨立介面閘道隔離，提升瀏覽與批次匯出穩定性。",
-        ],
-        en: [
-          "Strengthened edge firewall rules, sprite path validation, and isolated API routing for smoother browsing and batch export.",
-        ],
-        jp: [
-          "エッジファイアウォール防御・画像パス検証・API ルーティング保護を強化し、閲覧と一括保存の安定性を向上。",
-        ],
-        kr: [
-          "엣지 방화벽 보호, 리소스 경로 검증 및 API 게이트웨이 보안을 강화하여 탐색과 일괄 내보내기 안정성을 높였습니다.",
-        ],
-        id: [
-          "Memperkuat aturan firewall edge, validasi jalur berkas gambar, dan isolasi gateway API agar penjelajahan dan ekspor massal lebih stabil.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-21",
-      title: {
-        zh_cn: "凯伊与圣娅新增差分、链路指示灯升级",
-        zh_tw: "凱伊與聖婭新增差分、鏈路指示燈升級",
-        en: "New Kei & Seia Sets + Live Telemetry Lights",
-        jp: "ケイ・セイア新規差分とリンク表示灯の刷新",
-        kr: "케이·세이아 신규 차분 및 상태 표시등 개선",
-        id: "Set Baru Kei & Seia + Lampu Telemetri Langsung",
-      },
-      items: {
-        zh_cn: [
-          { text: "新增朽神「凯伊(泳装)」321 张与「圣娅」276 张差分，差分总数 68,670。", red: true },
-          "四颗链路指示灯改为真实信号（接口 / D1 / 图床 / 边缘延迟），打开仪表弹层不再重复请求。",
-        ],
-        zh_tw: [
-          { text: "新增朽神「凱伊(泳裝)」321 張與「聖婭」276 張差分，差分總數 68,670。", red: true },
-          "四顆鏈路指示燈改為真實訊號（介面 / D1 / 圖床 / 邊緣延遲），開啟儀表彈層不再重複請求。",
-        ],
-        en: [
-          { text: "Added 321 new Kei (swimsuit) sprites and 276 new Seia sprites, bringing the archive to 68,670.", red: true },
-          "All four telemetry lights now reflect real signals (API / D1 / sprite CDN / edge latency) and share one cached probe.",
-        ],
-        jp: [
-          { text: "ケイ（水着）321 枚・セイア 276 枚の差分を追加し、総数 68,670 枚に。", red: true },
-          "4 つのリンク表示灯を実信号（API / D1 / 画像 CDN / エッジ遅延）に刷新し、計測の重複リクエストを廃止。",
-        ],
-        kr: [
-          { text: "케이(수영복) 321장·세이아 276장 차분을 추가하여 총 68,670장이 되었습니다.", red: true },
-          "4개 링크 표시등을 실제 신호(API / D1 / 이미지 CDN / 엣지 지연)로 개선하고, 중복 요청을 제거했습니다.",
-        ],
-        id: [
-          { text: "Menambahkan 321 gambar baru Kei (Swimsuit) dan 276 gambar baru Seia, menjadikan total arsip 68,670.", red: true },
-          "Keempat lampu telemetri kini menampilkan sinyal asli (API / D1 / CDN gambar / latensi edge) tanpa permintaan ganda.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-20",
-      title: {
-        zh_cn: "立绘点赞、下载浮层与创作者提示更新",
-        zh_tw: "立繪點讚、下載浮層與創作者提示更新",
-        en: "Sprite Likes, Download Popover & Creator Notice",
-        jp: "差分いいね・ダウンロード詳細・制作者案内更新",
-        kr: "표정 차분 좋아요 · 다운로드 팝오버 및 제작자 안내 업데이트",
-        id: "Suka Gambar, Popover Unduhan & Pemberitahuan Kreator",
-      },
-      items: {
-        zh_cn: [
-          "新增立绘爱心点赞与动效计数，累计下载支持展开精准数据浮层。",
-          "前置独立镜像容灾链路，更新创作者荣誉墙二创投稿署名与说明横幅。",
-        ],
-        zh_tw: [
-          "新增立繪愛心點讚與動態計數，累計下載支援展開精準數據浮層。",
-          "前置獨立鏡像容災鏈路，更新創作者榮譽牆二創投稿署名與說明橫幅。",
-        ],
-        en: [
-          "Added per-sprite heart likes with counter animation and an anchored exact download popover.",
-          "Prioritized self-hosted mirror in failover routes and updated creator attribution & AI notice banner.",
-        ],
-        jp: [
-          "差分ごとのいいね機能と正確なダウンロード数表示ポップオーバーを追加。",
-          "独自ミラー優先のフェイルオーバー順序を導入し、制作者スポットライト案内文を更新。",
-        ],
-        kr: [
-          "차분별 하트 좋아요 및 애니메이션 카운터, 누적 다운로드 상세 팝오버를 추가했습니다.",
-          "자체 미러 우선 페일오버 순서를 적용하고 제작자 스포트라이트 안내 배너를 갱신했습니다.",
-        ],
-        id: [
-          "Menambahkan tombol suka per gambar dengan animasi penghitung serta popover rincian total unduhan.",
-          "Memprioritaskan mirror mandiri pada jalur cadangan dan memperbarui spanduk kredit serta catatan AI kreator.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-19",
-      title: {
-        zh_cn: "6 阶容灾图床与界面优化",
-        zh_tw: "6 階容災圖床與介面最佳化",
-        en: "6-Tier Route Failover & UI Polish",
-        jp: "6段階ルート冗長化・UI改善",
-        kr: "6단계 이미지 경로 및 UI 개선",
-        id: "Cadangan Jalur CDN 6 Tingkat & Penyempurnaan UI",
-      },
-      items: {
-        zh_cn: [
-          "新增 6 级自动顺延备用线路与直角切换面板，接入独立全量 GitHub 镜像仓库。",
-          "优化原作者荣誉墙响应式布局、禁止商用标识与更新日志及累计下载统计。",
-        ],
-        zh_tw: [
-          "新增 6 級自動順延備援鏈路與直角切換面板，接入獨立全量 GitHub 鏡像倉庫。",
-          "最佳化原作者榮譽牆響應式排版、禁止商用標誌與更新日誌及累計下載統計。",
-        ],
-        en: [
-          "Added 6-tier failover delivery with signal-indicator route panel and self-hosted GitHub mirror.",
-          "Refined Creator Spotlight grid responsiveness, non-commercial notice bar, changelog, and export tracking.",
-        ],
-        jp: [
-          "6段階自動フォールバック配信と信号インジケーター付き切替パネル・独自ミラーを導入。",
-          "制作者スポットライトのレスポンシブ調整、商用禁止バッジ、更新履歴・累計ダウンロード表示を追加。",
-        ],
-        kr: [
-          "6단계 자동 페일오버 전송 및 상태 표시등 경로 패널과 자체 미러 저장소를 연동했습니다.",
-          "제작자 스포트라이트 반응형 배치, 상업 이용 금지 배지, 업데이트 로그 및 누적 다운로드 카운터를 추가했습니다.",
-        ],
-        id: [
-          "Menambahkan pengiriman cadangan otomatis 6 tingkat dengan panel pemilih jalur dan repositori mirror GitHub mandiri.",
-          "Menyempurnakan tata letak responsif Sorotan Kreator, lencana non-komersial, log pembaruan, dan penghitung unduhan.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-18",
-      title: {
-        zh_cn: "移动端保存适配与内嵌浏览器优化",
-        zh_tw: "行動端儲存適配與內建瀏覽器最佳化",
-        en: "Mobile Save Flow & In-App WebView Fixes",
-        jp: "モバイル保存対応・アプリ内ブラウザ最適化",
-        kr: "모바일 저장 및 인앱 브라우저 개선",
-        id: "Adaptasi Simpan Ponsel & Perbaikan Browser Dalam Aplikasi",
-      },
-      items: {
-        zh_cn: [
-          "适配 X / 微信等内置浏览器保存提示与代理下载链路，支持直接系统分享/长按存图。",
-          "优化 iPhone 滚动与拖拽分隔条体验，减轻移动端动画 GPU 负载。",
-        ],
-        zh_tw: [
-          "適配 X / LINE 等內建瀏覽器儲存提示與代理下載鏈路，支援直接系統分享與長按存圖。",
-          "最佳化手機捲動與拖曳分隔條體驗，減輕行動端動畫 GPU 負載。",
-        ],
-        en: [
-          "Added in-app WebView save sheet, proxied attachment downloads, and native Share integration.",
-          "Smoothed mobile scrolling, stage splitter ergonomics, and reduced mobile GPU blur cost.",
-        ],
-        jp: [
-          "X・LINE等のアプリ内ブラウザ向け保存シートと添付ダウンロードプロキシを実装。",
-          "モバイルスクロール・分割バー操作を改善し、GPU負荷を軽減。",
-        ],
-        kr: [
-          "X·인앱 브라우저용 저장 안내 시트 및 프록시 첨부 다운로드를 구현했습니다.",
-          "모바일 스크롤과 스테이지 분할 바 조작성을 개선하고 GPU 부하를 낮췄습니다.",
-        ],
-        id: [
-          "Menambahkan lembar panduan simpan untuk browser dalam aplikasi (X/WeChat, dll.), unduhan proksi, serta berbagi bawaan.",
-          "Memperhalus guliran ponsel, bilah geser pratinjau, dan mengurangi beban GPU di perangkat seluler.",
-        ],
-      },
-    },
-    {
-      date: "2026-11-16",
-      title: {
-        zh_cn: "档案馆首版上线",
-        zh_tw: "檔案館首版上線",
-        en: "Initial Archive Launch",
-        jp: "アーカイブ初版公開",
-        kr: "아카이브 첫 공개",
-        id: "Peluncuran Perdana Arsip",
-      },
-      items: {
-        zh_cn: [
-          "收录 11 位社区作者的 145 名角色、68,073 张拓展差分，支持 5 语检索、无损转 PNG 与 ZIP 打包。",
-        ],
-        zh_tw: [
-          "收錄 11 位社群作者的 145 名角色、68,073 張擴展差分，支援 5 語檢索、無損轉 PNG 與 ZIP 打包。",
-        ],
-        en: [
-          "Launched with 68,073 sprites across 145 students by 11 creators, 5-language search, PNG conversion, and ZIP packs.",
-        ],
-        jp: [
-          "11名の制作者による145生徒・68,073点の差分を収録し、5言語検索・PNG変換・ZIP一括保存に対応。",
-        ],
-        kr: [
-          "11명 제작자의 145명 학생·68,073장 차분 수록, 5개 언어 검색, 무손실 PNG 변환 및 ZIP 일괄 저장을 지원합니다.",
-        ],
-        id: [
-          "Diluncurkan dengan 68,073 gambar ekspresi dari 145 murid karya 11 kreator, mendukung pencarian multibahasa, konversi PNG, dan paket ZIP.",
-        ],
-      },
-    },
-  ];
-
-  /* CHANGELOG_PURE_START */
-  // Item convention: a plain string is a neutral line; { text, red: true } marks a
-  // "new sprites added" line. Red lines tint the changelog + trigger the pill alert.
-  function normalizeChangelogItem(item) {
-    if (typeof item === "string") return { text: item, red: false };
-    if (item && typeof item.text === "string") return { text: item.text, red: Boolean(item.red) };
-    return { text: "", red: false };
-  }
-
-  function pickNewestChangelogEntry(entries) {
-    if (!Array.isArray(entries) || !entries.length) return null;
-    return entries.reduce((newest, entry) => {
-      if (!entry || typeof entry.date !== "string") return newest;
-      if (!newest) return entry;
-      return entry.date > newest.date ? entry : newest;
-    }, null);
-  }
-
-  function changelogEntryHasNewSprites(entry) {
-    if (!entry || !entry.items) return false;
-    return Object.keys(entry.items).some((langKey) => {
-      const items = entry.items[langKey];
-      return Array.isArray(items) && items.some((item) => normalizeChangelogItem(item).red);
-    });
-  }
-
-  function formatChangelogPillDate(isoDate) {
-    const matched = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ""));
-    return matched ? matched[2] + "." + matched[3] : "";
-  }
-
-  function computeChangelogPillState(entries) {
-    const latest = pickNewestChangelogEntry(entries);
-    if (!latest) return { iso: "", label: "", hasNewSprites: false };
-    return {
-      iso: latest.date,
-      label: formatChangelogPillDate(latest.date),
-      hasNewSprites: changelogEntryHasNewSprites(latest),
-    };
-  }
-
-  function applyChangelogPillState(state, button) {
-    if (!button || !state) return false;
-    const verEl = typeof button.querySelector === "function" ? button.querySelector(".hero-mini-ver") : null;
-    if (verEl && state.label) verEl.textContent = state.label;
-    if (button.classList && typeof button.classList.toggle === "function") {
-      button.classList.toggle("has-new-sprites", Boolean(state.hasNewSprites));
-    }
-    return Boolean(state.hasNewSprites);
-  }
-  /* CHANGELOG_PURE_END */
-
   function applyChangelogPill() {
     const btn = els.openChangelogBtn;
     if (!btn) return;
-    const state = computeChangelogPillState(CHANGELOG_ENTRIES);
-    applyChangelogPillState(state, btn);
-    if (state.iso) {
-      btn.title = t("changelogBtn") + " · " + state.iso;
-      btn.setAttribute("aria-label", t("changelogBtn") + " " + state.label);
+    const verEl = btn.querySelector(".hero-mini-ver");
+    if (verEl && LATEST_CHANGELOG_META.label) verEl.textContent = LATEST_CHANGELOG_META.label;
+    btn.classList.toggle("has-new-sprites", Boolean(LATEST_CHANGELOG_META.hasNewSprites));
+    if (LATEST_CHANGELOG_META.iso) {
+      btn.title = t("changelogBtn") + " · " + LATEST_CHANGELOG_META.iso;
+      btn.setAttribute("aria-label", t("changelogBtn") + " " + LATEST_CHANGELOG_META.label);
     }
-  }
-
-  function formatCompactDownloadCount(n, lang) {
-    const val = Math.max(0, Math.floor(Number(n) || 0));
-    const trimZero = (v) => v.toFixed(1).replace(/\.0$/, "");
-    if (lang === "zh_cn" || lang === "zh_tw" || lang === "jp" || lang === "kr") {
-      const wanUnit = lang === "kr" ? "만" : "万";
-      const yiUnit = lang === "kr" ? "억" : (lang === "jp" || lang === "zh_tw") ? "億" : "亿";
-      if (val >= 1e8) return `${trimZero(val / 1e8)}${yiUnit}`;
-      if (val >= 1e4) return `${trimZero(val / 1e4)}${wanUnit}`;
-      return val.toLocaleString();
-    }
-    if (val >= 1e9) return `${trimZero(val / 1e9)}B`;
-    if (val >= 1e6) return `${trimZero(val / 1e6)}M`;
-    if (val >= 1e3) return `${trimZero(val / 1e3)}K`;
-    return val.toLocaleString();
   }
 
   function updateChangelogStatsUI() {
@@ -5017,39 +3066,11 @@
   }
 
   function positionDownloadsPopover() {
-    const pop = els.downloadsPopover;
-    const anchor = els.heroDownloadsPill;
-    if (!pop || !anchor || pop.classList.contains("hidden")) return;
-
-    const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-    const vh = window.innerHeight || document.documentElement.clientHeight || 640;
-    const rect = anchor.getBoundingClientRect();
-
-    // Hide cleanly if the anchor pill scrolled completely out of the viewport
-    if (rect.bottom < -12 || rect.top > vh + 12) {
-      closeDownloadsPopover();
-      return;
-    }
-
-    const popW = pop.offsetWidth || Math.min(206, vw - 20);
-    const popH = pop.offsetHeight || 116;
-    const anchorCenter = rect.left + rect.width / 2;
-
-    let left = anchorCenter - popW / 2;
-    left = Math.max(10, Math.min(vw - popW - 10, left));
-
-    let isAbove = false;
-    let top = rect.bottom + 9;
-    if (top + popH > vh - 12 && rect.top - popH - 9 > 12) {
-      top = rect.top - popH - 9;
-      isAbove = true;
-    }
-
-    const caretX = Math.max(18, Math.min(popW - 18, anchorCenter - left));
-    pop.classList.toggle("is-above", isAbove);
-    pop.style.left = `${Math.round(left)}px`;
-    pop.style.top = `${Math.round(top)}px`;
-    pop.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+    positionAnchoredPopover(els.downloadsPopover, els.heroDownloadsPill, {
+      fallbackWidth: 206,
+      fallbackHeight: 116,
+      onOutOfView: closeDownloadsPopover,
+    });
   }
 
   function openDownloadsPopover() {
@@ -5078,104 +3099,12 @@
 
   /* ==================== Anchored System Telemetry Popover & Status Probe ==================== */
   function positionNetStatusPopover() {
-    const pop = els.netStatusPopover;
-    const anchor = els.netStatusBtn;
-    if (!pop || !anchor || pop.classList.contains("hidden")) return;
-
-    const vw = window.innerWidth || document.documentElement.clientWidth || 360;
-    const vh = window.innerHeight || document.documentElement.clientHeight || 640;
-    const rect = anchor.getBoundingClientRect();
-
-    if (rect.bottom < -12 || rect.top > vh + 12) {
-      closeNetStatusPopover();
-      return;
-    }
-
-    const popW = pop.offsetWidth || Math.min(290, vw - 20);
-    const popH = pop.offsetHeight || 260;
-    const anchorCenter = rect.left + rect.width / 2;
-
-    let left = anchorCenter - popW / 2;
-    left = Math.max(10, Math.min(vw - popW - 10, left));
-
-    let isAbove = false;
-    let top = rect.bottom + 9;
-    if (top + popH > vh - 12 && rect.top - popH - 9 > 12) {
-      top = rect.top - popH - 9;
-      isAbove = true;
-    }
-
-    const caretX = Math.max(18, Math.min(popW - 18, anchorCenter - left));
-    pop.classList.toggle("is-above", isAbove);
-    pop.style.left = `${Math.round(left)}px`;
-    pop.style.top = `${Math.round(top)}px`;
-    pop.style.setProperty("--caret-x", `${Math.round(caretX)}px`);
+    positionAnchoredPopover(els.netStatusPopover, els.netStatusBtn, {
+      fallbackWidth: 290,
+      fallbackHeight: 260,
+      onOutOfView: closeNetStatusPopover,
+    });
   }
-
-  /* ---- 4-light system telemetry: every light is real, sharing one cached probe ---- */
-  const TELEMETRY_TTL_MS = 60000;
-  // Green must really mean fast edge RTT; several hundred ms is a warning.
-  const TELEMETRY_RTT_OK_MS = 250;
-  const TELEMETRY_RTT_WARN_MS = 800;
-
-  /* TELEMETRY_PURE_START */
-  function computeTelemetryLights(snapshot, client, thresholds) {
-    const rttOk = (thresholds && thresholds.rttOk) || 800;
-    const rttWarn = (thresholds && thresholds.rttWarn) || 2500;
-    const online = !client || client.online !== false;
-    const tierStatus = (client && client.tierStatus) || "unknown";
-    const fallbackActive = Boolean(client && client.fallbackActive);
-    const allTiersDown = Boolean(client && client.allTiersDown);
-    const cdnChainDown = Boolean(client && client.cdnChainDown);
-    const result = {
-      fnc: { status: "standby", badge: "..." },
-      db: { status: "standby", badge: "..." },
-      cdn: { status: "standby", badge: "..." },
-      net: { status: "standby", badge: "..." },
-    };
-
-    if (snapshot) {
-      const status = Number(snapshot.status) || 0;
-      if (snapshot.error) {
-        result.fnc = { status: "error", badge: "DOWN" };
-        result.db = { status: "error", badge: "DOWN" };
-      } else if (status === 200 && snapshot.ok) {
-        result.fnc = { status: "ok", badge: "OK" };
-        result.db = snapshot.persisted && snapshot.source === "d1"
-          ? { status: "ok", badge: "D1" }
-          : { status: "error", badge: "NO-D1" };
-      } else if (status === 429) {
-        result.fnc = { status: "warn", badge: "429" };
-        result.db = { status: "warn", badge: "STANDBY" };
-      } else {
-        result.fnc = { status: !status || status >= 500 ? "error" : "warn", badge: status ? "HTTP " + status : "ERR" };
-        result.db = { status: !status || status >= 500 ? "error" : "warn", badge: "ERR" };
-      }
-    }
-
-    if (!online || cdnChainDown || allTiersDown) {
-      result.cdn = { status: "error", badge: "DOWN" };
-    } else if (tierStatus === "ok") {
-      result.cdn = fallbackActive
-        ? { status: "warn", badge: "FALLBACK" }
-        : { status: "ok", badge: "OK" };
-    } else if (tierStatus === "down") {
-      result.cdn = { status: "error", badge: "DOWN" };
-    }
-
-    if (!online) {
-      result.net = { status: "error", badge: "OFFLINE" };
-    } else if (snapshot && !snapshot.error) {
-      const rtt = Math.max(0, Math.round(Number(snapshot.rtt) || 0));
-      if (rtt <= rttOk) result.net = { status: "ok", badge: rtt + "ms" };
-      else if (rtt <= rttWarn) result.net = { status: "warn", badge: "SLOW" };
-      else result.net = { status: "error", badge: "SLOW" };
-    } else if (snapshot) {
-      result.net = { status: "error", badge: "DOWN" };
-    }
-    return result;
-  }
-  /* TELEMETRY_PURE_END */
 
   function applyTelemetryLights(lights) {
     ["fnc", "db", "cdn", "net"].forEach((key) => {
@@ -5455,41 +3384,17 @@
       .catch(() => {});
   }
 
-  function renderChangelogModal() {
+  async function renderChangelogModal() {
     updateChangelogStatsUI();
     if (!els.changelogList) return;
-    const lang = state.lang || "en";
-    const latestIso = (pickNewestChangelogEntry(CHANGELOG_ENTRIES) || {}).date || "";
-    els.changelogList.innerHTML = CHANGELOG_ENTRIES.map((entry) => {
-      const title = entry.title[lang] || entry.title.en;
-      const items = entry.items[lang] || entry.items.en;
-      const parts = String(entry.date || "").split("-");
-      const monthDay = parts.length === 3 ? `${parts[1]}.${parts[2]}` : entry.date;
-      const latestCls = entry.date === latestIso ? " is-latest" : "";
-      return `
-        <article class="changelog-entry${latestCls}">
-          <div class="changelog-date" aria-hidden="true">
-            <span class="cd-md">${escapeHtmlText(monthDay)}</span>
-            <span class="cd-y">${escapeHtmlText(parts[0] || "")}</span>
-          </div>
-          <div class="changelog-body">
-            <div class="changelog-entry-head">
-              <strong class="changelog-entry-title">${escapeHtmlText(title)}</strong>
-            </div>
-            <ul class="changelog-items">
-              ${items.map((rawItem) => {
-                const item = normalizeChangelogItem(rawItem);
-                return `<li${item.red ? ' class="is-new-sprites"' : ""}>${formatXBrandHtml(item.text)}</li>`;
-              }).join("")}
-            </ul>
-          </div>
-        </article>`;
-    }).join("");
+    const mod = changelogModCache || (await ensureChangelogMod().catch(() => null));
+    if (!mod) return;
+    els.changelogList.innerHTML = mod.renderChangelogEntriesHtml(state.lang || "en", escapeHtmlText, formatXBrandHtml);
   }
 
-  function openChangelogModal() {
+  async function openChangelogModal() {
     if (!els.changelogModal) return;
-    renderChangelogModal();
+    await renderChangelogModal();
     els.changelogModal.classList.remove("hidden");
     fetchDownloadCount();
   }
@@ -5551,195 +3456,29 @@
     );
   }
 
-  /* ==================== Creative Sky Halos & Geometric Particle Canvas ==================== */
+  /* ==================== Creative Sky Halos & Geometric Particle Canvas (Lazy) ==================== */
   function initParticles() {
     const canvas = $("bg-particles");
-    const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!canvas || reducedMotionMq.matches) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let w = 0;
-    let h = 0;
-    const motes = [];
-    const halos = [];
-    const count = 24;
-    const haloCount = 5;
-    let lastDraw = 0;
-    const frameInterval = 42; // Smooth ~24fps cap reduces background canvas work without visible stutter
-    let particleRaf = 0;
-    let resizeRaf = 0;
-
-    function resize() {
-      const prevW = w;
-      if (window.innerWidth <= 1024) {
-        if (canvas.width) canvas.width = 0;
-        if (canvas.height) canvas.height = 0;
-        w = 0;
-        h = 0;
-        return;
-      }
-      const nextW = window.innerWidth;
-      const nextH = window.innerHeight;
-      if (w === nextW && h === nextH) return;
-      w = canvas.width = nextW;
-      h = canvas.height = nextH;
-      if (prevW === 0 && motes.length && halos.length) {
-        for (let i = 0; i < motes.length; i++) {
-          motes[i].x = Math.random() * w;
-          motes[i].y = Math.random() * h;
-        }
-        for (let i = 0; i < halos.length; i++) {
-          halos[i].x = (i + 0.5) * (w / haloCount) + (Math.random() - 0.5) * 80;
-          halos[i].y = h * (0.2 + Math.random() * 0.6);
-        }
-      }
-    }
-    resize();
-    window.addEventListener(
-      "resize",
-      () => {
-        if (!resizeRaf) {
-          resizeRaf = requestAnimationFrame(() => {
-            resizeRaf = 0;
-            resize();
-            syncParticleLoop();
-          });
-        }
-      },
-      { passive: true }
-    );
-
-    for (let i = 0; i < count; i++) {
-      const alpha = 0.14 + Math.random() * 0.28;
-      motes.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: 2 + Math.random() * 4.5,
-        vy: -0.16 - Math.random() * 0.3,
-        vx: (Math.random() - 0.5) * 0.2,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.012,
-        fillStyle: `rgba(0, 174, 239, ${alpha.toFixed(3)})`,
-        diamond: i % 2 === 0,
-      });
-    }
-
-    for (let i = 0; i < haloCount; i++) {
-      const alpha = 0.07 + Math.random() * 0.06;
-      halos.push({
-        x: (i + 0.5) * (w / haloCount) + (Math.random() - 0.5) * 80,
-        y: h * (0.2 + Math.random() * 0.6),
-        rx: 42 + Math.random() * 48,
-        ry: 14 + Math.random() * 14,
-        tilt: -0.25 + Math.random() * 0.5,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.008,
-        driftX: (Math.random() - 0.5) * 0.12,
-        outerStyle: `rgba(0, 174, 239, ${alpha.toFixed(3)})`,
-        innerStyle: `rgba(18, 138, 250, ${(alpha * 0.75).toFixed(3)})`,
-      });
-    }
-
-    function shouldRunParticles() {
-      return !document.hidden && !reducedMotionMq.matches && window.innerWidth > 1024 && !state.isPageScrolling && !isAnyOverlayModalOpen();
-    }
-
-    function frame(ts) {
-      particleRaf = 0;
-      if (!shouldRunParticles()) return;
-
-      const elapsed = lastDraw ? ts - lastDraw : frameInterval;
-      if (elapsed < frameInterval || state.isDraggingStage) {
-        particleRaf = requestAnimationFrame(frame);
-        return;
-      }
-
-      const dtScale = Math.min(2.5, elapsed / 16.67);
-      lastDraw = ts;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      // Translucent floating BA Halo rings
-      for (const hl of halos) {
-        hl.phase += hl.speed * dtScale;
-        hl.x += hl.driftX * dtScale;
-        if (hl.x < -120) hl.x = w + 120;
-        if (hl.x > w + 120) hl.x = -120;
-        const dy = Math.sin(hl.phase) * 10;
-        const angle = hl.tilt + Math.sin(hl.phase * 0.6) * 0.06;
-        const cos = Math.cos(angle);
-        const sin = Math.sin(angle);
-
-        ctx.setTransform(cos, sin, -sin, cos, hl.x, hl.y + dy);
-        ctx.strokeStyle = hl.outerStyle;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, hl.rx, hl.ry, 0, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.strokeStyle = hl.innerStyle;
-        ctx.lineWidth = 1.1;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, hl.rx * 0.64, hl.ry * 0.6, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Shimmering crystal diamonds & orbs
-      for (const m of motes) {
-        m.x += m.vx * dtScale;
-        m.y += m.vy * dtScale;
-        m.rot += m.vrot * dtScale;
-        if (m.y < -20) {
-          m.y = h + 20;
-          m.x = Math.random() * w;
-        }
-        if (m.x < -20) m.x = w + 20;
-        if (m.x > w + 20) m.x = -20;
-
-        const cos = Math.cos(m.rot);
-        const sin = Math.sin(m.rot);
-        ctx.setTransform(cos, sin, -sin, cos, m.x, m.y);
-        ctx.fillStyle = m.fillStyle;
-        if (m.diamond) {
-          ctx.beginPath();
-          ctx.moveTo(0, -m.r);
-          ctx.lineTo(m.r * 0.75, 0);
-          ctx.lineTo(0, m.r);
-          ctx.lineTo(-m.r * 0.75, 0);
-          ctx.closePath();
-          ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.arc(0, 0, m.r * 0.65, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      particleRaf = requestAnimationFrame(frame);
-    }
-
-    function syncParticleLoop() {
-      if (shouldRunParticles()) {
-        if (!particleRaf) {
-          lastDraw = 0;
-          particleRaf = requestAnimationFrame(frame);
-        }
-      } else if (particleRaf) {
-        cancelAnimationFrame(particleRaf);
-        particleRaf = 0;
-      }
-    }
-
-    document.addEventListener("visibilitychange", syncParticleLoop);
-    reducedMotionMq.addEventListener?.("change", syncParticleLoop);
-    scrollIdleCallbacks.push(syncParticleLoop);
-    if (typeof MutationObserver !== "undefined") {
-      const modalObs = new MutationObserver(syncParticleLoop);
-      for (const node of [els.creditsModal, els.cdnModal, els.changelogModal, els.downloadsPopover, els.netStatusPopover, els.saveSheetModal]) {
-        if (node) modalObs.observe(node, { attributes: true, attributeFilter: ["class"] });
-      }
-    }
-    syncParticleLoop();
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    import(`./modules/particles.js?v=${MODULE_VER}`)
+      .then(({ initParticles: startParticles }) => {
+        startParticles({
+          canvas,
+          isPageScrolling: () => state.isPageScrolling,
+          isDraggingStage: () => state.isDraggingStage,
+          isAnyOverlayModalOpen,
+          onScrollIdle: (cb) => scrollIdleCallbacks.push(cb),
+          modalNodes: [
+            els.creditsModal,
+            els.cdnModal,
+            els.changelogModal,
+            els.downloadsPopover,
+            els.netStatusPopover,
+            els.saveSheetModal,
+          ],
+        });
+      })
+      .catch(() => {});
   }
 
   /* ==================== Event Bindings & Bootstrap ==================== */
@@ -6423,7 +4162,7 @@
       if (dy > 60) closeMobileSheet();
     });
 
-    const openModal = () => {
+    const openModal = async () => {
       state.modalTab = state.lang.startsWith("zh")
         ? "zh"
         : state.lang === "id"
@@ -6434,7 +4173,7 @@
         ? "kr"
         : "en";
       document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b.dataset.mtab === state.modalTab));
-      renderModalContent();
+      await renderModalContent();
       els.creditsModal.classList.remove("hidden");
     };
     const closeModal = () => els.creditsModal.classList.add("hidden");
@@ -6606,7 +4345,6 @@
       cdnTriggerLabel: $("cdn-trigger-label"),
       cdnModal: $("cdn-modal"),
       closeCdnModalBtn: $("close-cdn-modal-btn"),
-      cdnModePill: $("cdn-mode-pill"),
       cdnTierList: $("cdn-tier-list"),
       cdnDetailPanel: $("cdn-detail-panel"),
       openCreditsBtn: $("open-credits-btn"),

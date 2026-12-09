@@ -1,23 +1,20 @@
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
 const APP = path.join(__dirname, "..", "public", "js", "app.js");
+const CHANGELOG_MOD = path.join(__dirname, "..", "public", "js", "modules", "changelog.js");
 const CSS = path.join(__dirname, "..", "public", "css", "style.css");
 const HTML = path.join(__dirname, "..", "public", "index.html");
 
-const src = fs.readFileSync(APP, "utf8");
+const appSrc = fs.readFileSync(APP, "utf8");
+const modSrc = fs.readFileSync(CHANGELOG_MOD, "utf8");
+const src = appSrc + "\n" + modSrc;
 const css = fs.readFileSync(CSS, "utf8");
 const html = fs.readFileSync(HTML, "utf8");
 
-const m = src.match(/\/\* CHANGELOG_PURE_START \*\/([\s\S]*?)\/\* CHANGELOG_PURE_END \*\//);
-if (!m) {
-  console.error("FAIL: CHANGELOG_PURE markers not found");
-  process.exit(1);
-}
-const api = new Function(
-  m[1] +
-    "; return { normalizeChangelogItem, pickNewestChangelogEntry, changelogEntryHasNewSprites, formatChangelogPillDate, computeChangelogPillState, applyChangelogPillState };"
-)();
+async function main() {
+const api = await import(pathToFileURL(CHANGELOG_MOD).href);
 
 let pass = 0;
 let fail = 0;
@@ -116,3 +113,5 @@ check("html cache version", html.includes("app.js?v=2026") && html.includes("sty
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
+}
+main().catch((err) => { console.error(err); process.exit(1); });

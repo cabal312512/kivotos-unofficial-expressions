@@ -5,6 +5,15 @@ import os
 import re
 import urllib.request
 
+from catalog_utils import (
+    EXCLUDED_CFIDS,
+    build_set_entry,
+    collect_folder_indices,
+    collect_folder_labels,
+    extract_labels_map,
+    sync_valid_sprites,
+)
+
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 META_DIR = os.environ.get("MOETALK_META_DIR", r"F:\TEST\MoeTalk_BA_Faces\_meta")
@@ -180,17 +189,11 @@ def main():
         char_tree = json.loads(resp.read().decode("utf-8"))
     avail_avatars = {item["path"] for item in char_tree["tree"] if item["type"] == "blob"}
 
-    # Group files by (cfid, folder)
-    folder_counts = collections.Counter()
-    for item in files_json:
-        parts = item["path"].split("/")
-        folder_counts[(parts[0], parts[1])] += 1
+    # Group files by (cfid, folder) preserving exact indices so sparse skips stay intact
+    folder_indices = collect_folder_indices(files_json)
 
     # Group labels by (cfid, folder)
-    folder_labels = collections.defaultdict(dict)
-    for k, label in face_info_json.items():
-        cfid, folder, idx = k.split("/", 2)
-        folder_labels[(cfid, folder)][idx] = label
+    folder_labels = collect_folder_labels(face_info_json)
 
     id2info = {v[0][3]: (name, v) for name, v in char_json["info"].items()}
 
@@ -199,36 +202,18 @@ def main():
         "百鬼夜行": {"jp": "百鬼夜行"},
     }
 
-    EXCLUDED_CFIDS = {"CFID_5"}
-
     char_sets = collections.defaultdict(list)
     creator_sprites = collections.Counter()
     creator_chars = collections.defaultdict(set)
 
-    for (cfid, folder), count in sorted(folder_counts.items()):
+    for (cfid, folder), indices in sorted(folder_indices.items()):
         if cfid in EXCLUDED_CFIDS:
             continue
-        m = re.match(r"^CharID_(\d+)(.*)$", folder)
-        if not m:
+        cid, entry = build_set_entry(cfid, folder, indices, folder_labels)
+        if cid is None:
             continue
-        cid = int(m.group(1))
-        suf = m.group(2)
-        if suf == "":
-            group = "默认"
-        elif suf == "_OLD":
-            group = "旧版"
-        else:
-            group = "组" + suf.lstrip("_-")
-
-        labels = folder_labels.get((cfid, folder), {})
-        char_sets[cid].append({
-            "cfid": cfid,
-            "folder": folder,
-            "group": group,
-            "count": count,
-            "labels": labels,
-        })
-        creator_sprites[cfid] += count
+        char_sets[cid].append(entry)
+        creator_sprites[cfid] += entry["count"]
         creator_chars[cfid].add(cid)
 
     CREATOR_OVERRIDES = {
@@ -400,10 +385,18 @@ def main():
     }
 
     catalog_path = os.path.join(PUBLIC_DIR, "data", "catalog.json")
+    labels_path = os.path.join(PUBLIC_DIR, "data", "labels.json")
     os.makedirs(os.path.dirname(catalog_path), exist_ok=True)
     with open(catalog_path, "w", encoding="utf-8") as f:
         json.dump(catalog, f, ensure_ascii=False, separators=(",", ":"))
     print(f"Wrote {catalog_path} ({os.path.getsize(catalog_path):,} bytes)")
+
+    labels_map = extract_labels_map(catalog, folder_labels)
+    with open(labels_path, "w", encoding="utf-8") as f:
+        json.dump(labels_map, f, ensure_ascii=False, separators=(",", ":"))
+    print(f"Wrote {labels_path} ({os.path.getsize(labels_path):,} bytes)")
+
+    sync_valid_sprites(os.path.dirname(os.path.abspath(__file__)))
 
     # Collect downloads: vendor + UI + fonts + schools + 149 avatars
     tasks = [
