@@ -39,7 +39,7 @@
 **① 静态前端（`public/`）** —— 看图和导出 100% 不依赖后端
 - `index.html`：骨架 + 顶栏 4 灯胶囊 + 6 层图床控制台 + 下载/遥测浮层 + 多模态窗；预加载 `Blueaka.woff2` 与 `data/catalog.json`，以 `<script type="module">` 加载 `js/app.js`、以 `js/seasonal/christmas-loader.js` 按日期窗口（12/1–12/28）按需加载圣诞模块
 - `css/style.css`：Schale Daylight Glass 风格、响应式 Bottom Sheet、桌面端容器 `contain` 与纯合成层动画
-- `js/app.js`（Phase 4 待拆模块）：**6 语言 i18n 内嵌**、同步浏览器语言检测（`navigator.languages`，默认 `en`，零首屏地理请求）、虚拟滚动网格（LRU 预载 + 离屏释放）、5 层自动 CDN 降级（r2.dev 已退役）、4-slot PNG Canvas 池、按需加载 `vendor/fflate.min.js` 流式 ZIP 打包、按需加载 `data/labels.json`、点赞、更新日志（`CHANGELOG_ENTRIES`）
+- `js/app.js` + `js/modules/*.js`（零构建原生 ES Modules）：主入口 `app.js`（~174 KB）+ `modulepreload` 预载 `modules/{i18n,telemetry}.js` + 按需懒加载 `modules/{changelog,credits-content,cdn-meta,celebration,particles}.js`；同步浏览器语言检测（`navigator.languages`，默认 `en`）、虚拟滚动网格（LRU 预载 + 离屏释放）、5 层自动 CDN 降级、4-slot PNG Canvas 池、按需 `fflate.min.js` 流式 ZIP、按需 `data/labels.json`（含失败可重试与切组水合）
 - `vendor/fflate.min.js`：浏览器端流式 ZIP（按需懒加载，不首屏阻塞；不要随意升级/替换）
 - `data/catalog.json` + `data/labels.json`：`catalog.json`（~103 KB）仅内联默认首屏 `CFID_1/CharID_175` 标签（零 CLS），其余 71 组标签拆入 `labels.json`（~81 KB）由 `ensureSetLabels()` 按需拉取；`update_catalog.py --apply` 自动同步生成两份文件与 `shared/valid_sprites.js`
 - `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 最新一天该行左侧琥珀圆点 0.26s 快闪，胶囊左侧琥珀点同速闪烁（**不再整颗胶囊双闪**）；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）

@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261209-03` / `app.js?v=20261209-03`（`type="module"`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `5c5c1c5e`（`v=20261209-03`）；账号唯一 Worker `kivotos-archive-api` Version `bdac7446-18ea-4d42-91a2-b5cb0af22950`
+- 线上版本：`style.css?v=20261209-05` / `app.js?v=20261209-05`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `60161460`（`v=20261209-05`）；账号唯一 Worker `kivotos-archive-api` Version `bdac7446-18ea-4d42-91a2-b5cb0af22950`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261209-03`；12 个核心静态文件 SHA256 逐字节一致，`/api/downloads`·`/api/likes`·`/api/geo`·`/api/download` 实测 200，2026-12-09 20:40 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261209-05`；首页/CSS/主入口与全部 7 个 ES 子模块 SHA256 逐字节一致，2026-12-09 21:02 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,14 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-09 21:02 · 批次 57：语言胶囊微调 + Phase 4 原生 ES Module 拆解 + Phase 5 工具链防毁损重构 + 全 5 阶段复盘修补（版本 `20261209-05`）
+- 完成了什么：
+  - **语言胶囊精修**：收紧 `.lang-cluster`（`min-height: 28px`），`.geo-badge` 改为 `18px` Flexbox 居中微徽标（`line-height: 1; letter-spacing: 0` 解决单汉字「简」偏斜与偏大），`#lang-select` 加 `field-sizing: content` 消除 `Auto` 右侧空白。
+  - **Phase 4（零构建 ES Module 拆解 & 死 CSS 清理）**：将单体 `app.js`（`313.7 KB → 173.8 KB`）拆为 7 个零循环依赖子模块：`modules/i18n.js` 与 `modules/telemetry.js` 通过 `<link rel="modulepreload">` 零瀑布流预载；`modules/changelog.js`（29 KB）、`credits-content.js`（21 KB）、`cdn-meta.js`（12 KB）、`celebration.js`（8 KB，音频解锁保持在同步点击手势内以兼容 iOS/Safari）、`particles.js`（6 KB，首帧 rAF 后加载）全部按需懒加载；合并重复的 `positionAnchoredPopover`、移除死 DOM 查找 `cdnModePill` 与 5 组无引用 `@keyframes`。
+  - **Phase 5（Python 数据管线安全化 & 仓库卫生）**：抽离公共库 `scripts/catalog_utils.py`，修复 `build_catalog.py` 原本丢失 `skip` 稀疏跳过数组、未拆 `labels.json`、未重建 `valid_sprites.js` 的高危数据毁损缺陷；修复 `sync_r2.py` 多线程写 `.cache/r2_done.txt` 未加 `MANIFEST_LOCK` 竞态；修复 `dev_server.py` 路径穿越前缀判断（改 `os.path.commonpath`）与 Windows `.js` ES Module MIME 头；清除根目录过期 `wrangler.toml` D1 绑定；统一 `README.md` `69,299` / 6 语口径。
+  - **全 5 阶段复盘修补（`cec421a`）**：抽查发现并修复 3 处懒加载标签边界隐患——切组胶囊点击补齐 `hydrateActiveSetLabels(set)`、虚拟网格 `datasetKey` 加入 `L0/L1` 标记确保标签到位后立即刷新缩略图文字、`ensureSetLabels` 遇临时网络失败不再缓存空 `{}` 以支持恢复后重试；同时单图/批量直存下载前同步等待 `ensureSetLabels` 确保文件名带情绪标签。
+- 验证与线上情况：`npm test` 9/9 套件 **573 passed, 0 failed**（直接 ESM `import()` 实测全部 7 个模块导出与渲染 + 真实 `fflate.min.js` 流式 `Zip`/`ZipPassThrough` 解压实测通过），`py_compile` 与 `update_catalog`/`gen_valid_sprites`/`sync_r2` `--check` 全过；提交 `69167c9` + `cec421a` 已推送并部署 Pages `60161460`，全 10 个核心 HTML/CSS/JS/模块 SHA256 逐字节一致。相对于基线 `1c92ae6`，非圣诞期首屏线上传输 `-52.8%`（`467.3 → 220.5 KB`）、首屏解析 JS `-45.1%`（`435.0 → 238.8 KB`）；圣诞期首屏线上传输 `-48.4%`、解析 JS `-24.4%`。
 
 ## 2026-12-09 20:40 · 批次 56：Phase 1–3 全栈性能优化、浏览器语言零网络检测、Worker 缓存根因修复与不变量测试体系（版本 `20261209-03`）
 - 完成了什么（零外观变化）：
