@@ -12,8 +12,8 @@
 - **是什么**：《碧蓝档案》非官方**表情差分归档站**。100% 纯静态 Pages 前端 + 独立 WAF 保护 API Worker（`ba-api.somethingnicehere.com`）+ D1，6.8 万张 WebP 走多级 CDN 容灾（r2.dev 层已于 2026-11-21 退役，实际自动链路 5 层）；浏览器内无损转透明 PNG、打包 ZIP。
 - **线上**：<https://kivotos-unofficial-expressions.pages.dev/>（纯静态 Cloudflare Pages `kivotos-unofficial-expressions`，`uses_functions=false`）+ API <https://ba-api.somethingnicehere.com>（Worker `kivotos-archive-api`，`workers_dev`/`preview_urls` 已关）
 - **仓库**：`cabal312512/kivotos-unofficial-expressions`（本目录，**已设为 private**），外加独立全量图床镜像仓库 `cabal312512/kivotos-expressions-mirror`
-- **规模**：68,406 张差分 / 145 名角色 / 357 个差分组 / 11 位作者 / 13 个学校 / 5 种语言（EN·JP·KR·简·繁）
-- **技术形态**：无构建、无框架、无 CI；本地有 Node 测试脚本（`scripts/*.test.js`，手动运行）。前端 = `public/`（纯静态）；后端 = `worker/src/*.js` 独立 API Worker + `shared/valid_sprites.js` 白名单（原 `functions/` 已删除）。
+- **规模**：69,299 张差分 / 145 名角色 / 359 个差分组 / 11 位作者 / 13 个学校 / 6 种语言（EN·JP·KR·ID·简·繁）
+- **技术形态**：无构建、无框架、无 CI；本地有 `npm test`（`scripts/run_tests.js` 运行 9 套件 565 项断言，含 `invariants.test.js`）。前端 = `public/`（纯静态，原生 `<script type="module">`）；后端 = `worker/src/*.js` 独立 API Worker + `shared/valid_sprites.js` 白名单（原 `functions/` 已删除）。
 
 ---
 
@@ -37,21 +37,21 @@
 ## 2. 架构（三层，别混）
 
 **① 静态前端（`public/`）** —— 看图和导出 100% 不依赖后端
-- `index.html` 690 行：骨架 + 顶栏 4 灯胶囊 + 6 层图床控制台 + 下载/遥测浮层 + 多模态窗
-- `css/style.css` 6,914 行：Schale Daylight Glass 风格、响应式 Bottom Sheet
-- `js/app.js` 单文件 IIFE：**5 语言 i18n 内嵌**、虚拟滚动网格、5 层自动 CDN 降级（r2.dev 已退役，控制台仍展示 6 行）、PNG/ZIP 导出、点赞、更新日志（`CHANGELOG_ENTRIES` 手写数组）
-- `vendor/fflate.min.js`：浏览器端 ZIP（不要升级/替换）
-- `data/catalog.json`：单行 minified JSON，前端唯一数据源
+- `index.html`：骨架 + 顶栏 4 灯胶囊 + 6 层图床控制台 + 下载/遥测浮层 + 多模态窗；预加载 `Blueaka.woff2` 与 `data/catalog.json`，以 `<script type="module">` 加载 `js/app.js`、以 `js/seasonal/christmas-loader.js` 按日期窗口（12/1–12/28）按需加载圣诞模块
+- `css/style.css`：Schale Daylight Glass 风格、响应式 Bottom Sheet、桌面端容器 `contain` 与纯合成层动画
+- `js/app.js`（Phase 4 待拆模块）：**6 语言 i18n 内嵌**、同步浏览器语言检测（`navigator.languages`，默认 `en`，零首屏地理请求）、虚拟滚动网格（LRU 预载 + 离屏释放）、5 层自动 CDN 降级（r2.dev 已退役）、4-slot PNG Canvas 池、按需加载 `vendor/fflate.min.js` 流式 ZIP 打包、按需加载 `data/labels.json`、点赞、更新日志（`CHANGELOG_ENTRIES`）
+- `vendor/fflate.min.js`：浏览器端流式 ZIP（按需懒加载，不首屏阻塞；不要随意升级/替换）
+- `data/catalog.json` + `data/labels.json`：`catalog.json`（~103 KB）仅内联默认首屏 `CFID_1/CharID_175` 标签（零 CLS），其余 71 组标签拆入 `labels.json`（~81 KB）由 `ensureSetLabels()` 按需拉取；`update_catalog.py --apply` 自动同步生成两份文件与 `shared/valid_sprites.js`
 - `CHANGELOG_ENTRIES`（`app.js` 内，最新在最上）：胶囊日期自动取**最新条目**；「新增差分」的那一行写成 `{ text: "…", red: true }` → 弹窗里红字 + 最新一天该行左侧琥珀圆点 0.26s 快闪，胶囊左侧琥珀点同速闪烁（**不再整颗胶囊双闪**）；若最新条目没有红字，胶囊自动恢复普通样式（纯 CSS 动效，`prefers-reduced-motion` 下自动关闭）
 
 **② 边缘后端（`worker/src/*.js` + `shared/valid_sprites.js`，自定义域 `ba-api.somethingnicehere.com`）**
 - `worker/wrangler.toml`：`name = "kivotos-archive-api"`、`workers_dev = false`、`preview_urls = false`、自定义域 `ba-api.somethingnicehere.com`、绑定 D1 `STATS_DB`。原 `functions/` 目录已删除，使 `*.pages.dev` 100% 纯静态。
-- `worker/src/cors.js`：精确 Origin / Referer 校验（主站 + `*.kivotos-unofficial-expressions.pages.dev` + localhost dev）、CORS 动态回显与零预检 `text/plain` POST 支持（前端 `app.js` 经 `API_BASE` / `apiUrl()` 在本地走相对 `/api/*`，线上直连 `https://ba-api.somethingnicehere.com`）。
-- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count + VALID_SPRITE_SKIPS` 的 **357 组 / 68,448 路径白名单**（含前导零拒绝与稀疏缺口过滤，消除 26 个跨作者同名目录冲突）；`update_catalog.py --apply` 会自动同步重建。
-- `geo.js`：`request.cf.country` → 语言；**未知国家 / 检测失败默认 `jp`（日语）**；仅允许 GET/HEAD/OPTIONS 与可选 `?country=`。**生产前端默认先调零成本的 `pages.dev/cdn-cgi/trace`**，仅当 trace 不可用或本地调试才回退 `API_BASE/api/geo`。
-- `likes.js`：单差分点赞，D1 `sprite_likes` + Edge Cache API（GET 20s 缓存、POST 自动 purge）+ 边缘缓存限流（20s 冷却 / 每 IP 每分钟 25 次）；GET/POST 均走白名单 `isValidSpritePath` 校验、严格 query 校验与惰性建表；**POST 强制允许 Origin 校验，拒绝空 Origin / 跨站请求**；前端另有 500ms 防抖。
-- `downloads.js`：全站累计导出计数，D1 `site_counters` + Edge Cache API（GET 15s 缓存、POST 自动 purge）；POST 单次 delta 上限 2000，**允许 Origin 校验 + 边缘限流 60 次/分/IP + delta 必须为 ≥1 数字（空 body → 400）**；GET/POST 均拒绝多余 query 参数且惰性建表。
-- `download.js`：仅供 App 内嵌浏览器用的附件代理（多上游依次尝试）；**白名单校验前置（假路径 0 次出站 fetch 直接 400）+ 严格 query 参数（仅 `path`/`name`）+ 仅允许 GET、拒绝跨站、放行 `navigate` 链接跳转、600 次/分/IP 边缘限流、8s 上游超时、文件名限长、已移除 r2.dev**
+- `worker/src/cors.js`：精确 Origin / Referer 校验、恒定输出 `Vary: Origin` 与 `Strict-Transport-Security`、提供 `cacheOriginFor(request)`（避免 `.local` 伪域触发 Edge Cache 5xx）、`runInBackground(ctx, promise)` 与流式限长 `readBoundedJson()`。
+- `shared/valid_sprites.js`（由 `scripts/gen_valid_sprites.py` 从 `catalog.json` 生成）：精确到 `CFID_x/folder -> count + VALID_SPRITE_SKIPS` 的 **359 组 / 69,299 路径白名单**（含前导零拒绝与稀疏缺口过滤）；`update_catalog.py --apply` 会自动同步重建。
+- `geo.js`：`request.cf.country` / `Accept-Language` → 语言；未知地区默认 `en`；`Cache-Control: private, max-age=300` + `Vary: Origin, Accept-Language`（线上前端已改为同步读 `navigator.languages`，不再在首屏请求 `/api/geo` 或 `/cdn-cgi/trace`）。
+- `likes.js`：单差分点赞，D1 `sprite_likes` + 真域名 Edge Cache（`ctx.waitUntil` 异步写/删，GET 20s 缓存，`!db` 返回 `no-store`）+ 边缘限流；POST 强制允许 Origin 校验。
+- `downloads.js`：全站累计导出计数，D1 `site_counters` + 真域名 Edge Cache（`ctx.waitUntil`）；POST 严检 `typeof delta === "number"`、单次上限 `5000`（覆盖优香单组 2,874）+ Origin 校验 + 60 次/分/IP 限流。
+- `download.js`：App 内嵌浏览器附件代理；白名单前置、非 OK 上游取消响应体、拒绝非 `image/*` 200 响应、保留 `Content-Length`、修复纯非 ASCII 文件名回退、`cf.cacheTtlByStatus`（200 缓 7d / 404 缓 60s / 5xx 不缓）。
 - ⚠️ HEAD 行为因接口而异：`/api/geo`、`/api/download` 返回 200；`/api/likes`、`/api/downloads` 返回 405。健康检查一律用 GET
 - ℹ️ Cloudflare 免费版 Cache Rules **不会在 Worker Custom Domain 之前执行**（实测无 `CF-Cache-Status`），因此由 Worker 内部 `caches.default` 保护 D1 读配额，由 Zone WAF 规则 4–5 在入口层先于 Worker 拦截恶意请求。
 

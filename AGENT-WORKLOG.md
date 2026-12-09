@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261129-01` / `app.js?v=20261129-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `2a876255`（`v=20261129-01`）；账号唯一 Worker `kivotos-archive-api` Version `f254dcd7-ebc7-43db-81c2-833a0f65b854`
+- 线上版本：`style.css?v=20261209-03` / `app.js?v=20261209-03`（`type="module"`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `5c5c1c5e`（`v=20261209-03`）；账号唯一 Worker `kivotos-archive-api` Version `bdac7446-18ea-4d42-91a2-b5cb0af22950`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261129-01`；首页与 css/js/字体/头像 SHA256 逐字节一致，2026-11-29 13:00 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261209-03`；12 个核心静态文件 SHA256 逐字节一致，`/api/downloads`·`/api/likes`·`/api/geo`·`/api/download` 实测 200，2026-12-09 20:40 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,19 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-09 20:40 · 批次 56：Phase 1–3 全栈性能优化、浏览器语言零网络检测、Worker 缓存根因修复与不变量测试体系（版本 `20261209-03`）
+- 完成了什么（零外观变化）：
+  - **Phase 1（测试与不变量）**：新增 [invariants.test.js](scripts/invariants.test.js)（205 项断言：全量 359 组 `catalog.json`↔`valid_sprites.js` 双射、`skip` 越界/唯一性、默认 `cid=175/CFID_1/35`、6 语 I18N 键与占位符对齐、`labels.json` 拆分一致性、`detectBrowserLanguage` 矩阵、零内联 `on*=` 事件属性、`_headers` CSP/COOP）与统一入口 [run_tests.js](scripts/run_tests.js)（`npm test` 跑全 9 套件 565 项断言）；补强 `downloads`/`likes`/`download_proxy` 单测。
+  - **Phase 2（Worker 生产故障根治 + `_headers`）**：根治 Cloudflare Analytics 中 `169,626` 次 `cache.local` + `3,299` 次 `rate.local` 5xx（将 `.local` 伪域换为真实请求源 `cacheOriginFor(request)` + `/__cache`·`/__rate`，并通过 `ctx.waitUntil` 异步写入）；全响应恒定追加 `Vary: Origin` 与 `Strict-Transport-Security`；`readBoundedJson` 升级流式字节上限；`downloads` 上限 `2000 → 5000`（覆盖优香 2,874）且严检 `typeof delta === "number"`；`download` 代理取消非 OK 上游流、拦截 `200 text/html`、保留 `Content-Length`、修复纯中文名 ASCII 回退；`geo` 修正为 `Cache-Control: private, max-age=300` + `Vary: Accept-Language`；`public/_headers` 补齐 `/`·`/index.html` `must-revalidate`、`/vendor/*` `immutable`、`/css/*`·`/js/*` 7d+SWR、COOP 与无 `'unsafe-inline'` `script-src` 的严格 CSP（同步移除 `app.js` 两处内联 `onclick` 改事件委托）。
+  - **Phase 3（前端加载/内存/CSS/圣诞模块极致优化）**：`update_catalog.py` 将 71 组非首屏标签拆入按需加载的 `public/data/labels.json`（仅首屏 `CFID_1/CharID_175` 内联零 CLS，`catalog.json` `184.2 KB → 103.4 KB`）；自动语言检测改为零网络阻塞同步读取 `navigator.languages`（默认英语，无首屏 `/cdn-cgi/trace` 或 `/api/geo` 请求）；`app.js` 升级原生 `<script type="module">` + `document.readyState` 安全启动；清理 18 个死 I18N 键；`fflate.min.js`（32 KB）改为 ZIP 按需加载（`ensureFflate`）；新增 `christmas-loader.js`（890 B）在 12/1–12/28 外跳过拉取 ~86 KB 圣诞脚本；二次瘦身创作者头像（`205 → 72 KB`）、`favicon.jpg`（`39 → 13 KB`）、`xmas-green-hat.webp`（`12 → 4.5 KB`）并预加载 `Blueaka.woff2`；修复移动单图冗余 `dataUrl` 泄漏、复用 4-slot PNG Canvas 池、流式 `fflate.Zip` 打包、虚拟网格回收清空 `img.src` + LRU 预载缓存、`#confetti-canvas` 归零、弹窗打开时暂停 `#bg-particles` 与圣诞画布 rAF、修复移动/平板 `backdrop-filter` 优先级泄漏、桌面容器 `contain`、圣诞音频切后台 `suspend()` 及跨窗口停音。
+  - **后续待办（未动，待用户确认）**：Phase 4（`app.js` 按原生 ES Module 拆分为清晰子模块）与 Phase 5（Python 数据管线公共库整理与旧脚本清理）。
+- 关键文件/组件：`worker/src/{index,cors,downloads,likes,download,geo}.js`、`public/_headers`、`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/seasonal/{christmas-loader,christmas-fx,christmas-sound}.js`、`public/data/{catalog,labels}.json`、`scripts/{update_catalog.py,run_tests.js,invariants.test.js,*_api.test.js,ui_sharp_panels.test.js}`、`package.json`。
+- 验证与线上情况：`npm test` 9/9 套件 **565 passed, 0 failed**，`node --check` 与 `update_catalog --check` / `gen_valid_sprites --check` 全过；提交 `6ebc0fc` 已推送并部署 Worker `bdac7446-18ea-4d42-91a2-b5cb0af22950` 与 Pages `5c5c1c5e`，线上 12 个核心静态产物 SHA256 逐字节一致、CSP/COOP/Cache-Control 生效，`/api/downloads`（`423,760`）·`/api/likes`·`/api/geo`·`/api/download` 均 200 且带 `Vary: Origin` 与 HSTS。
+
+## 2026-12-09 19:00 · 批次 55：上游新增 893 张差分同步（美代 & 阳葵）+ 默认兜底英语 + 12 月圣诞互动上线（版本 `20261209-02`）
+- 完成了什么：12 月初上线圣诞飘雪/可点爆道具/全曲 WebAudio 音乐会与绿卡圣诞帽（`public/js/seasonal/`）；将未识别地区/异常默认兜底语言改为英语（`ec8a6a5`）；同步上游 `ggg555ttt/MoeTalk` (`b03b36b8`) 新增 `893` 张 `CFID_6` 差分（樱井美代 `CharID_250-352` +182、明星阳葵 `CharID_99-353` +711，V4 筛查 0 张官方原图重复），同步镜像仓库（`35c73f07f`）、本地源、R2（893/893）、`catalog.json`（`69,299` 张 / `359` 组 / `145` 角色 / `11` 作者）、`valid_sprites.js` 与 6 语更新日志（`1c92ae6` 精简为单条新增差分公告）。
+- 验证与线上情况：全量同步与线上抽样核验通过（`OVERALL_LIVE_VERIFICATION_PASS = True`）。
 
 ## 2026-11-29 13:00 · 批次 54：桌面端滚动掉帧根治 + 字体/图片极致瘦身与加载优化（版本 `20261129-01`）
 - 完成了什么：全链路排查并落地 8 项性能与滚动掉帧优化（零外观破坏）：① 移除 `.top-nav.glass-panel`、`.stage-arrow`、`.stage-kbd-tip` 的高开销 `backdrop-filter`（微调高白不透明度保持观感一致）；② 新增轻量 `initPageScrollGuard()` 被动滚动守卫，页面滚动期间自动暂停 `#bg-particles` 重绘与 `.char-card` 3D 悬停 `getBoundingClientRect()` 计算（停滑 `140ms` 后自动恢复），并给 `#bg-particles` 独立分层、去除 `.hexa-pattern` `mix-blend-mode: multiply`；③ 移除 `.char-card` 滚动唤醒时的 `cardReveal` 动画与 `.char-school-dot img` 无意义的 `mix-blend-mode: multiply`，升级 `contain-intrinsic-size: auto 165px auto 215px` 并补齐卡片头像尺寸与首屏优先级；④ `Blueaka.woff2` 子集化为 Basic Latin ASCII（`5,762.8 KB → 7.4 KB`，原件备份于 `.cache/perf_backup_20261129/`），11 张超大创作者头像统一压缩至 `256×256`（`1,107 KB → 202 KB`），`maintainer.jpg` 压至 `160×160`（`8.9 KB`），`hexa_back_01.webp` 压至 `720×318`（`3.6 KB`）；⑤ `index.html` 预加载 `data/catalog.json` 并为 `fflate.min.js`/`app.js` 添加 `defer`，非关键初始化错峰至下一帧；⑥ 将 `pulseCue`/`shimmer`/`spritePop` 全部改为纯合成层 `opacity` 动画，新增 `2026-11-29` 6 语更新日志，版本升至 `20261129-01`。
