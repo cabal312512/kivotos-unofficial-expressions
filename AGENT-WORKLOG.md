@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261209-05` / `app.js?v=20261209-05`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `60161460`（`v=20261209-05`）；账号唯一 Worker `kivotos-archive-api` Version `bdac7446-18ea-4d42-91a2-b5cb0af22950`
+- 线上版本：`style.css?v=20261212-01` / `app.js?v=20261212-01`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `31c0a69a`（`v=20261212-01`）；账号唯一 Worker `kivotos-archive-api` Version `bdac7446-18ea-4d42-91a2-b5cb0af22950`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261209-05`；首页/CSS/主入口与全部 7 个 ES 子模块 SHA256 逐字节一致，2026-12-09 21:02 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261212-01`；首页/CSS/主入口与全部 7 个 ES 子模块 SHA256 逐字节一致，2026-12-12 20:29 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-12 20:29 · 批次 58：首次下载版权与使用确认浮层 + 提示卡精简 + 12.12 更新日志（版本 `20261212-01`）
+- 完成了什么：新增小巧夏莱直角 HUD 首次下载确认弹窗 `#download-confirm-modal`（6 语全量适配，覆盖单图下载/`D` 快捷键、整组 ZIP、多选直接批量、多选 ZIP 全部 4 类下载入口），基于页面内存状态每次访问仅首次弹出；确认点击内同步解锁音频并立即放行待下载任务，取消/`Esc`/点遮罩/跳转完整声明均不标记已确认；弹窗纳入 `isAnyOverlayModalOpen()` 与 `particles.js` 暂停后台 rAF 并补齐全端响应式排版；同步将弹窗与主页 `MEMO // 01` 提示卡括号示例统一精简为「如 MoeTalk / MomoTalk 剧场、二创视频或图文等」（CSS Grid `align-items: stretch` 保证三栏等高不挤压中间绿卡）；新增 `2026-12-12` 更新日志（「更新了一下。」）并同步 `LATEST_CHANGELOG_META` 与 `12.12` 胶囊徽标。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/{i18n,changelog}.js`、`scripts/{changelog_pill,invariants,ui_sharp_panels}.test.js`。
+- 验证与线上情况：`npm test` 9/9 套件 **574 passed, 0 failed**，`node --check` 全部通过；提交 `557711c` 已推送并部署 Pages `31c0a69a`，线上 10 个核心静态文件 SHA256 逐字节一致、`/api/downloads` 200 正常。
 
 ## 2026-12-09 21:02 · 批次 57：语言胶囊微调 + Phase 4 原生 ES Module 拆解 + Phase 5 工具链防毁损重构 + 全 5 阶段复盘修补（版本 `20261209-05`）
 - 完成了什么：
