@@ -42,7 +42,7 @@ export const I18N = {
     creatorNewsDesc: "About {pct}% of the images in this archive come from this artist — follow him on X for the latest updates!",
     creatorNewsCta: "Follow on X",
     spotlightCreditNotice:
-      "When using these images for more formal public submissions (such as MoeTalk/MomoTalk skits, comic dubs, hand-drawn PVs, or lore/guide videos), please credit the corresponding artist in the description, credits, or pinned comment.",
+      "When using these images for more formal public submissions (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the corresponding artist in the description, credits, or pinned comment.",
     spotlightHint: "Click a creator card to filter their students · Visit homepages to support them",
     scrollCue: "Swipe / ‹ ›",
     creatorBubble: "Switch expression creator",
@@ -139,6 +139,17 @@ export const I18N = {
     cdnRetryBtn: "Re-probe",
     cdnRestorePrimaryBtn: "Restore Primary",
     cdnRouteManualTip: "Tip: If loading or downloads fail, tap any healthy node to switch routes manually.",
+    dlConfirmTitle: "Usage & Copyright Notice",
+    dlConfirmUsageTag: "Attribution & Usage",
+    dlConfirmUsageBody:
+      "For formal public posts (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the original artist in the description, credits, or pinned comment. Non-profit fan use only — commercial resale, AI training, and unlawful use are strictly prohibited.",
+    dlConfirmIpTag: "Official IP Disclaimer",
+    dlConfirmIpBody:
+      "All official intellectual property of Blue Archive belongs exclusively to NEXON Games & Yostar. Sprites here are unofficial community fan works — not official assets and unaffiliated with the rights holders; please follow official fan-creation guidelines.",
+    dlConfirmOnceNote: "Shown once per visit",
+    dlConfirmFullTerms: "Full Terms & Creators",
+    dlConfirmCancel: "Cancel",
+    dlConfirmProceed: "Agree & Download",
   },
   jp: {
     brandTag: "表情差分アーカイブ",
@@ -181,7 +192,7 @@ export const I18N = {
     creatorNewsDesc: "当サイトの画像の約 {pct}% はこの作家さんの作品です！X でフォローして最新情報をチェック。",
     creatorNewsCta: "X でフォロー",
     spotlightCreditNotice:
-      "これらの画像をより本格的な公開投稿に利用する際（MoeTalk / MomoTalk 動画、手描きアニメ・MAD、アテレコ・ボイスドラマ、解説・攻略動画、二次創作漫画など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
+      "これらの画像をより本格的な公開投稿に利用する際（MoeTalk / MomoTalk 劇場・二次創作動画・記事など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
     spotlightHint: "カードをクリックで生徒を絞り込み · リンクから制作者ページへ移動",
     scrollCue: "左右スクロール ‹ ›",
     creatorBubble: "ここで制作者を切替",
@@ -278,6 +289,17 @@ export const I18N = {
     cdnRetryBtn: "再計測",
     cdnRestorePrimaryBtn: "第1経路へ戻す",
     cdnRouteManualTip: "ヒント：画像の読み込みや保存が不安定な場合は、利用可能なノードから手動で回線を切替えられます。",
+    dlConfirmTitle: "利用規約・著作権のご確認",
+    dlConfirmUsageTag: "クレジット表記と利用範囲",
+    dlConfirmUsageBody:
+      "MoeTalk / MomoTalk 劇場・二次創作動画・記事などの公開投稿に用いる際は、概要欄やクレジット、固定コメント等に原作者を明記してください。非営利の二次創作限定とし、商用転売・AI学習・違法利用を固く禁じます。",
+    dlConfirmIpTag: "公式 IP 免責事項",
+    dlConfirmIpBody:
+      "『ブルーアーカイブ』の公式知的財産権は NEXON Games および Yostar に独占帰属します。収録差分はコミュニティ制作者による非公式二次創作であり、公式素材・公式提携ではありません。公式二次創作ガイドラインを遵守してください。",
+    dlConfirmOnceNote: "1 回の訪問につき初回のみ表示",
+    dlConfirmFullTerms: "詳細な規約・制作者一覧",
+    dlConfirmCancel: "キャンセル",
+    dlConfirmProceed: "同意してダウンロード",
   },
   kr: {
     brandTag: "표정 아카이브",
@@ -319,7 +341,7 @@ export const I18N = {
     creatorNewsDesc: "이 아카이브 이미지의 약 {pct}%가 이 작가님의 작품입니다! X에서 팔로우하고 최신 소식을 확인하세요.",
     creatorNewsCta: "X에서 팔로우",
     spotlightCreditNotice:
-      "이 이미지를 보다 본격적인 공개 투고에 사용할 때(MoeTalk/MomoTalk 극장, 손그림 PV·매드무비, 더빙/보이스 드라마, 공략·스토리 영상, 창작 만화 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
+      "이 이미지를 보다 본격적인 공개 투고에 사용할 때(MoeTalk / MomoTalk 극장, 팬 영상, 게시글 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
     spotlightHint: "카드를 클릭하면 해당 제작자의 학생을 필터링합니다",
     scrollCue: "좌우 스크롤 ‹ ›",
     creatorBubble: "여기서 제작자 전환",
@@ -416,6 +438,17 @@ export const I18N = {
     cdnRetryBtn: "재측정",
     cdnRestorePrimaryBtn: "기본 경로 복귀",
     cdnRouteManualTip: "안내: 이미지 로드나 다운로드가 불안정할 경우 사용 가능한 노드를 눌러 수동으로 경로를 전환할 수 있습니다.",
+    dlConfirmTitle: "이용 안내 및 저작권 확인",
+    dlConfirmUsageTag: "출처 표기 및 이용 범위",
+    dlConfirmUsageBody:
+      "MoeTalk / MomoTalk 극장·팬 영상·게시글 등 공개 게시물에 사용 시 설명란·크레딧·고정 댓글 등에 원작자를 표기해 주세요. 비영리 2차 창작 전용이며 상업적 판매·AI 학습·불법 이용을 엄격히 금지합니다.",
+    dlConfirmIpTag: "공식 IP 면책 조항",
+    dlConfirmIpBody:
+      "『블루 아카이브』의 모든 공식 지식재산권은 NEXON Games 및 Yostar에 독점 귀속됩니다. 수록 차분은 커뮤니티 제작자의 비공식 2차 창작물로 공식 리소스나 제휴가 아니며, 공식 2차 창작 가이드라인을 준수해 주세요.",
+    dlConfirmOnceNote: "방문당 최초 1회만 표시",
+    dlConfirmFullTerms: "전체 약관 및 제작자 목록",
+    dlConfirmCancel: "취소",
+    dlConfirmProceed: "동의하고 다운로드",
   },
   zh_cn: {
     brandTag: "拓展差分档案馆",
@@ -457,7 +490,7 @@ export const I18N = {
     creatorNewsDesc: "本站 {pct}% 的图片都出自他手！快去关注他，第一时间看到老师的最新动态。",
     creatorNewsCta: "前往 X 关注",
     spotlightCreditNotice:
-      "若将这些图片用于较正式的公开投稿（如 MoeTalk/MomoTalk 剧场、手书动画、配音小剧场、有声漫画、剧情/攻略视频或同人长漫画等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
+      "若将这些图片用于较正式的公开投稿（如 MoeTalk / MomoTalk 剧场、二创视频或图文等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
     spotlightHint: "点击卡片即可筛选该作者绘制的角色",
     scrollCue: "可左右滑动 ‹ ›",
     creatorBubble: "点此切换差分作者",
@@ -554,6 +587,17 @@ export const I18N = {
     cdnRetryBtn: "重新探测",
     cdnRestorePrimaryBtn: "切回主链路",
     cdnRouteManualTip: "提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。",
+    dlConfirmTitle: "使用须知与版权确认",
+    dlConfirmUsageTag: "署名与使用规范",
+    dlConfirmUsageBody:
+      "若用于较正式的公开投稿（如 MoeTalk / MomoTalk 剧场、二创视频或图文等），请在简介、片尾或置顶评论注明原作者来源。仅供非盈利同人使用，严禁商用转售、AI 训练或任何非法用途。",
+    dlConfirmIpTag: "官方版权免责声明",
+    dlConfirmIpBody:
+      "《碧蓝档案（Blue Archive）》所有官方知识产权均独家归属 NEXON Games 与 Yostar。本站差分均为社区画师非官方二创，非游戏官方素材且与官方无授权或隶属关系，使用时请遵守官方二创指导方针。",
+    dlConfirmOnceNote: "本次访问仅提示一次",
+    dlConfirmFullTerms: "查看完整声明与作者",
+    dlConfirmCancel: "取消",
+    dlConfirmProceed: "已知晓，继续下载",
   },
   zh_tw: {
     brandTag: "擴展差分檔案館",
@@ -595,7 +639,7 @@ export const I18N = {
     creatorNewsDesc: "本站 {pct}% 的圖片都出自他手！快去追蹤他，第一時間看到老師的最新動態。",
     creatorNewsCta: "前往 X 追蹤",
     spotlightCreditNotice:
-      "若將這些圖片用於較正式的公開投稿（如 MoeTalk/MomoTalk 劇場、手書動畫、配音小劇場、有聲漫畫、劇情/攻略影片或同人長漫畫等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
+      "若將這些圖片用於較正式的公開投稿（如 MoeTalk / MomoTalk 劇場、二創影片或圖文等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
     spotlightHint: "點擊卡片篩選該作者繪製的角色 · 點擊主頁連結支持作者",
     scrollCue: "可左右滑動 ‹ ›",
     creatorBubble: "點此切換差分作者",
@@ -692,6 +736,17 @@ export const I18N = {
     cdnRetryBtn: "重新探測",
     cdnRestorePrimaryBtn: "切回主鏈路",
     cdnRouteManualTip: "提示：若圖片載入或匯出下載異常，可點擊任意可用節點手動切換備用鏈路。",
+    dlConfirmTitle: "使用須知與版權確認",
+    dlConfirmUsageTag: "署名與使用規範",
+    dlConfirmUsageBody:
+      "若用於較正式的公開投稿（如 MoeTalk / MomoTalk 劇場、二創影片或圖文等），請在簡介、片尾或置頂留言註明原作者來源。僅供非營利同人使用，嚴禁商用轉售、AI 訓練或任何非法用途。",
+    dlConfirmIpTag: "官方版權免責聲明",
+    dlConfirmIpBody:
+      "《蔚藍檔案（Blue Archive）》所有官方智慧財產權均獨家歸屬 NEXON Games 與 Yostar。本站差分均為社群畫師非官方二創，非遊戲官方素材且與官方無授權或隸屬關係，使用時請遵守官方二創指導方針。",
+    dlConfirmOnceNote: "本次造訪僅提示一次",
+    dlConfirmFullTerms: "查看完整聲明與作者",
+    dlConfirmCancel: "取消",
+    dlConfirmProceed: "已知悉，繼續下載",
   },
   id: {
     brandTag: "ARSIP EKSPRESI",
@@ -733,7 +788,7 @@ export const I18N = {
     creatorNewsDesc: "Sekitar {pct}% gambar di arsip ini merupakan karyanya — ikuti beliau di X untuk pembaruan terbaru!",
     creatorNewsCta: "Ikuti di X",
     spotlightCreditNotice:
-      "Saat menggunakan gambar ini untuk unggahan publik yang lebih formal (seperti video MoeTalk/MomoTalk, dubbing komik, PV gambar tangan, atau video panduan/lore), mohon cantumkan kredit kreator aslinya di deskripsi, kredit akhir, atau komentar tersemat.",
+      "Saat menggunakan gambar ini untuk unggahan publik yang lebih formal (seperti drama MoeTalk / MomoTalk, video fan, atau artikel bergambar), mohon cantumkan kredit kreator aslinya di deskripsi, kredit akhir, atau komentar tersemat.",
     spotlightHint: "Klik kartu kreator untuk menyaring murid karyanya · Kunjungi halaman mereka untuk mendukung",
     scrollCue: "Geser / ‹ ›",
     creatorBubble: "Ganti kreator ekspresi",
@@ -830,6 +885,17 @@ export const I18N = {
     cdnRetryBtn: "Uji Ulang",
     cdnRestorePrimaryBtn: "Kembali ke Utama",
     cdnRouteManualTip: "Tips: Jika gambar gagal dimuat atau diunduh, ketuk node lain yang sehat untuk berpindah jalur secara manual.",
+    dlConfirmTitle: "Ketentuan Penggunaan & Hak Cipta",
+    dlConfirmUsageTag: "Kredit & Batas Penggunaan",
+    dlConfirmUsageBody:
+      "Untuk unggahan publik formal (seperti drama MoeTalk / MomoTalk, video fan, atau artikel bergambar), cantumkan kredit kreator aslinya di deskripsi, kredit akhir, atau komentar tersemat. Khusus fan-work non-profit — dilarang untuk jual beli komersial, pelatihan AI, atau tujuan ilegal.",
+    dlConfirmIpTag: "Penafian Hak Cipta Resmi",
+    dlConfirmIpBody:
+      "Seluruh hak kekayaan intelektual resmi Blue Archive sepenuhnya milik NEXON Games & Yostar. Gambar di sini adalah karya penggemar tidak resmi dari komunitas — bukan aset resmi maupun berafiliasi dengan pihak resmi; harap patuhi pedoman fan-work resmi.",
+    dlConfirmOnceNote: "Ditampilkan sekali per kunjungan",
+    dlConfirmFullTerms: "Lihat Ketentuan Lengkap",
+    dlConfirmCancel: "Batal",
+    dlConfirmProceed: "Setuju & Unduh",
   },
 };
 
@@ -876,9 +942,9 @@ export const PLAT_ICON_SVGS = {
 };
 
 export const LATEST_CHANGELOG_META = {
-  iso: "2026-12-09",
-  label: "12.09",
-  hasNewSprites: true,
+  iso: "2026-12-12",
+  label: "12.12",
+  hasNewSprites: false,
 };
 
 export function mapCountryToLang(countryCode) {

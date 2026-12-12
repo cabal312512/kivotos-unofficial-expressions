@@ -249,6 +249,15 @@ async function main() {
     app.includes("if (!map) return {};"),
     true
   );
+  check("first-download confirmation modal wired once-per-visit across all 4 download entry points",
+    html.includes('id="download-confirm-modal"') &&
+    app.includes("downloadNoticeConfirmed: false") &&
+    app.includes("function confirmDownloadAndProceed()") &&
+    (app.match(/if \(!state\.downloadNoticeConfirmed\)/g) || []).length === 4 &&
+    app.includes("els.downloadConfirmModal && !els.downloadConfirmModal.classList.contains") &&
+    !app.includes('localStorage.setItem("kea_dl_confirm'),
+    true
+  );
 
   // 10. ES Module version & path integrity (modulepreload + static/dynamic imports)
   const verMatch = app.match(/const MODULE_VER = "([^"]+)"/);

@@ -2,6 +2,25 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-12",
+    title: {
+      zh_cn: "更新了一下",
+      zh_tw: "更新了一下",
+      en: "Quick Update",
+      jp: "ちょっとした更新",
+      kr: "소소한 업데이트",
+      id: "Pembaruan Kecil",
+    },
+    items: {
+      zh_cn: ["更新了一下。"],
+      zh_tw: ["更新了一下。"],
+      en: ["Made a quick update."],
+      jp: ["少し更新しました。"],
+      kr: ["소소하게 업데이트했습니다."],
+      id: ["Pembaruan kecil."],
+    },
+  },
+  {
     date: "2026-12-09",
     title: {
       zh_cn: "美代与日鞠新增 893 张差分 · 全站性能深度重构",

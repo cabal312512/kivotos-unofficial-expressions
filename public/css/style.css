@@ -9267,3 +9267,317 @@ body {
 .inspector-pane.hud-frame::after {
   display: none;
 }
+
+
+/* ==================== First-Download Usage & Copyright Confirm Modal ==================== */
+.modal-card.dl-confirm-card {
+  position: relative;
+  width: min(432px, calc(100vw - 24px));
+  max-width: 432px;
+  max-height: min(88dvh, 600px);
+  padding: 0 !important;
+  gap: 0;
+  border-radius: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 250, 255, 0.97) 100%);
+  border: 1px solid rgba(18, 138, 250, 0.28);
+  box-shadow:
+    0 28px 66px -32px rgba(8, 34, 74, 0.52),
+    inset 0 1px 0 #ffffff;
+}
+
+.dl-confirm-card.hud-frame::after {
+  display: none;
+}
+
+.modal-card.dl-confirm-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00aeef 0%, #128afa 58%, rgba(18, 138, 250, 0) 100%);
+  pointer-events: none;
+}
+
+.dl-confirm-card .dl-confirm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid rgba(18, 138, 250, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(240, 248, 255, 0.2));
+  flex-shrink: 0;
+}
+
+.dl-confirm-heading {
+  min-width: 0;
+}
+
+.dl-confirm-card .dl-confirm-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #0b6fb8;
+  line-height: 1.2;
+}
+
+.dl-confirm-dot {
+  width: 5px;
+  height: 5px;
+  background: #00aeef;
+  box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.18);
+  flex-shrink: 0;
+}
+
+.dl-confirm-card .dl-confirm-header h2 {
+  margin: 3px 0 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.dl-confirm-card .close-modal-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 0 !important;
+  border: 1px solid rgba(18, 138, 250, 0.24);
+  background: rgba(255, 255, 255, 0.94);
+  color: #0b6fb8;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.dl-confirm-card .close-modal-btn:hover {
+  background: #00aeef;
+  border-color: #00aeef;
+  color: #ffffff;
+}
+
+.dl-confirm-body {
+  padding: 12px 16px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  flex: 1 1 auto;
+}
+
+.dl-confirm-block {
+  position: relative;
+  padding: 9px 11px 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 249, 255, 0.78) 100%);
+  border: 1px solid rgba(18, 138, 250, 0.17);
+  border-left: 2.5px solid #00aeef;
+}
+
+.dl-confirm-block.is-ip {
+  border-left-color: #4f78b8;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 248, 254, 0.8) 100%);
+}
+
+.dl-confirm-block-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.dl-confirm-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  min-width: 20px;
+  padding: 0 4px;
+  background: #00aeef;
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.dl-confirm-block.is-ip .dl-confirm-num {
+  background: #3b63a3;
+}
+
+.dl-confirm-block-head h3 {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.dl-confirm-block p {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.56;
+  color: var(--ink-secondary);
+}
+
+.dl-confirm-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 2px;
+  flex-wrap: wrap;
+}
+
+.dl-confirm-once-note {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #647c9e;
+  line-height: 1.3;
+}
+
+.dl-confirm-terms-link {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: inherit;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #0b6fb8;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: color 0.14s ease;
+}
+
+.dl-confirm-terms-link:hover {
+  color: #00aeef;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dl-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 16px 14px;
+  border-top: 1px solid rgba(18, 138, 250, 0.14);
+  background: rgba(246, 251, 255, 0.72);
+  flex-shrink: 0;
+}
+
+.dl-confirm-cancel-btn {
+  border-radius: 0 !important;
+  min-height: 34px;
+  padding: 6px 14px;
+  border: 1px solid rgba(18, 138, 250, 0.26);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+
+.dl-confirm-cancel-btn:hover {
+  border-color: rgba(18, 138, 250, 0.48);
+  color: var(--ink-primary);
+  background: #f5faff;
+}
+
+.dl-confirm-actions .dl-confirm-proceed-btn {
+  border-radius: 0 !important;
+  min-height: 34px;
+  padding: 6px 16px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dl-confirm-card button:focus-visible {
+  outline: 2px solid #00aeef;
+  outline-offset: 1px;
+}
+
+@media (max-width: 679px) {
+  .modal-card.dl-confirm-card {
+    width: calc(100vw - 20px);
+    max-width: 400px;
+    max-height: 90dvh;
+  }
+
+  .dl-confirm-card .dl-confirm-header {
+    padding: 11px 13px 9px;
+  }
+
+  .dl-confirm-card .dl-confirm-header h2 {
+    font-size: 0.9rem;
+  }
+
+  .dl-confirm-body {
+    padding: 10px 13px 8px;
+    gap: 8px;
+  }
+
+  .dl-confirm-block {
+    padding: 8px 10px 9px;
+  }
+
+  .dl-confirm-block-head h3 {
+    font-size: 0.74rem;
+  }
+
+  .dl-confirm-block p {
+    font-size: 0.72rem;
+    line-height: 1.52;
+  }
+
+  .dl-confirm-actions {
+    padding: 9px 13px 12px;
+    gap: 7px;
+  }
+
+  .dl-confirm-cancel-btn {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 7px 13px;
+  }
+
+  .dl-confirm-actions .dl-confirm-proceed-btn {
+    flex: 1 1 auto;
+    min-height: 38px;
+    justify-content: center;
+    padding: 7px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .dl-confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dl-confirm-cancel-btn,
+  .dl-confirm-actions .dl-confirm-proceed-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

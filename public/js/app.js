@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261209-06";
+} from "./modules/i18n.js?v=20261212-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261209-06";
+} from "./modules/telemetry.js?v=20261212-01";
 
-const MODULE_VER = "20261209-06";
+const MODULE_VER = "20261212-01";
 
 (() => {
   "use strict";
@@ -90,10 +90,12 @@ const MODULE_VER = "20261209-06";
     likeClickTimestamps: [],
     telemetrySnapshot: null,
     cdnChainDown: false,
+    downloadNoticeConfirmed: false,
   };
 
   const els = {};
   const preloadCache = new Map();
+  let pendingDownloadAction = null;
   let lastGridSignature = "";
   let lastDatasetKey = "";
   let lastSpacerHeight = -1;
@@ -190,7 +192,8 @@ const MODULE_VER = "20261209-06";
       (els.changelogModal && !els.changelogModal.classList.contains("hidden")) ||
       (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
       (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) ||
-      (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden"))
+      (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden")) ||
+      (els.downloadConfirmModal && !els.downloadConfirmModal.classList.contains("hidden"))
     );
   }
 
@@ -2664,7 +2667,39 @@ const MODULE_VER = "20261209-06";
     els.creditToast.classList.remove("hidden");
   }
 
+  function closeDownloadConfirmModal() {
+    pendingDownloadAction = null;
+    if (els.downloadConfirmModal) els.downloadConfirmModal.classList.add("hidden");
+  }
+
+  function openDownloadConfirmModal(actionFn) {
+    pendingDownloadAction = actionFn;
+    if (!els.downloadConfirmModal) {
+      state.downloadNoticeConfirmed = true;
+      const fn = pendingDownloadAction;
+      pendingDownloadAction = null;
+      if (typeof fn === "function") fn();
+      return;
+    }
+    els.downloadConfirmModal.classList.remove("hidden");
+    requestAnimationFrame(() => {
+      if (els.confirmDownloadProceedBtn) els.confirmDownloadProceedBtn.focus();
+    });
+  }
+
+  function confirmDownloadAndProceed() {
+    const action = pendingDownloadAction;
+    state.downloadNoticeConfirmed = true;
+    closeDownloadConfirmModal();
+    unlockAudio();
+    if (typeof action === "function") action();
+  }
+
   async function downloadCurrentSprite() {
+    if (!state.downloadNoticeConfirmed) {
+      openDownloadConfirmModal(() => downloadCurrentSprite());
+      return;
+    }
     unlockAudio();
     const ch = getActiveChar();
     const set = getActiveSet();
@@ -2832,6 +2867,10 @@ const MODULE_VER = "20261209-06";
   }
 
   async function downloadActiveSetZip() {
+    if (!state.downloadNoticeConfirmed) {
+      openDownloadConfirmModal(() => downloadActiveSetZip());
+      return;
+    }
     unlockAudio();
     const ch = getActiveChar();
     const set = getActiveSet();
@@ -2870,6 +2909,11 @@ const MODULE_VER = "20261209-06";
   }
 
   async function downloadBasketZip() {
+    if (!state.basket.size) return;
+    if (!state.downloadNoticeConfirmed) {
+      openDownloadConfirmModal(() => downloadBasketZip());
+      return;
+    }
     unlockAudio();
     const items = Array.from(state.basket.values());
     if (!items.length) return;
@@ -2907,6 +2951,11 @@ const MODULE_VER = "20261209-06";
   }
 
   async function downloadBasketDirect() {
+    if (!state.basket.size) return;
+    if (!state.downloadNoticeConfirmed) {
+      openDownloadConfirmModal(() => downloadBasketDirect());
+      return;
+    }
     unlockAudio();
     const items = Array.from(state.basket.values());
     if (!items.length) return;
@@ -3486,6 +3535,7 @@ const MODULE_VER = "20261209-06";
             els.downloadsPopover,
             els.netStatusPopover,
             els.saveSheetModal,
+            els.downloadConfirmModal,
           ],
         });
       })
@@ -4195,6 +4245,26 @@ const MODULE_VER = "20261209-06";
     els.creditsModal.addEventListener("click", (e) => {
       if (e.target === els.creditsModal) closeModal();
     });
+    if (els.confirmDownloadProceedBtn) {
+      els.confirmDownloadProceedBtn.addEventListener("click", confirmDownloadAndProceed);
+    }
+    if (els.confirmDownloadCancelBtn) {
+      els.confirmDownloadCancelBtn.addEventListener("click", closeDownloadConfirmModal);
+    }
+    if (els.closeDlConfirmBtn) {
+      els.closeDlConfirmBtn.addEventListener("click", closeDownloadConfirmModal);
+    }
+    if (els.downloadConfirmModal) {
+      els.downloadConfirmModal.addEventListener("click", (e) => {
+        if (e.target === els.downloadConfirmModal) closeDownloadConfirmModal();
+      });
+    }
+    if (els.confirmDownloadTermsBtn) {
+      els.confirmDownloadTermsBtn.addEventListener("click", () => {
+        closeDownloadConfirmModal();
+        openModal();
+      });
+    }
     document.querySelectorAll(".modal-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.modalTab = btn.dataset.mtab;
@@ -4279,7 +4349,8 @@ const MODULE_VER = "20261209-06";
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden")) closeSaveSheetModal();
+        if (els.downloadConfirmModal && !els.downloadConfirmModal.classList.contains("hidden")) closeDownloadConfirmModal();
+        else if (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden")) closeSaveSheetModal();
         else if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) closeCdnModal();
         else if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) closeChangelogModal();
         else if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) closeDownloadsPopover();
@@ -4457,6 +4528,11 @@ const MODULE_VER = "20261209-06";
       saveActionStatus: $("save-action-status"),
       saveShareBtn: $("save-share-btn"),
       saveTryDownloadBtn: $("save-try-download-btn"),
+      downloadConfirmModal: $("download-confirm-modal"),
+      closeDlConfirmBtn: $("close-dl-confirm-btn"),
+      confirmDownloadTermsBtn: $("confirm-download-terms-btn"),
+      confirmDownloadCancelBtn: $("confirm-download-cancel-btn"),
+      confirmDownloadProceedBtn: $("confirm-download-proceed-btn"),
       creditsModal: $("credits-modal"),
       closeModalBtn: $("close-modal-btn"),
       modalBody: $("modal-body"),

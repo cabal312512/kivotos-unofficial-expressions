@@ -107,8 +107,8 @@ check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*colo
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
-check("html fallback date", html.includes('<span class="hero-mini-ver">12.09</span>'), true);
-check("changelog 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
+check("html fallback date", html.includes('<span class="hero-mini-ver">12.12</span>'), true);
+check("changelog 2026-12-12, 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-12"') && src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
