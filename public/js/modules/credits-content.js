@@ -62,7 +62,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
         <li><strong>Creator Notice &amp; Removal:</strong> This archive is built purely out of appreciation to help share community creators' work. If hosting your sprites causes any inconvenience, concern, or copyright issue, we sincerely apologize — please contact me via X (Twitter) below and I will update credits or remove your work immediately.</li>
       </ul>
       <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" width="36" height="36" loading="lazy" decoding="async" draggable="false" />
         <div class="maintainer-meta">
           <div class="maintainer-title">
             <span class="maintainer-x-badge">𝕏</span>
@@ -93,7 +93,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
         <li><strong>作者联系与移除：</strong>本站纯粹出于对各位作者作品的喜爱而自发整理分享，绝无冒犯或商业意图。若本站的收录给您带来任何困扰、不适或侵权方面的顾虑，在此致以最诚挚的歉意；恳请随时通过下方推特（X）联系我，看到后必将在第一时间无条件配合修改署名或彻底撤下相关内容。</li>
       </ul>
       <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" width="36" height="36" loading="lazy" decoding="async" draggable="false" />
         <div class="maintainer-meta">
           <div class="maintainer-title">
             <span class="maintainer-x-badge">𝕏</span>
@@ -124,7 +124,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
         <li><strong>掲載修正・削除のご連絡：</strong>本サイトは制作者様への敬意と非営利ファン活動の一環として運営しており、権利侵害の意図は一切ございません。万が一、掲載によりご迷惑や不利益、著作権上の懸念をおかけしておりましたら心より深くお詫び申し上げます。大変お手数ですが下記の X (Twitter) よりご連絡いただければ、確認次第ただちに表記修正または掲載削除いたします。</li>
       </ul>
       <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" width="36" height="36" loading="lazy" decoding="async" draggable="false" />
         <div class="maintainer-meta">
           <div class="maintainer-title">
             <span class="maintainer-x-badge">𝕏</span>
@@ -155,7 +155,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
         <li><strong>원작자 문의 및 삭제 안내:</strong> 본 사이트는 오직 제작자분들의 작품을 향한 애정과 존경에서 자발적으로 정리한 공간이며, 결코 권리를 침해하거나 상업적으로 이용할 의도가 없습니다. 만약 수록으로 인해 조금이라도 불편함이나 피해, 저작권 관련 우려를 끼쳤다면 진심으로 사과드립니다. 아래 X(트위터)로 편하게 연락해 주시면 확인 즉시 무조건 출처 수정 또는 즉시 삭제 조치하겠습니다.</li>
       </ul>
       <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" width="36" height="36" loading="lazy" decoding="async" draggable="false" />
         <div class="maintainer-meta">
           <div class="maintainer-title">
             <span class="maintainer-x-badge">𝕏</span>
@@ -186,7 +186,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
         <li><strong>Permintaan Koreksi &amp; Penghapusan:</strong> Arsip ini dibuat murni atas rasa hormat terhadap karya para kreator tanpa niat melanggar hak apa pun. Apabila penayangan karya Anda menimbulkan ketidaknyamanan atau kekhawatiran hak cipta, kami memohon maaf sebesar-besarnya — silakan hubungi saya melalui X (Twitter) di bawah dan kami akan segera memperbarui kredit atau menghapusnya tanpa syarat.</li>
       </ul>
       <a class="maintainer-contact-card" href="https://x.com/cabal312512_" target="_blank" rel="noopener noreferrer">
-        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" draggable="false" />
+        <img class="maintainer-avatar" src="assets/ui/maintainer.jpg" alt="@cabal312512_" width="36" height="36" loading="lazy" decoding="async" draggable="false" />
         <div class="maintainer-meta">
           <div class="maintainer-title">
             <span class="maintainer-x-badge">𝕏</span>

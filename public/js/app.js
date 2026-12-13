@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261214-02";
+} from "./modules/i18n.js?v=20261214-03";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261214-02";
+} from "./modules/telemetry.js?v=20261214-03";
 
-const MODULE_VER = "20261214-02";
+const MODULE_VER = "20261214-03";
 
 (() => {
   "use strict";
@@ -502,73 +502,6 @@ const MODULE_VER = "20261214-02";
 
   let lastRenderedCdnTier = "";
 
-  // Precomputed Option C Halftone Micro-Dot Matrix Tide SVGs (desktop + denser fine-grain mobile; animated only on .is-selected)
-  function buildCdnDotTideSvg({ vbW, vbH, rows, stepX, maxX, ledX, ledY, ledClear, ledHalo, sizeMax, sizeDrop }) {
-    const parts = [];
-    const spanX = Math.max(1, maxX - 6);
-    for (let r = 0; r < rows.length; r++) {
-      const cy = rows[r];
-      const stagger = r & 1 ? stepX * 0.5 : 0;
-      for (let cx = 6.2 + stagger; cx <= maxX; cx += stepX) {
-        // Organically part around the left LED ring with soft radial attenuation nearby
-        const dLed = Math.hypot(cx - ledX, cy - ledY);
-        if (dLed < ledClear) continue;
-        const ledAtten = dLed < ledHalo ? 0.52 + 0.48 * ((dLed - ledClear) / (ledHalo - ledClear)) : 1;
-
-        const xNorm = Math.max(0, Math.min(1, (cx - 6) / spanX));
-        const size = (sizeMax - sizeDrop * Math.pow(xNorm, 0.85)) * (0.86 + 0.14 * ledAtten);
-        const alpha = (0.88 - 0.78 * Math.pow(xNorm, 1.05)) * ledAtten;
-        if (alpha < 0.08) continue;
-
-        const kindIdx = (r * 2 + Math.round(cx / stepX)) % 3;
-        const kind = kindIdx === 0 ? "d-orb" : kindIdx === 1 ? "d-gem" : "d-pill";
-        const w = kindIdx === 2 ? size * 1.18 : size;
-        const h = kindIdx === 2 ? size * 0.86 : size;
-        const rx = kindIdx === 0 ? w * 0.5 : kindIdx === 1 ? size * 0.27 : h * 0.48;
-        // Multi-frequency 2D interference phase (left-to-right swell + curved diagonal harmonic cross-tide)
-        const delay = -(
-          xNorm * 2.55 +
-          Math.sin(xNorm * 5.4 + r * 1.18) * 0.58 +
-          Math.cos(r * 1.75 - xNorm * 3.2) * 0.34
-        );
-
-        parts.push(
-          `<rect class="cdn-dot ${kind}" x="${(cx - w * 0.5).toFixed(1)}" y="${(cy - h * 0.5).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx.toFixed(2)}" fill-opacity="${alpha.toFixed(2)}" style="--d:${delay.toFixed(2)}s"/>`
-        );
-      }
-    }
-    return `<svg class="cdn-dot-tide-svg" viewBox="0 0 ${vbW} ${vbH}" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${parts.join("")}</svg>`;
-  }
-
-  const CDN_DOT_TIDE_SVG_DESKTOP = buildCdnDotTideSvg({
-    vbW: 248,
-    vbH: 44,
-    rows: [6.5, 14.2, 22.0, 29.8, 37.5],
-    stepX: 12.2,
-    maxX: 214,
-    ledX: 18.5,
-    ledY: 22.0,
-    ledClear: 10.2,
-    ledHalo: 18.5,
-    sizeMax: 4.55,
-    sizeDrop: 2.45,
-  });
-
-  // Mobile compact slot (~340x31): exact 1:1 height fit with smaller, tighter 5-row micro-dot halftone
-  const CDN_DOT_TIDE_SVG_MOBILE = buildCdnDotTideSvg({
-    vbW: 360,
-    vbH: 31,
-    rows: [3.8, 9.65, 15.5, 21.35, 27.2],
-    stepX: 10.2,
-    maxX: 286,
-    ledX: 15.0,
-    ledY: 15.5,
-    ledClear: 8.4,
-    ledHalo: 14.5,
-    sizeMax: 2.75,
-    sizeDrop: 1.4,
-  });
-
   function syncCdnCardTierClasses(inspectedTier, isDown) {
     if (!els.cdnRouteCard) return;
     const targetCls = `tier-${inspectedTier}`;
@@ -600,8 +533,6 @@ const MODULE_VER = "20261214-02";
     syncCdnCardTierClasses(inspectedTier, dDownPre);
 
     const downArrowSvg = `<svg width="10" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.5v8"/><path d="M2.8 6.8 6 10l3.2-3.2"/></svg>`;
-    const isMobileCompactCdn = Boolean(window.matchMedia && window.matchMedia("(max-width: 679px)").matches);
-    const cdnDotTideSvg = isMobileCompactCdn ? CDN_DOT_TIDE_SVG_MOBILE : CDN_DOT_TIDE_SVG_DESKTOP;
 
     els.cdnTierList.innerHTML = AUTO_CDN_TIERS.map((tier, idx) => {
       const meta = CDN_TIER_META[tier];
@@ -631,7 +562,7 @@ const MODULE_VER = "20261214-02";
 
       const rowHtml = `
         <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${isDown ? 'aria-disabled="true"' : ""}>
-          ${isDown ? "" : `<span class="cdn-tier-fx" aria-hidden="true">${cdnDotTideSvg}</span>`}
+          ${isDown ? "" : '<span class="cdn-tier-fx" aria-hidden="true"></span>'}
           <span class="cdn-led-bezel${isDown ? " is-down-bezel" : ""}"><span class="${ledCls}" aria-hidden="true"></span></span>
           <span class="cdn-tier-name">${formatCdnRedactedHtml(meta.name)}</span>
           ${badgeHtml}
