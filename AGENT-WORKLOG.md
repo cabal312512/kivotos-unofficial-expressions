@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261213-01` / `app.js?v=20261213-01`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `0b2ebb63`（`v=20261213-01`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
+- 线上版本：`style.css?v=20261213-02` / `app.js?v=20261213-02`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `08e41b20`（`v=20261213-02`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261213-01`；核心静态产物 SHA256 逐字节一致，已删路径 `ba-cdn` 404 / `ba-api` 400，2026-12-13 12:16 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261213-02`；全部变更静态产物 SHA256 逐字节一致，API `/api/downloads` 200 正常，2026-12-13 14:15 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-13 14:15 · 批次 60：全部 7 个浮层统一升级精密八边切角 HUD 外观（版本 `20261213-02`）
+- 完成了什么：将版权与免责声明、切换线路、更新日志、使用须知弹窗、内置浏览器保存浮层、累计下载与系统链路 7 个浮层全面重画并移除所有 AI 味单边色条；5 个大/中型弹窗采用纯整数像素同心双轨 45° 切角壳体（`1px` 外框 + `3px` 瓷白内槽 + `1px` 闭合内轨 + 仅播 1 次开窗扫光 + 悬停 90° 旋转微切角关闭键），2 个小气泡浮层简化为 `1px` 单轨连续切角边框与精准焊接尖角（累计下载整体翠绿白、系统链路清爽蓝白）；切换线路补齐 6 语紧凑顶栏并实现主体蓝白 + 多处边框/光晶/节点/详情微标随所选线路动态联动变色、修复半透明透底与开窗 5 次重绘抖动；优化移动端作者名单为紧凑双行微切角卡片；`2026-12-13` 更新日志补充 6 语「优化外观。」。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/{i18n,changelog}.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`npm test` 9/9 套件 **573 passed, 0 failed**，`node --check` 全过；提交 `d048f3b` 已推送并部署 Pages `08e41b20`（`v=20261213-02`），线上 5 个变更文件 SHA256 逐字节一致、缓存与 CSP 响应头正常、`/api/downloads` 返回 `200 persisted=True`。
 
 ## 2026-12-13 12:16 · 批次 59：删除桐藤渚组 214 误混入图片（`0.webp`）+ 更新日志胶囊改 3.2s 呼吸灯（版本 `20261213-01`）
 - 完成了什么：将桐藤渚 `CFID_6/CharID_131-214/0.webp`（`#000`）备份至 `.cache/removed_unrelated_20261213/` 后，从镜像仓库（提交 `2e7d65e84`）、本地源（`按角色/`、`索引.csv`、`_meta/files.json`）、`.cache/r2_done.txt`、R2 及 Cloudflare Edge Cache 同步剔除，并核查 D1 `sprite_likes`（0 条残留）；通过 `update_catalog.py --apply` 稀疏跳过 `0`（全库 `69,299 → 69,298`，桐藤渚 `1,610 → 1,609`，`CFID_6` `62,328 → 62,327`）并同步重建 `shared/valid_sprites.js` 与全站 6 语计数；新增 `2026-12-13` 6 语红字更新日志（「删了一张混进去的无关图片。」）；将更新日志胶囊左点与弹窗内最新红字圆点从 `0.26s` 急闪改为与切换线路 LED 一致的 `3.2s` 平缓呼吸灯（含扩散光环与柔光晕，纯 `opacity`/`transform` 合成层）。
