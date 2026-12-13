@@ -14,21 +14,27 @@ export const CHANGELOG_ENTRIES = [
     items: {
       zh_cn: [
         { text: "删了一张混进去的无关图片。", red: true },
+        "优化外观。",
       ],
       zh_tw: [
         { text: "刪了一張混進去的無關圖片。", red: true },
+        "最佳化外觀。",
       ],
       en: [
         { text: "Removed 1 unrelated image that was accidentally mixed in.", red: true },
+        "Refined the visual appearance.",
       ],
       jp: [
         { text: "誤って混入していた無関係な画像を 1 枚削除しました。", red: true },
+        "外観を最適化しました。",
       ],
       kr: [
         { text: "잘못 섞여 들어간 무관한 이미지 1장을 삭제했습니다.", red: true },
+        "외관을 최적화했습니다.",
       ],
       id: [
         { text: "Menghapus 1 gambar tidak terkait yang sempat tercampur.", red: true },
+        "Menyempurnakan tampilan antarmuka.",
       ],
     },
   },
@@ -601,6 +607,7 @@ export function renderChangelogEntriesHtml(lang, escapeHtmlText, formatXBrandHtm
     const parts = String(entry.date || "").split("-");
     const monthDay = parts.length === 3 ? `${parts[1]}.${parts[2]}` : entry.date;
     const latestCls = entry.date === latestIso ? " is-latest" : "";
+    const latestTag = entry.date === latestIso ? '<span class="changelog-latest-tag">LATEST</span>' : "";
     return `
       <article class="changelog-entry${latestCls}">
         <div class="changelog-date" aria-hidden="true">
@@ -610,6 +617,7 @@ export function renderChangelogEntriesHtml(lang, escapeHtmlText, formatXBrandHtm
         <div class="changelog-body">
           <div class="changelog-entry-head">
             <strong class="changelog-entry-title">${escapeHtmlText(title)}</strong>
+            ${latestTag}
           </div>
           <ul class="changelog-items">
             ${items.map((rawItem) => {

@@ -27,9 +27,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20261213-01" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261213-01" />
-  <link rel="stylesheet" href="css/style.css?v=20261213-01" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20261213-02" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261213-02" />
+  <link rel="stylesheet" href="css/style.css?v=20261213-02" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -595,227 +595,272 @@
 
   <!-- Credits, Creators & 3-Layer Disclaimer Modal -->
   <div class="modal-overlay hidden" id="credits-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card credits-modal-card glass-panel hud-frame">
-      <div class="modal-header">
-        <div>
-          <span class="modal-eyebrow">TRANSPARENCY &amp; ATTRIBUTION</span>
-          <h2 id="modal-title" data-i18n="modalTitle">Creators, Open-Source Credits &amp; Disclaimer</h2>
+    <div class="modal-card credits-modal-card hud-modal">
+      <div class="hud-chassis">
+        <div class="hud-plate">
+          <div class="modal-header hud-header">
+            <div class="hud-title-group">
+              <span class="modal-eyebrow hud-eyebrow"><span class="hud-gem" aria-hidden="true"></span>TRANSPARENCY &amp; ATTRIBUTION</span>
+              <h2 id="modal-title" data-i18n="modalTitle">Creators, Open-Source Credits &amp; Disclaimer</h2>
+            </div>
+            <button type="button" class="close-modal-btn hud-close-btn" id="close-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
+          </div>
+
+          <div class="modal-tabs" role="tablist">
+            <button type="button" class="modal-tab active" data-mtab="en">English</button>
+            <button type="button" class="modal-tab" data-mtab="id">Indonesia</button>
+            <button type="button" class="modal-tab" data-mtab="kr">한국어</button>
+            <button type="button" class="modal-tab" data-mtab="zh">简体中文</button>
+            <button type="button" class="modal-tab" data-mtab="jp">日本語</button>
+          </div>
+
+          <div class="modal-body" id="modal-body">
+            <!-- Populated dynamically -->
+          </div>
         </div>
-        <button type="button" class="close-modal-btn" id="close-modal-btn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="modal-tabs" role="tablist">
-        <button type="button" class="modal-tab active" data-mtab="en">English</button>
-        <button type="button" class="modal-tab" data-mtab="id">Indonesia</button>
-        <button type="button" class="modal-tab" data-mtab="kr">한국어</button>
-        <button type="button" class="modal-tab" data-mtab="zh">简体中文</button>
-        <button type="button" class="modal-tab" data-mtab="jp">日本語</button>
-      </div>
-
-      <div class="modal-body" id="modal-body">
-        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
 
   <!-- Mobile / In-App Browser Save-to-Album Sheet -->
   <div class="modal-overlay hidden" id="save-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="save-sheet-title">
-    <div class="modal-card save-sheet-card glass-panel hud-frame">
-      <div class="modal-header">
-        <div>
-          <span class="modal-eyebrow" id="save-sheet-eyebrow">SAVE TO PHOTOS / ALBUM</span>
-          <h2 id="save-sheet-title" data-i18n="saveModalTitle">Save Image to Device</h2>
+    <div class="modal-card save-sheet-card hud-modal">
+      <div class="hud-chassis">
+        <div class="hud-plate">
+          <div class="modal-header hud-header">
+            <div class="hud-title-group">
+              <span class="modal-eyebrow hud-eyebrow" id="save-sheet-eyebrow">SAVE TO PHOTOS / ALBUM</span>
+              <h2 id="save-sheet-title" data-i18n="saveModalTitle">Save Image to Device</h2>
+            </div>
+            <button type="button" class="close-modal-btn hud-close-btn" id="close-save-sheet-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
+          </div>
+
+          <div class="save-sheet-body">
+            <div class="save-inapp-banner hidden" id="save-inapp-banner">
+              <span class="save-inapp-badge" data-i18n="saveInAppBadge">SHOWN ONLY IN IN-APP BROWSERS</span>
+              <p id="save-inapp-text" data-i18n="saveInAppTip"></p>
+              <button type="button" class="icon-pill-btn save-copy-link-btn" id="save-copy-url-btn">
+                <span data-i18n="saveCopyLinkBtn">Copy Page Link</span>
+              </button>
+            </div>
+
+            <div class="save-sheet-stage" id="save-sheet-stage">
+              <img id="save-sheet-img" class="save-sheet-img" alt="Expression Sprite Preview" />
+            </div>
+
+            <div class="save-sheet-gallery hidden" id="save-sheet-gallery"></div>
+
+            <p class="save-longpress-tip hidden" id="save-longpress-tip" data-i18n="saveLongPressTip"></p>
+
+            <div class="save-action-status hidden" id="save-action-status" role="alert" aria-live="assertive"></div>
+          </div>
+
+          <div class="save-sheet-actions">
+            <button type="button" class="cta-btn shine-fx hidden" id="save-share-btn">
+              <span data-i18n="saveShareBtn">Share / Save to Photos</span>
+            </button>
+            <button type="button" class="icon-pill-btn hidden" id="save-try-download-btn">
+              <span data-i18n="saveTryDownloadBtn">Try Browser Download</span>
+            </button>
+          </div>
         </div>
-        <button type="button" class="close-modal-btn" id="close-save-sheet-btn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="save-inapp-banner hidden" id="save-inapp-banner">
-        <span class="save-inapp-badge" data-i18n="saveInAppBadge">SHOWN ONLY IN IN-APP BROWSERS</span>
-        <p id="save-inapp-text" data-i18n="saveInAppTip"></p>
-        <button type="button" class="icon-pill-btn save-copy-link-btn" id="save-copy-url-btn">
-          <span data-i18n="saveCopyLinkBtn">Copy Page Link</span>
-        </button>
-      </div>
-
-      <div class="save-sheet-stage" id="save-sheet-stage">
-        <img id="save-sheet-img" class="save-sheet-img" alt="Expression Sprite Preview" />
-      </div>
-
-      <div class="save-sheet-gallery hidden" id="save-sheet-gallery"></div>
-
-      <p class="save-longpress-tip hidden" id="save-longpress-tip" data-i18n="saveLongPressTip"></p>
-
-      <div class="save-action-status hidden" id="save-action-status" role="alert" aria-live="assertive"></div>
-
-      <div class="save-sheet-actions">
-        <button type="button" class="cta-btn shine-fx hidden" id="save-share-btn">
-          <span data-i18n="saveShareBtn">Share / Save to Photos</span>
-        </button>
-        <button type="button" class="icon-pill-btn hidden" id="save-try-download-btn">
-          <span data-i18n="saveTryDownloadBtn">Try Browser Download</span>
-        </button>
       </div>
     </div>
   </div>
 
   <!-- First-Download Usage & Copyright Confirmation Modal (Once Per Visit) -->
   <div class="modal-overlay hidden" id="download-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="dl-confirm-title">
-    <div class="modal-card dl-confirm-card glass-panel hud-frame">
-      <div class="modal-header dl-confirm-header">
-        <div class="dl-confirm-heading">
-          <span class="modal-eyebrow dl-confirm-eyebrow">
-            <span class="dl-confirm-dot" aria-hidden="true"></span>
-            NOTICE // BEFORE DOWNLOAD
-          </span>
-          <h2 id="dl-confirm-title" data-i18n="dlConfirmTitle">Usage &amp; Copyright Notice</h2>
-        </div>
-        <button type="button" class="close-modal-btn" id="close-dl-confirm-btn" aria-label="Close">✕</button>
-      </div>
-
-      <div class="dl-confirm-body">
-        <section class="dl-confirm-block is-usage">
-          <div class="dl-confirm-block-head">
-            <span class="dl-confirm-num">01</span>
-            <h3 data-i18n="dlConfirmUsageTag">Attribution &amp; Usage</h3>
+    <div class="modal-card dl-confirm-card hud-modal">
+      <div class="hud-chassis">
+        <div class="hud-plate">
+          <div class="modal-header hud-header dl-confirm-header">
+            <div class="hud-title-group dl-confirm-heading">
+              <span class="modal-eyebrow hud-eyebrow dl-confirm-eyebrow">
+                <span class="hud-gem dl-confirm-dot" aria-hidden="true"></span>
+                NOTICE // BEFORE DOWNLOAD
+              </span>
+              <h2 id="dl-confirm-title" data-i18n="dlConfirmTitle">Usage &amp; Copyright Notice</h2>
+            </div>
+            <button type="button" class="close-modal-btn hud-close-btn" id="close-dl-confirm-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
           </div>
-          <p data-i18n="dlConfirmUsageBody">For formal public posts (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the original artist in the description, credits, or pinned comment. Non-profit fan use only — commercial resale, AI training, and unlawful use are strictly prohibited.</p>
-        </section>
 
-        <section class="dl-confirm-block is-ip">
-          <div class="dl-confirm-block-head">
-            <span class="dl-confirm-num">02</span>
-            <h3 data-i18n="dlConfirmIpTag">Official IP Disclaimer</h3>
+          <div class="dl-confirm-body">
+            <section class="dl-confirm-block is-usage">
+              <div class="dl-confirm-block-head">
+                <span class="dl-confirm-num">01</span>
+                <h3 data-i18n="dlConfirmUsageTag">Attribution &amp; Usage</h3>
+              </div>
+              <p data-i18n="dlConfirmUsageBody">For formal public posts (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the original artist in the description, credits, or pinned comment. Non-profit fan use only — commercial resale, AI training, and unlawful use are strictly prohibited.</p>
+            </section>
+
+            <section class="dl-confirm-block is-ip">
+              <div class="dl-confirm-block-head">
+                <span class="dl-confirm-num">02</span>
+                <h3 data-i18n="dlConfirmIpTag">Official IP Disclaimer</h3>
+              </div>
+              <p data-i18n="dlConfirmIpBody">All official intellectual property of Blue Archive belongs exclusively to NEXON Games &amp; Yostar. Sprites here are unofficial community fan works — not official assets and unaffiliated with the rights holders; please follow official fan-creation guidelines.</p>
+            </section>
+
+            <div class="dl-confirm-meta-row">
+              <span class="dl-confirm-once-note" data-i18n="dlConfirmOnceNote">Shown once per visit</span>
+              <button type="button" class="dl-confirm-terms-link" id="confirm-download-terms-btn">
+                <span data-i18n="dlConfirmFullTerms">Full Terms &amp; Creators</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
           </div>
-          <p data-i18n="dlConfirmIpBody">All official intellectual property of Blue Archive belongs exclusively to NEXON Games &amp; Yostar. Sprites here are unofficial community fan works — not official assets and unaffiliated with the rights holders; please follow official fan-creation guidelines.</p>
-        </section>
 
-        <div class="dl-confirm-meta-row">
-          <span class="dl-confirm-once-note" data-i18n="dlConfirmOnceNote">Shown once per visit</span>
-          <button type="button" class="dl-confirm-terms-link" id="confirm-download-terms-btn">
-            <span data-i18n="dlConfirmFullTerms">Full Terms &amp; Creators</span>
-            <span aria-hidden="true">↗</span>
-          </button>
+          <div class="dl-confirm-actions">
+            <button type="button" class="dl-confirm-cancel-btn" id="confirm-download-cancel-btn" data-i18n="dlConfirmCancel">Cancel</button>
+            <button type="button" class="cta-btn shine-fx dl-confirm-proceed-btn" id="confirm-download-proceed-btn">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="dlConfirmProceed">Agree &amp; Download</span>
+            </button>
+          </div>
         </div>
-      </div>
-
-      <div class="dl-confirm-actions">
-        <button type="button" class="dl-confirm-cancel-btn" id="confirm-download-cancel-btn" data-i18n="dlConfirmCancel">Cancel</button>
-        <button type="button" class="cta-btn shine-fx dl-confirm-proceed-btn" id="confirm-download-proceed-btn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span data-i18n="dlConfirmProceed">Agree &amp; Download</span>
-        </button>
       </div>
     </div>
   </div>
 
   <!-- Compact 6-Tier CDN Route Console Card -->
-  <div class="modal-overlay hidden" id="cdn-modal" role="dialog" aria-modal="true" aria-label="Sprite Image Route">
-    <div class="modal-card cdn-route-card glass-panel hud-frame">
-      <button type="button" class="close-modal-btn cdn-close-btn" id="close-cdn-modal-btn" aria-label="Close">✕</button>
-      <div class="cdn-route-body">
-        <div class="cdn-pipeline-col" id="cdn-tier-list" role="radiogroup" aria-label="Sprite Image Route">
-          <!-- Populated dynamically with 6 nodes & downward circuit arrows -->
-        </div>
+  <div class="modal-overlay hidden" id="cdn-modal" role="dialog" aria-modal="true" aria-labelledby="cdn-modal-title">
+    <div class="modal-card cdn-route-card hud-modal tier-r2_cdn" id="cdn-route-card">
+      <div class="hud-chassis">
+        <div class="hud-plate">
+          <div class="modal-header hud-header cdn-modal-header">
+            <div class="hud-title-group">
+              <span class="modal-eyebrow hud-eyebrow cdn-modal-eyebrow">
+                <span class="hud-gem cdn-header-gem" aria-hidden="true"></span>
+                ROUTE // NODE MATRIX
+              </span>
+              <h2 id="cdn-modal-title" data-i18n="cdnModalTitle">Sprite Image Route</h2>
+            </div>
+            <button type="button" class="close-modal-btn hud-close-btn cdn-close-btn" id="close-cdn-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
+          </div>
 
-        <aside class="cdn-detail-panel" id="cdn-detail-panel" aria-live="polite">
-          <!-- Populated dynamically with active/inspected tier explanation & close control -->
-        </aside>
-      </div>
-      <div class="cdn-route-footer-tip" role="note">
-        <svg class="cdn-tip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="16" x2="12" y2="12"></line>
-          <line x1="12" y1="8" x2="12.01" y2="8"></line>
-        </svg>
-        <span data-i18n="cdnRouteManualTip">提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。</span>
+          <div class="cdn-route-main">
+            <div class="cdn-route-body">
+              <div class="cdn-pipeline-col" id="cdn-tier-list" role="radiogroup" aria-label="Sprite Image Route">
+                <!-- Populated dynamically with 6 nodes & downward circuit arrows -->
+              </div>
+
+              <aside class="cdn-detail-panel" id="cdn-detail-panel" aria-live="polite">
+                <!-- Populated dynamically with active/inspected tier explanation -->
+              </aside>
+            </div>
+            <div class="cdn-route-footer-tip" role="note">
+              <svg class="cdn-tip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span data-i18n="cdnRouteManualTip">提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- Changelog Modal -->
   <div class="modal-overlay hidden" id="changelog-modal" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title">
-    <div class="modal-card changelog-modal-card glass-panel">
-      <div class="modal-header changelog-modal-header">
-        <h2 id="changelog-modal-title" data-i18n="changelogTitle">Changelog</h2>
-        <button type="button" class="close-modal-btn" id="close-changelog-modal-btn" aria-label="Close">✕</button>
+    <div class="modal-card changelog-modal-card hud-modal">
+      <div class="hud-chassis">
+        <div class="hud-plate">
+          <div class="modal-header hud-header changelog-modal-header">
+            <div class="hud-title-group">
+              <span class="modal-eyebrow hud-eyebrow"><span class="hud-gem" aria-hidden="true"></span>ARCHIVE // REVISION LOG</span>
+              <h2 id="changelog-modal-title" data-i18n="changelogTitle">Changelog</h2>
+            </div>
+            <button type="button" class="close-modal-btn hud-close-btn" id="close-changelog-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
+          </div>
+          <div class="changelog-list" id="changelog-list"></div>
+        </div>
       </div>
-      <div class="changelog-list" id="changelog-list"></div>
     </div>
   </div>
 
-  <!-- Anchored Exact Cumulative Downloads Popover -->
-  <div class="downloads-popover hidden" id="downloads-popover" role="dialog" aria-modal="false" aria-labelledby="downloads-modal-title">
-    <div class="dl-pop-caret" aria-hidden="true"></div>
-    <div class="dl-pop-head">
-      <div class="dl-pop-title-row">
-        <span class="dl-pop-led" aria-hidden="true"></span>
-        <h2 id="downloads-modal-title" data-i18n="downloadsModalTitle">Cumulative Exports</h2>
+  <!-- Anchored Exact Cumulative Downloads Popover (Emerald Dual-Track HUD) -->
+  <div class="downloads-popover hud-popover hud-theme-emerald hidden" id="downloads-popover" role="dialog" aria-modal="false" aria-labelledby="downloads-modal-title">
+    <div class="dl-pop-caret hud-pop-caret" aria-hidden="true"></div>
+    <div class="hud-chassis">
+      <div class="hud-plate">
+        <div class="dl-pop-head">
+          <div class="dl-pop-title-row">
+            <span class="dl-pop-led" aria-hidden="true"></span>
+            <h2 id="downloads-modal-title" data-i18n="downloadsModalTitle">Cumulative Exports</h2>
+          </div>
+          <button type="button" class="dl-pop-close hud-pop-close" id="close-downloads-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
+        </div>
+        <div class="dl-pop-readout">
+          <div class="dl-pop-num-line">
+            <strong class="dl-exact-num" id="downloads-exact-num">0</strong>
+            <span class="dl-exact-unit" data-i18n="downloadsUnitLabel">exports</span>
+          </div>
+        </div>
+        <p class="dl-pop-desc" data-i18n="downloadsModalDesc">
+          Tracks single PNG/WebP downloads alongside sprites bundled inside batch exports and ZIP packs across all visitors.
+        </p>
       </div>
-      <button type="button" class="dl-pop-close" id="close-downloads-modal-btn" aria-label="Close">✕</button>
     </div>
-    <div class="dl-pop-readout">
-      <div class="dl-pop-num-line">
-        <strong class="dl-exact-num" id="downloads-exact-num">0</strong>
-        <span class="dl-exact-unit" data-i18n="downloadsUnitLabel">exports</span>
-      </div>
-    </div>
-    <p class="dl-pop-desc" data-i18n="downloadsModalDesc">
-      Tracks single PNG/WebP downloads alongside sprites bundled inside batch exports and ZIP packs across all visitors.
-    </p>
   </div>
 
-  <!-- Anchored System Telemetry & Circuit Health Popover (Sharp HUD, Ultra-Compact) -->
-  <div class="net-status-popover hidden" id="net-status-popover" role="dialog" aria-modal="false" aria-labelledby="telemetry-pop-title">
-    <div class="net-pop-caret" aria-hidden="true"></div>
-    <div class="net-pop-head">
-      <div class="net-pop-title-row">
-        <span class="net-pop-pulse-dot" aria-hidden="true"></span>
-        <h2 id="telemetry-pop-title" data-i18n="telemetryTitle">系统链路</h2>
-        <span class="net-pop-ping" id="telemetry-ping-badge">-- ms</span>
-      </div>
-      <button type="button" class="net-pop-close" id="close-net-status-btn" aria-label="Close">✕</button>
-    </div>
-    <div class="net-pop-rows">
-      <div class="net-pop-row" id="telem-card-fnc">
-        <div class="net-row-left">
-          <strong class="net-row-name" data-i18n="telemetryFncTitle">动态接口</strong>
+  <!-- Anchored System Telemetry & Circuit Health Popover (Blue-White Dual-Track HUD) -->
+  <div class="net-status-popover hud-popover hidden" id="net-status-popover" role="dialog" aria-modal="false" aria-labelledby="telemetry-pop-title">
+    <div class="net-pop-caret hud-pop-caret" aria-hidden="true"></div>
+    <div class="hud-chassis">
+      <div class="hud-plate">
+        <div class="net-pop-head">
+          <div class="net-pop-title-row">
+            <span class="net-pop-pulse-dot" aria-hidden="true"></span>
+            <h2 id="telemetry-pop-title" data-i18n="telemetryTitle">系统链路</h2>
+            <span class="net-pop-ping" id="telemetry-ping-badge">-- ms</span>
+          </div>
+          <button type="button" class="net-pop-close hud-pop-close" id="close-net-status-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
         </div>
-        <span class="net-card-badge is-ok" id="telem-badge-fnc">ONLINE</span>
-      </div>
+        <div class="net-pop-rows">
+          <div class="net-pop-row" id="telem-card-fnc">
+            <div class="net-row-left">
+              <strong class="net-row-name" data-i18n="telemetryFncTitle">动态接口</strong>
+            </div>
+            <span class="net-card-badge is-ok" id="telem-badge-fnc">ONLINE</span>
+          </div>
 
-      <div class="net-pop-row" id="telem-card-db">
-        <div class="net-row-left">
-          <strong class="net-row-name" data-i18n="telemetryDbTitle">数据库</strong>
-        </div>
-        <span class="net-card-badge is-ok" id="telem-badge-db">CONNECTED</span>
-      </div>
+          <div class="net-pop-row" id="telem-card-db">
+            <div class="net-row-left">
+              <strong class="net-row-name" data-i18n="telemetryDbTitle">数据库</strong>
+            </div>
+            <span class="net-card-badge is-ok" id="telem-badge-db">CONNECTED</span>
+          </div>
 
-      <div class="net-pop-row" id="telem-card-cdn">
-        <div class="net-row-left">
-          <strong class="net-row-name" data-i18n="telemetryCdnTitle">静态图床</strong>
-        </div>
-        <span class="net-card-badge is-ok" id="telem-badge-cdn">ONLINE</span>
-      </div>
+          <div class="net-pop-row" id="telem-card-cdn">
+            <div class="net-row-left">
+              <strong class="net-row-name" data-i18n="telemetryCdnTitle">静态图床</strong>
+            </div>
+            <span class="net-card-badge is-ok" id="telem-badge-cdn">ONLINE</span>
+          </div>
 
-      <div class="net-pop-row" id="telem-card-net">
-        <div class="net-row-left">
-          <strong class="net-row-name" data-i18n="telemetryEdgeTitle">网络节点</strong>
+          <div class="net-pop-row" id="telem-card-net">
+            <div class="net-row-left">
+              <strong class="net-row-name" data-i18n="telemetryEdgeTitle">网络节点</strong>
+            </div>
+            <span class="net-card-badge is-ok" id="telem-badge-net">ONLINE</span>
+          </div>
         </div>
-        <span class="net-card-badge is-ok" id="telem-badge-net">ONLINE</span>
+        <div class="net-pop-footer">
+          <button type="button" class="net-recheck-btn" id="telemetry-recheck-btn" title="Recheck Ping">
+            <svg class="net-recheck-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span data-i18n="telemetryRecheckBtn">测速</span>
+          </button>
+        </div>
       </div>
-    </div>
-    <div class="net-pop-footer">
-      <button type="button" class="net-recheck-btn" id="telemetry-recheck-btn" title="Recheck Ping">
-        <svg class="net-recheck-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <polyline points="1 20 1 14 7 14"></polyline>
-          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-        </svg>
-        <span data-i18n="telemetryRecheckBtn">测速</span>
-      </button>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20261213-01"></script>
+  <script type="module" src="js/app.js?v=20261213-02"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 1-28) -->
   <script src="js/seasonal/christmas-loader.js?v=20261209-01" defer></script>
   <!-- Cloudflare Web Analytics -->

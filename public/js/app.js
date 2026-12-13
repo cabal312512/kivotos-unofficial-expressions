@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261213-01";
+} from "./modules/i18n.js?v=20261213-02";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261213-01";
+} from "./modules/telemetry.js?v=20261213-02";
 
-const MODULE_VER = "20261213-01";
+const MODULE_VER = "20261213-02";
 
 (() => {
   "use strict";
@@ -500,7 +500,20 @@ const MODULE_VER = "20261213-01";
     return String(str || "").replace(/\?\?\?/g, '<span class="cdn-redacted-q">???</span>');
   }
 
-  function renderCdnModal() {
+  let lastRenderedCdnTier = "";
+
+  function syncCdnCardTierClasses(inspectedTier, isDown) {
+    if (!els.cdnRouteCard) return;
+    const targetCls = `tier-${inspectedTier}`;
+    for (const tier of AUTO_CDN_TIERS) {
+      const cls = `tier-${tier}`;
+      if (cls !== targetCls) els.cdnRouteCard.classList.remove(cls);
+    }
+    els.cdnRouteCard.classList.add(targetCls);
+    els.cdnRouteCard.classList.toggle("is-inspected-down", Boolean(isDown));
+  }
+
+  function renderCdnModal({ animateDetail = false } = {}) {
     if (!els.cdnModal || !els.cdnTierList || !els.cdnDetailPanel) return;
     const CDN_TIER_META = cdnMetaCache;
     if (!CDN_TIER_META) {
@@ -511,6 +524,13 @@ const MODULE_VER = "20261213-01";
     }
     const activeTier = getActiveEffectiveTier();
     const inspectedTier = CDN_TIER_META[state.cdnInspectedTier] ? state.cdnInspectedTier : activeTier;
+    const tierChanged = animateDetail && inspectedTier !== lastRenderedCdnTier;
+    lastRenderedCdnTier = inspectedTier;
+
+    const dHealthPre = getTierHealth(inspectedTier);
+    const dRetiredPre = RETIRED_CDN_TIERS.has(inspectedTier);
+    const dDownPre = dHealthPre === "down" || dRetiredPre;
+    syncCdnCardTierClasses(inspectedTier, dDownPre);
 
     const downArrowSvg = `<svg width="10" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 1.5v8"/><path d="M2.8 6.8 6 10l3.2-3.2"/></svg>`;
 
@@ -600,21 +620,29 @@ const MODULE_VER = "20261213-01";
         </div>
       </div>
       ${noticeHtml}`;
+
+    if (tierChanged) {
+      els.cdnDetailPanel.classList.remove("is-updating");
+      void els.cdnDetailPanel.offsetWidth;
+      els.cdnDetailPanel.classList.add("is-updating");
+    }
   }
 
-  function refreshCdnUi() {
+  function refreshCdnUi(opts) {
     updateCdnTriggerUI();
     if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
-      renderCdnModal();
+      renderCdnModal(opts);
     }
   }
 
   function markTierHealth(tier, status) {
     if (!tier || !CDN_TIER_NAMES[tier]) return;
     if (status === "ok") state.cdnChainDown = false;
-    if (tierHealth.get(tier) === status) return;
+    const prev = tierHealth.get(tier);
+    if (prev === status) return;
     tierHealth.set(tier, status);
-    refreshCdnUi();
+    const visualChanged = (prev === "down") !== (status === "down");
+    if (visualChanged) refreshCdnUi();
     renderTelemetryLights();
   }
 
@@ -655,23 +683,34 @@ const MODULE_VER = "20261213-01";
     // The retired r2.dev tier is intentionally never probed: it stays locked.
     const targets = ["mirror_jsdelivr", "mirror_github", "jsdelivr", "github"];
     await Promise.allSettled(targets.map((tier) => probeTierHealth(tier)));
-    if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
-      renderCdnModal();
-    }
   }
+
+  let cdnOpenProbeTimer = 0;
 
   async function openCdnModal() {
     if (!els.cdnModal) return;
     state.cdnInspectedTier = getActiveEffectiveTier();
+    lastRenderedCdnTier = state.cdnInspectedTier;
     await ensureCdnMeta().catch(() => {});
-    renderCdnModal();
+    if (els.cdnDetailPanel) els.cdnDetailPanel.classList.remove("is-updating");
+    renderCdnModal({ animateDetail: false });
     els.cdnModal.classList.remove("hidden");
     if (els.cdnTriggerBtn) els.cdnTriggerBtn.setAttribute("aria-expanded", "true");
-    probeAllModalTiers(false);
+    if (cdnOpenProbeTimer) clearTimeout(cdnOpenProbeTimer);
+    cdnOpenProbeTimer = setTimeout(() => {
+      cdnOpenProbeTimer = 0;
+      if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
+        probeAllModalTiers(false);
+      }
+    }, 260);
   }
 
   function closeCdnModal() {
     if (!els.cdnModal) return;
+    if (cdnOpenProbeTimer) {
+      clearTimeout(cdnOpenProbeTimer);
+      cdnOpenProbeTimer = 0;
+    }
     els.cdnModal.classList.add("hidden");
     if (els.cdnTriggerBtn) els.cdnTriggerBtn.setAttribute("aria-expanded", "false");
   }
@@ -683,7 +722,7 @@ const MODULE_VER = "20261213-01";
     state.cdnInspectedTier = tier;
 
     if (isDown || retired) {
-      renderCdnModal();
+      renderCdnModal({ animateDetail: true });
       const targetRow = els.cdnTierList && els.cdnTierList.querySelector(`[data-tier="${tier}"]`);
       if (targetRow) {
         targetRow.classList.remove("is-denied-shake");
@@ -703,7 +742,7 @@ const MODULE_VER = "20261213-01";
     }
 
     preloadCache.clear();
-    refreshCdnUi();
+    refreshCdnUi({ animateDetail: true });
     if (state.catalog) {
       updateStageSprite(state.activeSpriteIdx, false, false);
       renderVirtualGrid(false);
@@ -3127,8 +3166,8 @@ const MODULE_VER = "20261213-01";
 
   function positionDownloadsPopover() {
     positionAnchoredPopover(els.downloadsPopover, els.heroDownloadsPill, {
-      fallbackWidth: 206,
-      fallbackHeight: 116,
+      fallbackWidth: 214,
+      fallbackHeight: 118,
       onOutOfView: closeDownloadsPopover,
     });
   }
@@ -3160,8 +3199,8 @@ const MODULE_VER = "20261213-01";
   /* ==================== Anchored System Telemetry Popover & Status Probe ==================== */
   function positionNetStatusPopover() {
     positionAnchoredPopover(els.netStatusPopover, els.netStatusBtn, {
-      fallbackWidth: 290,
-      fallbackHeight: 260,
+      fallbackWidth: 206,
+      fallbackHeight: 202,
       onOutOfView: closeNetStatusPopover,
     });
   }
@@ -4427,6 +4466,7 @@ const MODULE_VER = "20261213-01";
       cdnTriggerLed: $("cdn-trigger-led"),
       cdnTriggerLabel: $("cdn-trigger-label"),
       cdnModal: $("cdn-modal"),
+      cdnRouteCard: $("cdn-route-card"),
       closeCdnModalBtn: $("close-cdn-modal-btn"),
       cdnTierList: $("cdn-tier-list"),
       cdnDetailPanel: $("cdn-detail-panel"),
