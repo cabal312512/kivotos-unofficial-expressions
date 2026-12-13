@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261214-03";
+} from "./modules/i18n.js?v=20261214-04";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261214-03";
+} from "./modules/telemetry.js?v=20261214-04";
 
-const MODULE_VER = "20261214-03";
+const MODULE_VER = "20261214-04";
 
 (() => {
   "use strict";
@@ -502,6 +502,186 @@ const MODULE_VER = "20261214-03";
 
   let lastRenderedCdnTier = "";
 
+  // Ultra-lightweight single-canvas fixed-lattice halftone micro-dot tide (only on active .is-selected button while #cdn-modal is open)
+  const CDN_TIDE_CONFIG = {
+    r2_cdn: { rgb: "22, 185, 84", speed: 1.0 },
+    r2: { rgb: "21, 128, 61", speed: 1.32 },
+    mirror_jsdelivr: { rgb: "14, 165, 233", speed: 1.68 },
+    mirror_github: { rgb: "37, 99, 235", speed: 2.25 },
+    jsdelivr: { rgb: "249, 115, 22", speed: 3.05 },
+    github: { rgb: "239, 68, 68", speed: 4.1 },
+  };
+
+  let cdnTideRaf = 0;
+  let cdnTideState = null;
+
+  function stopCdnDotTide() {
+    if (cdnTideRaf) {
+      cancelAnimationFrame(cdnTideRaf);
+      cdnTideRaf = 0;
+    }
+    cdnTideState = null;
+  }
+
+  function drawRoundedSquarePath(ctx, half, rad) {
+    const r = Math.max(0.2, Math.min(half, rad));
+    const x0 = -half;
+    const y0 = -half;
+    const x1 = half;
+    const y1 = half;
+    ctx.beginPath();
+    ctx.moveTo(x0 + r, y0);
+    ctx.lineTo(x1 - r, y0);
+    ctx.quadraticCurveTo(x1, y0, x1, y0 + r);
+    ctx.lineTo(x1, y1 - r);
+    ctx.quadraticCurveTo(x1, y1, x1 - r, y1);
+    ctx.lineTo(x0 + r, y1);
+    ctx.quadraticCurveTo(x0, y1, x0, y1 - r);
+    ctx.lineTo(x0, y0 + r);
+    ctx.quadraticCurveTo(x0, y0, x0 + r, y0);
+    ctx.closePath();
+  }
+
+  function startCdnDotTide(tier) {
+    stopCdnDotTide();
+    if (!els.cdnModal || els.cdnModal.classList.contains("hidden") || !els.cdnTierList) return;
+    const fxHost = els.cdnTierList.querySelector(".cdn-tier-item.is-selected .cdn-tier-fx");
+    if (!fxHost) return;
+
+    const rect = fxHost.getBoundingClientRect();
+    const w = Math.round(rect.width);
+    const h = Math.round(rect.height);
+    if (w < 40 || h < 16) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const canvas = document.createElement("canvas");
+    canvas.className = "cdn-dot-canvas";
+    canvas.width = Math.max(1, Math.round(w * dpr));
+    canvas.height = Math.max(1, Math.round(h * dpr));
+    canvas.setAttribute("aria-hidden", "true");
+    fxHost.innerHTML = "";
+    fxHost.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d", { alpha: true });
+    if (!ctx) return;
+
+    const isCompact = h <= 34;
+    const rowCount = 5;
+    const padY = isCompact ? 3.3 : 4.8;
+    const stepY = (h - padY * 2) / (rowCount - 1);
+    const stepX = isCompact ? 9.2 : 11.8;
+    const ledX = isCompact ? 14.5 : 18.0;
+    const ledY = h * 0.5;
+    const ledClear = isCompact ? 8.2 : 10.4;
+    const ledHalo = isCompact ? 14.8 : 19.0;
+    const rMax = isCompact ? 1.48 : 2.18;
+    const rDrop = isCompact ? 0.76 : 1.18;
+    const maxX = Math.max(60, Math.min(w - (isCompact ? 56 : 58), w * (isCompact ? 0.82 : 0.84)));
+    const spanX = Math.max(1, maxX - 5);
+
+    const dots = [];
+    for (let r = 0; r < rowCount; r++) {
+      const cy = padY + r * stepY;
+      const yNorm = r / (rowCount - 1);
+      const stagger = r & 1 ? stepX * 0.5 : 0;
+      let col = 0;
+      for (let cx = 5.4 + stagger; cx <= maxX; cx += stepX, col++) {
+        const dLed = Math.hypot(cx - ledX, cy - ledY);
+        if (dLed < ledClear) continue;
+        const ledAtten = dLed < ledHalo ? 0.52 + 0.48 * ((dLed - ledClear) / (ledHalo - ledClear)) : 1;
+        const xNorm = Math.max(0, Math.min(1, (cx - 5) / spanX));
+        const baseR = (rMax - rDrop * Math.pow(xNorm, 0.86)) * (0.88 + 0.12 * ledAtten);
+        const baseAlpha = (0.86 - 0.78 * Math.pow(xNorm, 1.08)) * ledAtten;
+        if (baseAlpha < 0.06) continue;
+        dots.push({
+          cx,
+          cy,
+          xNorm,
+          yNorm,
+          baseR,
+          baseAlpha,
+          kind: (r * 2 + col) % 3,
+        });
+      }
+    }
+
+    const cfg = CDN_TIDE_CONFIG[tier] || CDN_TIDE_CONFIG.r2_cdn;
+    const fillRgb = `rgb(${cfg.rgb})`;
+    const reduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const TWO_PI = Math.PI * 2;
+    const startTs = performance.now();
+
+    const drawAt = (ts) => {
+      const t = reduced ? 1.2 : ((ts - startTs) * 0.001) * cfg.speed;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = fillRgb;
+
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        const w1 = Math.sin(d.xNorm * 8.2 - t * 2.55 + Math.sin(d.yNorm * 3.6 + t * 0.65) * 0.85);
+        const w2 = Math.cos(d.xNorm * 4.9 + d.yNorm * 4.4 - t * 1.75);
+        const w3 = Math.sin(d.xNorm * 11.4 - d.yNorm * 2.8 - t * 3.55);
+        const energy = 0.5 + 0.5 * (0.48 * w1 + 0.3 * w2 + 0.22 * w3);
+        const slope = 0.6 * Math.cos(d.xNorm * 8.2 - t * 2.55) + 0.4 * Math.sin(d.yNorm * 4.4 - t * 1.75);
+
+        const r = d.baseR * (0.56 + 0.82 * energy);
+        ctx.globalAlpha = d.baseAlpha * (0.28 + 0.72 * energy);
+
+        let angle = 0;
+        if (d.kind === 0) {
+          // Circle <-> tilted micro-capsule along the local wave slope
+          angle = slope * 0.42;
+          const cos = Math.cos(angle) * dpr;
+          const sin = Math.sin(angle) * dpr;
+          const rx = r * (1 + 0.36 * Math.abs(slope));
+          const ry = r * (1 - 0.2 * Math.abs(slope));
+          ctx.setTransform(cos, sin, -sin, cos, d.cx * dpr, d.cy * dpr);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, TWO_PI);
+          ctx.fill();
+        } else if (d.kind === 1) {
+          // Round orb in troughs <-> crisp rotated diamond gem on wave crests
+          angle = 0.7854 * (0.3 + 0.7 * energy);
+          const cos = Math.cos(angle) * dpr;
+          const sin = Math.sin(angle) * dpr;
+          const half = r * (0.94 + 0.14 * energy);
+          const corner = half * (0.92 - 0.58 * energy);
+          ctx.setTransform(cos, sin, -sin, cos, d.cx * dpr, d.cy * dpr);
+          drawRoundedSquarePath(ctx, half, corner);
+          ctx.fill();
+        } else {
+          // Breathing cross-axis micro-pill
+          angle = -slope * 0.34;
+          const cos = Math.cos(angle) * dpr;
+          const sin = Math.sin(angle) * dpr;
+          const rx = r * (1.22 - 0.34 * energy);
+          const ry = r * (0.78 + 0.38 * energy);
+          ctx.setTransform(cos, sin, -sin, cos, d.cx * dpr, d.cy * dpr);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, TWO_PI);
+          ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+
+    drawAt(startTs);
+    if (reduced) return;
+
+    const token = { tier, w, h };
+    cdnTideState = token;
+    const loop = (ts) => {
+      if (cdnTideState !== token || document.hidden || !els.cdnModal || els.cdnModal.classList.contains("hidden")) {
+        cdnTideRaf = 0;
+        return;
+      }
+      drawAt(ts);
+      cdnTideRaf = requestAnimationFrame(loop);
+    };
+    cdnTideRaf = requestAnimationFrame(loop);
+  }
+
   function syncCdnCardTierClasses(inspectedTier, isDown) {
     if (!els.cdnRouteCard) return;
     const targetCls = `tier-${inspectedTier}`;
@@ -562,7 +742,7 @@ const MODULE_VER = "20261214-03";
 
       const rowHtml = `
         <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${isDown ? 'aria-disabled="true"' : ""}>
-          ${isDown ? "" : '<span class="cdn-tier-fx" aria-hidden="true"></span>'}
+          ${isSelected && !isDown ? '<span class="cdn-tier-fx" aria-hidden="true"></span>' : ""}
           <span class="cdn-led-bezel${isDown ? " is-down-bezel" : ""}"><span class="${ledCls}" aria-hidden="true"></span></span>
           <span class="cdn-tier-name">${formatCdnRedactedHtml(meta.name)}</span>
           ${badgeHtml}
@@ -627,6 +807,10 @@ const MODULE_VER = "20261214-03";
       void els.cdnDetailPanel.offsetWidth;
       els.cdnDetailPanel.classList.add("is-updating");
     }
+
+    if (!els.cdnModal.classList.contains("hidden")) {
+      startCdnDotTide(activeTier);
+    }
   }
 
   function refreshCdnUi(opts) {
@@ -688,6 +872,26 @@ const MODULE_VER = "20261214-03";
 
   let cdnOpenProbeTimer = 0;
 
+  let cdnTideResizeTimer = 0;
+
+  function onCdnModalVisibilityOrResize() {
+    if (!els.cdnModal || els.cdnModal.classList.contains("hidden")) {
+      stopCdnDotTide();
+      return;
+    }
+    if (document.hidden) {
+      stopCdnDotTide();
+      return;
+    }
+    if (cdnTideResizeTimer) clearTimeout(cdnTideResizeTimer);
+    cdnTideResizeTimer = setTimeout(() => {
+      cdnTideResizeTimer = 0;
+      if (els.cdnModal && !els.cdnModal.classList.contains("hidden") && !document.hidden) {
+        startCdnDotTide(getActiveEffectiveTier());
+      }
+    }, 80);
+  }
+
   async function openCdnModal() {
     if (!els.cdnModal) return;
     state.cdnInspectedTier = getActiveEffectiveTier();
@@ -696,6 +900,9 @@ const MODULE_VER = "20261214-03";
     if (els.cdnDetailPanel) els.cdnDetailPanel.classList.remove("is-updating");
     renderCdnModal({ animateDetail: false });
     els.cdnModal.classList.remove("hidden");
+    startCdnDotTide(getActiveEffectiveTier());
+    document.addEventListener("visibilitychange", onCdnModalVisibilityOrResize);
+    window.addEventListener("resize", onCdnModalVisibilityOrResize, { passive: true });
     if (els.cdnTriggerBtn) els.cdnTriggerBtn.setAttribute("aria-expanded", "true");
     if (cdnOpenProbeTimer) clearTimeout(cdnOpenProbeTimer);
     cdnOpenProbeTimer = setTimeout(() => {
@@ -708,6 +915,13 @@ const MODULE_VER = "20261214-03";
 
   function closeCdnModal() {
     if (!els.cdnModal) return;
+    stopCdnDotTide();
+    document.removeEventListener("visibilitychange", onCdnModalVisibilityOrResize);
+    window.removeEventListener("resize", onCdnModalVisibilityOrResize);
+    if (cdnTideResizeTimer) {
+      clearTimeout(cdnTideResizeTimer);
+      cdnTideResizeTimer = 0;
+    }
     if (cdnOpenProbeTimer) {
       clearTimeout(cdnOpenProbeTimer);
       cdnOpenProbeTimer = 0;
