@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261214-03` / `app.js?v=20261214-03`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `568bf704`（`v=20261214-03`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
+- 线上版本：`style.css?v=20261214-04` / `app.js?v=20261214-04`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `363ef953`（`v=20261214-04`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261214-03`；全部 5 个变更静态产物 SHA256 逐字节一致，2026-12-14 02:34 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261214-04`；全部 4 个变更静态产物 SHA256 逐字节一致，2026-12-14 02:45 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-14 02:45 · 批次 64：线路按钮改单画布定点微点阵潮汐 + 修复右上/右下切角彩边（版本 `20261214-04`）
+- 完成了什么：① 撤销批次 63 的双平铺位移点阵（避免两层点面错开蠕动与未裁切 `.cdn-tier-item::after` 白底盖住右上/右下切角彩边）；② 在仅唯一选中项 `.cdn-tier-item.is-selected .cdn-tier-fx` 内使用单个极小 2D `<canvas>`（约 0.04MP、每帧 <0.1ms、`contain: strict` + `5.1px` 精确内切角，弹窗关闭与切后台立即停帧），保持每个微点原地固定、按 3 频干涉波场实时做大小与形状形变（圆点 ↔ 倾转微胶囊 ↔ 菱形微晶），按 `CDN_TIDE_CONFIG` 逐级加快速度（`1.0×→4.1×`），并自动按实测按钮尺寸生成桌面/手机（5 行 `9.2px` 细密）点阵，彻底删除白底 `::after` 盖层使全部 8 条彩色切角边完整锐利；③ 经本地桌面端（1280×820）与手机端（390×844）实测截图逐角验真后发布。
+- 关键文件/组件：`public/js/app.js`、`public/css/style.css`、`public/index.html`、`public/js/seasonal/christmas-loader.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **573 passed, 0 failed**；提交 `0e3a30e` 已推送并部署 Pages `363ef953`（`v=20261214-04`），线上 4 个更新文件 SHA256 逐字节一致。
 
 ## 2026-12-14 02:34 · 批次 63：真机手机端三大性能与排版根因彻底修复（版本 `20261214-03`）
 - 完成了什么：① 彻底消除手机端 `#cdn-modal` 卡顿：移除全部 ~550 个内联 SVG `<rect>` 节点与 ~110 路每帧 CPU `transform-box: fill-box` 动画及冗余嵌套 `clip-path`，重构为纯 GPU 合成层双晶格微点阵干涉（每线路 2 张极小静态 SVG 纹理 `::before`/`::after` + 互质周期 `3.1s`/`4.7s` 按 `--tide-scale` 逐级提速，手机端自动切换 `10.5px`/`14.5px` 更小更密平铺，0 内联 SVG、0 `mask-image`）；② 彻底消除手机端打开版权等浮层时的卡顿白闪：把 `body:has(> .modal-overlay:not(.hidden)) .page-shell *` 全局通配符（每次开关重算 ~3600 节点样式）替换为仅精准匹配 ~17 个真实无限动画选择器，并在移动端（`<=1024px`）关闭开窗白色扫光闪层（`hudOpticalSweep`）及 12 层径向渐变外框重绘；③ 彻底修复真机手机上版权浮层往右偏歪：将 `.modal-overlay` 从隐式 `auto` 列宽 `display: grid` 改为 `display: flex; justify-content: center; overflow: hidden;`，并在 `.modal-card` / `.hud-chassis` / `.hud-plate` / `.hud-stage` / `.modal-tabs` / `.modal-body` / `.modal-section` 全链路补齐 `min-width: 0; max-width: 100%; box-sizing: border-box;` 防止真机 CJK 系统字体撑破视口宽度；补齐维护者头像显式尺寸与懒加载。
