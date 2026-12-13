@@ -44,10 +44,10 @@ export const CDN_TIER_META = {
     why: {
       zh_cn: "借助 jsDelivr 公共多网 CDN 代理本站独立维护的全量 GitHub 镜像仓库。内容与主源完全一致，优先于上游原仓库启用，可避免上游结构调整造成缺图或无水印差异。",
       zh_tw: "借助 jsDelivr 公共多網 CDN 代理本站獨立維護的全量 GitHub 鏡像倉庫。內容與主源完全一致，優先於上游原倉庫啟用，可避免上游結構調整造成缺圖或無水印差異。",
-      en: "Routes through jsDelivr multi-CDN over our self-hosted 69,299-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
-      jp: "独自に保有する全69,299枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
-      kr: "자체 유지 중인 69,299장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
-      id: "Menyalurkan repositori mirror GitHub mandiri berisi 69,299 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
+      en: "Routes through jsDelivr multi-CDN over our self-hosted 69,298-sprite GitHub mirror before trying upstream, guaranteeing identical archive contents immune to upstream edits.",
+      jp: "独自に保有する全69,298枚のミラー倉庫を本家より先に jsDelivr 経由で配信し、本家側の構成変更や独自版との差異による欠落を防ぎます。",
+      kr: "자체 유지 중인 69,298장 전체 GitHub 미러를 원본보다 먼저 jsDelivr로 배포하여, 상위 저장소 변경에 따른 누락이나 버전 차이를 방지합니다.",
+      id: "Menyalurkan repositori mirror GitHub mandiri berisi 69,298 gambar melalui multi-CDN jsDelivr sebelum mencoba repositori sumber, memastikan isi arsip selalu identik meski struktur sumber berubah.",
     },
     risk: {
       zh_cn: "冷门文件首次触发 CDN 缓存回源时存在约数百毫秒延迟；极高并发场景下可能触及 jsDelivr 公共速率限制。",

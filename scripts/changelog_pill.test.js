@@ -88,13 +88,13 @@ check("apply with no button", api.applyChangelogPillState(state, null), false);
 
 // ---- static wiring ----
 const redDataCount = (src.match(/red: true },/g) || []).length;
-check("24 red data lines", redDataCount, 24);
+check("30 red data lines", redDataCount, 30);
 check("latest entry red marker", src.includes("bringing the archive total to 69,299.\", red: true }") && src.includes("外观疑似和官方原图完全一致") && src.includes("外观疑似与官方完全一致"), true);
 check("renderer red class", src.includes('class="is-new-sprites"'), true);
 check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
 
 check("css pill flash removed", !css.includes("changelogPillFlash") && !css.includes(".has-new-sprites::after"), true);
-check("css dot blink fast", css.includes("changelogDotBlink 0.26s"), true);
+check("css dot breathes calmly (3.2s matching CDN LED)", css.includes("changelogDotBlink 3.2s") && css.includes("cdnLedPing 3.2s") && css.includes("cdnLedHalo 3.2s"), true);
 check("css dot is blue", css.includes("background: #0ea5e9"), true);
 const dotBlinkBlock = (css.match(/@keyframes changelogDotBlink \{[\s\S]*?\n\}/) || [""])[0];
 const modalDotBlock = (css.match(/\.changelog-entry\.is-latest \.changelog-items li\.is-new-sprites::before \{[\s\S]*?\n\}/) || [""])[0];
@@ -102,13 +102,13 @@ check("css dot animates opacity/transform only", dotBlinkBlock.includes("opacity
 check("css pill body keeps its color", !css.includes("linear-gradient(160deg, rgba(255, 253, 244"), true);
 check("css no left-only radial glow", !css.includes("62% 130% at 30% 50%"), true);
 check("css red line", css.includes(".changelog-items li.is-new-sprites"), true);
-check("css modal latest blue dot", modalDotBlock.includes("background: #0ea5e9") && modalDotBlock.includes("animation: changelogNewDotBlink 0.26s") && !modalDotBlock.includes("#f59e0b"), true);
+check("css modal latest blue dot", modalDotBlock.includes("background: #0ea5e9") && modalDotBlock.includes("animation: changelogNewDotBlink 3.2s") && !modalDotBlock.includes("#f59e0b"), true);
 check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*color: #dc2626/.test(css), true);
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
-check("html fallback date", html.includes('<span class="hero-mini-ver">12.12</span>'), true);
-check("changelog 2026-12-12, 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-12"') && src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
+check("html fallback date", html.includes('<span class="hero-mini-ver">12.13</span>'), true);
+check("changelog 2026-12-13, 2026-12-12, 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-13"') && src.includes('date: "2026-12-12"') && src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);

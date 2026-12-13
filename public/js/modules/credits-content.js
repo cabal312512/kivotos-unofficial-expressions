@@ -55,7 +55,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
   en: `
     <div class="modal-section">
       <h3>1. Community Creators' Rights &amp; Attribution</h3>
-      <p>All 69,299 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
+      <p>All 69,298 fan-made custom expression sprites belong to the 11 Chinese community creators listed below. This archive provides multi-language indexing and lossless WebP-to-PNG conversion solely to help global creators discover and credit their work.</p>
       <ul>
         <li><strong>Allowed:</strong> Non-commercial fan videos, YouTube/TikTok skits, MomoTalk stories, and community memes.</li>
         <li><strong>Prohibited:</strong> Commercial resale, paid asset packs, or training generative AI models without explicit permission from the original creators.</li>
@@ -86,7 +86,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
   zh: `
     <div class="modal-section">
       <h3>1. 同人二创作者署名与使用规范</h3>
-      <p>本站展示的 69,299 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
+      <p>本站展示的 69,298 张非官方拓展差分均归下方 11 位社区原作者所有。本站仅提供公益性的多语言索引、海外浏览镜像与格式转换，旨在把国内大佬们的优秀差分分享给全球创作者。</p>
       <ul>
         <li><strong>允许用途：</strong>非盈利同人视频、小剧场、MomoTalk 剧情二创等。</li>
         <li><strong>禁止用途：</strong>严禁用于任何商业售卖、付费素材包转卖或用于 AI 模型训练。</li>
@@ -117,7 +117,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
   jp: `
     <div class="modal-section">
       <h3>1. 制作者の権利とクレジット表記について</h3>
-      <p>収録されている 69,299 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での PNG 変換を提供する非営利アーカイブです。</p>
+      <p>収録されている 69,298 点の非公式カスタム表情差分は、下記の 11 名のコミュニティ制作者に帰属します。本サイトは多言語検索およびブラウザ上での PNG 変換を提供する非営利アーカイブです。</p>
       <ul>
         <li><strong>許可事項：</strong>非営利の二次創作動画・ストーリー作成・ミーム制作等。</li>
         <li><strong>禁止事項：</strong>商用再販、有料素材集としての配布、AI 学習データセットへの無断利用を固く禁じます。</li>
@@ -148,7 +148,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
   kr: `
     <div class="modal-section">
       <h3>1. 원작자 출처 표기 및 이용 안내</h3>
-      <p>본 아카이브에 수록된 69,299점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 무손실 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
+      <p>본 아카이브에 수록된 69,298점의 비공식 확장 표정 차분은 아래 11명의 커뮤니티 제작자분들께 권리가 있습니다. 본 사이트는 다국어 검색과 브라우저 내 무손실 PNG 변환을 지원하는 비영리 팬 아카이브입니다.</p>
       <ul>
         <li><strong>허용 범위:</strong> 비영리 팬 영상, 스킷, 모모톡 스토리 창작 등 비상업적 팬 활동.</li>
         <li><strong>금지 사항:</strong> 상업적 판매, 유료 리소스 팩 재배포 및 생성형 AI 학습 데이터로의 무단 사용을 엄격히 금지합니다.</li>
@@ -179,7 +179,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
   id: `
     <div class="modal-section">
       <h3>1. Hak Kreator Komunitas &amp; Pencantuman Kredit</h3>
-      <p>Seluruh 69,299 gambar ekspresi kustom buatan penggemar ini merupakan hak cipta 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
+      <p>Seluruh 69,298 gambar ekspresi kustom buatan penggemar ini merupakan hak cipta 11 kreator komunitas Tiongkok yang tercantum di bawah. Arsip non-profit ini menyediakan pencarian multibahasa dan konversi WebP ke PNG lossless semata-mata untuk membantu kreator global menemukan dan mencantumkan kredit karya mereka dengan benar.</p>
       <ul>
         <li><strong>Diperbolehkan:</strong> Video fan non-komersial, konten YouTube/TikTok, cerita MomoTalk, dan meme komunitas.</li>
         <li><strong>Dilarang:</strong> Penjualan ulang komersial, distribusi paket aset berbayar, atau pelatihan model AI generatif tanpa izin tertulis dari kreator aslinya.</li>

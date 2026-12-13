@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261212-01";
+} from "./modules/i18n.js?v=20261213-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261212-01";
+} from "./modules/telemetry.js?v=20261213-01";
 
-const MODULE_VER = "20261212-01";
+const MODULE_VER = "20261213-01";
 
 (() => {
   "use strict";
@@ -955,7 +955,7 @@ const MODULE_VER = "20261212-01";
           <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
-    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 69299;
+    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 69298;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
       ? `<div class="creator-vip-share"><span class="vip-star" aria-hidden="true">✦</span><span>${t("vipShareLine").replace("{pct}", String(sharePct))}</span><span class="vip-star" aria-hidden="true">✦</span></div>`

@@ -57,7 +57,7 @@ check("zh_cn mentions 90% share", APP.includes("本站 {pct}% 的图片都出自
 
 // ---- pure share helper ----
 check("pure share helper exported", typeof i18nApi.computeCreatorSharePct === "function", true);
-check("real 62328/69299 rounds to 90", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 62328 }], 69299, "CFID_6", 90), 90);
+check("real 62327/69298 rounds to 90", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 62327 }], 69298, "CFID_6", 90), 90);
 check("synthetic 500/1000 = 50", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 500 }], 1000, "CFID_6", 0), 50);
 check("rounding 1/3 = 33", i18nApi.computeCreatorSharePct([{ id: "CFID_6", spriteCount: 1 }], 3, "CFID_6", 0), 33);
 check("missing creator falls back", i18nApi.computeCreatorSharePct([], 1000, "CFID_6", 90), 90);

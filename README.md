@@ -7,13 +7,13 @@
 **蔚蓝档案 非官方拓展表情差分归档站 · 블루 아카이브 비공식 확장 표정 아카이브 · 非公式拡張表情差分アーカイブ**
 
 [![Live Site](https://img.shields.io/badge/Live_Demo-Cloudflare_Pages-00AEEF?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://kivotos-unofficial-expressions.pages.dev)
-[![Sprites](https://img.shields.io/badge/Sprites-69%2C299-128AFA?style=for-the-badge)](#creators)
+[![Sprites](https://img.shields.io/badge/Sprites-69%2C298-128AFA?style=for-the-badge)](#creators)
 [![Students](https://img.shields.io/badge/Students-145-3AD1FF?style=for-the-badge&logoColor=white)](#creators)
 [![Creators](https://img.shields.io/badge/Community_Creators-11-FF6B9D?style=for-the-badge)](#creators)
 [![Languages](https://img.shields.io/badge/i18n-EN_%7C_JP_%7C_KR_%7C_ID_%7C_简_%7C_繁-34D399?style=for-the-badge)](#features)
 [![License](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
 
-A **Schale Daylight Glass** web archive, 6-language interface & multilingual search index, and lossless PNG/ZIP exporter for **69,299 fan-made *Blue Archive* expression sprites** across **145 students** by **11 Chinese community creators**, curated from [MoeTalk](https://github.com/ggg555ttt/MoeTalk).
+A **Schale Daylight Glass** web archive, 6-language interface & multilingual search index, and lossless PNG/ZIP exporter for **69,298 fan-made *Blue Archive* expression sprites** across **145 students** by **11 Chinese community creators**, curated from [MoeTalk](https://github.com/ggg555ttt/MoeTalk).
 
 **[🚀 Open Live Archive → `kivotos-unofficial-expressions.pages.dev`](https://kivotos-unofficial-expressions.pages.dev)** · **[𝕏 Contact Maintainer `@cabal312512_`](https://x.com/cabal312512_)**
 
@@ -28,7 +28,7 @@ A **Schale Daylight Glass** web archive, 6-language interface & multilingual sea
 ## 📖 Overview / 项目简介
 
 - **English**: Built for global *Blue Archive* content creators (YouTube, X/Twitter, TikTok, Reddit, MomoTalk stories) to quickly search expressions across **6 languages**, compare variants side-by-side, convert `.webp` to lossless `.png` right inside the browser, and copy formatted creator attribution in one click.
-- **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、69,299 张非官方拓展差分**，免登录、纯浏览器端无损转 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
+- **简体中文**：专为全球《碧蓝档案》二创创作者打造的轻量高效差分检索与导出站。收录来自 11 位中文社区原作者的 **145 位学生、69,298 张非官方拓展差分**，免登录、纯浏览器端无损转 PNG / 一键打包 ZIP，并默认自带清晰署名模板，方便全球玩家认识并支持原作者。
 
 ---
 
@@ -99,7 +99,7 @@ flowchart LR
 ```
 
 - **Integrity Guards**: The retired direct `r2.dev` route no longer participates in failover. WAF blocks cache-busting query strings and hotlinking, and `POST /api/downloads` is same-origin validated + rate limited.
-- **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 69,299-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
+- **Self-Hosted Mirror First**: Tiers 3–4 serve this project's own 69,298-sprite GitHub mirror (`cabal312512/kivotos-expressions-mirror`) before any upstream fallback, keeping the archive stable even if the upstream MoeTalk repository is restructured.
 - **Isolated 404 Protection**: A single missing sprite triggers fallback only for that request without falsely switching the entire site; if an entire origin fails the lightweight CORS health probe (`CFID_6/CharID_104/0.webp`), `autoTierIdx` atomically advances across **preview stage**, **virtual grid**, **PNG export**, and **ZIP packaging**.
 - **Offline Safeguard**: Brief client-side offline blips where all active sources fail leave `autoTierIdx` untouched so the app stays on the fastest tier once connectivity returns.
 
@@ -109,7 +109,7 @@ flowchart LR
 
 ## 🎨 Community Creators (11 位原作者致谢)
 
-> **Usage Rights Notice**: All 69,299 fan-made expression sprites belong to the 11 Chinese community creators below. Non-commercial fan works (videos, MomoTalk stories, memes) are welcome with clear attribution; **commercial resale, paid packs, and generative AI training are prohibited**.
+> **Usage Rights Notice**: All 69,298 fan-made expression sprites belong to the 11 Chinese community creators below. Non-commercial fan works (videos, MomoTalk stories, memes) are welcome with clear attribution; **commercial resale, paid packs, and generative AI training are prohibited**.
 
 | CFID | Creator (Live) | Former / Alias | Sprites | Students | Homepages |
 |---|---|---|---:|---:|---|
@@ -143,7 +143,7 @@ kivotos-unofficial-expressions/
 ├─ wrangler.toml            # Cloudflare Pages config + D1 binding (STATS_DB)
 ├─ .gitignore               # Excludes local caches, wrangler state, logs & token files
 ├─ shared/
-│  └─ valid_sprites.js     # Generated 359-set / 69,299-sprite whitelist (imported by Worker & tests)
+│  └─ valid_sprites.js     # Generated 359-set / 69,298-sprite whitelist (imported by Worker & tests)
 ├─ worker/                  # Standalone Cloudflare Worker (ba-api.somethingnicehere.com)
 │  ├─ wrangler.toml         # Worker config (workers_dev=false, preview_urls=false, D1 binding)
 │  └─ src/
@@ -165,7 +165,7 @@ kivotos-unofficial-expressions/
    ├─ css/style.css         # Schale Daylight Glass styling & responsive Bottom Sheet layouts
    ├─ js/app.js             # Virtual grid, 5-tier active CDN failover, PNG/ZIP exporter & i18n
    ├─ vendor/fflate.min.js  # In-browser zero-overhead ZIP builder
-   ├─ data/catalog.json     # Indexed metadata for 145 students, 359 sets & 69,299 sprites
+   ├─ data/catalog.json     # Indexed metadata for 145 students, 359 sets & 69,298 sprites
    └─ assets/               # Blueaka.woff2, school icons, creator & student avatars, audio
 ```
 

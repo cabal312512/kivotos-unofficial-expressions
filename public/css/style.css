@@ -1419,33 +1419,69 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Changelog pill alert: only the left dot turns Schale blue and blinks.
+/* Changelog pill alert: calm breathing Schale blue LED matching the CDN route indicator.
    No capsule flash animation; animated properties stay opacity/transform only. */
 .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot {
+  position: relative;
   width: 7px;
   height: 7px;
+  isolation: isolate;
   background: #0ea5e9;
+  background-image: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #38bdf8 42%, #0284c7 100%);
   box-shadow:
-    0 0 9px rgba(14, 165, 233, 0.95),
-    0 0 0 3px rgba(18, 138, 250, 0.24);
-  animation: changelogDotBlink 0.26s ease-in-out infinite alternate;
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.65),
+    0 0 6px rgba(14, 165, 233, 0.72);
+  animation: changelogDotBlink 3.2s ease-in-out infinite;
   will-change: opacity, transform;
 }
 
+.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid #38bdf8;
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+  animation: cdnLedPing 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.72) 0%, transparent 70%);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  animation: cdnLedHalo 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 @keyframes changelogDotBlink {
-  from {
-    opacity: 1;
-    transform: scale(1.2);
+  0%, 100% {
+    opacity: 0.84;
+    transform: scale(0.94);
   }
-  to {
-    opacity: 0.12;
-    transform: scale(0.8);
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot {
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot,
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::before,
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::after {
     animation: none;
+  }
+
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot {
     opacity: 0.95;
     transform: none;
   }
@@ -6726,18 +6762,18 @@ body {
   box-shadow:
     0 0 0 2px rgba(18, 138, 250, 0.22),
     0 0 8px rgba(14, 165, 233, 0.9);
-  animation: changelogNewDotBlink 0.26s ease-in-out infinite alternate;
+  animation: changelogNewDotBlink 3.2s ease-in-out infinite;
   will-change: opacity, transform;
 }
 
 @keyframes changelogNewDotBlink {
-  from {
-    opacity: 1;
-    transform: scale(1.05);
+  0%, 100% {
+    opacity: 0.74;
+    transform: scale(0.92);
   }
-  to {
-    opacity: 0.22;
-    transform: scale(0.72);
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
   }
 }
 

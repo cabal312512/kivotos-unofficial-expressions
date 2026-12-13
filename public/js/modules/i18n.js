@@ -6,7 +6,7 @@ export const I18N = {
     creditsBtn: "Copyright & Disclaimer",
     heroTitle: "Blue Archive Unofficial Expression Archive",
     heroDesc:
-      "Indexing 69,299 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+      "Indexing 69,298 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
     heroNcTag: "NO COMMERCIAL",
     heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
     changelogBtn: "Changelog",
@@ -156,7 +156,7 @@ export const I18N = {
     creditsBtn: "著作権・免責事項",
     heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
     heroDesc:
-      "中華圏の有志クリエイター11名による145生徒・全69,299点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
+      "中華圏の有志クリエイター11名による145生徒・全69,298点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
     heroNcTag: "商用厳禁",
     heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
     changelogBtn: "更新履歴",
@@ -306,7 +306,7 @@ export const I18N = {
     creditsBtn: "저작권 및 면책조항",
     heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
     heroDesc:
-      "11명의 크리에이터가 제작한 145명 학생의 69,299개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+      "11명의 크리에이터가 제작한 145명 학생의 69,298개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
     heroNcTag: "상업 금지",
     heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
     changelogBtn: "업데이트 로그",
@@ -455,7 +455,7 @@ export const I18N = {
     creditsBtn: "版权与免责声明",
     heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
     heroDesc:
-      "收录来自 11 位中文社区画师/作者的 145 位学生、共 69,299 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
+      "收录来自 11 位中文社区画师/作者的 145 位学生、共 69,298 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
     heroNcTag: "禁止商用",
     heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
     changelogBtn: "更新日志",
@@ -604,7 +604,7 @@ export const I18N = {
     creditsBtn: "版權與免責聲明",
     heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
     heroDesc:
-      "收錄 11 位社群作者繪製的 145 位學生、共 69,299 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
+      "收錄 11 位社群作者繪製的 145 位學生、共 69,298 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
     heroNcTag: "禁止商用",
     heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
     changelogBtn: "更新日誌",
@@ -753,7 +753,7 @@ export const I18N = {
     creditsBtn: "Hak Cipta & Penafian",
     heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
     heroDesc:
-      "Menghimpun 69,299 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
+      "Menghimpun 69,298 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
     heroNcTag: "NON-KOMERSIAL",
     heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
     changelogBtn: "Log Pembaruan",
@@ -942,9 +942,9 @@ export const PLAT_ICON_SVGS = {
 };
 
 export const LATEST_CHANGELOG_META = {
-  iso: "2026-12-12",
-  label: "12.12",
-  hasNewSprites: false,
+  iso: "2026-12-13",
+  label: "12.13",
+  hasNewSprites: true,
 };
 
 export function mapCountryToLang(countryCode) {
@@ -1004,7 +1004,7 @@ export function formatHeroTitle(rawText) {
 export function formatHeroDescWithNums(rawText) {
   const escaped = escapeHtmlText(rawText);
   return escaped.replace(
-    /(^|[^\w,])(69,299|145|11|6|5)(?=[^\w]|$)/g,
+    /(^|[^\w,])(69,298|145|11|6|5)(?=[^\w]|$)/g,
     '$1<span class="hero-num">$2</span>'
   );
 }

@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-13",
+    title: {
+      zh_cn: "移除 1 张误混入图片",
+      zh_tw: "移除 1 張誤混入圖片",
+      en: "Removed 1 Unrelated Sprite",
+      jp: "誤って混入した画像 1 枚を削除",
+      kr: "잘못 포함된 무관한 이미지 1장 삭제",
+      id: "Menghapus 1 Gambar Tidak Terkait",
+    },
+    items: {
+      zh_cn: [
+        { text: "删了一张混进去的无关图片。", red: true },
+      ],
+      zh_tw: [
+        { text: "刪了一張混進去的無關圖片。", red: true },
+      ],
+      en: [
+        { text: "Removed 1 unrelated image that was accidentally mixed in.", red: true },
+      ],
+      jp: [
+        { text: "誤って混入していた無関係な画像を 1 枚削除しました。", red: true },
+      ],
+      kr: [
+        { text: "잘못 섞여 들어간 무관한 이미지 1장을 삭제했습니다.", red: true },
+      ],
+      id: [
+        { text: "Menghapus 1 gambar tidak terkait yang sempat tercampur.", red: true },
+      ],
+    },
+  },
+  {
     date: "2026-12-12",
     title: {
       zh_cn: "更新了一下",
