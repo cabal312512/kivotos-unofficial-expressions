@@ -14,14 +14,14 @@
     startDay: 1,
     endMonth: 12,
     endDay: 28,
-    // 3-phase choreography (exact 7383f60 pacing; pauses while scrolling/hidden/modal open)
-    itemsStartSec: 1.5,     // Phase 1 (0 -> 1.5s): Snowflakes only
-    itemsTaperStart: 16.0,  // Phase 2 (1.5 -> 16.0s): Lively snow + 10 festive items
-    itemsStopSec: 19.5,     // Phase 3a: Festive item spawn rate tapers smoothly to 0
-    snowTaperStart: 17.5,   // Phase 3b: Snow spawn rate tapers smoothly to 0
-    snowStopSec: 21.5,
-    fadeStartSec: 24.0,     // Gentle fade tail for any remaining slow flakes
-    fadeEndSec: 27.0,
+    // 3-phase choreography (crisp shorter idle run; extends automatically while music/concert is active)
+    itemsStartSec: 1.2,     // Phase 1 (0 -> 1.2s): Snowflakes only
+    itemsTaperStart: 8.5,   // Phase 2 (1.2 -> 8.5s): Lively snow + 10 festive items
+    itemsStopSec: 10.5,     // Phase 3a: Festive item spawn rate tapers smoothly to 0
+    snowTaperStart: 9.5,    // Phase 3b: Snow spawn rate tapers smoothly to 0
+    snowStopSec: 11.8,
+    fadeStartSec: 13.0,     // Gentle fade tail for any remaining slow flakes
+    fadeEndSec: 15.0,
     // Mobile haptic feedback on item pop (32ms crisp tap for Android motors; safe no-op on iOS Safari)
     hapticPopMs: 32,
     hapticCooldownMs: 55,
@@ -82,7 +82,7 @@
         snowVyDepth: [20, 44],
         itemVy: [54, 120],
         burstCount: lowTier ? 9 : 12,
-        dprCap: lowTier ? 1 : 1.25,
+        dprCap: lowTier ? 1.5 : 2.0,
         baseFrameSkip: lowTier ? 2 : 1,
       };
     }
@@ -104,7 +104,7 @@
       snowVyDepth: [28, 62],
       itemVy: [68, 168],
       burstCount: 22,
-      dprCap: 1.5,
+      dprCap: 2.0,
       baseFrameSkip: 1,
     };
   }
@@ -440,6 +440,8 @@
     canvas.height = Math.max(1, Math.round(viewH * dpr));
     if (ctx) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
     }
   }
 
@@ -543,7 +545,7 @@
   function step(dt, clockDt) {
     elapsedSec += clockDt;
 
-    // Snow spawn multiplier: gentle ramp in (0 -> 2.0s), steady, smooth taper (17.5 -> 21.5s)
+    // Snow spawn multiplier: gentle ramp in (0 -> 2.0s), steady, smooth taper (9.5 -> 11.8s)
     let snowMult = 0;
     if (elapsedSec < CONFIG.snowStopSec) {
       const rampIn = clamp01(0.4 + (elapsedSec / 2.0) * 0.6);
@@ -827,7 +829,7 @@
     step(dt, clockDt);
 
     // Keep snow & Christmas items falling continuously while the full concert is playing
-    // (or while the user is actively popping through the 9 opening phrases), then smoothly
+    // (or while the user is actively popping through the 6 opening phrases), then smoothly
     // release the timeline once the end-of-concert cascade begins!
     if ((finaleActive || openingActive) && !cascadeActive) {
       if (elapsedSec > CONFIG.itemsTaperStart - 0.5) {
@@ -879,7 +881,7 @@
     if (!window.KivotosChristmasSprites) return;
 
     if (!snowSprites) snowSprites = window.KivotosChristmasSprites.buildSnowSprites();
-    // Defer baking the 10 shadow-blurred item canvases into the 0 -> 1.5s snow-only intro window
+    // Defer baking the 10 shadow-blurred item canvases into the 0 -> 1.2s snow-only intro window
     if (!itemSprites && !itemBakeTimer) {
       const scheduleBake = () => {
         itemBakeTimer = 0;

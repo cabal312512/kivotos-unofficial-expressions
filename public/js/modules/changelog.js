@@ -2,6 +2,25 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-14",
+    title: {
+      zh_cn: "优化外观",
+      zh_tw: "最佳化外觀",
+      en: "Visual Polish",
+      jp: "外観の最適化",
+      kr: "외관 최적화",
+      id: "Optimalisasi Tampilan",
+    },
+    items: {
+      zh_cn: ["优化外观"],
+      zh_tw: ["最佳化外觀"],
+      en: ["Refined the visual appearance."],
+      jp: ["外観を最適化しました。"],
+      kr: ["외관을 최적화했습니다."],
+      id: ["Menyempurnakan tampilan antarmuka."],
+    },
+  },
+  {
     date: "2026-12-13",
     title: {
       zh_cn: "移除 1 张误混入图片",

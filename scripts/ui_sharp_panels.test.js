@@ -52,15 +52,15 @@ check("geo.js unknown fallback en", GEO.includes('// Unknown / undetectable IP c
 check("geo.js both fallbacks en", (GEO.match(/lang\s*[:=]\s*"en"/g) || []).length >= 3, true);
 check("geo.js no kr or jp fallback", !GEO.includes('lang = "kr"') && !GEO.includes('lang: "kr"') && !GEO.includes('lang = "jp"') && !GEO.includes('lang: "jp"'), true);
 
-// ---- B. changelog modal refit (dual-track chamfered HUD) ----
+// ---- B. changelog modal refit (3-tier CNC chamfered HUD + vivid breathing dot) ----
 const cl = slice(CSS, ".changelog-modal-card {", "/* ==================== Anchored Exact Cumulative Downloads Popover");
 check("changelog block found", cl.length > 500, true);
-check("changelog uses unified hud-modal chamfer chassis", HTML.includes("modal-card changelog-modal-card hud-modal") && CSS.includes(".modal-card.hud-modal {") && CSS.includes("0.586 * var(--hud-rim)"), true);
-check("changelog no rounded leftovers", radiusFree(cl).length, 0);
+check("changelog uses unified optical porcelain-glass hud-modal chassis", HTML.includes("modal-card changelog-modal-card hud-modal") && HTML.includes('<div class="hud-stage">') && CSS.includes(".modal-card.hud-modal {") && CSS.includes("0.586 * var(--hud-rim)") && CSS.includes("--hud-lip-bg:") && !CSS.includes("--hud-channel-bg:"), true);
+check("changelog vivid breathing dot & radar ping", cl.includes("opacity: 0.26;") && cl.includes("li.is-new-sprites::after") && cl.includes("cdnLedPing 3.2s"), true);
 check("changelog date rail grid", cl.includes("grid-template-columns: 56px minmax(0, 1fr)"), true);
 check("changelog latest chamfered highlight (no left bar)", cl.includes(".changelog-entry.is-latest::before") && !cl.includes("width: 2px;"), true);
 check("changelog custom bullets", cl.includes(".changelog-items li::before"), true);
-check("changelog chamfered close", HTML.includes('close-changelog-modal-btn') && CSS.includes(".hud-close-btn") && CSS.includes("transform: rotate(90deg)"), true);
+check("changelog refined close", HTML.includes('close-changelog-modal-btn') && CSS.includes(".hud-close-btn") && CSS.includes("transform: rotate(90deg)"), true);
 check("changelog mobile tweak", cl.includes("@media (max-width: 679px)"), true);
 
 const renderBlock = fs.readFileSync(path.join(MODULES_DIR, "changelog.js"), "utf8");
@@ -68,15 +68,14 @@ check("renderer date rail", renderBlock.includes('class="cd-md"') && renderBlock
 check("renderer latest class & tag", renderBlock.includes("is-latest") && renderBlock.includes("changelog-latest-tag"), true);
 check("renderer body wrapper", renderBlock.includes('class="changelog-body"'), true);
 
-// ---- C. downloads popover refit (emerald dual-track chamfered HUD) ----
+// ---- C. downloads popover refit (emerald single-track chamfered HUD + clean rounded inner readout) ----
 const dl = slice(CSS, ".downloads-popover {", "/* ==================== Navigation Segment & System Telemetry HUD");
 check("downloads block found", dl.length > 500, true);
 check("downloads compact width", dl.includes("width: 214px"), true);
-check("downloads emerald dual-track chamfered frame", HTML.includes("downloads-popover hud-popover hud-theme-emerald") && CSS.includes(".hud-popover.hud-theme-emerald"), true);
-check("downloads no rounded leftovers", radiusFree(dl).length, 0);
+check("downloads emerald chamfered frame", HTML.includes("downloads-popover hud-popover hud-theme-emerald") && CSS.includes(".hud-popover.hud-theme-emerald"), true);
 check("downloads inner pill removed (hidden only)", dl.includes(".dl-exact-sub {") && dl.includes("display: none !important"), true);
-check("downloads readout uses continuous chamfered frame (no left bar)", dl.includes(".dl-pop-readout {") && dl.includes("clip-path: polygon(") && !dl.includes("border-left: 2.5px solid #10b981"), true);
-check("downloads chamfered close", HTML.includes("dl-pop-close hud-pop-close") && CSS.includes(".hud-pop-close"), true);
+check("downloads readout uses clean rounded frame (no left bar)", dl.includes(".dl-pop-readout {") && dl.includes("border-radius: 6px;") && !dl.includes("border-left: 2.5px solid #10b981"), true);
+check("downloads refined close", HTML.includes("dl-pop-close hud-pop-close") && CSS.includes(".hud-pop-close"), true);
 check("downloads number size refined", dl.includes("font-size: 1.16rem"), true);
 check("exact-sub removed from html", !HTML.includes("downloads-exact-sub"), true);
 check("exact-sub removed from js", !APP.includes("downloadsExactSub"), true);
@@ -91,17 +90,17 @@ check("respect left vertical blue bar removed", !HTML.includes("respect-accent-l
 check("respect Schale decorative layers & paint containment", rb.includes("contain: layout paint style;") && rb.includes(".spotlight-respect-banner::before") && rb.includes(".spotlight-respect-banner::after") && rb.includes(".notice-card-watermark"), true);
 check("respect twin side cards in HTML (credit left, AI right)", HTML.includes("notice-card-credit") && HTML.includes("notice-card-ai") && HTML.indexOf("notice-card-credit") < HTML.indexOf("creator-news-banner") && HTML.indexOf("creator-news-banner") < HTML.indexOf("notice-card-ai"), true);
 
-// ---- E. credits / disclaimer modal refit (dual-track chamfered HUD) ----
+// ---- E. credits / disclaimer modal refit (3-tier CNC HUD + unified desktop/mobile creator cards) ----
 const cmBlock = slice(CSS, "/* ==================== Credits / Disclaimer Modal (Dual-Track Chamfered HUD) ====================", "/* ==================== Compact Mobile Spotlight Header ====================");
 check("credits block found", cmBlock.length > 1000, true);
 check("credits html class", HTML.includes("modal-card credits-modal-card hud-modal"), true);
-check("credits continuous chamfered sections (no left bar)", cmBlock.includes(".credits-modal-card .modal-section {") && cmBlock.includes("clip-path: polygon(") && !cmBlock.includes("border-left: 2px solid") && !cmBlock.includes("border-left: 2.5px solid"), true);
-check("credits no rounded leftovers", radiusFree(cmBlock).length, 0);
-check("credits chamfered tabs", cmBlock.includes(".credits-modal-card .modal-tab") && cmBlock.includes("border-bottom: 2px solid transparent"), true);
+check("credits crisp rounded policy cards (no left bar, no scroll clip-path lag)", cmBlock.includes(".credits-modal-card .modal-section {") && cmBlock.includes("border-radius: 8px;") && cmBlock.includes("contain: layout paint style;") && !cmBlock.includes("border-left: 2px solid") && !cmBlock.includes("border-left: 2.5px solid"), true);
+check("credits unified desktop 2-col & mobile 1-col creator card grid", cmBlock.includes("grid-template-columns: repeat(2, minmax(0, 1fr));") && cmBlock.includes("grid-template-columns: 1fr;"), true);
+check("credits clean rounded tabs (no broken clip)", cmBlock.includes(".credits-modal-card .modal-tab") && cmBlock.includes("border-radius: 6px 6px 0 0;"), true);
 check("credits tabs not clipped", cmBlock.includes(".credits-modal-card .modal-tabs") && cmBlock.includes("flex-shrink: 0") && cmBlock.includes("min-height: 39px"), true);
 check("credits tab inline-flex", cmBlock.includes(".credits-modal-card .modal-tab {") && cmBlock.includes("display: inline-flex"), true);
 check("credits body scrolls only", cmBlock.includes(".credits-modal-card .modal-body {") && cmBlock.includes("flex: 1 1 auto") && cmBlock.includes("min-height: 0"), true);
-check("credits maintainer chamfered", cmBlock.includes(".credits-modal-card .maintainer-avatar") && cmBlock.includes("border-radius: 0 !important"), true);
+check("credits maintainer clean rounded avatar", cmBlock.includes(".credits-modal-card .maintainer-avatar") && cmBlock.includes("border-radius: 8px;"), true);
 check("credits mobile overrides", cmBlock.includes("@media (max-width: 679px)") && cmBlock.includes("@media (max-width: 520px)") && cmBlock.includes(".credits-modal-card .modal-table td {\n    padding: 0;\n    border-bottom: none;\n  }"), true);
 
 // ---- E2. green banner upgraded to emerald HUD ornaments + mobile twin cards merged ----
@@ -157,9 +156,9 @@ const ssEndMarker = "@media (max-width: 679px) {\n  .credit-toast {";
 const ssEnd = CSS.indexOf(ssEndMarker, ssStart);
 const ss = ssStart >= 0 ? CSS.slice(ssStart, ssEnd > ssStart ? ssEnd : undefined) : "";
 check("save sheet HUD block", ss.length > 1000, true);
-check("save sheet sharp & chamfered", ss.includes("border-radius: 0 !important") && radiusFree(ss).length === 0 && HTML.includes("modal-card save-sheet-card hud-modal"), true);
+check("save sheet uses 3-tier CNC modal frame", HTML.includes("modal-card save-sheet-card hud-modal") && ss.includes(".save-sheet-card .save-sheet-stage"), true);
 check("save sheet continuous chamfered warning block (no left bar)", ss.includes(".save-sheet-card .save-inapp-banner") && ss.includes("clip-path: polygon(") && !ss.includes("border-left: 3px solid #dc2626"), true);
-check("save sheet chamfered actions", ss.includes(".save-sheet-card .save-sheet-actions .cta-btn") && ss.includes("border-radius: 0 !important"), true);
+check("save sheet refined rounded actions", ss.includes(".save-sheet-card .save-sheet-actions .cta-btn") && ss.includes("border-radius: 7px;"), true);
 check("save sheet mobile full-width actions", ss.includes("@media (max-width: 679px)") && ss.includes("flex: 1 1 100%"), true);
 check("save sheet warning grid", CSS.includes(".save-sheet-card .save-inapp-banner") && CSS.includes("grid-template-columns: minmax(0, 1fr) auto"), true);
 
@@ -191,7 +190,7 @@ check("notices row tri-panel on desktop (Credit Left | Green X Center | AI Right
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261213-02 with ES modulepreload", HTML.includes("style.css?v=20261213-02") && HTML.includes('type="module" src="js/app.js?v=20261213-02"') && HTML.includes('rel="modulepreload" href="js/modules/i18n.js?v=20261213-02"') && HTML.includes('rel="modulepreload" href="js/modules/telemetry.js?v=20261213-02"'), true);
+check("version 20261214-01 with ES modulepreload", HTML.includes("style.css?v=20261214-01") && HTML.includes('type="module" src="js/app.js?v=20261214-01"') && HTML.includes('rel="modulepreload" href="js/modules/i18n.js?v=20261214-01"') && HTML.includes('rel="modulepreload" href="js/modules/telemetry.js?v=20261214-01"'), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);
@@ -225,7 +224,7 @@ check("honor wall and changelog render official X brand SVG", APP.includes("func
 check("creator card internals polished and aliases drop platform labels", APP.includes('class="creator-card-sparkles"') && APP.includes('class="creator-vip-sparkles-bl"') && APP.includes('class="creator-former-tag"') && APP.includes('class="creator-stat-pill"') && APP.includes("PLAT_ICON_SVGS") && !APP.includes('class="named-tag"') && CSS.includes(".creator-card.creator-vip-gold .creator-bottom::before") && !CSS.includes(".plat-bilibili::before") && JSON.parse(fs.readFileSync(path.join(ROOT, "public", "data", "catalog.json"), "utf8")).creators.every((c) => !/^(Tieba|X|Bilibili):/i.test(c.formerName || "") && !/Tieba:/i.test(c.formerName || "")), true);
 check("narrow pill wraps tail cleanly & centers both lines", APP.includes("function formatNonCommercialHtml(") && HTML.includes('class="hero-nc-tail"') && CSS.includes(".hero-nc-tail {") && cssLf.includes("white-space: nowrap;") && /\.hero-nc-body\s*\{[\s\S]*?justify-content:\s*center;[\s\S]*?text-align:\s*center;/.test(cssLf), true);
 check("school pills single row globally with refined active state & compositor-safe blink", /^\.school-pills-grid\s*\{[^}]*flex-wrap:\s*nowrap;/m.test(cssLf) && /^\.school-pill\s*\{[^}]*flex:\s*0 0 auto;/m.test(cssLf) && /\.school-pill\.active\s*\{[^}]*background:\s*linear-gradient\(180deg,\s*#f3f9ff 0%,\s*#e1f0ff 100%\)/.test(cssLf) && !cssLf.includes("linear-gradient(160deg, #27c3ff 0%, #128afa 60%, #0b71dc 100%)") && APP.includes("function syncActiveSchoolPill()"), true);
-check("spotlight removes swipe pill, moves collapse to top row with icon, desktop school drag-scroll & 2-run synced guide flashes", !HTML.includes("swipe-hint-pill") && !CSS.includes(".swipe-hint-pill") && HTML.includes('class="spotlight-collapse-btn"') && HTML.includes('class="collapse-chevron"') && APP.includes("function syncSpotlightCollapseBtn()") && APP.includes('if (track.id === "school-pills")') && APP.includes("suppressClickUntil") && APP.includes("if (state.inspectorGuideRuns >= 2) return;") && CSS.includes("@keyframes hudGlowPulse") && cssLf.includes(".thumb-splitter-bar.splitter-flash::after"), true);
+check("spotlight removes swipe pill, moves collapse to top row with icon, desktop drag-scroll for school/creator/set bars & 2-run synced guide flashes", !HTML.includes("swipe-hint-pill") && !CSS.includes(".swipe-hint-pill") && HTML.includes('class="spotlight-collapse-btn"') && HTML.includes('class="collapse-chevron"') && APP.includes("function syncSpotlightCollapseBtn()") && APP.includes('track.id === "school-pills"') && APP.includes('track.id === "insp-creator-tabs"') && APP.includes('track.id === "insp-set-pills"') && APP.includes("suppressClickUntil") && APP.includes("if (state.inspectorGuideRuns >= 2) return;") && CSS.includes("@keyframes hudGlowPulse") && cssLf.includes(".thumb-splitter-bar.splitter-flash::after"), true);
 check("mobile collapse hides subtitle, WebP copy syncs button & Ctrl+C does not hijack text copy", compactHeader.includes(".spotlight-section.is-collapsed .section-hint") && APP.includes('section.classList.toggle("is-collapsed"') && APP.includes("function canCopyWebp()") && APP.includes("t(\"copyImage\")") && APP.includes("if (e.ctrlKey || e.metaKey || e.altKey) {") && APP.includes("window.getSelection"), true);
 check("hint dots breathe slowly in synced phase with scoped will-change & on-demand school drag listeners", cssLf.includes("@keyframes hintDotCorePulse") && cssLf.includes("@keyframes hintDotAuraPulse") && cssLf.includes("--hint-dot-delay") && APP.includes("function syncHintDotBreathPhase(") && APP.includes('window.removeEventListener("mousemove", onMouseMove)') && APP.includes("if (w === nextW && h === nextH) return;") && cssLf.includes(".lang-cluster.lang-flash::after,\n.control-group-box.hint-flash::after"), true);
 check("UI copy accurately describes lossless PNG instead of transparent PNG", ["transparent PNG", "Transparent Checkerboard", "无损转透明", "保留透明背景", "透過PNG", "透過 PNG", "투명 PNG"].every((s) => !HTML.includes(s) && !APP.includes(s)), true);
@@ -244,7 +243,8 @@ const idPlaceholderMismatch = i18nObj && i18nObj.id
   : ["MISSING_I18N_ID"];
 check("Indonesian i18n complete, unambiguous & wired with auto-detection", idMissingKeys.length === 0 && idPlaceholderMismatch.length === 0 && HTML.includes('<option value="id">Indonesia</option>') && HTML.includes('data-mtab="id"') && APP.includes('ID: "id"') && GEO.includes('ID: "id"') && CATALOG_UTILS.includes('"ID": "id"') && APP.includes("Tidak Resmi") && APP.includes("dilarang dijual kembali") && APP.includes("digambar dari nol") && !APP.includes("digambar ulang") && !APP.includes("Keranjang") && !APP.includes("pencarian 6 bahasa") && !APP.includes("支持 6 语搜索"), true);
 const blueakaSize = fs.statSync(path.join(ROOT, "public", "assets", "fonts", "Blueaka.woff2")).size;
-check("desktop scroll & load performance guards (subset font, font preload, lazy fflate, date-gated xmas, no sticky nav blur, scroll pause)", blueakaSize < 80 * 1024 && HTML.includes('<link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />') && HTML.includes('<link rel="preload" href="data/catalog.json" as="fetch" crossorigin />') && !HTML.includes("vendor/fflate.min.js") && APP.includes("function ensureFflate()") && HTML.includes("js/seasonal/christmas-loader.js?v=20261209-01") && APP.includes("function initPageScrollGuard()") && APP.includes("state.isPageScrolling") && cssLf.includes("contain-intrinsic-size: auto 165px auto 215px;") && !cssLf.includes("animation: cardReveal 0.36s") && !cssLf.includes("filter: blur(1px)") && !cssLf.includes("background-position: 200% 0") && /\.top-nav\.glass-panel\s*\{\s*background:[^}]*contain: layout style;\s*\}/.test(cssLf), true);
+check("desktop scroll & load performance guards (subset font, font preload, lazy fflate, date-gated xmas, no sticky nav blur, scroll pause)", blueakaSize < 80 * 1024 && HTML.includes('<link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />') && HTML.includes('<link rel="preload" href="data/catalog.json" as="fetch" crossorigin />') && !HTML.includes("vendor/fflate.min.js") && APP.includes("function ensureFflate()") && HTML.includes("js/seasonal/christmas-loader.js?v=20261214-01") && APP.includes("function initPageScrollGuard()") && APP.includes("state.isPageScrolling") && cssLf.includes("contain-intrinsic-size: auto 165px auto 215px;") && !cssLf.includes("animation: cardReveal 0.36s") && !cssLf.includes("filter: blur(1px)") && !cssLf.includes("background-position: 200% 0") && /\.top-nav\.glass-panel\s*\{\s*background:[^}]*contain: layout style;\s*\}/.test(cssLf), true);
+check("CDN zero-scrollbar detail bay, pause/cancel set ZIP, Option C halftone dot-tide with tier speed scaling, search/school/scrollbar/inapp-tip polish, modal scroll perf guards, shortened Usage Notice title, and HD shorter Christmas fall", CSS.includes("height: 368px;") && CSS.includes("cdnDotWaveA") && CSS.includes("cdnDotWaveB") && CSS.includes("cdnDotWaveC") && CSS.includes("--tide-scale: 0.25;") && APP.includes("cdn-dot-tide-svg") && !/\.cdn-detail-panel\s*\{[^}]*overflow-y:\s*auto/.test(CSS) && HTML.includes('id="cancel-set-zip-btn"') && APP.includes("function cancelActiveSetZip()") && APP.includes("waitIfPaused()") && CSS.includes(".modal-card.hud-modal::before {") && CSS.includes("filter: none !important;") && CSS.includes("body:has(> .modal-overlay:not(.hidden))") && CSS.includes("::-webkit-search-cancel-button") && CSS.includes("@supports not selector(::-webkit-scrollbar)") && CSS.includes("*::-webkit-scrollbar-button") && !HTML.includes('<kbd class="kbd-hint">/</kbd>') && HTML.includes('circle cx="12" cy="7.8" r="1.25"') && APP.includes('artistLabel: "作者:"') && APP.includes('setsLabel: "分组"') && APP.includes('vipShareLine: "全站约 {pct}% 图片"') && APP.includes('class="cdn-tier-fx"') && !HTML.includes("使用须知与版权确认") && !APP.includes("使用须知与版权确认") && APP.includes('dlConfirmTitle: "使用须知"') && fs.readFileSync(path.join(ROOT, "public", "js", "seasonal", "christmas-sprites.js"), "utf8").includes("const S = 160;") && fs.readFileSync(path.join(ROOT, "public", "js", "seasonal", "christmas-fx.js"), "utf8").includes("fadeEndSec: 15.0"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

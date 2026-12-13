@@ -34,7 +34,7 @@ export function renderCreditsModalHtml({ modalTab, catalog, getCreatorLinks, pla
             <tr>
               <td class="modal-td-creator">
                 <div class="modal-creator-cell">
-                  <img class="modal-creator-avatar" src="${c.avatar || "assets/creators/moetalk.jpg"}" alt="" loading="lazy" decoding="async" draggable="false" />
+                  <img class="modal-creator-avatar" src="${c.avatar || "assets/creators/moetalk.jpg"}" alt="" width="32" height="32" loading="lazy" decoding="async" draggable="false" />
                   <div>
                     <div><strong>${c.name}</strong>${c.hasNamedLabels ? " ✦" : ""}</div>
                     ${c.formerName ? `<div style="font-size:0.71rem;color:#6e85ac">${c.formerName}</div>` : ""}

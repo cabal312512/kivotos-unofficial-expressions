@@ -2,10 +2,12 @@
  * Completely isolated from app.js/style.css.
  *
  * Structure (F Major, exact 12-TET concert pitch):
- *   - Manual Opening (9 pops = Chorus Lines 1 & 2):
- *       Line 1: 333 333 351 23    ("Jingle bells, Jingle bells, Jingle all the way!")
- *       Line 2: 444 443 333 322 325 ("Oh what fun it is to ride in a one-horse open sleigh, hey!")
- *   - Completing all 9 pops unlocks the Full 2-Voice Auto-Performance (40 bars, ~64s):
+ *   - Manual Opening (6 clean sheet-music phrases = Chorus Lines 1 & 2, relaxed rhythm):
+ *       Line 1: 3 3 3- | 3 3 3- | 3 5 1. 2 3-
+ *               ("Jingle bells" | "Jingle bells" | "Jingle all the way!")
+ *       Line 2: 4 4 4 4 | 4 3 3 3 | 3 2 2 3 2- 5-
+ *               ("Oh what fun it" | "is to ride in" | "one-horse open sleigh, hey!")
+ *   - Completing all 6 pops unlocks the Full 2-Voice Auto-Performance (40 bars, ~52s):
  *       1) Chorus Lines 3 & 4 (8 bars — completes the opening chorus)
  *       2) Full Verse: "Dashing through the snow..." (16 bars, authentic classic melody + rich 2nd voice)
  *       3) Full Final Chorus: all 4 lines (16 bars, ending with gentle ritardando & rolled F-major harp chord)
@@ -36,24 +38,26 @@
     D6: 1174.66,
   };
 
-  // Manual Opening: Chorus Lines 1 & 2 split into 9 crisp 2–3 note pops
+  // Manual Opening: Chorus Lines 1 & 2 phrased in 6 clean, unhurried bars/clauses (q = 0.165s = BEAT/2, h = 0.33s)
+  // Zero frantic short notes; "3 2 2 3 2- 5-" stays unified in Pop #6 with no awkward mid-phrase split.
   // Each note: [freqHz, offsetSec, durationSec]
   const OPENING_PHRASES = [
-    // Line 1: 3 3 3 | 3 3 3 | 3 5 1 | 2 3
-    [[N.A5, 0.0, 0.19], [N.A5, 0.115, 0.19], [N.A5, 0.23, 0.34]],
-    [[N.A5, 0.0, 0.19], [N.A5, 0.115, 0.19], [N.A5, 0.23, 0.34]],
-    [[N.A5, 0.0, 0.19], [N.C6, 0.115, 0.2], [N.F5, 0.24, 0.3]],
-    [[N.G5, 0.0, 0.18], [N.A5, 0.11, 0.38]],
-    // Line 2: 4 4 4 | 4 4 3 | 3 3 3 | 3 2 2 | 3 2 5
-    [[N.Bb5, 0.0, 0.19], [N.Bb5, 0.115, 0.19], [N.Bb5, 0.23, 0.28]],
-    [[N.Bb5, 0.0, 0.18], [N.Bb5, 0.112, 0.18], [N.A5, 0.224, 0.28]],
-    [[N.A5, 0.0, 0.18], [N.A5, 0.112, 0.18], [N.A5, 0.224, 0.28]],
-    [[N.A5, 0.0, 0.18], [N.G5, 0.112, 0.18], [N.G5, 0.224, 0.28]],
-    [[N.A5, 0.0, 0.19], [N.G5, 0.118, 0.25], [N.C6, 0.245, 0.42]],
+    // 1. "Jin-gle bells!" (3 3 3—)
+    [[N.A5, 0.0, 0.22], [N.A5, 0.165, 0.22], [N.A5, 0.33, 0.44]],
+    // 2. "Jin-gle bells!" (3 3 3—)
+    [[N.A5, 0.0, 0.22], [N.A5, 0.165, 0.22], [N.A5, 0.33, 0.44]],
+    // 3. "Jin-gle all the way!" (3 5 1· 2 3—)
+    [[N.A5, 0.0, 0.22], [N.C6, 0.165, 0.22], [N.F5, 0.33, 0.3], [N.G5, 0.555, 0.16], [N.A5, 0.67, 0.52]],
+    // 4. "Oh, what fun it" (4 4 4 4)
+    [[N.Bb5, 0.0, 0.22], [N.Bb5, 0.165, 0.22], [N.Bb5, 0.33, 0.22], [N.Bb5, 0.495, 0.32]],
+    // 5. "is to ride in" (4 3 3 3 — merged double eighth into one clean quarter)
+    [[N.Bb5, 0.0, 0.22], [N.A5, 0.165, 0.22], [N.A5, 0.33, 0.22], [N.A5, 0.495, 0.32]],
+    // 6. "one-horse o-pen sleigh, hey!" (3 2 2 3 2— 5—)
+    [[N.A5, 0.0, 0.22], [N.G5, 0.165, 0.22], [N.G5, 0.33, 0.22], [N.A5, 0.495, 0.22], [N.G5, 0.66, 0.36], [N.C6, 0.99, 0.52]],
   ];
 
-  // Auto-played Finale Tempo: brisker, joyful music-box (~164 BPM, 1 quarter beat = 0.365s)
-  const BEAT = 0.365;
+  // Auto-played Finale Tempo: crisp, lively music-box (~182 BPM subdivision, 1 quarter beat = 0.330s)
+  const BEAT = 0.33;
 
   // Reusable rich 2-voice Chorus blocks (F Major, 4/4)
   const CHORUS_LINE_1 = {
@@ -282,7 +286,7 @@
   let finaleEndCallback = null;
   let lastCascadeSoundAt = 0;
 
-  // Exact count of regular 2/4 musical beats (each real beat = 2 internal subdivisions = 0.730s,
+  // Exact count of regular 2/4 musical beats (each real beat = 2 internal subdivisions = 0.660s,
   // e.g. "3 3 | 3-" = 1 bar = 2 beats) before the final ritardando tonic chord (subdivision 156.25)
   const SUBDIVISIONS_PER_PULSE = 2;
   const FINALE_REGULAR_PULSES = 156 / SUBDIVISIONS_PER_PULSE;
@@ -542,14 +546,14 @@
     harmBus.Q.value = 0.6;
     harmBus.connect(bus);
 
-    // Celebratory 2-beat in-tempo count-in bursts right after Pop #9 ("hey!"),
-    // spaced by exactly 1 BEAT (365ms) leading straight into Beat 0 of the full concert!
+    // Celebratory 2-beat in-tempo count-in bursts right after Pop #6 ("hey!" at +990ms),
+    // spaced by exactly 1 BEAT (330ms: 990 -> 1320 -> 1650 -> 1980ms) straight into Concert Beat 0!
     finaleTimers.push(
       window.setTimeout(() => {
         if (!finalePlaying || !audioCtx) return;
         fireVisualFirework("intro_left");
         schedulePuff(audioCtx, bus, null, audioCtx.currentTime + 0.005, 0.052, 2800);
-      }, 430)
+      }, 1320)
     );
 
     finaleTimers.push(
@@ -557,7 +561,7 @@
         if (!finalePlaying || !audioCtx) return;
         fireVisualFirework("intro_right");
         schedulePuff(audioCtx, bus, null, audioCtx.currentTime + 0.005, 0.052, 3300);
-      }, 795)
+      }, 1650)
     );
 
     let originAudioTime = 0;
@@ -657,7 +661,7 @@
         originAudioTime = audioCtx.currentTime + 0.04;
         finaleOriginAudioTime = originAudioTime;
         scheduleBlockWindow(0, 0, 0);
-      }, 1120)
+      }, 1940)
     );
   }
 
@@ -671,7 +675,7 @@
     }
 
     const nowMs = performance.now();
-    // Generous 12s idle window while working through the 9 opening pops
+    // Generous 12s idle window while working through the 6 opening pops
     if (lastPopAt && nowMs - lastPopAt > 12000) {
       phraseIdx = 0;
     }
@@ -701,7 +705,7 @@
       scheduleCelestaNote(ctx, phraseGain, nodes, t + offset, freq, dur, 1.0);
     }
 
-    // Completed Chorus Lines 1 & 2 (all 9 pops) -> launch full auto-concert!
+    // Completed Chorus Lines 1 & 2 (all 6 pops) -> launch full auto-concert!
     if (currentIdx === OPENING_PHRASES.length - 1 && !finaleTriggered) {
       startFinaleConcert(ctx);
     }
@@ -739,7 +743,7 @@
 
   function isActivelyPlayingOpening() {
     if (finalePlaying || finaleTriggered) return false;
-    return phraseIdx >= 2 && lastPopAt > 0 && performance.now() - lastPopAt < 9000;
+    return phraseIdx >= 1 && lastPopAt > 0 && performance.now() - lastPopAt < 8000;
   }
 
   function onVisibilityHidden() {

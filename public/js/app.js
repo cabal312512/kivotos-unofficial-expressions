@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261213-02";
+} from "./modules/i18n.js?v=20261214-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261213-02";
+} from "./modules/telemetry.js?v=20261214-01";
 
-const MODULE_VER = "20261213-02";
+const MODULE_VER = "20261214-01";
 
 (() => {
   "use strict";
@@ -502,6 +502,51 @@ const MODULE_VER = "20261213-02";
 
   let lastRenderedCdnTier = "";
 
+  // Precomputed Option C Halftone Micro-Dot Matrix Tide SVG (computed once at startup; animated only on .is-selected)
+  const CDN_DOT_TIDE_SVG = (() => {
+    const rows = [6.5, 14.2, 22.0, 29.8, 37.5];
+    const stepX = 12.2;
+    const cols = 17;
+    const ledX = 18.5;
+    const ledY = 22.0;
+    const parts = [];
+    for (let r = 0; r < rows.length; r++) {
+      const cy = rows[r];
+      const stagger = r & 1 ? stepX * 0.5 : 0;
+      for (let c = 0; c < cols; c++) {
+        const cx = 7.2 + c * stepX + stagger;
+        if (cx > 214) continue;
+        // Organically part around the left LED ring with soft radial attenuation nearby
+        const dLed = Math.hypot(cx - ledX, cy - ledY);
+        if (dLed < 10.2) continue;
+        const ledAtten = dLed < 18.5 ? 0.52 + 0.48 * ((dLed - 10.2) / 8.3) : 1;
+
+        const xNorm = Math.max(0, Math.min(1, (cx - 6) / 208));
+        // Halftone size & base density taper smoothly from left LED side toward right (full crispness behind text)
+        const size = (4.55 - 2.45 * Math.pow(xNorm, 0.85)) * (0.86 + 0.14 * ledAtten);
+        const alpha = (0.88 - 0.78 * Math.pow(xNorm, 1.05)) * ledAtten;
+        if (alpha < 0.08) continue;
+
+        const kindIdx = (r * 2 + c) % 3;
+        const kind = kindIdx === 0 ? "d-orb" : kindIdx === 1 ? "d-gem" : "d-pill";
+        const w = kindIdx === 2 ? size * 1.18 : size;
+        const h = kindIdx === 2 ? size * 0.86 : size;
+        const rx = kindIdx === 0 ? w * 0.5 : kindIdx === 1 ? size * 0.27 : h * 0.48;
+        // Multi-frequency 2D interference phase (left-to-right swell + curved diagonal harmonic cross-tide)
+        const delay = -(
+          xNorm * 2.55 +
+          Math.sin(xNorm * 5.4 + r * 1.18) * 0.58 +
+          Math.cos(r * 1.75 - xNorm * 3.2) * 0.34
+        );
+
+        parts.push(
+          `<rect class="cdn-dot ${kind}" x="${(cx - w * 0.5).toFixed(1)}" y="${(cy - h * 0.5).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx.toFixed(2)}" fill-opacity="${alpha.toFixed(2)}" style="--d:${delay.toFixed(2)}s"/>`
+        );
+      }
+    }
+    return `<svg class="cdn-dot-tide-svg" viewBox="0 0 248 44" preserveAspectRatio="xMinYMid slice" aria-hidden="true">${parts.join("")}</svg>`;
+  })();
+
   function syncCdnCardTierClasses(inspectedTier, isDown) {
     if (!els.cdnRouteCard) return;
     const targetCls = `tier-${inspectedTier}`;
@@ -562,6 +607,7 @@ const MODULE_VER = "20261213-02";
 
       const rowHtml = `
         <button type="button" class="${rowCls}" data-tier="${tier}" role="radio" aria-checked="${isSelected}" ${isDown ? 'aria-disabled="true"' : ""}>
+          ${isDown ? "" : `<span class="cdn-tier-fx" aria-hidden="true">${CDN_DOT_TIDE_SVG}</span>`}
           <span class="cdn-led-bezel${isDown ? " is-down-bezel" : ""}"><span class="${ledCls}" aria-hidden="true"></span></span>
           <span class="cdn-tier-name">${formatCdnRedactedHtml(meta.name)}</span>
           ${badgeHtml}
@@ -892,6 +938,7 @@ const MODULE_VER = "20261213-02";
       els.splitterDragLabel.textContent = state.stageCollapsed ? t("splitterRestore") : t("splitterExpand");
     }
     updateExportButtonLabels();
+    syncSetZipControlUI();
     updateActiveCreatorChip();
     refreshCdnUi();
     updateChangelogStatsUI();
@@ -1301,7 +1348,11 @@ const MODULE_VER = "20261213-02";
         sharedRo.observe(track);
       }
 
-      if (track.id === "school-pills") {
+      if (
+        track.id === "school-pills" ||
+        track.id === "insp-creator-tabs" ||
+        track.id === "insp-set-pills"
+      ) {
         let activeDown = false;
         let dragging = false;
         let startX = 0;
@@ -2003,7 +2054,11 @@ const MODULE_VER = "20261213-02";
       .join("");
 
     const activeSet = getActiveSet();
-    els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${activeSet.count})`;
+    if (activeSetZipJob) {
+      syncSetZipControlUI();
+    } else {
+      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${activeSet.count})`;
+    }
 
     hydrateActiveSetLabels(activeSet);
 
@@ -2440,6 +2495,12 @@ const MODULE_VER = "20261213-02";
   }
 
   function isInAppWebView() {
+    if (
+      (location.hostname === "127.0.0.1" || location.hostname === "localhost") &&
+      new URLSearchParams(location.search).get("inapp") === "1"
+    ) {
+      return true;
+    }
     const ua = navigator.userAgent || "";
     if (/Twitter|MicroMessenger|WeChat|QQ\/|Weibo|FBAN|FBAV|Instagram|Line\/|TikTok|BytedanceWebview|\bwv\b/i.test(ua)) {
       return true;
@@ -2813,10 +2874,10 @@ const MODULE_VER = "20261213-02";
     }
   }
 
-  async function buildZipBlob(items, progressCb) {
+  async function buildZipBlob(items, progressCb, job = null) {
     if (!items.length) return null;
     const fflate = await ensureFflate();
-    if (!fflate) return null;
+    if (!fflate || job?.cancelled) return null;
     const format = state.exportFormat;
     const useStreaming = typeof fflate.Zip === "function" && typeof fflate.ZipPassThrough === "function";
     const zipChunks = [];
@@ -2835,15 +2896,25 @@ const MODULE_VER = "20261213-02";
 
     async function worker() {
       while (cursor < items.length) {
+        if (job?.cancelled) return;
+        if (job?.paused) await job.waitIfPaused();
+        if (job?.cancelled) return;
         const item = items[cursor++];
+        if (!item) return;
         const ch = state.charByCid.get(item.cid);
         const set = item.set;
         const cr = state.creatorById.get(set.cfid);
         if (cr) usedCreators.set(cr.id, cr);
         if (set.hasLabels && !set.labels) await ensureSetLabels(set);
+        if (job?.cancelled) return;
         await paceBatchFetch();
+        if (job?.cancelled) return;
+        if (job?.paused) await job.waitIfPaused();
+        if (job?.cancelled) return;
         const blob = await getSpriteExportBlob(set.cfid, set.folder, item.index, format);
+        if (job?.cancelled) return;
         const buf = new Uint8Array(await blob.arrayBuffer());
+        if (job?.cancelled) return;
         const folderName = sanitizeFilename(ch.names.en || `CharID_${ch.cid}`);
         const fname = buildExportFilename(ch, set, item.index, format);
         const zipPath = `${folderName}/${fname}`;
@@ -2858,11 +2929,12 @@ const MODULE_VER = "20261213-02";
           }
         }
         done++;
-        if (progressCb) progressCb(done, items.length);
+        if (progressCb && !job?.cancelled) progressCb(done, items.length);
       }
     }
 
     await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+    if (job?.cancelled) return null;
 
     const creditsText = [
       "=== KIVOTOS EXPRESSION ARCHIVE · CREDITS & USAGE NOTICE ===",
@@ -2896,16 +2968,58 @@ const MODULE_VER = "20261213-02";
     return new Blob([zipped], { type: "application/zip" });
   }
 
-  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator) {
-    const zipBlob = await buildZipBlob(items, progressCb);
-    if (!zipBlob) return;
+  let activeSetZipJob = null;
+
+  function syncSetZipControlUI() {
+    if (!els.downloadSetZipBtn || !els.downloadSetZipLabel) return;
+    if (activeSetZipJob) {
+      const { done, total, paused } = activeSetZipJob;
+      els.downloadSetZipBtn.classList.add("is-zip-running");
+      els.downloadSetZipBtn.classList.toggle("is-zip-paused", paused);
+      els.downloadSetZipLabel.textContent = paused
+        ? `▶ ${t("zipPausedLabel")} ${done}/${total}`
+        : `⏸ ${done}/${total}`;
+      if (els.cancelSetZipBtn) {
+        els.cancelSetZipBtn.classList.remove("hidden");
+        els.cancelSetZipBtn.title = t("zipCancelTitle");
+        els.cancelSetZipBtn.setAttribute("aria-label", t("zipCancelTitle"));
+      }
+    } else {
+      els.downloadSetZipBtn.classList.remove("is-zip-running", "is-zip-paused");
+      if (els.cancelSetZipBtn) els.cancelSetZipBtn.classList.add("hidden");
+      const curSet = getActiveSet();
+      if (curSet) els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${curSet.count})`;
+    }
+  }
+
+  function cancelActiveSetZip() {
+    if (!activeSetZipJob) return;
+    const job = activeSetZipJob;
+    job.cancelled = true;
+    job.paused = false;
+    job.resume();
+    activeSetZipJob = null;
+    syncSetZipControlUI();
+  }
+
+  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator, job = null) {
+    const zipBlob = await buildZipBlob(items, progressCb, job);
+    if (!zipBlob || job?.cancelled) return false;
     triggerDownload(zipBlob, zipFilename);
     trackDownloadCount(items.length);
     celebrateDownload();
     showCreditToast(`Exported ${zipFilename} (${items.length} files)`, primaryCh, primaryCreator);
+    return true;
   }
 
   async function downloadActiveSetZip() {
+    // Clicking the active Set ZIP button while packing toggles Pause / Resume
+    if (activeSetZipJob) {
+      activeSetZipJob.paused = !activeSetZipJob.paused;
+      if (!activeSetZipJob.paused) activeSetZipJob.resume();
+      syncSetZipControlUI();
+      return;
+    }
     if (!state.downloadNoticeConfirmed) {
       openDownloadConfirmModal(() => downloadActiveSetZip());
       return;
@@ -2927,23 +3041,42 @@ const MODULE_VER = "20261213-02";
       });
       return;
     }
-    els.downloadSetZipBtn.disabled = true;
+    const resolvers = [];
+    const job = {
+      paused: false,
+      cancelled: false,
+      done: 0,
+      total: items.length,
+      waitIfPaused() {
+        if (!this.paused || this.cancelled) return Promise.resolve();
+        return new Promise((resolve) => resolvers.push(resolve));
+      },
+      resume() {
+        while (resolvers.length) resolvers.shift()();
+      },
+    };
+    activeSetZipJob = job;
+    syncSetZipControlUI();
     try {
       await packAndDownloadZip(
         items,
         zipName,
         (done, total) => {
-          els.downloadSetZipLabel.textContent = `${done}/${total}`;
+          job.done = done;
+          job.total = total;
+          if (activeSetZipJob === job) syncSetZipControlUI();
         },
         ch,
-        cr
+        cr,
+        job
       );
     } catch (err) {
-      alert(`ZIP export failed: ${err.message}`);
+      if (!job.cancelled) alert(`ZIP export failed: ${err.message}`);
     } finally {
-      els.downloadSetZipBtn.disabled = false;
-      const curSet = getActiveSet() || set;
-      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${curSet.count})`;
+      if (activeSetZipJob === job) {
+        activeSetZipJob = null;
+        syncSetZipControlUI();
+      }
     }
   }
 
@@ -3831,7 +3964,8 @@ const MODULE_VER = "20261213-02";
       clearLabelFilterState();
       const set = getActiveSet();
       state.activeSpriteIdx = getSetIndices(set)[0] ?? 0;
-      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
+      if (activeSetZipJob) syncSetZipControlUI();
+      else els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
       document.querySelectorAll(".set-pill").forEach((p, idx) => p.classList.toggle("active", idx === state.activeSetIdx));
       hydrateActiveSetLabels(set);
       renderMoodChips(set);
@@ -4042,6 +4176,7 @@ const MODULE_VER = "20261213-02";
     els.downloadSingleBtn.addEventListener("click", downloadCurrentSprite);
     els.copyPngBtn.addEventListener("click", copyCurrentPng);
     els.downloadSetZipBtn.addEventListener("click", downloadActiveSetZip);
+    if (els.cancelSetZipBtn) els.cancelSetZipBtn.addEventListener("click", cancelActiveSetZip);
     els.basketDirectBtn.addEventListener("click", downloadBasketDirect);
     els.basketZipBtn.addEventListener("click", downloadBasketZip);
     els.basketClearBtn.addEventListener("click", () => {
@@ -4510,6 +4645,7 @@ const MODULE_VER = "20261213-02";
       inspSetPills: $("insp-set-pills"),
       downloadSetZipBtn: $("download-set-zip-btn"),
       downloadSetZipLabel: $("download-set-zip-label"),
+      cancelSetZipBtn: $("cancel-set-zip-btn"),
       stageFoldShell: $("stage-fold-shell"),
       stageCard: $("stage-card"),
       thumbSplitterBar: $("thumb-splitter-bar"),

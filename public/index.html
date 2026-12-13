@@ -27,9 +27,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20261213-02" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261213-02" />
-  <link rel="stylesheet" href="css/style.css?v=20261213-02" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20261214-01" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261214-01" />
+  <link rel="stylesheet" href="css/style.css?v=20261214-01" />
 </head>
 <body>
   <!-- Creative Kivotos Sky & Shittim Crystal Backdrop -->
@@ -113,7 +113,7 @@
         </div>
 
         <button type="button" class="cta-btn shine-fx nav-credits" id="open-credits-btn">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="11.5"/><circle cx="12" cy="7.8" r="1.25" fill="currentColor" stroke="none"/></svg>
           <span class="credits-btn-text" data-i18n="creditsBtn">Copyright &amp; Disclaimer</span>
         </button>
       </div>
@@ -148,7 +148,7 @@
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
                 <span class="hero-mini-dot" aria-hidden="true"></span>
                 <span data-i18n="changelogBtn">Changelog</span>
-                <span class="hero-mini-ver">12.13</span>
+                <span class="hero-mini-ver">12.14</span>
               </button>
               <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -284,11 +284,14 @@
     <section class="spotlight-section" aria-labelledby="spotlight-heading">
       <!-- Subtle Mobile In-App Browser Notice -->
       <div class="mobile-inapp-tip" id="mobile-inapp-tip" role="note">
-        <span class="mobile-tip-badge" data-i18n="tipBadgeLabel">TIP</span>
+        <span class="mobile-tip-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+        </span>
         <p class="mobile-tip-text" data-i18n="spotlightMobileTip">
           In-app browsers (X / Twitter, WeChat, etc.) may restrict saving files. Tap ⋯ → Open in Safari / Chrome for effortless downloads!
         </p>
         <button type="button" class="mobile-tip-copy-btn" id="spotlight-copy-url-btn">
+          <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <span data-i18n="copyLinkShort">Copy URL</span>
         </button>
       </div>
@@ -328,7 +331,6 @@
             </svg>
             <input type="search" id="search-input" autocomplete="off" spellcheck="false" placeholder="Search Yuuka, 优香, ユウカ, 유우카, Seminar..." />
             <button type="button" class="search-clear-btn hidden" id="search-clear-btn" aria-label="Clear search">✕</button>
-            <kbd class="kbd-hint">/</kbd>
           </div>
           <button type="button" class="active-filter-pill hidden" id="active-creator-chip"></button>
         </div>
@@ -428,10 +430,13 @@
             </button>
             <div class="control-group-head">
               <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Expression Sets</span>
-              <button type="button" class="cta-btn btn-xs" id="download-set-zip-btn">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span id="download-set-zip-label" data-i18n="downloadSetZip">Set ZIP</span>
-              </button>
+              <div class="set-zip-controls" id="set-zip-controls">
+                <button type="button" class="cta-btn btn-xs" id="download-set-zip-btn">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span id="download-set-zip-label" data-i18n="downloadSetZip">Set ZIP</span>
+                </button>
+                <button type="button" class="set-zip-cancel-btn hidden" id="cancel-set-zip-btn" aria-label="Cancel ZIP download" title="Cancel">✕</button>
+              </div>
             </div>
             <div class="h-scroll-wrap" id="set-pills-wrap">
               <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll sets left">‹</button>
@@ -598,24 +603,26 @@
     <div class="modal-card credits-modal-card hud-modal">
       <div class="hud-chassis">
         <div class="hud-plate">
-          <div class="modal-header hud-header">
-            <div class="hud-title-group">
-              <span class="modal-eyebrow hud-eyebrow"><span class="hud-gem" aria-hidden="true"></span>TRANSPARENCY &amp; ATTRIBUTION</span>
-              <h2 id="modal-title" data-i18n="modalTitle">Creators, Open-Source Credits &amp; Disclaimer</h2>
+          <div class="hud-stage">
+            <div class="modal-header hud-header">
+              <div class="hud-title-group">
+                <span class="modal-eyebrow hud-eyebrow"><span class="hud-gem" aria-hidden="true"></span>TRANSPARENCY &amp; ATTRIBUTION</span>
+                <h2 id="modal-title" data-i18n="modalTitle">Creators, Open-Source Credits &amp; Disclaimer</h2>
+              </div>
+              <button type="button" class="close-modal-btn hud-close-btn" id="close-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
             </div>
-            <button type="button" class="close-modal-btn hud-close-btn" id="close-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
-          </div>
 
-          <div class="modal-tabs" role="tablist">
-            <button type="button" class="modal-tab active" data-mtab="en">English</button>
-            <button type="button" class="modal-tab" data-mtab="id">Indonesia</button>
-            <button type="button" class="modal-tab" data-mtab="kr">한국어</button>
-            <button type="button" class="modal-tab" data-mtab="zh">简体中文</button>
-            <button type="button" class="modal-tab" data-mtab="jp">日本語</button>
-          </div>
+            <div class="modal-tabs" role="tablist">
+              <button type="button" class="modal-tab active" data-mtab="en">English</button>
+              <button type="button" class="modal-tab" data-mtab="id">Indonesia</button>
+              <button type="button" class="modal-tab" data-mtab="kr">한국어</button>
+              <button type="button" class="modal-tab" data-mtab="zh">简体中文</button>
+              <button type="button" class="modal-tab" data-mtab="jp">日本語</button>
+            </div>
 
-          <div class="modal-body" id="modal-body">
-            <!-- Populated dynamically -->
+            <div class="modal-body" id="modal-body">
+              <!-- Populated dynamically -->
+            </div>
           </div>
         </div>
       </div>
@@ -627,95 +634,99 @@
     <div class="modal-card save-sheet-card hud-modal">
       <div class="hud-chassis">
         <div class="hud-plate">
-          <div class="modal-header hud-header">
-            <div class="hud-title-group">
-              <span class="modal-eyebrow hud-eyebrow" id="save-sheet-eyebrow">SAVE TO PHOTOS / ALBUM</span>
-              <h2 id="save-sheet-title" data-i18n="saveModalTitle">Save Image to Device</h2>
+          <div class="hud-stage">
+            <div class="modal-header hud-header">
+              <div class="hud-title-group">
+                <span class="modal-eyebrow hud-eyebrow" id="save-sheet-eyebrow">SAVE TO PHOTOS / ALBUM</span>
+                <h2 id="save-sheet-title" data-i18n="saveModalTitle">Save Image to Device</h2>
+              </div>
+              <button type="button" class="close-modal-btn hud-close-btn" id="close-save-sheet-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
             </div>
-            <button type="button" class="close-modal-btn hud-close-btn" id="close-save-sheet-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
-          </div>
 
-          <div class="save-sheet-body">
-            <div class="save-inapp-banner hidden" id="save-inapp-banner">
-              <span class="save-inapp-badge" data-i18n="saveInAppBadge">SHOWN ONLY IN IN-APP BROWSERS</span>
-              <p id="save-inapp-text" data-i18n="saveInAppTip"></p>
-              <button type="button" class="icon-pill-btn save-copy-link-btn" id="save-copy-url-btn">
-                <span data-i18n="saveCopyLinkBtn">Copy Page Link</span>
+            <div class="save-sheet-body">
+              <div class="save-inapp-banner hidden" id="save-inapp-banner">
+                <span class="save-inapp-badge" data-i18n="saveInAppBadge">SHOWN ONLY IN IN-APP BROWSERS</span>
+                <p id="save-inapp-text" data-i18n="saveInAppTip"></p>
+                <button type="button" class="icon-pill-btn save-copy-link-btn" id="save-copy-url-btn">
+                  <span data-i18n="saveCopyLinkBtn">Copy Page Link</span>
+                </button>
+              </div>
+
+              <div class="save-sheet-stage" id="save-sheet-stage">
+                <img id="save-sheet-img" class="save-sheet-img" alt="Expression Sprite Preview" />
+              </div>
+
+              <div class="save-sheet-gallery hidden" id="save-sheet-gallery"></div>
+
+              <p class="save-longpress-tip hidden" id="save-longpress-tip" data-i18n="saveLongPressTip"></p>
+
+              <div class="save-action-status hidden" id="save-action-status" role="alert" aria-live="assertive"></div>
+            </div>
+
+            <div class="save-sheet-actions">
+              <button type="button" class="cta-btn shine-fx hidden" id="save-share-btn">
+                <span data-i18n="saveShareBtn">Share / Save to Photos</span>
+              </button>
+              <button type="button" class="icon-pill-btn hidden" id="save-try-download-btn">
+                <span data-i18n="saveTryDownloadBtn">Try Browser Download</span>
               </button>
             </div>
-
-            <div class="save-sheet-stage" id="save-sheet-stage">
-              <img id="save-sheet-img" class="save-sheet-img" alt="Expression Sprite Preview" />
-            </div>
-
-            <div class="save-sheet-gallery hidden" id="save-sheet-gallery"></div>
-
-            <p class="save-longpress-tip hidden" id="save-longpress-tip" data-i18n="saveLongPressTip"></p>
-
-            <div class="save-action-status hidden" id="save-action-status" role="alert" aria-live="assertive"></div>
-          </div>
-
-          <div class="save-sheet-actions">
-            <button type="button" class="cta-btn shine-fx hidden" id="save-share-btn">
-              <span data-i18n="saveShareBtn">Share / Save to Photos</span>
-            </button>
-            <button type="button" class="icon-pill-btn hidden" id="save-try-download-btn">
-              <span data-i18n="saveTryDownloadBtn">Try Browser Download</span>
-            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- First-Download Usage & Copyright Confirmation Modal (Once Per Visit) -->
+  <!-- First-Download Usage Notice Modal (Once Per Visit) -->
   <div class="modal-overlay hidden" id="download-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="dl-confirm-title">
     <div class="modal-card dl-confirm-card hud-modal">
       <div class="hud-chassis">
         <div class="hud-plate">
-          <div class="modal-header hud-header dl-confirm-header">
-            <div class="hud-title-group dl-confirm-heading">
-              <span class="modal-eyebrow hud-eyebrow dl-confirm-eyebrow">
-                <span class="hud-gem dl-confirm-dot" aria-hidden="true"></span>
-                NOTICE // BEFORE DOWNLOAD
-              </span>
-              <h2 id="dl-confirm-title" data-i18n="dlConfirmTitle">Usage &amp; Copyright Notice</h2>
+          <div class="hud-stage">
+            <div class="modal-header hud-header dl-confirm-header">
+              <div class="hud-title-group dl-confirm-heading">
+                <span class="modal-eyebrow hud-eyebrow dl-confirm-eyebrow">
+                  <span class="hud-gem dl-confirm-dot" aria-hidden="true"></span>
+                  NOTICE // BEFORE DOWNLOAD
+                </span>
+                <h2 id="dl-confirm-title" data-i18n="dlConfirmTitle">Usage Notice</h2>
+              </div>
+              <button type="button" class="close-modal-btn hud-close-btn" id="close-dl-confirm-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
             </div>
-            <button type="button" class="close-modal-btn hud-close-btn" id="close-dl-confirm-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
-          </div>
 
-          <div class="dl-confirm-body">
-            <section class="dl-confirm-block is-usage">
-              <div class="dl-confirm-block-head">
-                <span class="dl-confirm-num">01</span>
-                <h3 data-i18n="dlConfirmUsageTag">Attribution &amp; Usage</h3>
+            <div class="dl-confirm-body">
+              <section class="dl-confirm-block is-usage">
+                <div class="dl-confirm-block-head">
+                  <span class="dl-confirm-num">01</span>
+                  <h3 data-i18n="dlConfirmUsageTag">Attribution &amp; Usage</h3>
+                </div>
+                <p data-i18n="dlConfirmUsageBody">For formal public posts (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the original artist in the description, credits, or pinned comment. Non-profit fan use only — commercial resale, AI training, and unlawful use are strictly prohibited.</p>
+              </section>
+
+              <section class="dl-confirm-block is-ip">
+                <div class="dl-confirm-block-head">
+                  <span class="dl-confirm-num">02</span>
+                  <h3 data-i18n="dlConfirmIpTag">Official IP Disclaimer</h3>
+                </div>
+                <p data-i18n="dlConfirmIpBody">All official intellectual property of Blue Archive belongs exclusively to NEXON Games &amp; Yostar. Sprites here are unofficial community fan works — not official assets and unaffiliated with the rights holders; please follow official fan-creation guidelines.</p>
+              </section>
+
+              <div class="dl-confirm-meta-row">
+                <span class="dl-confirm-once-note" data-i18n="dlConfirmOnceNote">Shown once per visit</span>
+                <button type="button" class="dl-confirm-terms-link" id="confirm-download-terms-btn">
+                  <span data-i18n="dlConfirmFullTerms">Full Terms &amp; Creators</span>
+                  <span aria-hidden="true">↗</span>
+                </button>
               </div>
-              <p data-i18n="dlConfirmUsageBody">For formal public posts (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the original artist in the description, credits, or pinned comment. Non-profit fan use only — commercial resale, AI training, and unlawful use are strictly prohibited.</p>
-            </section>
+            </div>
 
-            <section class="dl-confirm-block is-ip">
-              <div class="dl-confirm-block-head">
-                <span class="dl-confirm-num">02</span>
-                <h3 data-i18n="dlConfirmIpTag">Official IP Disclaimer</h3>
-              </div>
-              <p data-i18n="dlConfirmIpBody">All official intellectual property of Blue Archive belongs exclusively to NEXON Games &amp; Yostar. Sprites here are unofficial community fan works — not official assets and unaffiliated with the rights holders; please follow official fan-creation guidelines.</p>
-            </section>
-
-            <div class="dl-confirm-meta-row">
-              <span class="dl-confirm-once-note" data-i18n="dlConfirmOnceNote">Shown once per visit</span>
-              <button type="button" class="dl-confirm-terms-link" id="confirm-download-terms-btn">
-                <span data-i18n="dlConfirmFullTerms">Full Terms &amp; Creators</span>
-                <span aria-hidden="true">↗</span>
+            <div class="dl-confirm-actions">
+              <button type="button" class="dl-confirm-cancel-btn" id="confirm-download-cancel-btn" data-i18n="dlConfirmCancel">Cancel</button>
+              <button type="button" class="cta-btn shine-fx dl-confirm-proceed-btn" id="confirm-download-proceed-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="dlConfirmProceed">Agree &amp; Download</span>
               </button>
             </div>
-          </div>
-
-          <div class="dl-confirm-actions">
-            <button type="button" class="dl-confirm-cancel-btn" id="confirm-download-cancel-btn" data-i18n="dlConfirmCancel">Cancel</button>
-            <button type="button" class="cta-btn shine-fx dl-confirm-proceed-btn" id="confirm-download-proceed-btn">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="dlConfirmProceed">Agree &amp; Download</span>
-            </button>
           </div>
         </div>
       </div>
@@ -727,34 +738,36 @@
     <div class="modal-card cdn-route-card hud-modal tier-r2_cdn" id="cdn-route-card">
       <div class="hud-chassis">
         <div class="hud-plate">
-          <div class="modal-header hud-header cdn-modal-header">
-            <div class="hud-title-group">
-              <span class="modal-eyebrow hud-eyebrow cdn-modal-eyebrow">
-                <span class="hud-gem cdn-header-gem" aria-hidden="true"></span>
-                ROUTE // NODE MATRIX
-              </span>
-              <h2 id="cdn-modal-title" data-i18n="cdnModalTitle">Sprite Image Route</h2>
-            </div>
-            <button type="button" class="close-modal-btn hud-close-btn cdn-close-btn" id="close-cdn-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
-          </div>
-
-          <div class="cdn-route-main">
-            <div class="cdn-route-body">
-              <div class="cdn-pipeline-col" id="cdn-tier-list" role="radiogroup" aria-label="Sprite Image Route">
-                <!-- Populated dynamically with 6 nodes & downward circuit arrows -->
+          <div class="hud-stage">
+            <div class="modal-header hud-header cdn-modal-header">
+              <div class="hud-title-group">
+                <span class="modal-eyebrow hud-eyebrow cdn-modal-eyebrow">
+                  <span class="hud-gem cdn-header-gem" aria-hidden="true"></span>
+                  ROUTE // NODE MATRIX
+                </span>
+                <h2 id="cdn-modal-title" data-i18n="cdnModalTitle">Sprite Image Route</h2>
               </div>
-
-              <aside class="cdn-detail-panel" id="cdn-detail-panel" aria-live="polite">
-                <!-- Populated dynamically with active/inspected tier explanation -->
-              </aside>
+              <button type="button" class="close-modal-btn hud-close-btn cdn-close-btn" id="close-cdn-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
             </div>
-            <div class="cdn-route-footer-tip" role="note">
-              <svg class="cdn-tip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
-              <span data-i18n="cdnRouteManualTip">提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。</span>
+
+            <div class="cdn-route-main">
+              <div class="cdn-route-body">
+                <div class="cdn-pipeline-col" id="cdn-tier-list" role="radiogroup" aria-label="Sprite Image Route">
+                  <!-- Populated dynamically with 6 nodes & downward circuit arrows -->
+                </div>
+
+                <aside class="cdn-detail-panel" id="cdn-detail-panel" aria-live="polite">
+                  <!-- Populated dynamically with active/inspected tier explanation -->
+                </aside>
+              </div>
+              <div class="cdn-route-footer-tip" role="note">
+                <svg class="cdn-tip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span data-i18n="cdnRouteManualTip">提示：若图片加载或导出下载异常，可点击任意可用节点手动切换备用线路。</span>
+              </div>
             </div>
           </div>
         </div>
@@ -767,14 +780,16 @@
     <div class="modal-card changelog-modal-card hud-modal">
       <div class="hud-chassis">
         <div class="hud-plate">
-          <div class="modal-header hud-header changelog-modal-header">
-            <div class="hud-title-group">
-              <span class="modal-eyebrow hud-eyebrow"><span class="hud-gem" aria-hidden="true"></span>ARCHIVE // REVISION LOG</span>
-              <h2 id="changelog-modal-title" data-i18n="changelogTitle">Changelog</h2>
+          <div class="hud-stage">
+            <div class="modal-header hud-header changelog-modal-header">
+              <div class="hud-title-group">
+                <span class="modal-eyebrow hud-eyebrow"><span class="hud-gem" aria-hidden="true"></span>ARCHIVE // REVISION LOG</span>
+                <h2 id="changelog-modal-title" data-i18n="changelogTitle">Changelog</h2>
+              </div>
+              <button type="button" class="close-modal-btn hud-close-btn" id="close-changelog-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
             </div>
-            <button type="button" class="close-modal-btn hud-close-btn" id="close-changelog-modal-btn" aria-label="Close"><span class="hud-close-x" aria-hidden="true">✕</span></button>
+            <div class="changelog-list" id="changelog-list"></div>
           </div>
-          <div class="changelog-list" id="changelog-list"></div>
         </div>
       </div>
     </div>
@@ -860,9 +875,9 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20261213-02"></script>
+  <script type="module" src="js/app.js?v=20261214-01"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 1-28) -->
-  <script src="js/seasonal/christmas-loader.js?v=20261209-01" defer></script>
+  <script src="js/seasonal/christmas-loader.js?v=20261214-01" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

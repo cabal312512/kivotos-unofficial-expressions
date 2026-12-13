@@ -26,7 +26,8 @@
   }
 
   function buildSnowSprites() {
-    const S = 72;
+    const S = 112;
+    const scale = S / 72;
     const mid = S / 2;
     const out = [];
 
@@ -35,6 +36,7 @@
       const c = makeCanvas(S);
       const ctx = c.getContext("2d");
       ctx.translate(mid, mid);
+      ctx.scale(scale, scale);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
@@ -43,7 +45,7 @@
       ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
       ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
       ctx.shadowColor = "rgba(14, 165, 233, 0.42)";
-      ctx.shadowBlur = 4;
+      ctx.shadowBlur = Math.round(4 * scale);
       for (let i = 0; i < folds; i++) {
         ctx.save();
         ctx.rotate((Math.PI * 2 * i) / folds);
@@ -160,7 +162,8 @@
   }
 
   function buildItemSprites() {
-    const S = 96;
+    const S = 160;
+    const scale = S / 96;
     const mid = S / 2;
 
     function createItem(id, palette, drawFn) {
@@ -169,12 +172,13 @@
       ensureRoundRect(ctx);
       ctx.save();
       ctx.translate(mid, mid);
+      ctx.scale(scale, scale);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       // Subtle warm-cool ambient shadow baked in once for crisp contrast over white cards
       ctx.shadowColor = "rgba(15, 35, 72, 0.24)";
-      ctx.shadowBlur = 6;
-      ctx.shadowOffsetY = 2;
+      ctx.shadowBlur = Math.round(6 * scale);
+      ctx.shadowOffsetY = Math.round(2 * scale);
       drawFn(ctx);
       ctx.restore();
       return { id, canvas: c, palette };
