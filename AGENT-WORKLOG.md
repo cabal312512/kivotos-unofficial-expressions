@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261212-01` / `app.js?v=20261212-01`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `31c0a69a`（`v=20261212-01`）；账号唯一 Worker `kivotos-archive-api` Version `bdac7446-18ea-4d42-91a2-b5cb0af22950`
+- 线上版本：`style.css?v=20261213-01` / `app.js?v=20261213-01`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261209-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `0b2ebb63`（`v=20261213-01`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261212-01`；首页/CSS/主入口与全部 7 个 ES 子模块 SHA256 逐字节一致，2026-12-12 20:29 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261213-01`；核心静态产物 SHA256 逐字节一致，已删路径 `ba-cdn` 404 / `ba-api` 400，2026-12-13 12:16 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-13 12:16 · 批次 59：删除桐藤渚组 214 误混入图片（`0.webp`）+ 更新日志胶囊改 3.2s 呼吸灯（版本 `20261213-01`）
+- 完成了什么：将桐藤渚 `CFID_6/CharID_131-214/0.webp`（`#000`）备份至 `.cache/removed_unrelated_20261213/` 后，从镜像仓库（提交 `2e7d65e84`）、本地源（`按角色/`、`索引.csv`、`_meta/files.json`）、`.cache/r2_done.txt`、R2 及 Cloudflare Edge Cache 同步剔除，并核查 D1 `sprite_likes`（0 条残留）；通过 `update_catalog.py --apply` 稀疏跳过 `0`（全库 `69,299 → 69,298`，桐藤渚 `1,610 → 1,609`，`CFID_6` `62,328 → 62,327`）并同步重建 `shared/valid_sprites.js` 与全站 6 语计数；新增 `2026-12-13` 6 语红字更新日志（「删了一张混进去的无关图片。」）；将更新日志胶囊左点与弹窗内最新红字圆点从 `0.26s` 急闪改为与切换线路 LED 一致的 `3.2s` 平缓呼吸灯（含扩散光环与柔光晕，纯 `opacity`/`transform` 合成层）。
+- 关键文件/组件：`public/data/catalog.json`、`shared/valid_sprites.js`、`public/css/style.css`、`public/index.html`、`public/js/app.js`、`public/js/modules/{i18n,changelog,cdn-meta,credits-content}.js`、`README.md`、`package.json`、3 个测试脚本。
+- 验证与线上情况：`npm test` 9/9 套件 **574 passed, 0 failed**，`sync_r2 --check` pending=0；提交 `5461849` 已推送并部署 Worker `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d` 与 Pages `0b2ebb63`，线上核心文件 SHA256 逐字节一致，已删路径 `ba-cdn` 返回 `404`、`ba-api` 返回 `400`，邻近 `1.webp` 均 `200`。
 
 ## 2026-12-12 20:29 · 批次 58：首次下载版权与使用确认浮层 + 提示卡精简 + 12.12 更新日志（版本 `20261212-01`）
 - 完成了什么：新增小巧夏莱直角 HUD 首次下载确认弹窗 `#download-confirm-modal`（6 语全量适配，覆盖单图下载/`D` 快捷键、整组 ZIP、多选直接批量、多选 ZIP 全部 4 类下载入口），基于页面内存状态每次访问仅首次弹出；确认点击内同步解锁音频并立即放行待下载任务，取消/`Esc`/点遮罩/跳转完整声明均不标记已确认；弹窗纳入 `isAnyOverlayModalOpen()` 与 `particles.js` 暂停后台 rAF 并补齐全端响应式排版；同步将弹窗与主页 `MEMO // 01` 提示卡括号示例统一精简为「如 MoeTalk / MomoTalk 剧场、二创视频或图文等」（CSS Grid `align-items: stretch` 保证三栏等高不挤压中间绿卡）；新增 `2026-12-12` 更新日志（「更新了一下。」）并同步 `LATEST_CHANGELOG_META` 与 `12.12` 胶囊徽标。
