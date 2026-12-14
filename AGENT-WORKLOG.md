@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261214-04` / `app.js?v=20261214-04`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `363ef953`（`v=20261214-04`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
+- 线上版本：`style.css?v=20261214-05` / `app.js?v=20261214-05`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `8ea82098`（`v=20261214-05`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261214-04`；全部 4 个变更静态产物 SHA256 逐字节一致，2026-12-14 02:45 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261214-05`；全部 5 个变更静态产物 SHA256 逐字节一致，2026-12-14 12:16 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-14 12:16 · 批次 65：测速按钮对齐、推特内置浏览器底栏穿透与灰边、筛选栏排版与 6 秒圣诞延迟（版本 `20261214-05`）
+- 完成了什么：① 修复系统链路「测速」按钮点按/悬停偏斜与顶边白弧：更换中心对称 `12×12` 双弧刷新图标（`transform-origin: 50% 50%`）、定高 `24px` 绝对居中、去掉悬停实心白内阴影与弹簧过冲缩放；② 彻底修复手机推特内置浏览器一进入就能看到底部未展开角色卡与展开后底部露出一截灰边：移动端未打开的 `.inspector-pane` 补齐 `visibility: hidden; opacity: 0; pointer-events: none;`，并将定位从 `top: auto; height: calc(100dvh - 10px)` 改为 `top: calc(10px + env(safe-area-inset-top)); bottom: 0; height: auto;` 严格贴合遮罩底边；③ 移除 `145 / 145` 徽标蓝点，移动端 `<=640px` 排序胶囊与计数字标强制单行对齐，同时修复桌面/中屏（`761px–1200px`）作者筛选胶囊换行时右侧控件下坠且 `.seg-control` 规则误伤 `.sort-seg` 高度的问题；④ 圣诞下雪与物品掉落启动前新增 `startDelayMs: 6000`（进站 6 秒后开始，圣诞帽立即挂载，对音效与彩蛋零影响）。
+- 关键文件/组件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/seasonal/christmas-{loader,fx}.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **573 passed, 0 failed**；360×800 手机浏览器实测四项全过（0px 底边灰缝、单行对齐、6 秒延迟生效）；提交 `3ba512f` 已推送并部署 Pages `8ea82098`（`v=20261214-05`），线上 5 个更新文件 SHA256 逐字节一致。
 
 ## 2026-12-14 02:45 · 批次 64：线路按钮改单画布定点微点阵潮汐 + 修复右上/右下切角彩边（版本 `20261214-04`）
 - 完成了什么：① 撤销批次 63 的双平铺位移点阵（避免两层点面错开蠕动与未裁切 `.cdn-tier-item::after` 白底盖住右上/右下切角彩边）；② 在仅唯一选中项 `.cdn-tier-item.is-selected .cdn-tier-fx` 内使用单个极小 2D `<canvas>`（约 0.04MP、每帧 <0.1ms、`contain: strict` + `5.1px` 精确内切角，弹窗关闭与切后台立即停帧），保持每个微点原地固定、按 3 频干涉波场实时做大小与形状形变（圆点 ↔ 倾转微胶囊 ↔ 菱形微晶），按 `CDN_TIDE_CONFIG` 逐级加快速度（`1.0×→4.1×`），并自动按实测按钮尺寸生成桌面/手机（5 行 `9.2px` 细密）点阵，彻底删除白底 `::after` 盖层使全部 8 条彩色切角边完整锐利；③ 经本地桌面端（1280×820）与手机端（390×844）实测截图逐角验真后发布。
