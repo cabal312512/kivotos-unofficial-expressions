@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261214-05` / `app.js?v=20261214-05`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `8ea82098`（`v=20261214-05`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
+- 线上版本：`style.css?v=20261214-06` / `app.js?v=20261214-06`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `61d5db38`（`v=20261214-06`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261214-05`；全部 5 个变更静态产物 SHA256 逐字节一致，2026-12-14 12:16 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261214-06`；全部 5 个变更静态产物 SHA256 逐字节一致，2026-12-14 12:30 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-14 12:30 · 批次 66：圣诞飘雪屏幕外渐进过渡 + 全部 15 款圣诞贴纸与雪花矢量精修（版本 `20261214-06`）
+- 完成了什么：① 彻底移除开场在屏幕内直接预播雪花（`spawnSnowflake(true)`），所有雪花均严格从屏幕最上方之外（`y = -size * 1.15 - rand(4, 22)`）飘入；进站等待 6 秒后先仅落 1–2 片稀疏雪花，经 `0 → 5.5s` 二次缓入（`0.08 → 1.0`）慢慢变密，第 `5.5s` 起再经 `2.2s` 缓入逐步飘出圣诞贴纸（总非音乐时长平滑延至 `21.0s`），贴纸烘焙安排在 `5.5s` 纯雪空闲窗内零卡顿；② 在不堆叠额外元素前提下全面精修全部 10 款圣诞贴纸（`192×192` 离屏预烘 + 改为先画干净矢量再统一叠加一次轻外投影，彻底消除内部糊边，运行时仍仅单次 `drawImage` 零额外开销）：修圣诞帽弧线与居中绒边、修圣诞树自底向上层叠顺序、修礼盒丝带与对称蝴蝶结、修铃铛曲线与尖叶、修拐杖糖 `source-atop` 锐利斜纹（告别圆头虚线糖块）、修雪人圆角礼帽与细节、修圣诞袜 `clip()` 严丝合缝色块、修姜饼人无内部接缝统一轮廓、修花环树叶层次与蝴蝶结、修驯鹿弯角与圆润五官，并修正雪花光斑球缩放比例；高清 15 格拼图实测核验通过后发布。
+- 关键文件/组件：`public/js/seasonal/christmas-{sprites,fx,loader}.js`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **573 passed, 0 failed**；提交 `a1cffd1` 已推送并部署 Pages `61d5db38`（`v=20261214-06`），线上 5 个更新文件 SHA256 逐字节一致。
 
 ## 2026-12-14 12:16 · 批次 65：测速按钮对齐、推特内置浏览器底栏穿透与灰边、筛选栏排版与 6 秒圣诞延迟（版本 `20261214-05`）
 - 完成了什么：① 修复系统链路「测速」按钮点按/悬停偏斜与顶边白弧：更换中心对称 `12×12` 双弧刷新图标（`transform-origin: 50% 50%`）、定高 `24px` 绝对居中、去掉悬停实心白内阴影与弹簧过冲缩放；② 彻底修复手机推特内置浏览器一进入就能看到底部未展开角色卡与展开后底部露出一截灰边：移动端未打开的 `.inspector-pane` 补齐 `visibility: hidden; opacity: 0; pointer-events: none;`，并将定位从 `top: auto; height: calc(100dvh - 10px)` 改为 `top: calc(10px + env(safe-area-inset-top)); bottom: 0; height: auto;` 严格贴合遮罩底边；③ 移除 `145 / 145` 徽标蓝点，移动端 `<=640px` 排序胶囊与计数字标强制单行对齐，同时修复桌面/中屏（`761px–1200px`）作者筛选胶囊换行时右侧控件下坠且 `.seg-control` 规则误伤 `.sort-seg` 高度的问题；④ 圣诞下雪与物品掉落启动前新增 `startDelayMs: 6000`（进站 6 秒后开始，圣诞帽立即挂载，对音效与彩蛋零影响）。
