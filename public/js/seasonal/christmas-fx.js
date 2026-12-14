@@ -14,7 +14,8 @@
     startDay: 1,
     endMonth: 12,
     endDay: 28,
-    // 3-phase choreography (crisp shorter idle run; extends automatically while music/concert is active)
+    // 3-phase choreography (starts 6s after site entry; extends automatically while music/concert is active)
+    startDelayMs: 6000,     // Wait 6s after entering the site before snowfall & falling items begin
     itemsStartSec: 1.2,     // Phase 1 (0 -> 1.2s): Snowflakes only
     itemsTaperStart: 8.5,   // Phase 2 (1.2 -> 8.5s): Lively snow + 10 festive items
     itemsStopSec: 10.5,     // Phase 3a: Festive item spawn rate tapers smoothly to 0
@@ -123,6 +124,7 @@
 
   let running = false;
   let rafId = 0;
+  let bootDelayTimer = 0;
   let rafCount = 0;
   let resolvedFrameSkip = 1;
   let prevRafTs = 0;
@@ -877,6 +879,10 @@
   }
 
   function start() {
+    if (bootDelayTimer) {
+      window.clearTimeout(bootDelayTimer);
+      bootDelayTimer = 0;
+    }
     if (running) return;
     if (!window.KivotosChristmasSprites) return;
 
@@ -964,6 +970,10 @@
   }
 
   function stop() {
+    if (bootDelayTimer) {
+      window.clearTimeout(bootDelayTimer);
+      bootDelayTimer = 0;
+    }
     running = false;
     cascadeActive = false;
     lastBeatFired = -1;
@@ -1109,12 +1119,15 @@
       mountGreenCardHat();
     }
     if (!shouldAutoStart(now)) return;
-    // Defer sprite rasterization until after critical page paint / idle on mobile
-    if (typeof window.requestIdleCallback === "function") {
-      window.requestIdleCallback(start, { timeout: 650 });
-    } else {
-      window.setTimeout(start, 420);
-    }
+    // Wait 6s after entering the site before starting snowfall & falling items (no impact on choreography/audio)
+    bootDelayTimer = window.setTimeout(() => {
+      bootDelayTimer = 0;
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(start, { timeout: 650 });
+      } else {
+        start();
+      }
+    }, CONFIG.startDelayMs);
   }
 
   if (document.readyState === "loading") {
