@@ -14,15 +14,16 @@
     startDay: 1,
     endMonth: 12,
     endDay: 28,
-    // 3-phase choreography (starts 6s after site entry; extends automatically while music/concert is active)
-    startDelayMs: 6000,     // Wait 6s after entering the site before snowfall & falling items begin
-    itemsStartSec: 1.2,     // Phase 1 (0 -> 1.2s): Snowflakes only
-    itemsTaperStart: 8.5,   // Phase 2 (1.2 -> 8.5s): Lively snow + 10 festive items
-    itemsStopSec: 10.5,     // Phase 3a: Festive item spawn rate tapers smoothly to 0
-    snowTaperStart: 9.5,    // Phase 3b: Snow spawn rate tapers smoothly to 0
-    snowStopSec: 11.8,
-    fadeStartSec: 13.0,     // Gentle fade tail for any remaining slow flakes
-    fadeEndSec: 15.0,
+    // 3-phase choreography (starts 6s after site entry; long gentle snow-only ramp from off-screen top before stickers enter)
+    startDelayMs: 6000,     // Wait 6s after entering the site before snowfall begins
+    snowRampSec: 5.5,       // Gradual snow buildup (sparse -> lush) purely from above top edge
+    itemsStartSec: 5.5,     // Phase 2 (5.5 -> 13.5s): Festive stickers softly join from above top edge
+    itemsTaperStart: 13.5,
+    itemsStopSec: 15.8,     // Phase 3a: Festive sticker spawn tapers smoothly to 0
+    snowTaperStart: 14.5,   // Phase 3b: Snow spawn tapers smoothly to 0
+    snowStopSec: 17.0,
+    fadeStartSec: 18.5,     // Gentle fade tail for any remaining slow flakes
+    fadeEndSec: 21.0,
     // Mobile haptic feedback on item pop (32ms crisp tap for Android motors; safe no-op on iOS Safari)
     hapticPopMs: 32,
     hapticCooldownMs: 55,
@@ -184,7 +185,7 @@
     return itemBag.pop();
   }
 
-  function spawnSnowflake(initialDrop) {
+  function spawnSnowflake() {
     const size = rand(budget.snowSize[0], budget.snowSize[1]);
     const depth = (size - budget.snowSize[0]) / Math.max(1, budget.snowSize[1] - budget.snowSize[0]);
     const vy =
@@ -193,16 +194,17 @@
     snow.push({
       sprite: snowSprites[Math.floor(Math.random() * snowSprites.length)],
       x: rand(-12, viewW + 12),
-      y: initialDrop ? rand(-size, viewH * 0.25) : -size - rand(4, 24),
+      // Strictly off-screen above the top edge so every flake drifts naturally into view
+      y: -size * 1.15 - rand(4, 22),
       size,
       vy,
-      vx: rand(-18, 18),
-      swayAmp: rand(8, 28),
-      swayFreq: rand(0.8, 2.2),
+      vx: rand(-16, 16),
+      swayAmp: rand(8, 26),
+      swayFreq: rand(0.8, 2.1),
       swayPhase: rand(0, Math.PI * 2),
       rot: rand(0, Math.PI * 2),
-      vrot: rand(-1.3, 1.3),
-      alpha: rand(0.72, 0.98),
+      vrot: rand(-1.2, 1.2),
+      alpha: rand(0.74, 0.98),
       age: 0,
     });
   }
@@ -547,10 +549,11 @@
   function step(dt, clockDt) {
     elapsedSec += clockDt;
 
-    // Snow spawn multiplier: gentle ramp in (0 -> 2.0s), steady, smooth taper (9.5 -> 11.8s)
+    // Snow spawn multiplier: slow organic ease-in (0 -> 5.5s: sparse -> lush), steady, smooth taper
     let snowMult = 0;
     if (elapsedSec < CONFIG.snowStopSec) {
-      const rampIn = clamp01(0.4 + (elapsedSec / 2.0) * 0.6);
+      const p = clamp01(elapsedSec / CONFIG.snowRampSec);
+      const rampIn = 0.08 + 0.92 * (p * p);
       const rampOut =
         elapsedSec > CONFIG.snowTaperStart
           ? 1 - clamp01((elapsedSec - CONFIG.snowTaperStart) / (CONFIG.snowStopSec - CONFIG.snowTaperStart))
@@ -558,10 +561,11 @@
       snowMult = rampIn * rampOut;
     }
 
-    // Item spawn multiplier: starts at 1.5s, ramps in 1.2s, tapers out 16.0 -> 19.5s
+    // Item spawn multiplier: enters smoothly after snow builds up (5.5s), eases in over 2.2s, tapers smoothly out
     let itemMult = 0;
     if (elapsedSec >= CONFIG.itemsStartSec && elapsedSec < CONFIG.itemsStopSec) {
-      const rampIn = clamp01((elapsedSec - CONFIG.itemsStartSec) / 1.2);
+      const ip = clamp01((elapsedSec - CONFIG.itemsStartSec) / 2.2);
+      const rampIn = 0.18 + 0.82 * (ip * ip);
       const rampOut =
         elapsedSec > CONFIG.itemsTaperStart
           ? 1 - clamp01((elapsedSec - CONFIG.itemsTaperStart) / (CONFIG.itemsStopSec - CONFIG.itemsTaperStart))
@@ -573,7 +577,7 @@
       snowSpawnCarry = Math.min(3, snowSpawnCarry + clockDt * budget.snowRate * snowMult);
       while (snowSpawnCarry >= 1 && snow.length < budget.maxSnow) {
         snowSpawnCarry -= 1;
-        spawnSnowflake(false);
+        spawnSnowflake();
       }
     }
 
@@ -887,7 +891,7 @@
     if (!window.KivotosChristmasSprites) return;
 
     if (!snowSprites) snowSprites = window.KivotosChristmasSprites.buildSnowSprites();
-    // Defer baking the 10 shadow-blurred item canvases into the 0 -> 1.2s snow-only intro window
+    // Defer baking the 10 item canvases cleanly into the 0 -> 5.5s snow-only intro window
     if (!itemSprites && !itemBakeTimer) {
       const scheduleBake = () => {
         itemBakeTimer = 0;
@@ -895,10 +899,10 @@
       };
       if (typeof window.requestIdleCallback === "function") {
         itemBakeTimer = window.setTimeout(() => {
-          window.requestIdleCallback(scheduleBake, { timeout: 650 });
-        }, 280);
+          window.requestIdleCallback(scheduleBake, { timeout: 1200 });
+        }, 650);
       } else {
-        itemBakeTimer = window.setTimeout(scheduleBake, 420);
+        itemBakeTimer = window.setTimeout(scheduleBake, 800);
       }
     }
     modalOverlays = document.querySelectorAll(".modal-overlay");
@@ -944,9 +948,10 @@
     isScrolling = false;
     running = true;
 
-    // Seed gentle snowflakes near the top so snowfall begins immediately
-    for (let i = 0; i < budget.seedCount; i++) {
-      spawnSnowflake(true);
+    // Begin with just 1–2 sparse snowflakes strictly above the top edge (zero mid-screen pop-in)
+    const initialEdgeFlakes = budget.isMobile ? 1 : 2;
+    for (let i = 0; i < initialEdgeFlakes; i++) {
+      spawnSnowflake();
     }
 
     window.addEventListener("pointerdown", onPointerDown, true);
