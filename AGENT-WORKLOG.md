@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261214-07` / `app.js?v=20261214-07`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `02dfae56`（`v=20261214-07`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
+- 线上版本：`style.css?v=20261214-08` / `app.js?v=20261214-08`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261214-08`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `1272bd25`（`v=20261214-08`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261214-07`；全部 4 个变更静态产物 SHA256 逐字节一致，2026-12-14 21:32 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261214-08`；全部 6 个变更静态产物 SHA256 逐字节一致，2026-12-14 21:44 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-14 21:44 · 批次 68：线路按钮清亮嫩绿调色去雾 + 阿罗娜圆形透明 Favicon 与 README 徽标更新（版本 `20261214-08`）
+- 完成了什么：① 消除主链路绿按钮「雾蒙蒙」感：将 `.cdn-tier-name` 宽大模糊白晕 `text-shadow: 0 0 10px` 收紧为利落 `0 1px 0` 高光，并将 `.tier-r2_cdn` 底色渐变与 `startCdnDotTide` 动态潮汐层切换为更清亮嫩绿（`--tier-wash-rgb: 86, 246, 148` / `washRgb: 98, 250, 156`）与高对比翠绿点阵（`24, 206, 102`），同时为其余路线配清透 `washRgb`；② 将阿罗娜头像 4× 超采样裁切为透明底正圆抗锯齿 `public/assets/ui/favicon.png`（带极淡天蓝外环，深浅标签页均利落不发方），同步生成 `apple-touch-icon.png` 并刷新 `favicon.jpg`，更新 `public/index.html` 与 `README.md`。
+- 关键文件/组件：`public/assets/ui/favicon.png`、`public/assets/ui/apple-touch-icon.png`、`public/assets/ui/favicon.jpg`、`public/index.html`、`README.md`、`public/css/style.css`、`public/js/app.js`、`public/js/seasonal/christmas-loader.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **573 passed, 0 failed**；提交 `74b014f` 已推送并部署 Pages `1272bd25`（`v=20261214-08`），线上 6 个更新文件 SHA256 逐字节一致。
 
 ## 2026-12-14 21:32 · 批次 67：全站关闭/取消按钮 SVG 绝对居中、手机更新日志与弹窗零闪屏、线路按钮选中动态渐变层与悬停深色闪屏修复（版本 `20261214-07`）
 - 完成了什么：① 将 `#cancel-set-zip-btn` 及全站共 11 处独立图标型 `✕` 按钮（含搜索清空、手机抽屉关闭、Toast 关闭、5 个 HUD 弹窗关闭与 2 个浮层关闭）统一替换为对称居中矢量 SVG（`viewBox="0 0 12 12"` + `inline-flex` 居中），彻底消除字体基线导致的偏斜；② 修复手机端 `#changelog-modal` / `#credits-modal` 刚点开时的卡顿闪屏：移动端关闭 `.modal-card.hud-modal` 首帧透明度动画（`animation: none`）、取消 `.changelog-list` 与 `.modal-body` 的 `translateZ(0)` 全高图层同步上传、为 `.changelog-entry:not(.is-latest)` 启用 `content-visibility: auto`，并在 `app.js` 中缓存更新日志与版权弹窗已渲染 DOM、延后 `200ms` 拉取下载计数；③ 加深 `.cdn-tier-item.is-selected::before` 从左到右渐变淡出底色，并在 `startCdnDotTide` 单 `<canvas>` 内叠加同步路线速率的呼吸/右推连续半透明渐变潮汐层（附 `13.2ms` 高刷节流）；④ 根治鼠标移入未选中线路按钮时的瞬间深色闪屏：为 `.cdn-tier-item::before` 全状态锁定实心 `background-color: #ffffff` 并移除跨渐变层的 `transition: background`，杜绝外框深色在过渡期穿透。
