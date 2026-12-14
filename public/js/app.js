@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261214-07";
+} from "./modules/i18n.js?v=20261214-08";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261214-07";
+} from "./modules/telemetry.js?v=20261214-08";
 
-const MODULE_VER = "20261214-07";
+const MODULE_VER = "20261214-08";
 
 (() => {
   "use strict";
@@ -504,12 +504,12 @@ const MODULE_VER = "20261214-07";
 
   // Ultra-lightweight single-canvas fixed-lattice halftone micro-dot tide (only on active .is-selected button while #cdn-modal is open)
   const CDN_TIDE_CONFIG = {
-    r2_cdn: { rgb: "22, 185, 84", speed: 1.0 },
-    r2: { rgb: "21, 128, 61", speed: 1.32 },
-    mirror_jsdelivr: { rgb: "14, 165, 233", speed: 1.68 },
-    mirror_github: { rgb: "37, 99, 235", speed: 2.25 },
-    jsdelivr: { rgb: "249, 115, 22", speed: 3.05 },
-    github: { rgb: "239, 68, 68", speed: 4.1 },
+    r2_cdn: { rgb: "24, 206, 102", washRgb: "98, 250, 156", speed: 1.0 },
+    r2: { rgb: "21, 128, 61", washRgb: "52, 211, 128", speed: 1.32 },
+    mirror_jsdelivr: { rgb: "14, 165, 233", washRgb: "56, 202, 255", speed: 1.68 },
+    mirror_github: { rgb: "37, 99, 235", washRgb: "96, 154, 255", speed: 2.25 },
+    jsdelivr: { rgb: "249, 115, 22", washRgb: "255, 162, 74", speed: 3.05 },
+    github: { rgb: "239, 68, 68", washRgb: "255, 118, 118", speed: 4.1 },
   };
 
   let cdnTideRaf = 0;
@@ -626,12 +626,13 @@ const MODULE_VER = "20261214-07";
         const crestFade = Math.max(0, 1 - Math.max(0, crest) * 0.85);
         const baseL = 0.055 + 0.055 * breath;
         const peak = 0.04 + 0.095 * crestFade;
+        const washRgb = cfg.washRgb || cfg.rgb;
         const wash = ctx.createLinearGradient(0, 0, canvas.width, 0);
-        wash.addColorStop(0, `rgba(${cfg.rgb}, ${(baseL + peak * 0.35).toFixed(3)})`);
-        wash.addColorStop(c0, `rgba(${cfg.rgb}, ${(baseL * (1 - c0 * 0.72)).toFixed(3)})`);
-        wash.addColorStop(c1, `rgba(${cfg.rgb}, ${(baseL * (1 - c1 * 0.78) + peak).toFixed(3)})`);
-        wash.addColorStop(c2, `rgba(${cfg.rgb}, ${(baseL * (1 - c2 * 0.86)).toFixed(3)})`);
-        wash.addColorStop(1, `rgba(${cfg.rgb}, 0)`);
+        wash.addColorStop(0, `rgba(${washRgb}, ${(baseL + peak * 0.45).toFixed(3)})`);
+        wash.addColorStop(c0, `rgba(${washRgb}, ${(baseL * (1 - c0 * 0.72)).toFixed(3)})`);
+        wash.addColorStop(c1, `rgba(${washRgb}, ${(baseL * (1 - c1 * 0.78) + peak * 1.15).toFixed(3)})`);
+        wash.addColorStop(c2, `rgba(${washRgb}, ${(baseL * (1 - c2 * 0.86)).toFixed(3)})`);
+        wash.addColorStop(1, `rgba(${washRgb}, 0)`);
         ctx.fillStyle = wash;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
       }

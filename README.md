@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/assets/ui/favicon.jpg" alt="Kivotos Expression Archive Emblem" width="84" style="border-radius: 50%;" />
+<img src="./public/assets/ui/favicon.png" alt="Kivotos Expression Archive Emblem" width="84" style="border-radius: 50%;" />
 
 # Kivotos Expression Archive
 

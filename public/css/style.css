@@ -900,11 +900,12 @@ body {
 
 /* ==================== 6-Tier CDN Trigger, Tech Bars & Bright Kivotos LEDs ==================== */
 .tier-r2_cdn {
-  --tier-rgb: 34, 211, 102;
+  --tier-rgb: 36, 224, 114;
+  --tier-wash-rgb: 86, 246, 148;
   --tier-accent: #16a34a;
-  --led-bg: radial-gradient(circle at 35% 30%, #f0fdf4 0%, #52f78d 38%, #16c95a 100%);
-  --led-ring: #22e56b;
-  --led-halo: rgba(74, 222, 128, 0.72);
+  --led-bg: radial-gradient(circle at 35% 30%, #f0fdf4 0%, #5eff9a 38%, #18cf5e 100%);
+  --led-ring: #24ec70;
+  --led-halo: rgba(86, 246, 148, 0.56);
   --led-speed: 3.2s;
 }
 
@@ -7006,10 +7007,10 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
   background-color: #ffffff;
   background-image: linear-gradient(
     96deg,
-    rgba(var(--tier-rgb, 18, 138, 250), 0.28) 0%,
-    rgba(var(--tier-rgb, 18, 138, 250), 0.16) 34%,
-    rgba(var(--tier-rgb, 18, 138, 250), 0.06) 66%,
-    rgba(var(--tier-rgb, 18, 138, 250), 0.012) 86%,
+    rgba(var(--tier-wash-rgb, var(--tier-rgb, 18, 138, 250)), 0.36) 0%,
+    rgba(var(--tier-wash-rgb, var(--tier-rgb, 18, 138, 250)), 0.19) 34%,
+    rgba(var(--tier-wash-rgb, var(--tier-rgb, 18, 138, 250)), 0.065) 66%,
+    rgba(var(--tier-wash-rgb, var(--tier-rgb, 18, 138, 250)), 0.015) 86%,
     rgba(255, 255, 255, 0) 100%
   );
 }
@@ -7082,7 +7083,7 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
   font-weight: 500;
   letter-spacing: 0.015em;
   color: #334155;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.96), 0 0 4px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
