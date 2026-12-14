@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261214-06";
+} from "./modules/i18n.js?v=20261214-07";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261214-06";
+} from "./modules/telemetry.js?v=20261214-07";
 
-const MODULE_VER = "20261214-06";
+const MODULE_VER = "20261214-07";
 
 (() => {
   "use strict";
@@ -615,6 +615,27 @@ const MODULE_VER = "20261214-06";
       const t = reduced ? 1.2 : ((ts - startTs) * 0.001) * cfg.speed;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Animated translucent left-to-right tier wash (breathes & sweeps right in sync with dot tide)
+      if (!reduced) {
+        const breath = 0.5 + 0.5 * Math.sin(t * 1.15);
+        const crest = ((t * 0.22) % 1.35) - 0.18;
+        const c0 = Math.max(0.02, Math.min(0.86, crest - 0.2));
+        const c1 = Math.max(c0 + 0.02, Math.min(0.9, crest));
+        const c2 = Math.max(c1 + 0.02, Math.min(0.94, crest + 0.24));
+        const crestFade = Math.max(0, 1 - Math.max(0, crest) * 0.85);
+        const baseL = 0.055 + 0.055 * breath;
+        const peak = 0.04 + 0.095 * crestFade;
+        const wash = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        wash.addColorStop(0, `rgba(${cfg.rgb}, ${(baseL + peak * 0.35).toFixed(3)})`);
+        wash.addColorStop(c0, `rgba(${cfg.rgb}, ${(baseL * (1 - c0 * 0.72)).toFixed(3)})`);
+        wash.addColorStop(c1, `rgba(${cfg.rgb}, ${(baseL * (1 - c1 * 0.78) + peak).toFixed(3)})`);
+        wash.addColorStop(c2, `rgba(${cfg.rgb}, ${(baseL * (1 - c2 * 0.86)).toFixed(3)})`);
+        wash.addColorStop(1, `rgba(${cfg.rgb}, 0)`);
+        ctx.fillStyle = wash;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
       ctx.fillStyle = fillRgb;
 
       for (let i = 0; i < dots.length; i++) {
@@ -671,12 +692,16 @@ const MODULE_VER = "20261214-06";
 
     const token = { tier, w, h };
     cdnTideState = token;
+    let lastFrameTs = startTs;
     const loop = (ts) => {
       if (cdnTideState !== token || document.hidden || !els.cdnModal || els.cdnModal.classList.contains("hidden")) {
         cdnTideRaf = 0;
         return;
       }
-      drawAt(ts);
+      if (ts - lastFrameTs >= 13.2) {
+        lastFrameTs = ts;
+        drawAt(ts);
+      }
       cdnTideRaf = requestAnimationFrame(loop);
     };
     cdnTideRaf = requestAnimationFrame(loop);
@@ -3411,8 +3436,11 @@ const MODULE_VER = "20261214-06";
   }
 
   /* ==================== Credits & 3-Layer Disclaimer Modal (Lazy) ==================== */
+  let lastCreditsRenderKey = "";
   async function renderModalContent() {
     if (!els.modalBody || !state.catalog) return;
+    const renderKey = `${state.modalTab}:${state.catalog.creators ? state.catalog.creators.length : 0}`;
+    if (lastCreditsRenderKey === renderKey && els.modalBody.childElementCount > 0) return;
     const mod = creditsModCache || (await ensureCreditsMod().catch(() => null));
     if (!mod) return;
     els.modalBody.innerHTML = mod.renderCreditsModalHtml({
@@ -3421,6 +3449,7 @@ const MODULE_VER = "20261214-06";
       getCreatorLinks,
       platformLabelHtml,
     });
+    lastCreditsRenderKey = renderKey;
   }
 
   /* ==================== Changelog & Cumulative Download Counter ==================== */
@@ -3785,23 +3814,39 @@ const MODULE_VER = "20261214-06";
       .catch(() => {});
   }
 
+  let lastChangelogRenderLang = "";
+  let changelogCountTimer = 0;
+
   async function renderChangelogModal() {
     updateChangelogStatsUI();
     if (!els.changelogList) return;
+    const langKey = state.lang || "en";
+    if (lastChangelogRenderLang === langKey && els.changelogList.childElementCount > 0) return;
     const mod = changelogModCache || (await ensureChangelogMod().catch(() => null));
     if (!mod) return;
-    els.changelogList.innerHTML = mod.renderChangelogEntriesHtml(state.lang || "en", escapeHtmlText, formatXBrandHtml);
+    els.changelogList.innerHTML = mod.renderChangelogEntriesHtml(langKey, escapeHtmlText, formatXBrandHtml);
+    lastChangelogRenderLang = langKey;
   }
 
   async function openChangelogModal() {
     if (!els.changelogModal) return;
     await renderChangelogModal();
     els.changelogModal.classList.remove("hidden");
-    fetchDownloadCount();
+    if (changelogCountTimer) clearTimeout(changelogCountTimer);
+    changelogCountTimer = setTimeout(() => {
+      changelogCountTimer = 0;
+      if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) {
+        fetchDownloadCount();
+      }
+    }, 200);
   }
 
   function closeChangelogModal() {
     if (!els.changelogModal) return;
+    if (changelogCountTimer) {
+      clearTimeout(changelogCountTimer);
+      changelogCountTimer = 0;
+    }
     els.changelogModal.classList.add("hidden");
   }
 
