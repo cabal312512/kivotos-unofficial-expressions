@@ -1,7 +1,7 @@
 /* Date-gated seasonal loader: skips fetching ~86 KB of Christmas scripts outside Dec 1–28. */
 (() => {
   "use strict";
-  const VER = "20261215-01";
+  const VER = "20261215-02";
   function shouldLoad(now) {
     try {
       const p = (new URLSearchParams(window.location.search).get("xmas") || "").toLowerCase();

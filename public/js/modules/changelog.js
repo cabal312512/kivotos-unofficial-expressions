@@ -2,6 +2,25 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-15",
+    title: {
+      zh_cn: "小更新",
+      zh_tw: "小更新",
+      en: "Minor Update",
+      jp: "軽微な更新",
+      kr: "소소한 업데이트",
+      id: "Pembaruan Kecil",
+    },
+    items: {
+      zh_cn: ["换了新图标，顺手改了点细节。"],
+      zh_tw: ["換了新圖示，順手改了點細節。"],
+      en: ["Updated the site icon and tweaked a few details."],
+      jp: ["サイトアイコンを変更し、細部を少し調整しました。"],
+      kr: ["사이트 아이콘을 변경하고 세부 사항을 조금 다듬었습니다."],
+      id: ["Memperbarui ikon situs dan merapikan beberapa detail."],
+    },
+  },
+  {
     date: "2026-12-14",
     title: {
       zh_cn: "优化外观",
