@@ -8,10 +8,10 @@
 
 ## 进度索引（需要时手动更新）
 
-- 线上版本：`style.css?v=20261215-01` / `app.js?v=20261215-01`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261215-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `b50a353f`（`v=20261215-01`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
+- 线上版本：`style.css?v=20261215-02` / `app.js?v=20261215-02`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261215-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
+- 最近一次线上部署：Pages `1d05f18a`（`v=20261215-02`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
 - 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261215-01`；全部 4 个变更静态产物 SHA256 逐字节一致，2026-12-15 11:27 复核）
+- 线上与本地部署产物是否一致：**是**（版本 `20261215-02`；全部 7 个变更静态产物 SHA256 逐字节一致，2026-12-15 21:55 复核）
 
 ## 累计差异（相对接手基线 `eee3c1c`）
 
@@ -24,6 +24,11 @@
 - **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
 
 ---
+
+## 2026-12-15 21:55 · 批次 70：Google 站点名 `KivotosUE` 结构化数据、192×192 固定路径图标与 12.15 简短更新日志（版本 `20261215-02`）
+- 完成了什么：① 在 `public/index.html` 中新增 Google 官方 `WebSite` JSON-LD 结构化数据（`name: "KivotosUE"`，`alternateName: ["KIVOTOSUE", "Kivotos Expression Archive"]`）、`<link rel="canonical">`、更新 `og:site_name` 为 `KivotosUE`，并优化 `<title>` 与 `description` 消除搜索结果重复与截断；② 将正圆透明阿罗娜图标重构为 Google Favicon 规范的 48 倍数 `192×192`（`public/assets/ui/favicon.png`）并改为固定无参路径，同时生成根目录多尺寸正圆 `public/favicon.ico`（48/32/16）避免爬虫 404；③ 新增 2026-12-15 简短 6 语更新日志并同步 `i18n.js`、`index.html` 与 `changelog_pill.test.js`。
+- 关键文件/组件：`public/index.html`、`public/favicon.ico`、`public/assets/ui/favicon.png`、`public/js/modules/changelog.js`、`public/js/modules/i18n.js`、`public/js/app.js`、`public/js/seasonal/christmas-loader.js`、`scripts/changelog_pill.test.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：JSON-LD 合法性、`node --check` 与 `npm test` 9/9 套件 **573 passed, 0 failed**；提交 `eb2f7b1` 已推送并部署 Pages `1d05f18a`（`v=20261215-02`），线上 7 个更新文件 SHA256 逐字节一致。
 
 ## 2026-12-15 11:27 · 批次 69：全站对外文案收敛与去口号化清理（版本 `20261215-01`）
 - 完成了什么：① 通过 `gh repo edit` 将 GitHub 仓库简介移除 `Schale Daylight Glass` 与过时数字，改为正式简明描述（6 语检索、69,298 张、145 位学生）；② 清理 `README.md` 与 `package.json` 中的 `Schale Daylight Glass`、`Zero-Lag`、`Buttery`、`animated Kivotos halo rings` 等夸张/跑题表述及重复部署条目，改为克制正式的技术说明；③ 清理 `public/index.html` 中 `Deep Schale Navy` 悬停提示、`ROUTE // NODE MATRIX` / `ARCHIVE // REVISION LOG` / `NOTICE // BEFORE DOWNLOAD` 弹窗眉标与 `Shittim Crystal` 注释，以及 `public/js/modules/changelog.js` 中 2026-11-27 条目的「夏莱 / Schale」字样；全站对外文件扫描 `0` 残留。
