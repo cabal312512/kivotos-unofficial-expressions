@@ -13,7 +13,7 @@
 [![Languages](https://img.shields.io/badge/i18n-EN_%7C_JP_%7C_KR_%7C_ID_%7C_简_%7C_繁-34D399?style=for-the-badge)](#features)
 [![License](https://img.shields.io/badge/License-MIT-0F172A?style=for-the-badge)](./LICENSE)
 
-A **Schale Daylight Glass** web archive, 6-language interface & multilingual search index, and lossless PNG/ZIP exporter for **69,298 fan-made *Blue Archive* expression sprites** across **145 students** by **11 Chinese community creators**, curated from [MoeTalk](https://github.com/ggg555ttt/MoeTalk).
+A static web archive with a 6-language interface, multilingual search index, and in-browser lossless PNG/ZIP exporter for **69,298 fan-made *Blue Archive* expression sprites** across **145 students** by **11 Chinese community creators**, curated from [MoeTalk](https://github.com/ggg555ttt/MoeTalk).
 
 **[🚀 Open Live Archive → `kivotos-unofficial-expressions.pages.dev`](https://kivotos-unofficial-expressions.pages.dev)** · **[𝕏 Contact Maintainer `@cabal312512_`](https://x.com/cabal312512_)**
 
@@ -39,18 +39,18 @@ A **Schale Daylight Glass** web archive, 6-language interface & multilingual sea
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧊 Schale Daylight Glass UI</h3>
+      <h3>Interface &amp; Layout</h3>
       <ul>
-        <li>Crisp frosted daylight cards with animated Kivotos halo rings, <code>Blueaka.woff2</code> display typography, and 3D spotlight tilt cards.</li>
-        <li><strong>Interactive 3D Hinged Stage</strong>: Pull-up drawer splitter smoothly folds the preview stage away to expand the thumbnail grid on mobile &amp; desktop.</li>
-        <li><strong>Onboarding Hint System</strong>: First-time luminous flash + non-intrusive frosted bubbles guide new visitors on language selection, variant set switching, and stage folding.</li>
+        <li>Clean light-themed layout with responsive desktop two-column and mobile bottom-sheet views.</li>
+        <li><strong>Collapsible Preview Stage</strong>: Draggable splitter folds the preview area away to give more room to the thumbnail grid on both desktop and mobile.</li>
+        <li><strong>First-Visit Guidance</strong>: Subtle one-time hints highlight language switching, expression set tabs, and stage resizing.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>⚡ Zero-Lag Mobile &amp; Virtual Grid</h3>
+      <h3>Virtual Grid &amp; Performance</h3>
       <ul>
-        <li><strong>Keyed Virtual Scrolling</strong>: Effortlessly browses students with up to <strong>2,878 sprites</strong> using layout-isolated cell reuse.</li>
-        <li><strong>Buttery Touch &amp; Effects</strong>: Single-frame coalesced splitter drag physics, mobile cardified creator table, and frame-rate-normalized dirty-rect confetti celebration (plus a rare <strong>5% "Panpakapan!"</strong> audio Easter egg).</li>
+        <li><strong>Keyed Virtual Scrolling</strong>: Smoothly browses students with up to <strong>2,878 sprites</strong> using layout-isolated cell reuse.</li>
+        <li><strong>Responsive Mobile Handling</strong>: Coalesced splitter drag handling, mobile-adapted creator table, lazy-loaded ES modules, and lightweight export feedback.</li>
       </ul>
     </td>
   </tr>
@@ -149,7 +149,7 @@ kivotos-unofficial-expressions/
 │  └─ src/
 │     ├─ index.js           # Unified router (/api/geo, /api/likes, /api/downloads, /api/download)
 │     ├─ cors.js            # Strict Origin/Referer/CORS allowlist & JSON response helper
-│     ├─ geo.js             # Edge IP country -> EN / JP / KR / ZH_CN / ZH_TW
+│     ├─ geo.js             # Edge IP country -> EN / ID / JP / KR / ZH_CN / ZH_TW
 │     ├─ likes.js           # Per-sprite likes (D1 + edge cache + rate guard)
 │     ├─ downloads.js       # Global cumulative export counter (D1 + edge cache + rate guard)
 │     └─ download.js        # Attachment proxy for in-app WebViews
@@ -161,8 +161,8 @@ kivotos-unofficial-expressions/
 │  └─ dev_server.py         # Zero-dependency local static & sprite proxy server (port 8080)
 └─ public/                  # Deployable static output directory (183 files, ~10.55 MB)
    ├─ _headers              # Cache-Control & security headers for Cloudflare Pages
-   ├─ index.html            # Single-page daylight UI shell
-   ├─ css/style.css         # Schale Daylight Glass styling & responsive Bottom Sheet layouts
+   ├─ index.html            # Single-page web UI
+   ├─ css/style.css         # Stylesheet and responsive desktop/mobile layouts
    ├─ js/app.js             # Virtual grid, 5-tier active CDN failover, PNG/ZIP exporter & i18n
    ├─ vendor/fflate.min.js  # In-browser zero-overhead ZIP builder
    ├─ data/catalog.json     # Indexed metadata for 145 students, 359 sets & 69,298 sprites
@@ -185,8 +185,7 @@ python scripts/dev_server.py
 
 ### Deploy to Cloudflare Pages / Static Host
 
-- Publish directly from `public/` (`183` static files, `~10.55 MB` total — no build step required).
-- Publish `public/` as a **100% pure-static Cloudflare Pages site** (`183` static files, `~10.55 MB` total — no build step and no `functions/` bundle required).
+- Publish `public/` directly as a pure-static Cloudflare Pages site (no build step and no `functions/` bundle required).
 - Dynamic APIs (`/api/geo`, `/api/likes`, `/api/downloads`, `/api/download`) run separately from `worker/` as a standalone Cloudflare Worker (`kivotos-archive-api` on `https://ba-api.somethingnicehere.com`, behind Zone WAF with `workers_dev = false` and `STATS_DB` D1 binding). Likes and the cumulative counter degrade gracefully if the API Worker is unavailable, while browsing and export keep working.
 - If a public R2 bucket URL is ever re-enabled, point the retired display-only Tier 2 at it before loading `js/app.js` via `window.R2_PUBLIC_URL = "https://your-r2-domain.example.com"`.
 

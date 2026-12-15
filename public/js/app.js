@@ -1,4 +1,4 @@
-/* Kivotos Expression Archive — Schale Daylight Glass Frontend (MIT License) */
+/* Kivotos Expression Archive — Static Frontend (MIT License) */
 import {
   I18N,
   MOOD_RULES,
@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261214-08";
+} from "./modules/i18n.js?v=20261215-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261214-08";
+} from "./modules/telemetry.js?v=20261215-01";
 
-const MODULE_VER = "20261214-08";
+const MODULE_VER = "20261215-01";
 
 (() => {
   "use strict";
