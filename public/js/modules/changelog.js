@@ -2,6 +2,25 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-16",
+    title: {
+      zh_cn: "小更新",
+      zh_tw: "小更新",
+      en: "Minor Update",
+      jp: "軽微な更新",
+      kr: "소소한 업데이트",
+      id: "Pembaruan Kecil",
+    },
+    items: {
+      zh_cn: ["小更新"],
+      zh_tw: ["小更新"],
+      en: ["Minor update."],
+      jp: ["軽微な更新。"],
+      kr: ["소소한 업데이트."],
+      id: ["Pembaruan kecil."],
+    },
+  },
+  {
     date: "2026-12-15",
     title: {
       zh_cn: "小更新",
