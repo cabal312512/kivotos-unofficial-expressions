@@ -85,12 +85,14 @@
         itemVy: [54, 120],
         burstCount: lowTier ? 9 : 12,
         dprCap: lowTier ? 1.5 : 2.0,
-        baseFrameSkip: lowTier ? 2 : 1,
+        // Time-based pacing (>=12.8ms caps 120/144/240Hz at 60-72fps while staying 1:1 on <=60Hz,
+        // avoiding fixed frame-skip feedback loops with Android LTPO adaptive refresh rate).
+        minFrameMs: lowTier ? 26 : 12.8,
       };
     }
 
     // Desktop: exact 7383f60 visual density, speed, rotation & rhythm,
-    // paired with 1.5x DPR cap + integer VSync <=60fps divider for cool, silent GPU load.
+    // paired with 2.0x DPR cap + time-based <=60-72fps pacing for cool, silent GPU load.
     const scale = lowCpu ? 0.78 : 1;
     return {
       isMobile: false,
@@ -107,7 +109,7 @@
       itemVy: [68, 168],
       burstCount: 22,
       dprCap: 2.0,
-      baseFrameSkip: 1,
+      minFrameMs: 12.8,
     };
   }
 
@@ -126,10 +128,6 @@
   let running = false;
   let rafId = 0;
   let bootDelayTimer = 0;
-  let rafCount = 0;
-  let resolvedFrameSkip = 1;
-  let prevRafTs = 0;
-  let hzDeltas = [];
   let lastTs = 0;
   let elapsedSec = 0;
   let snowSpawnCarry = 0;
@@ -436,7 +434,6 @@
       return;
     }
     budget = detectBudget();
-    resolvedFrameSkip = Math.max(budget.baseFrameSkip, resolvedFrameSkip);
     viewW = nextW;
     viewH = nextH;
     dpr = Math.min(window.devicePixelRatio || 1, budget.dprCap);
@@ -518,11 +515,8 @@
         window.KivotosChristmasSound.onVisibilityHidden();
       }
       lastTs = 0;
-      prevRafTs = 0;
     } else if (!rafId) {
       lastTs = 0;
-      prevRafTs = 0;
-      rafCount = 0;
       rafId = window.requestAnimationFrame(tick);
     }
   }
@@ -745,38 +739,6 @@
     }
   }
 
-  function calibrateRefreshRate(ts) {
-    if (hzDeltas.length >= 15) return;
-    if (elapsedSec < 0.4) {
-      prevRafTs = ts;
-      return;
-    }
-    if (prevRafTs) {
-      const delta = ts - prevRafTs;
-      if (delta >= 4 && delta <= 40) {
-        hzDeltas.push(delta);
-        if (hzDeltas.length === 15) {
-          const sorted = hzDeltas.slice().sort((a, b) => a - b);
-          const medianMs = sorted[7];
-          const hz = Math.round(1000 / medianMs);
-          // Safe discrete integer VSync dividers keeping GPU <= 60fps on high-refresh displays
-          let autoSkip = 1;
-          if (hz >= 210) {
-            autoSkip = 4;
-          } else if (hz >= 135) {
-            autoSkip = 3;
-          } else if (hz >= 100) {
-            autoSkip = 2;
-          } else if (budget.isMobile && hz >= 80) {
-            autoSkip = 2;
-          }
-          resolvedFrameSkip = Math.max(budget.baseFrameSkip, autoSkip);
-        }
-      }
-    }
-    prevRafTs = ts;
-  }
-
   let modalObserver = null;
   let itemBakeTimer = 0;
 
@@ -810,23 +772,22 @@
     }
     rafId = window.requestAnimationFrame(tick);
 
-    calibrateRefreshRate(ts);
-
-    rafCount += 1;
-    if (resolvedFrameSkip > 1 && rafCount % resolvedFrameSkip !== 0) {
-      return;
-    }
-
     if (isScrolling) {
       lastTs = 0;
       return;
     }
 
+    // Time-based high-refresh cap: skips extra ticks on 90/120/144/240Hz displays while always
+    // rendering 1:1 on <=60Hz so adaptive LTPO refresh rate can never spiral downward.
+    if (lastTs && ts > lastTs && ts - lastTs < budget.minFrameMs) {
+      return;
+    }
+
     const rawDt = lastTs ? Math.max(0.001, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
-    // Cap visual step at 50ms (smooth against GC hiccups) while timeline tracks real wall-clock
-    const dt = Math.min(0.05, rawDt);
-    const clockDt = Math.min(0.5, rawDt);
+    // Keep physics and timeline caps closely aligned so transient slow frames never cut fall distance short
+    const dt = Math.min(0.08, rawDt);
+    const clockDt = Math.min(0.12, rawDt);
 
     const sound = window.KivotosChristmasSound;
     const finaleActive = !!(sound && sound.isFinalePlaying && sound.isFinalePlaying());
@@ -925,7 +886,6 @@
       return;
     }
 
-    resolvedFrameSkip = 1;
     applyCanvasSize(true);
 
     snow.length = 0;
@@ -941,10 +901,6 @@
     lastBeatZone = -1;
     cascadeActive = false;
     lastTs = 0;
-    rafCount = 0;
-    prevRafTs = 0;
-    hzDeltas = [];
-    resolvedFrameSkip = budget.baseFrameSkip;
     isScrolling = false;
     running = true;
 
@@ -1042,7 +998,7 @@
             maxSnow: budget.maxSnow,
             maxItems: budget.maxItems,
             dprCap: budget.dprCap,
-            frameSkip: resolvedFrameSkip,
+            minFrameMs: budget.minFrameMs,
           }
         : null,
       snowCount: snow.length,
