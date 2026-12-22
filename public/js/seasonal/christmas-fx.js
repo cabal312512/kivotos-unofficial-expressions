@@ -85,9 +85,9 @@
         itemVy: [54, 120],
         burstCount: lowTier ? 9 : 12,
         dprCap: lowTier ? 1.5 : 2.0,
-        // Time-based pacing (>=12.8ms caps 120/144/240Hz at 60-72fps while staying 1:1 on <=60Hz,
-        // avoiding fixed frame-skip feedback loops with Android LTPO adaptive refresh rate).
-        minFrameMs: lowTier ? 26 : 12.8,
+        // Run 1:1 with native VSync on standard mobile (0ms skip) so high-refresh LTPO displays
+        // never see skipped canvas frames during touch-boost handoff; low-tier stays capped ~30fps.
+        minFrameMs: lowTier ? 26 : 0,
       };
     }
 
@@ -777,17 +777,16 @@
       return;
     }
 
-    // Time-based high-refresh cap: skips extra ticks on 90/120/144/240Hz displays while always
-    // rendering 1:1 on <=60Hz so adaptive LTPO refresh rate can never spiral downward.
-    if (lastTs && ts > lastTs && ts - lastTs < budget.minFrameMs) {
+    // Time-based high-refresh cap (desktop & low-tier mobile); standard mobile renders 1:1 on every VSync.
+    if (budget.minFrameMs > 0 && lastTs && ts > lastTs && ts - lastTs < budget.minFrameMs) {
       return;
     }
 
     const rawDt = lastTs ? Math.max(0.001, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
-    // Keep physics and timeline caps closely aligned so transient slow frames never cut fall distance short
-    const dt = Math.min(0.08, rawDt);
-    const clockDt = Math.min(0.12, rawDt);
+    // Cap visual step at 50ms (smooth against GC hiccups) while timeline tracks real wall-clock so throttled runs end promptly
+    const dt = Math.min(0.05, rawDt);
+    const clockDt = Math.min(0.5, rawDt);
 
     const sound = window.KivotosChristmasSound;
     const finaleActive = !!(sound && sound.isFinalePlaying && sound.isFinalePlaying());
@@ -878,7 +877,7 @@
     canvas.id = "xmas-fx-canvas";
     canvas.setAttribute("aria-hidden", "true");
     canvas.style.cssText =
-      "position:fixed;inset:0;width:100%;height:100%;z-index:68;pointer-events:none;contain:strict;";
+      "position:fixed;inset:0;width:100%;height:100%;z-index:68;pointer-events:none;";
     document.body.appendChild(canvas);
     ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) {
