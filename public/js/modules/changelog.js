@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-23",
+    title: {
+      zh_cn: "修复安卓 Chrome 60Hz 圣诞动画卡顿",
+      zh_tw: "修復安卓 Chrome 60Hz 聖誕動畫卡頓",
+      en: "Fixed Android Chrome 60Hz Christmas Animation Stutter",
+      jp: "Android版Chromeの60Hz時クリスマス演出カクつき修正",
+      kr: "Android Chrome 60Hz 크리스마스 애니메이션 끊김 수정",
+      id: "Perbaikan Patah-patah Animasi Natal 60Hz di Chrome Android",
+    },
+    items: {
+      zh_cn: [
+        "复测刷新率监控与 Chrome 实验项后确认昨天的判断有误：真正诱因并非亮度或 LTPO 降频，而是手机开启智能切换后在高亮度下回落到 60Hz，触发了安卓 Chrome 硬件加速 2D Canvas 管线在 60Hz 下的阻塞（连带拖慢页面滚动条）；现已针对独立安卓 Chrome 将圣诞主画布与离屏素材配套切换为软渲染并优化插值与限帧，锁 60Hz 与满亮度下均已恢复流畅，且不影响电脑、iOS 及内置浏览器。",
+      ],
+      zh_tw: [
+        "複測更新率監控與 Chrome 實驗項後確認昨天的判斷有誤：真正誘因並非亮度或 LTPO 降頻，而是手機開啟智慧切換後在高亮度下回落到 60Hz，觸發了安卓 Chrome 硬體加速 2D Canvas 管線在 60Hz 下的阻塞（連帶拖慢頁面捲動列）；現已針對獨立安卓 Chrome 將聖誕主畫布與離屏素材配套切換為軟渲染並最佳化插值與限幀，鎖 60Hz 與滿亮度下均已恢復流暢，且不影響電腦、iOS 及內建瀏覽器。",
+      ],
+      en: [
+        "Follow-up testing with a refresh-rate overlay and Chrome flags disproved yesterday's LTPO hypothesis: the real trigger was neither brightness nor 1Hz downclocking, but dynamic refresh-rate switching dropping to 60Hz at high brightness and hitting a 60Hz stall in Android Chrome's Accelerated 2D canvas pipeline (which also stalled page marquee scrolling). Standalone Android Chrome now uses paired software 2D contexts for the Christmas canvas and offscreen sprites with lighter smoothing and frame pacing, resolving stutter at both locked 60Hz and max brightness with zero impact on desktop, iOS, or in-app WebViews.",
+      ],
+      jp: [
+        "リフレッシュレート表示と Chrome フラグの再検証により昨日の LTPO 仮説は誤りと判明しました。真の原因は明るさや 1Hz 降圧ではなく、スマート切替が高輝度時に 60Hz へ落ちた際に Android 版 Chrome のハードウェアアクセラレーション 2D Canvas パイプラインが詰まり、画面のスクロール演出まで道連れにしていた点でした。現在は独立 Android 版 Chrome のみクリスマス用メインキャンバスと素材キャンバスをソフトレンダリングへ統一し補間とフレーム制限を調整したことで、60Hz 固定・最大輝度でも滑らかに動作し、PC・iOS・内蔵ブラウザには影響しません。",
+      ],
+      kr: [
+        "주사율 표시와 Chrome 플래그 재검증 결과 어제의 LTPO 가설은 오진으로 확인되었습니다. 실제 원인은 밝기나 1Hz 강하가 아니라 스마트 주사율 전환이 고밝기에서 60Hz로 내려갈 때 Android Chrome의 하드웨어 가속 2D Canvas 파이프라인이 막히며 상단 스크롤 영역까지 함께 지연된 것이었습니다. 이제 독립 Android Chrome에 한해 크리스마스 메인 캔버스와 오프스크린 소재를 모두 소프트웨어 2D 렌더링으로 전환하고 보간 및 프레임 제한을 조정해 60Hz 고정과 최대 밝기 모두에서 부드럽게 해결했으며, PC·iOS·인앱 브라우저에는 영향이 없습니다.",
+      ],
+      id: [
+        "Pengujian ulang dengan monitor refresh rate dan Chrome flags membuktikan hipotesis LTPO kemarin keliru: penyebab sebenarnya bukan kecerahan atau penurunan ke 1Hz, melainkan peralihan refresh rate pintar yang turun ke 60Hz saat layar terang lalu memicu kemacetan pada pipeline Accelerated 2D canvas Chrome Android (yang ikut menahan animasi scroll halaman). Kini khusus Chrome Android mandiri, kanvas utama Natal dan sprite offscreen dipasangkan ke software 2D rendering dengan smoothing dan pembatasan frame yang lebih ringan sehingga mulus di 60Hz terkunci maupun kecerahan maksimal tanpa memengaruhi desktop, iOS, atau WebView bawaan.",
+      ],
+    },
+  },
+  {
     date: "2026-12-22",
     title: {
       zh_cn: "优化失败",
