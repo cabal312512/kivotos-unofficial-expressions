@@ -58,6 +58,21 @@
     return v < 0 ? 0 : v > 1 ? 1 : v;
   }
 
+  function isAndroidChrome() {
+    try {
+      const ua = navigator.userAgent || "";
+      // Standalone Chrome on Android (excludes desktop, iOS, Firefox, and Android WebView "; wv)").
+      return /Android/i.test(ua) && /Chrome\/\d+/i.test(ua) && !/;\s*wv\)/i.test(ua) && !/Firefox|FxiOS/i.test(ua);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Workaround for Chrome Android 60Hz Accelerated 2D canvas pipeline stalls:
+  // force software 2D backing on both main canvas and pre-baked sprite canvases (Android Chrome only).
+  const USE_SOFT_2D = isAndroidChrome();
+  const SPRITE_BUILD_OPTS = USE_SOFT_2D ? { software: true } : undefined;
+
   function detectBudget() {
     const w = window.innerWidth || 1280;
     const coarse = !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
@@ -73,6 +88,7 @@
       return {
         isMobile: true,
         isLowTier: lowTier,
+        useSoft2d: USE_SOFT_2D,
         maxSnow: Math.round(32 * scale),
         maxItems: Math.round(14 * scale),
         snowRate: 4.0 * scale,
@@ -85,9 +101,9 @@
         itemVy: [54, 120],
         burstCount: lowTier ? 9 : 12,
         dprCap: lowTier ? 1.5 : 2.0,
-        // Run 1:1 with native VSync on standard mobile (0ms skip) so high-refresh LTPO displays
-        // never see skipped canvas frames during touch-boost handoff; low-tier stays capped ~30fps.
-        minFrameMs: lowTier ? 26 : 0,
+        // 10.2ms caps 120Hz at exact 60fps (2:1) & 144Hz at 72fps to keep CPU/GPU upload light,
+        // while staying 1:1 on both 90Hz (11.1ms) and 60Hz (16.7ms); low-tier stays capped ~30fps.
+        minFrameMs: lowTier ? 26 : 10.2,
       };
     }
 
@@ -97,6 +113,7 @@
     return {
       isMobile: false,
       isLowTier: lowCpu,
+      useSoft2d: false,
       maxSnow: Math.round(72 * scale),
       maxItems: Math.round(24 * scale),
       snowRate: 16.0 * scale,
@@ -442,7 +459,8 @@
     if (ctx) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
+      // On CPU software canvas, "medium" uses fast SIMD bilinear (~3x faster than 16-tap "high" bicubic).
+      ctx.imageSmoothingQuality = USE_SOFT_2D ? "medium" : "high";
     }
   }
 
@@ -744,7 +762,7 @@
 
   function ensureItemSpritesReady() {
     if (!itemSprites && window.KivotosChristmasSprites) {
-      itemSprites = window.KivotosChristmasSprites.buildItemSprites();
+      itemSprites = window.KivotosChristmasSprites.buildItemSprites(SPRITE_BUILD_OPTS);
     }
     return itemSprites;
   }
@@ -850,7 +868,7 @@
     if (running) return;
     if (!window.KivotosChristmasSprites) return;
 
-    if (!snowSprites) snowSprites = window.KivotosChristmasSprites.buildSnowSprites();
+    if (!snowSprites) snowSprites = window.KivotosChristmasSprites.buildSnowSprites(SPRITE_BUILD_OPTS);
     // Defer baking the 10 item canvases cleanly into the 0 -> 5.5s snow-only intro window
     if (!itemSprites && !itemBakeTimer) {
       const scheduleBake = () => {
@@ -879,7 +897,10 @@
     canvas.style.cssText =
       "position:fixed;inset:0;width:100%;height:100%;z-index:68;pointer-events:none;";
     document.body.appendChild(canvas);
-    ctx = canvas.getContext("2d", { alpha: true });
+    ctx = canvas.getContext(
+      "2d",
+      USE_SOFT_2D ? { alpha: true, willReadFrequently: true } : { alpha: true }
+    );
     if (!ctx) {
       stop();
       return;
@@ -998,6 +1019,7 @@
             maxItems: budget.maxItems,
             dprCap: budget.dprCap,
             minFrameMs: budget.minFrameMs,
+            software2d: budget.useSoft2d,
           }
         : null,
       snowCount: snow.length,

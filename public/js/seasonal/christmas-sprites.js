@@ -25,7 +25,12 @@
     };
   }
 
-  function buildSnowSprites() {
+  function get2dContext(c, soft) {
+    return soft ? c.getContext("2d", { willReadFrequently: true }) : c.getContext("2d");
+  }
+
+  function buildSnowSprites(opts) {
+    const soft = Boolean(opts && opts.software);
     const S = 112;
     const scale = S / 72;
     const mid = S / 2;
@@ -34,7 +39,7 @@
     // Helper: crisp 6-fold or 8-fold symmetric snowflake with tight glacier contour (zero muddy blur)
     function createFlake(drawArms, folds = 6) {
       const c = makeCanvas(S);
-      const ctx = c.getContext("2d");
+      const ctx = get2dContext(c, soft);
       ctx.translate(mid, mid);
       ctx.scale(scale, scale);
       ctx.lineCap = "round";
@@ -146,7 +151,7 @@
 
     // 5. Crisp luminous snow powder bokeh orb (properly scaled to S)
     const orb = makeCanvas(S);
-    const octx = orb.getContext("2d");
+    const octx = get2dContext(orb, soft);
     const r = 22 * scale;
     const g = octx.createRadialGradient(mid - 3 * scale, mid - 3 * scale, 1.5 * scale, mid, mid, r);
     g.addColorStop(0, "rgba(255, 255, 255, 0.99)");
@@ -162,7 +167,8 @@
     return out;
   }
 
-  function buildItemSprites() {
+  function buildItemSprites(opts) {
+    const soft = Boolean(opts && opts.software);
     const S = 192;
     const scale = S / 96;
     const mid = S / 2;
@@ -171,7 +177,7 @@
     // (eliminates muddy internal shadow halos around strokes and sub-parts while preserving zero runtime cost).
     function createItem(id, palette, drawFn) {
       const art = makeCanvas(S);
-      const actx = art.getContext("2d");
+      const actx = get2dContext(art, soft);
       ensureRoundRect(actx);
       actx.save();
       actx.translate(mid, mid);
@@ -182,7 +188,7 @@
       actx.restore();
 
       const out = makeCanvas(S);
-      const octx = out.getContext("2d");
+      const octx = get2dContext(out, soft);
       octx.save();
       octx.shadowColor = "rgba(15, 35, 72, 0.22)";
       octx.shadowBlur = Math.round(3.2 * scale);
@@ -482,7 +488,7 @@
 
         // Build clean cane body on a local temp layer so red peppermint stripes clip cleanly inside the white candy
         const tmp = makeCanvas(S);
-        const tctx = tmp.getContext("2d");
+        const tctx = get2dContext(tmp, soft);
         tctx.translate(mid, mid);
         tctx.scale(scale, scale);
         tctx.lineCap = "round";
