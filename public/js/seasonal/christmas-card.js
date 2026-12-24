@@ -35,7 +35,7 @@
       sender: "KivotosUE",
       time: "25日 00:00",
       greeting: "老师，圣诞快乐！",
-      wish: "感谢一直以来对 KivotosUE 的支持，祝你度过温暖愉快的圣诞节。",
+      wish: "感谢对 KivotosUE 的支持，祝你度过温暖愉快的圣诞节。",
       globeLabel: "摇一摇水晶雪球，奏响圣诞旋律",
       closeLabel: "关闭",
       avatarAlt: "圣诞祝福头像",
@@ -44,7 +44,7 @@
       sender: "KivotosUE",
       time: "25日 00:00",
       greeting: "老師，聖誕快樂！",
-      wish: "感謝一直以來對 KivotosUE 的支持，祝你度過溫暖愉快的聖誕節。",
+      wish: "感謝對 KivotosUE 的支持，祝你度過溫暖愉快的聖誕節。",
       globeLabel: "搖一搖水晶雪球，奏響聖誕旋律",
       closeLabel: "關閉",
       avatarAlt: "聖誕祝福頭像",
@@ -123,13 +123,24 @@
   let fxCtx = null;
   let fxW = 0;
   let fxH = 0;
+  let fxRectLeft = 0;
+  let fxRectTop = 0;
   let fxParticles = [];
   let fxSparks = [];
   let fxLastTs = 0;
-  const FX_MIN_FRAME_MS =
-    (typeof navigator !== "undefined" && typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4)
-      ? 31
-      : 15.5;
+  let fxBurstUntil = 0;
+  let globeFrameSkip = 0;
+  let particleSprites = null;
+  const IS_MOBILE_CARD =
+    typeof window !== "undefined" &&
+    ((window.innerWidth || 1280) <= 1024 ||
+      !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches));
+  const IS_LOW_CPU_CARD =
+    typeof navigator !== "undefined" &&
+    typeof navigator.hardwareConcurrency === "number" &&
+    navigator.hardwareConcurrency <= 4;
+  const FX_IDLE_FRAME_MS = IS_LOW_CPU_CARD || IS_MOBILE_CARD ? 32 : 16;
+  const FX_ACTIVE_FRAME_MS = IS_LOW_CPU_CARD ? 24 : 16;
   let pointerX = -999;
   let pointerY = -999;
   let pointerActive = false;
@@ -302,6 +313,8 @@
           0 20px 44px -10px rgba(8, 32, 72, 0.24) !important;
       }
       .xmas-card-modal .hud-chassis {
+        position: relative;
+        z-index: 1;
         background: transparent !important;
         clip-path: none !important;
       }
@@ -363,16 +376,37 @@
         );
       }
 
-      /* True sheer crystal-clear frosted-glass container: minimal blue wash, live page clearly visible */
+      /* True sheer crystal-clear frosted-glass container; backdrop-filter lives on static sibling .xmas-glass-backdrop
+         so animated canvas/SVG children never force per-frame backdrop blur re-evaluation on mobile GPUs */
       .xmas-card-modal .hud-stage {
         position: relative;
         overflow: hidden;
-        background: rgba(255, 255, 255, 0.14) !important;
-        backdrop-filter: blur(10px) saturate(135%);
-        -webkit-backdrop-filter: blur(10px) saturate(135%);
+        background: transparent !important;
         box-shadow:
           inset 0 1px 0 rgba(255, 255, 255, 0.85),
           inset 0 -1px 0 rgba(14, 116, 194, 0.12);
+        clip-path: polygon(
+          var(--hud-c-surface) 0,
+          calc(100% - var(--hud-c-surface)) 0,
+          100% var(--hud-c-surface),
+          100% calc(100% - var(--hud-c-surface)),
+          calc(100% - var(--hud-c-surface)) 100%,
+          var(--hud-c-surface) 100%,
+          0 calc(100% - var(--hud-c-surface)),
+          0 var(--hud-c-surface)
+        );
+      }
+
+      /* Dedicated static glass backdrop sibling OUTSIDE .hud-stage's clip-path (avoids Backdrop Root while
+         keeping zero animated descendants so browser compositor caches the blur pass cleanly) */
+      .xmas-card-modal > .xmas-glass-backdrop {
+        position: absolute;
+        inset: 5px;
+        z-index: 0;
+        pointer-events: none;
+        background: rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(10px) saturate(135%);
+        -webkit-backdrop-filter: blur(10px) saturate(135%);
         clip-path: polygon(
           var(--hud-c-surface) 0,
           calc(100% - var(--hud-c-surface)) 0,
@@ -504,7 +538,6 @@
         height: 12px;
         color: #0284c7;
         opacity: 0.76;
-        animation: xmasSlowSpin 18s linear infinite;
       }
       .xmas-header-ticks {
         display: inline-flex;
@@ -1173,6 +1206,14 @@
           font-size: 0.74rem;
           letter-spacing: 0.01em;
         }
+        .xmas-card-modal > .xmas-glass-backdrop {
+          inset: 4px;
+          backdrop-filter: blur(7.5px);
+          -webkit-backdrop-filter: blur(7.5px);
+        }
+        .xmas-speech-bubble-gloss::after {
+          display: none;
+        }
         .xmas-bubble-emoji {
           font-size: 0.82rem;
         }
@@ -1184,11 +1225,23 @@
           margin-bottom: -3px;
         }
         .xmas-card-footer-wrap {
-          padding: 4px 10px 5px;
+          padding: 4px 8px 5px;
+        }
+        .xmas-footer-inner {
+          gap: 5px;
+        }
+        .xmas-footer-line {
+          flex: 0 1 10px;
         }
         .xmas-card-wish {
+          text-wrap: auto;
           font-size: 0.57rem;
-          line-height: 1.35;
+          line-height: 1.32;
+          letter-spacing: 0.005em;
+        }
+        #${MODAL_ID}[data-card-lang="zh_cn"] .xmas-card-wish,
+        #${MODAL_ID}[data-card-lang="zh_tw"] .xmas-card-wish {
+          white-space: nowrap;
         }
       }
       @media (max-width: 350px) {
@@ -1264,7 +1317,7 @@
 
   function resizeGlobeCanvas() {
     if (!globeCanvas) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, IS_MOBILE_CARD ? 1.5 : 1.75);
     const w = 68;
     const h = 74;
     if (globeCanvas.width !== Math.round(w * dpr) || globeCanvas.height !== Math.round(h * dpr)) {
@@ -1433,15 +1486,53 @@
     return bloomSprites;
   }
 
+  function ensureParticleSprites() {
+    if (particleSprites) return particleSprites;
+    const makeDot = (color) => {
+      const c = document.createElement("canvas");
+      c.width = 16;
+      c.height = 16;
+      const g = c.getContext("2d", { alpha: true, willReadFrequently: true });
+      if (g) {
+        g.fillStyle = color;
+        g.beginPath();
+        g.arc(8, 8, 6.5, 0, Math.PI * 2);
+        g.fill();
+      }
+      return c;
+    };
+    const makeStar = (color) => {
+      const c = document.createElement("canvas");
+      c.width = 20;
+      c.height = 20;
+      const g = c.getContext("2d", { alpha: true, willReadFrequently: true });
+      if (g) {
+        g.fillStyle = color;
+        drawFourPointStar(g, 10, 10, 8.8);
+      }
+      return c;
+    };
+    particleSprites = {
+      whiteDot: makeDot("#ffffff"),
+      iceDot: makeDot("#dbeafe"),
+      whiteStar: makeStar("#ffffff"),
+      cyanStar: makeStar("#00aeef"),
+      skyStar: makeStar("#38bdf8"),
+    };
+    return particleSprites;
+  }
+
   function resizeFxCanvas() {
     if (!fxCanvas || !overlayEl) return;
     const stage = overlayEl.querySelector(".hud-stage");
     if (!stage) return;
     const rect = stage.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, IS_MOBILE_CARD ? 1.5 : 1.75);
     fxW = rect.width;
     fxH = rect.height;
+    fxRectLeft = rect.left;
+    fxRectTop = rect.top;
     fxCanvas.width = Math.max(1, Math.round(fxW * dpr));
     fxCanvas.height = Math.max(1, Math.round(fxH * dpr));
     if (fxCtx) fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1501,8 +1592,10 @@
     }
     fxRaf = window.requestAnimationFrame(tickFx);
 
-    // Cap high-refresh monitors (144Hz/165Hz/240Hz) cleanly to ~60fps (or ~30fps on low-tier CPUs)
-    if (fxLastTs && ts > fxLastTs && ts - fxLastTs < FX_MIN_FRAME_MS) {
+    // Adaptive frame cap: desktop ~60fps, mobile ~30fps at rest boosting smoothly to ~60fps during shakes/bursts
+    const burstHot = ts < fxBurstUntil || shakenFlakes.length > 0 || fxSparks.length > 0;
+    const minFrameMs = burstHot ? FX_ACTIVE_FRAME_MS : FX_IDLE_FRAME_MS;
+    if (fxLastTs && ts > fxLastTs && ts - fxLastTs < minFrameMs) {
       return;
     }
     const dt = fxLastTs ? Math.min(0.05, Math.max(0.001, (ts - fxLastTs) / 1000)) : 0.016;
@@ -1524,6 +1617,7 @@
 
     // 1. 2D multi-node organic emerging/receding light blooms via pre-baked sprites (zero per-frame gradient allocations)
     const blooms = ensureBloomSprites();
+    const ps = ensureParticleSprites();
     for (let i = 0; i < RHYTHM_NODES.length; i++) {
       const n = RHYTHM_NODES[i];
       const wave = 0.5 + 0.5 * Math.sin(t * n.speed + n.phase);
@@ -1537,7 +1631,7 @@
     }
     fxCtx.globalAlpha = 1;
 
-    // 2. Crisp falling snow particles (react gently to cursor & snow-globe wind gusts)
+    // 2. Crisp falling snow particles via pre-baked sprites (zero per-particle path tessellation)
     for (let i = 0; i < fxParticles.length; i++) {
       const p = fxParticles[i];
       p.y += (p.vy + windGust * 26) * dt;
@@ -1564,13 +1658,11 @@
 
       fxCtx.globalAlpha = p.alpha;
       if (p.star) {
-        fxCtx.fillStyle = "#ffffff";
-        drawFourPointStar(fxCtx, p.x, p.y, p.r * 1.45);
+        const sr = p.r * 1.65;
+        fxCtx.drawImage(ps.whiteStar, p.x - sr, p.y - sr, sr * 2, sr * 2);
       } else {
-        fxCtx.fillStyle = p.r > 1.8 ? "#ffffff" : "#dbeafe";
-        fxCtx.beginPath();
-        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        fxCtx.fill();
+        const dr = p.r * 1.15;
+        fxCtx.drawImage(p.r > 1.8 ? ps.whiteDot : ps.iceDot, p.x - dr, p.y - dr, dr * 2, dr * 2);
       }
     }
 
@@ -1596,13 +1688,11 @@
         fxCtx.strokeStyle = "#ffffff";
         drawCrispSnowflake(fxCtx, f.x, f.y, f.r, f.rot);
       } else if (f.type === "crystal") {
-        fxCtx.fillStyle = "#38bdf8";
-        drawFourPointStar(fxCtx, f.x, f.y, f.r * 1.15);
+        const sr = f.r * 1.3;
+        fxCtx.drawImage(ps.skyStar, f.x - sr, f.y - sr, sr * 2, sr * 2);
       } else {
-        fxCtx.fillStyle = "#ffffff";
-        fxCtx.beginPath();
-        fxCtx.arc(f.x, f.y, f.r * 0.72, 0, Math.PI * 2);
-        fxCtx.fill();
+        const dr = f.r * 0.85;
+        fxCtx.drawImage(ps.whiteDot, f.x - dr, f.y - dr, dr * 2, dr * 2);
       }
     }
 
@@ -1620,13 +1710,21 @@
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       fxCtx.globalAlpha = 1 - prog * prog;
-      fxCtx.fillStyle = s.cyan ? "#00aeef" : "#ffffff";
-      drawFourPointStar(fxCtx, s.x, s.y, s.r * (1.25 - prog * 0.55));
+      const sr = s.r * (1.4 - prog * 0.6);
+      fxCtx.drawImage(s.cyan ? ps.cyanStar : ps.whiteStar, s.x - sr, s.y - sr, sr * 2, sr * 2);
     }
     fxCtx.globalAlpha = 1;
 
-    // 5. Internal 2D snow-globe particle physics
-    stepAndDrawGlobePhysics(dt, t);
+    // 5. Internal 2D snow-globe physics (full rate while shaking/settling, half-rate when calm to halve bitmap uploads)
+    if (burstHot) {
+      globeFrameSkip = 0;
+      stepAndDrawGlobePhysics(dt, t);
+    } else {
+      globeFrameSkip = (globeFrameSkip + 1) & 1;
+      if (globeFrameSkip === 0) {
+        stepAndDrawGlobePhysics(Math.min(0.064, dt * 2), t);
+      }
+    }
   }
 
   function onCardVisibilityChange() {
@@ -1670,13 +1768,9 @@
   }
 
   function onCardPointerMove(e) {
-    if (!overlayEl || e.pointerType === "touch") return;
-    const stageEl = overlayEl.querySelector(".hud-stage");
-    if (!stageEl) return;
-    const rect = stageEl.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    pointerX = e.clientX - rect.left;
-    pointerY = e.clientY - rect.top;
+    if (!overlayEl || e.pointerType === "touch" || !fxW || !fxH) return;
+    pointerX = e.clientX - fxRectLeft;
+    pointerY = e.clientY - fxRectTop;
     pointerActive = true;
   }
 
@@ -1698,6 +1792,7 @@
     if (bubble && !quietBubble) bubble.classList.add("is-booping");
 
     if (stage && !quietBubble) {
+      fxBurstUntil = performance.now() + 1200;
       const sRect = stage.getBoundingClientRect();
       const aRect = avatarBtn.getBoundingClientRect();
       spawnCanvasSparks(aRect.left - sRect.left + aRect.width * 0.5, aRect.top - sRect.top + aRect.height * 0.5, 11);
@@ -1752,6 +1847,7 @@
     void globeBtn.offsetWidth;
     globeBtn.classList.add("is-shaking");
 
+    fxBurstUntil = performance.now() + 2400;
     windGust = Math.min(2.8, windGust + (isMilestone ? 2.2 : 1.25));
     impulseGlobePhysics(isMilestone ? 1.45 : 1.0);
     playChimeNote(noteIdx, isMilestone);
@@ -1787,6 +1883,7 @@
   function buildModalMarkup() {
     return `
       <div class="modal-card xmas-card-modal hud-modal">
+        <div class="xmas-glass-backdrop" aria-hidden="true"></div>
         <span class="xmas-bezel-rim" aria-hidden="true"></span>
         <span class="xmas-bezel-lip" aria-hidden="true"></span>
         <span class="xmas-bezel-seam" aria-hidden="true"></span>
