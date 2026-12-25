@@ -1,7 +1,7 @@
 /* Date-gated seasonal loader: skips fetching ~86 KB of Christmas scripts outside Dec 15–28. */
 (() => {
   "use strict";
-  const VER = "20261225-09";
+  const VER = "20261225-10";
   function getQueryFlags() {
     try {
       const qs = new URLSearchParams(window.location.search);

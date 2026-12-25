@@ -1119,17 +1119,17 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 24px;
-        height: 2.5px;
-        margin-left: -12px;
-        margin-top: -1.25px;
+        width: 23px;
+        height: 1.55px;
+        margin-left: -11.5px;
+        margin-top: -0.78px;
         border-radius: 99px;
         pointer-events: none;
       }
 
       .xmas-slash-ghost {
         z-index: 3;
-        background: rgba(2, 132, 199, 0.14);
+        background: rgba(56, 189, 248, 0.14);
         transform: rotate(45deg);
         transition: opacity 0.2s ease;
       }
@@ -1145,8 +1145,8 @@
         width: 100%;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 52%, #0369a1 100%);
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.88);
+        background: linear-gradient(90deg, rgba(125, 211, 252, 0.92) 0%, rgba(56, 189, 248, 0.95) 52%, rgba(14, 165, 233, 0.88) 100%);
+        box-shadow: 0 0 0 0.75px rgba(255, 255, 255, 0.85);
         transform-origin: left center;
         will-change: transform, opacity;
         animation: xmasSlashLoop 2.5s cubic-bezier(0.32, 0, 0.2, 1) infinite;
@@ -1165,8 +1165,8 @@
         width: 100%;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #0369a1 0%, #0284c7 48%, #0ea5e9 100%);
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.88);
+        background: linear-gradient(90deg, rgba(14, 165, 233, 0.9) 0%, rgba(56, 189, 248, 0.96) 50%, rgba(125, 211, 252, 0.92) 100%);
+        box-shadow: 0 0 0 0.75px rgba(255, 255, 255, 0.85);
         transform-origin: right center;
         transform: scaleX(0);
         opacity: 0;
@@ -1183,7 +1183,7 @@
         animation: none;
         transform: scaleX(1);
         opacity: 1;
-        background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 50%, #0284c7 100%);
+        background: linear-gradient(90deg, #7dd3fc 0%, #38bdf8 50%, #0ea5e9 100%);
       }
 
       .xmas-snow-mute-btn:hover .xmas-slash-ghost,
