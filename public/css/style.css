@@ -705,34 +705,6 @@ body {
   will-change: auto;
 }
 
-.lang-hint-bubble {
-  top: calc(100% + 9px);
-  right: 0;
-}
-
-.lang-hint-bubble.bubble-flash::after {
-  animation: hudGlowPulse 0.65s ease-in-out 0s 4;
-}
-
-.lang-hint-bubble::before {
-  content: "";
-  position: absolute;
-  top: -5px;
-  right: 22px;
-  width: 8px;
-  height: 8px;
-  background: #eff8ff;
-  border-top: 1.5px solid rgba(0, 174, 239, 0.56);
-  border-left: 1.5px solid rgba(0, 174, 239, 0.56);
-  transform: rotate(45deg);
-}
-
-.lang-hint-bubble.fade-out {
-  opacity: 0;
-  transform: translateY(-4px) scale(0.94);
-  pointer-events: none;
-}
-
 .splitter-hint-bubble {
   bottom: calc(100% + 7px);
   left: 50%;
@@ -8613,11 +8585,6 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     place-items: center;
   }
 
-  .lang-hint-bubble {
-    font-size: 0.66rem;
-    padding: 4px 9px;
-  }
-
   .creator-hint-bubble,
   .sets-hint-bubble,
   .splitter-hint-bubble {
@@ -9392,10 +9359,6 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
 
 @media (max-width: 767px) {
   .lang-cluster.lang-flash::after {
-    animation: hudGlowPulse 0.65s ease-in-out 0s 1;
-  }
-
-  .lang-hint-bubble.bubble-flash::after {
     animation: hudGlowPulse 0.65s ease-in-out 0s 1;
   }
 }

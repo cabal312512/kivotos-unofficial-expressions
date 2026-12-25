@@ -960,8 +960,8 @@ export const PLAT_ICON_SVGS = {
 };
 
 export const LATEST_CHANGELOG_META = {
-  iso: "2026-12-23",
-  label: "12.23",
+  iso: "2026-12-25",
+  label: "12.25",
   hasNewSprites: false,
 };
 
@@ -994,15 +994,6 @@ export function detectBrowserLanguage(langList, fallbackTag) {
   return "en";
 }
 /* LANG_DETECT_PURE_END */
-
-/* LANG_HINT_PURE_START */
-// Auto-dismiss the first-visit language bubble only on phones / compact mobile
-// viewports (6s). Desktop keeps the old behavior: the bubble stays until the
-// visitor interacts with it or the language selector.
-export function langHintAutoHideMs(isMobile) {
-  return isMobile ? 6000 : 0;
-}
-/* LANG_HINT_PURE_END */
 
 export function escapeHtmlText(str) {
   return String(str || "")

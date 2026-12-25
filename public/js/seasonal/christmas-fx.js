@@ -975,190 +975,434 @@
         position: relative;
         flex: 0 0 auto;
         margin-right: auto;
-        width: 30px;
-        height: 30px;
+        width: 34px;
+        height: 34px;
         padding: 0;
-        border: 1px solid rgba(56, 166, 244, 0.36);
-        border-radius: 9px;
-        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 247, 255, 0.9) 100%);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.96),
-          0 2px 7px -2px rgba(14, 165, 233, 0.24);
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: none;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        overflow: hidden;
-        color: #0ea5e9;
+        overflow: visible;
         -webkit-tap-highlight-color: transparent;
-        animation: xmasMuteEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-        transition:
-          transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-          border-color 0.2s ease,
-          box-shadow 0.22s ease,
-          background 0.2s ease,
-          opacity 0.26s ease;
+        animation: xmasMuteEnter 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        transition: opacity 0.26s ease, transform 0.22s ease;
       }
 
-      /* One-shot porcelain frost sheen on entrance (0 idle GPU cost) */
-      .xmas-snow-mute-btn::before {
-        content: "";
+      /* Soft luminous glacier-blue backlight so the pure snow-white crystal shines crisply */
+      .xmas-mute-aura {
         position: absolute;
         inset: -2px;
+        border-radius: 50%;
         pointer-events: none;
-        background: linear-gradient(
-          118deg,
-          transparent 30%,
-          rgba(255, 255, 255, 0.88) 48%,
-          rgba(125, 211, 252, 0.28) 54%,
-          transparent 70%
+        background: radial-gradient(
+          circle,
+          rgba(14, 165, 233, 0.42) 0%,
+          rgba(56, 189, 248, 0.22) 38%,
+          rgba(125, 211, 252, 0.07) 62%,
+          rgba(186, 230, 253, 0) 78%
         );
-        transform: translate3d(-130%, 0, 0);
-        animation: xmasMuteSheen 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+        will-change: transform, opacity;
+        animation: xmasAuraBreathe 2.8s ease-in-out infinite;
+        transition: opacity 0.24s ease;
       }
 
-      /* Frost burst ring on click-dismiss */
-      .xmas-snow-mute-btn::after {
+      /* Secondary sparkling radiance halo (counter-phase subtle pulse) */
+      .xmas-mute-aura::after {
         content: "";
         position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        border: 1.5px solid rgba(0, 174, 239, 0.72);
-        pointer-events: none;
-        opacity: 0;
-        transform: scale(0.86);
+        inset: 4px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.85) 0%,
+          rgba(186, 230, 253, 0.35) 45%,
+          rgba(186, 230, 253, 0) 76%
+        );
+        will-change: transform, opacity;
+        animation: xmasAuraCore 2.2s ease-in-out infinite;
       }
 
-      .xmas-snow-mute-btn svg {
-        width: 19px;
-        height: 19px;
+      .xmas-snow-mute-btn svg.xmas-mute-svg {
+        position: relative;
+        z-index: 1;
+        width: 28px;
+        height: 28px;
         display: block;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      /* Individual 6 crystal arms + core — explode radially on hover, reform smoothly on leave */
+      .xmas-arm-burst,
+      .xmas-core {
+        transform-box: view-box;
+        transform-origin: 14px 14px;
+        transition:
+          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.28s ease;
+      }
+
+      /* 4-point twinkling ice-star glints around the snowflake */
+      .xmas-glint {
+        position: absolute;
+        z-index: 2;
+        pointer-events: none;
+        width: 8px;
+        height: 8px;
+        background: radial-gradient(circle, #ffffff 0%, #ffffff 42%, #38bdf8 82%, rgba(14, 165, 233, 0) 100%);
+        clip-path: polygon(
+          50% 0%,
+          61% 39%,
+          100% 50%,
+          61% 61%,
+          50% 100%,
+          39% 61%,
+          0% 50%,
+          39% 39%
+        );
+        will-change: transform, opacity;
+        transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+      }
+
+      .xmas-glint-1 {
+        top: 0px;
+        right: 0px;
+        width: 9px;
+        height: 9px;
+        animation: xmasGlintTwinkle 2.1s ease-in-out 0s infinite;
+      }
+
+      .xmas-glint-2 {
+        bottom: 1px;
+        left: 0px;
+        width: 7.5px;
+        height: 7.5px;
+        animation: xmasGlintTwinkle 2.6s ease-in-out 0.75s infinite;
+      }
+
+      .xmas-glint-3 {
+        top: 2px;
+        left: 1px;
+        width: 6.5px;
+        height: 6.5px;
+        animation: xmasGlintTwinkle 2.35s ease-in-out 1.4s infinite;
+      }
+
+      .xmas-glint-4 {
+        bottom: 2px;
+        right: 2px;
+        width: 6.5px;
+        height: 6.5px;
+        animation: xmasGlintTwinkle 2.9s ease-in-out 1.95s infinite;
+      }
+
+      /* Expanding frost shockwave ring on hover explosion & click dismiss */
+      .xmas-burst-ring {
+        position: absolute;
+        inset: 3px;
+        z-index: 1;
+        border-radius: 50%;
+        border: 1.5px solid rgba(56, 189, 248, 0.78);
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.42);
+      }
+
+      /* Primary diagonal slash (\): GPU-composited continuous self-drawing pen stroke */
+      .xmas-slash-ghost,
+      .xmas-slash-main,
+      .xmas-slash-cross {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 24px;
+        height: 2.5px;
+        margin-left: -12px;
+        margin-top: -1.25px;
+        border-radius: 99px;
+        pointer-events: none;
+      }
+
+      .xmas-slash-ghost {
+        z-index: 3;
+        background: rgba(2, 132, 199, 0.14);
+        transform: rotate(45deg);
+        transition: opacity 0.2s ease;
+      }
+
+      .xmas-slash-main {
+        z-index: 4;
+        transform: rotate(45deg);
         overflow: visible;
       }
 
-      .xmas-mute-flake {
-        transform-origin: 12px 12px;
-        animation: xmasMuteFlakeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-        transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+      .xmas-slash-ink {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #0ea5e9 0%, #0284c7 52%, #0369a1 100%);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.88);
+        transform-origin: left center;
+        will-change: transform, opacity;
+        animation: xmasSlashLoop 2.5s cubic-bezier(0.32, 0, 0.2, 1) infinite;
+        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, background 0.2s ease;
       }
 
-      .xmas-mute-slash-bg,
-      .xmas-mute-slash {
-        stroke-dasharray: 24;
-        stroke-dashoffset: 0;
-        animation: xmasMuteSlashDraw 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
-        transition: stroke 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
-        transform-origin: 12px 12px;
+      /* Secondary diagonal slash (/): outer centered at -45deg, inner draws right->left to form a symmetrical X */
+      .xmas-slash-cross {
+        z-index: 4;
+        transform: rotate(-45deg);
+        overflow: visible;
       }
 
-      .xmas-snow-mute-btn:hover {
-        transform: translateY(-1px);
-        border-color: rgba(0, 174, 239, 0.72);
-        background: linear-gradient(155deg, #ffffff 0%, #e4f5ff 100%);
-        box-shadow:
-          inset 0 1px 0 #ffffff,
-          0 4px 12px -2px rgba(0, 174, 239, 0.36);
+      .xmas-slash-cross-ink {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #0369a1 0%, #0284c7 48%, #0ea5e9 100%);
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.88);
+        transform-origin: right center;
+        transform: scaleX(0);
+        opacity: 0;
+        will-change: transform, opacity;
+        transition:
+          transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.14s ease;
       }
 
-      .xmas-snow-mute-btn:hover .xmas-mute-flake {
-        transform: rotate(30deg) scale(0.96);
-        opacity: 0.74;
+      /* ===== Hover / Focus / Dismiss: Complete the X + Explode the Snowflake! ===== */
+      .xmas-snow-mute-btn:hover .xmas-slash-ink,
+      .xmas-snow-mute-btn:focus-visible .xmas-slash-ink,
+      .xmas-snow-mute-btn.is-dismissing .xmas-slash-ink {
+        animation: none;
+        transform: scaleX(1);
+        opacity: 1;
+        background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 50%, #0284c7 100%);
       }
 
-      .xmas-snow-mute-btn:hover .xmas-mute-slash {
-        stroke: #0077cc;
-        transform: scale(1.04);
+      .xmas-snow-mute-btn:hover .xmas-slash-ghost,
+      .xmas-snow-mute-btn:focus-visible .xmas-slash-ghost,
+      .xmas-snow-mute-btn.is-dismissing .xmas-slash-ghost {
+        opacity: 0;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-slash-cross-ink,
+      .xmas-snow-mute-btn:focus-visible .xmas-slash-cross-ink,
+      .xmas-snow-mute-btn.is-dismissing .xmas-slash-cross-ink {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-mute-aura,
+      .xmas-snow-mute-btn:focus-visible .xmas-mute-aura {
+        animation: none;
+        opacity: 0.45;
+        transform: scale(1.16);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-burst-ring,
+      .xmas-snow-mute-btn.is-dismissing .xmas-burst-ring {
+        animation: xmasBurstWave 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* 6 crystal arms shoot radially outward along 0 / 60 / 120 / 180 / 240 / 300 deg */
+      .xmas-snow-mute-btn:hover .xmas-arm-0,
+      .xmas-snow-mute-btn:focus-visible .xmas-arm-0,
+      .xmas-snow-mute-btn.is-dismissing .xmas-arm-0 {
+        transform: translate3d(0px, -11.5px, 0) scale(0.38);
+        opacity: 0;
+        transition-duration: 0.34s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-arm-1,
+      .xmas-snow-mute-btn:focus-visible .xmas-arm-1,
+      .xmas-snow-mute-btn.is-dismissing .xmas-arm-1 {
+        transform: translate3d(10px, -5.8px, 0) scale(0.38);
+        opacity: 0;
+        transition-duration: 0.34s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-arm-2,
+      .xmas-snow-mute-btn:focus-visible .xmas-arm-2,
+      .xmas-snow-mute-btn.is-dismissing .xmas-arm-2 {
+        transform: translate3d(10px, 5.8px, 0) scale(0.38);
+        opacity: 0;
+        transition-duration: 0.34s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-arm-3,
+      .xmas-snow-mute-btn:focus-visible .xmas-arm-3,
+      .xmas-snow-mute-btn.is-dismissing .xmas-arm-3 {
+        transform: translate3d(0px, 11.5px, 0) scale(0.38);
+        opacity: 0;
+        transition-duration: 0.34s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-arm-4,
+      .xmas-snow-mute-btn:focus-visible .xmas-arm-4,
+      .xmas-snow-mute-btn.is-dismissing .xmas-arm-4 {
+        transform: translate3d(-10px, 5.8px, 0) scale(0.38);
+        opacity: 0;
+        transition-duration: 0.34s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-arm-5,
+      .xmas-snow-mute-btn:focus-visible .xmas-arm-5,
+      .xmas-snow-mute-btn.is-dismissing .xmas-arm-5 {
+        transform: translate3d(-10px, -5.8px, 0) scale(0.38);
+        opacity: 0;
+        transition-duration: 0.34s;
+        transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-core,
+      .xmas-snow-mute-btn:focus-visible .xmas-core,
+      .xmas-snow-mute-btn.is-dismissing .xmas-core {
+        transform: scale(0.12);
+        opacity: 0;
+        transition-duration: 0.22s;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-glint-1,
+      .xmas-snow-mute-btn.is-dismissing .xmas-glint-1 {
+        animation: none;
+        transform: translate3d(9px, -9px, 0) scale(0.3);
+        opacity: 0;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-glint-2,
+      .xmas-snow-mute-btn.is-dismissing .xmas-glint-2 {
+        animation: none;
+        transform: translate3d(-9px, 9px, 0) scale(0.3);
+        opacity: 0;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-glint-3,
+      .xmas-snow-mute-btn.is-dismissing .xmas-glint-3 {
+        animation: none;
+        transform: translate3d(-9px, -9px, 0) scale(0.3);
+        opacity: 0;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-glint-4,
+      .xmas-snow-mute-btn.is-dismissing .xmas-glint-4 {
+        animation: none;
+        transform: translate3d(9px, 9px, 0) scale(0.3);
+        opacity: 0;
       }
 
       .xmas-snow-mute-btn:active {
-        transform: scale(0.9);
+        transform: scale(0.88);
       }
 
       .xmas-snow-mute-btn:focus-visible {
-        outline: 2px solid #00aeef;
+        outline: 2px solid rgba(0, 174, 239, 0.72);
         outline-offset: 2px;
       }
 
       .xmas-snow-mute-btn.is-dismissing {
         pointer-events: none;
-        overflow: visible;
-        animation: xmasMuteDismiss 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      }
-
-      .xmas-snow-mute-btn.is-dismissing::after {
-        animation: xmasMuteRing 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      }
-
-      .xmas-snow-mute-btn.is-dismissing .xmas-mute-flake {
-        transform: rotate(65deg) scale(0.45);
-        opacity: 0;
+        animation: xmasMuteDismiss 0.38s cubic-bezier(0.4, 0, 0.2, 1) forwards;
       }
 
       .xmas-snow-mute-btn.is-exiting {
         pointer-events: none;
         opacity: 0;
-        transform: scale(0.76);
+        transform: scale(0.72);
+      }
+
+      /* Pause icon loops while any modal overlay is open */
+      body:has(> .modal-overlay:not(.hidden)) .xmas-snow-mute-btn *,
+      body:has(> .modal-overlay:not(.hidden)) .xmas-mute-aura::after {
+        animation-play-state: paused !important;
       }
 
       @keyframes xmasMuteEnter {
         0% {
           opacity: 0;
-          transform: scale(0.68) translateY(-2px);
+          transform: scale(0.62);
         }
         100% {
           opacity: 1;
-          transform: scale(1) translateY(0);
+          transform: scale(1);
         }
       }
 
-      @keyframes xmasMuteFlakeIn {
-        0% {
-          opacity: 0.2;
-          transform: rotate(-38deg) scale(0.72);
-        }
-        100% {
-          opacity: 1;
-          transform: rotate(0deg) scale(1);
-        }
-      }
-
-      @keyframes xmasMuteSlashDraw {
-        0% {
-          stroke-dashoffset: 24;
-        }
-        100% {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes xmasMuteSheen {
-        0% {
-          transform: translate3d(-130%, 0, 0);
-        }
-        100% {
-          transform: translate3d(130%, 0, 0);
-        }
-      }
-
-      @keyframes xmasMuteDismiss {
-        0% {
-          opacity: 1;
+      @keyframes xmasAuraBreathe {
+        0%, 100% {
+          opacity: 0.62;
           transform: scale(0.92);
         }
-        40% {
-          opacity: 0.92;
-          transform: scale(1.04);
-        }
-        100% {
-          opacity: 0;
-          transform: scale(0.64);
+        50% {
+          opacity: 1;
+          transform: scale(1.1);
         }
       }
 
-      @keyframes xmasMuteRing {
-        0% {
-          opacity: 0.78;
+      @keyframes xmasAuraCore {
+        0%, 100% {
+          opacity: 0.55;
           transform: scale(0.88);
+        }
+        50% {
+          opacity: 0.98;
+          transform: scale(1.06);
+        }
+      }
+
+      @keyframes xmasGlintTwinkle {
+        0%, 100% {
+          opacity: 0.2;
+          transform: scale(0.55);
+        }
+        45% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+        75% {
+          opacity: 0.45;
+          transform: scale(0.75);
+        }
+      }
+
+      @keyframes xmasSlashLoop {
+        0% {
+          transform: scaleX(0);
+          opacity: 0.96;
+        }
+        42% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+        74% {
+          transform: scaleX(1);
+          opacity: 1;
+        }
+        92% {
+          transform: scaleX(1);
+          opacity: 0;
+        }
+        93%, 100% {
+          transform: scaleX(0);
+          opacity: 0;
+        }
+      }
+
+      @keyframes xmasBurstWave {
+        0% {
+          opacity: 0.82;
+          transform: scale(0.42);
         }
         100% {
           opacity: 0;
@@ -1166,16 +1410,36 @@
         }
       }
 
+      @keyframes xmasMuteDismiss {
+        0% {
+          opacity: 1;
+          transform: scale(0.94);
+        }
+        38% {
+          opacity: 0.95;
+          transform: scale(1.06);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.6);
+        }
+      }
+
       @media (min-width: 761px) and (max-width: 1200px) {
         .xmas-snow-mute-btn {
-          width: 26px;
-          height: 26px;
-          border-radius: 8px;
+          width: 28px;
+          height: 28px;
           margin-right: 0;
         }
-        .xmas-snow-mute-btn svg {
-          width: 17px;
-          height: 17px;
+        .xmas-snow-mute-btn svg.xmas-mute-svg {
+          width: 24px;
+          height: 24px;
+        }
+        .xmas-slash-ghost,
+        .xmas-slash-main,
+        .xmas-slash-cross {
+          width: 21px;
+          margin-left: -10.5px;
         }
       }
 
@@ -1184,19 +1448,55 @@
           grid-column: 1 / 4;
           grid-row: 2;
           justify-self: end;
-          margin-right: calc(var(--xmas-cdn-w, 138px) + 7px);
-          width: 30px;
-          height: 30px;
-          border-radius: 9px;
+          margin-right: calc(var(--xmas-cdn-w, 138px) + 6px);
+          width: 32px;
+          height: 32px;
           z-index: 2;
         }
-        .xmas-snow-mute-btn:hover {
-          transform: none;
+        .xmas-snow-mute-btn svg.xmas-mute-svg {
+          width: 27px;
+          height: 27px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .xmas-mute-aura,
+        .xmas-mute-aura::after,
+        .xmas-glint,
+        .xmas-slash-ink {
+          animation: none !important;
+        }
+        .xmas-slash-ink {
+          transform: scaleX(1) !important;
+          opacity: 1 !important;
         }
       }
     `;
     document.head.appendChild(style);
     muteStyleEl = style;
+  }
+
+  function buildSnowArmMarkup(deg, idx) {
+    return (
+      '<g class="xmas-arm-burst xmas-arm-' + idx + '">' +
+        '<g transform="rotate(' + deg + ' 14 14)">' +
+          /* Crisp sky-ice outer halo so pure white crystal pops cleanly on light header */
+          '<g stroke="rgba(14, 165, 233, 0.78)" stroke-linecap="round" stroke-linejoin="round">' +
+            '<line x1="14" y1="11.2" x2="14" y2="3.4" stroke-width="2.65" />' +
+            '<path d="M11.7 5.55 L14 7.5 L16.3 5.55" stroke-width="2.15" />' +
+            '<path d="M12.35 8.2 L14 9.55 L15.65 8.2" stroke-width="1.95" />' +
+            '<polygon points="14,1.9 15.15,3.3 14,4.7 12.85,3.3" fill="#38bdf8" stroke="rgba(14,165,233,0.72)" stroke-width="0.6" />' +
+          '</g>' +
+          /* Pure snow-white luminous inner crystal */
+          '<g stroke="#ffffff" stroke-linecap="round" stroke-linejoin="round">' +
+            '<line x1="14" y1="11.2" x2="14" y2="3.4" stroke-width="1.45" />' +
+            '<path d="M11.7 5.55 L14 7.5 L16.3 5.55" stroke-width="1.05" />' +
+            '<path d="M12.35 8.2 L14 9.55 L15.65 8.2" stroke-width="0.95" />' +
+            '<polygon points="14,2.25 14.8,3.3 14,4.35 13.2,3.3" fill="#ffffff" stroke="none" />' +
+          '</g>' +
+        '</g>' +
+      '</g>'
+    );
   }
 
   function mountMuteButton() {
@@ -1219,38 +1519,31 @@
     btn.type = "button";
     btn.id = MUTE_BTN_ID;
     btn.className = "xmas-snow-mute-btn";
+    const armsHtml =
+      buildSnowArmMarkup(0, 0) +
+      buildSnowArmMarkup(60, 1) +
+      buildSnowArmMarkup(120, 2) +
+      buildSnowArmMarkup(180, 3) +
+      buildSnowArmMarkup(240, 4) +
+      buildSnowArmMarkup(300, 5);
+
     btn.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-        '<g class="xmas-mute-flake" stroke="#0ea5e9" stroke-linecap="round" stroke-linejoin="round">' +
-          '<g stroke-width="1.45">' +
-            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
-            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
-          '</g>' +
-          '<g transform="rotate(60 12 12)" stroke-width="1.45">' +
-            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
-            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
-          '</g>' +
-          '<g transform="rotate(120 12 12)" stroke-width="1.45">' +
-            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
-            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
-          '</g>' +
-          '<g transform="rotate(180 12 12)" stroke-width="1.45">' +
-            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
-            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
-          '</g>' +
-          '<g transform="rotate(240 12 12)" stroke-width="1.45">' +
-            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
-            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
-          '</g>' +
-          '<g transform="rotate(300 12 12)" stroke-width="1.45">' +
-            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
-            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
-          '</g>' +
-          '<polygon points="12,9.75 13.95,10.88 13.95,13.12 12,14.25 10.05,13.12 10.05,10.88" fill="#e0f4ff" stroke="#0284c7" stroke-width="1.22" />' +
+      '<span class="xmas-mute-aura" aria-hidden="true"></span>' +
+      '<span class="xmas-burst-ring" aria-hidden="true"></span>' +
+      '<svg class="xmas-mute-svg" viewBox="0 0 28 28" fill="none" aria-hidden="true">' +
+        armsHtml +
+        '<g class="xmas-core">' +
+          '<polygon points="14,11.1 16.5,12.55 16.5,15.45 14,16.9 11.5,15.45 11.5,12.55" fill="#ffffff" stroke="rgba(14,165,233,0.84)" stroke-width="1.25" />' +
+          '<circle cx="14" cy="14" r="1.15" fill="#bae6fd" />' +
         '</g>' +
-        '<line class="xmas-mute-slash-bg" x1="4.4" y1="4.4" x2="19.6" y2="19.6" stroke="#f4faff" stroke-width="3.7" stroke-linecap="round" />' +
-        '<line class="xmas-mute-slash" x1="4.7" y1="4.7" x2="19.3" y2="19.3" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" />' +
-      '</svg>';
+      '</svg>' +
+      '<span class="xmas-glint xmas-glint-1" aria-hidden="true"></span>' +
+      '<span class="xmas-glint xmas-glint-2" aria-hidden="true"></span>' +
+      '<span class="xmas-glint xmas-glint-3" aria-hidden="true"></span>' +
+      '<span class="xmas-glint xmas-glint-4" aria-hidden="true"></span>' +
+      '<span class="xmas-slash-ghost" aria-hidden="true"></span>' +
+      '<span class="xmas-slash-main" aria-hidden="true"><span class="xmas-slash-ink"></span></span>' +
+      '<span class="xmas-slash-cross" aria-hidden="true"><span class="xmas-slash-cross-ink"></span></span>';
 
     btn.addEventListener("click", dismissForOneDay);
     brandCluster.insertAdjacentElement("afterend", btn);

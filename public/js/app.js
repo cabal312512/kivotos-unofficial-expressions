@@ -6,7 +6,6 @@ import {
   LATEST_CHANGELOG_META,
   mapCountryToLang,
   detectBrowserLanguage,
-  langHintAutoHideMs,
   escapeHtmlText,
   formatHeroTitle,
   formatHeroDescWithNums,
@@ -16,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261225-06";
+} from "./modules/i18n.js?v=20261225-09";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261225-06";
+} from "./modules/telemetry.js?v=20261225-09";
 
-const MODULE_VER = "20261225-06";
+const MODULE_VER = "20261225-09";
 
 (() => {
   "use strict";
@@ -322,43 +321,13 @@ const MODULE_VER = "20261225-06";
   }
 
   function triggerLangAttention() {
+    if (!els.langCluster) return;
     els.langCluster.classList.remove("lang-flash");
-    syncHintDotBreathPhase(els.langHintBubble);
-    els.langHintBubble.classList.remove("hidden", "fade-out", "bubble-flash");
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         els.langCluster.classList.add("lang-flash");
-        els.langHintBubble.classList.add("bubble-flash");
       });
     });
-
-    let autoHideTimer = 0;
-    const hideLangBubble = () => {
-      if (autoHideTimer) {
-        clearTimeout(autoHideTimer);
-        autoHideTimer = 0;
-      }
-      if (els.langHintBubble.classList.contains("hidden")) return;
-      els.langHintBubble.classList.add("fade-out");
-      setTimeout(() => els.langHintBubble.classList.add("hidden"), 280);
-    };
-    els.langHintBubble.addEventListener(
-      "click",
-      (e) => {
-        e.stopPropagation();
-        hideLangBubble();
-      },
-      { once: true }
-    );
-    els.langSelect.addEventListener("pointerdown", hideLangBubble, { once: true });
-    els.langSelect.addEventListener("focus", hideLangBubble, { once: true });
-    els.langSelect.addEventListener("change", hideLangBubble, { once: true });
-    els.langCluster.addEventListener("click", hideLangBubble, { once: true });
-
-    const autoHideMs = langHintAutoHideMs(isTouchMobile());
-    if (autoHideMs > 0) {
-      autoHideTimer = setTimeout(hideLangBubble, autoHideMs);
-    }
   }
 
   /* ==================== Confetti Cannon & Web Audio Sound Effect (Lazy) ==================== */
@@ -4811,7 +4780,6 @@ const MODULE_VER = "20261225-06";
       changelogList: $("changelog-list"),
       geoBadge: $("geo-badge"),
       langCluster: $("lang-cluster"),
-      langHintBubble: $("lang-hint-bubble"),
       langSelect: $("lang-select"),
       cdnTriggerBtn: $("cdn-trigger-btn"),
       cdnTriggerLed: $("cdn-trigger-led"),

@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-25",
+    title: {
+      zh_cn: "新增关闭动画按钮",
+      zh_tw: "新增關閉動畫按鈕",
+      en: "Added Animation Toggle",
+      jp: "演出オフボタンを追加",
+      kr: "애니메이션 끄기 버튼 추가",
+      id: "Tombol Nonaktifkan Animasi",
+    },
+    items: {
+      zh_cn: [
+        "新增了可关闭当日圣诞飘雪动画的按钮，虽然有些晚了。",
+      ],
+      zh_tw: [
+        "新增了可關閉當日聖誕飄雪動畫的按鈕，雖然有些晚了。",
+      ],
+      en: [
+        "Added a button to turn off today's Christmas snow animation, though a little late.",
+      ],
+      jp: [
+        "当日のクリスマス雪エフェクトをオフにできるボタンを追加しました。少し遅い気もしますが。",
+      ],
+      kr: [
+        "오늘 하루 크리스마스 눈 애니메이션을 끌 수 있는 버튼을 추가했습니다. 조금 늦긴 했지만요.",
+      ],
+      id: [
+        "Menambahkan tombol untuk mematikan animasi salju Natal hari ini, meski agak terlambat.",
+      ],
+    },
+  },
+  {
     date: "2026-12-23",
     title: {
       zh_cn: "修复安卓 Chrome 60Hz 圣诞动画卡顿",
