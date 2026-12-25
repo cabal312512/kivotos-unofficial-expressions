@@ -19,16 +19,121 @@
   const AVATAR_SRC = "js/seasonal/xmas-card-avatar.webp?v=20261225-01";
   const HAT_SRC = "js/seasonal/xmas-green-hat.webp?v=20261209-01";
 
-  // Classic Jingle Bells phrase frequencies (Hz) for interactive snow-globe music-box chime
-  const JINGLE_NOTES = [
-    659.25, 659.25, 659.25,
-    659.25, 659.25, 659.25,
-    659.25, 783.99, 523.25, 587.33, 659.25,
-    698.46, 698.46, 698.46, 698.46,
-    698.46, 659.25, 659.25, 659.25, 659.25,
-    587.33, 587.33, 659.25, 587.33, 783.99,
+  // Complete "We Wish You a Merry Christmas" (traditional 3/4 carol, Chorus + Bridge) in C Major.
+  // Each click plays one complete, rhythmically authentic multi-note phrase (Q = 0.28s, E = 0.14s)
+  // with soft celesta/music-box harmonic accompaniment on downbeats.
+  const N = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+    A4: 440.00, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25,
+    F5: 698.46, G5: 783.99,
+  };
+  const Q = 0.28; // quarter beat (3/4 sparkling music-box waltz)
+  const E = 0.14; // eighth beat
+  const WISH_PHRASES = [
+    // 1. "We wish you a Mer-ry Christ-mas" (G4 | C5 C5 D5 C5 B4 | A4 A4)
+    {
+      milestone: false,
+      notes: [
+        [0, N.G4, 0.36],
+        [Q, N.C5, 0.42, [N.E4]],
+        [Q * 2, N.C5, 0.22],
+        [Q * 2 + E, N.D5, 0.22],
+        [Q * 3, N.C5, 0.22],
+        [Q * 3 + E, N.B4, 0.24],
+        [Q * 4, N.A4, 0.40, [N.F4]],
+        [Q * 5, N.A4, 0.56],
+      ],
+    },
+    // 2. "We wish you a Mer-ry Christ-mas" (A4 | D5 D5 E5 D5 C5 | B4 G4)
+    {
+      milestone: false,
+      notes: [
+        [0, N.A4, 0.36],
+        [Q, N.D5, 0.42, [N.F4]],
+        [Q * 2, N.D5, 0.22],
+        [Q * 2 + E, N.E5, 0.22],
+        [Q * 3, N.D5, 0.22],
+        [Q * 3 + E, N.C5, 0.24],
+        [Q * 4, N.B4, 0.40, [N.D4]],
+        [Q * 5, N.G4, 0.56],
+      ],
+    },
+    // 3. "We wish you a Mer-ry Christ-mas" (G4 | E5 E5 F5 E5 D5 | C5 A4)
+    {
+      milestone: false,
+      notes: [
+        [0, N.G4, 0.36],
+        [Q, N.E5, 0.42, [N.G4]],
+        [Q * 2, N.E5, 0.22],
+        [Q * 2 + E, N.F5, 0.22],
+        [Q * 3, N.E5, 0.22],
+        [Q * 3 + E, N.D5, 0.24],
+        [Q * 4, N.C5, 0.40, [N.E4]],
+        [Q * 5, N.A4, 0.56],
+      ],
+    },
+    // 4. "And a Hap-py New Year!" (G4 G4 | A4 D5 B4 | C5 —)
+    {
+      milestone: true,
+      notes: [
+        [0, N.G4, 0.22],
+        [E, N.G4, 0.24],
+        [Q, N.A4, 0.38, [N.F4]],
+        [Q * 2, N.D5, 0.38, [N.F4]],
+        [Q * 3, N.B4, 0.38, [N.G4]],
+        [Q * 4, N.C5, 0.85, [N.E4, N.G4]],
+        [Q * 4 + 0.055, N.E5, 0.72],
+      ],
+    },
+    // 5. "Good ti-dings we bring" (G4 | C5 C5 C5 | B4 —)
+    {
+      milestone: false,
+      notes: [
+        [0, N.G4, 0.34],
+        [Q, N.C5, 0.38, [N.E4]],
+        [Q * 2, N.C5, 0.36],
+        [Q * 3, N.C5, 0.36],
+        [Q * 4, N.B4, 0.76, [N.D4, N.G4]],
+      ],
+    },
+    // 6. "to you and your kin;" (B4 | C5 B4 A4 | G4 —)
+    {
+      milestone: false,
+      notes: [
+        [0, N.B4, 0.34],
+        [Q, N.C5, 0.38, [N.E4]],
+        [Q * 2, N.B4, 0.36],
+        [Q * 3, N.A4, 0.36, [N.F4]],
+        [Q * 4, N.G4, 0.76, [N.E4]],
+      ],
+    },
+    // 7. "Good ti-dings for Christ-mas" (D5 | E5 D5 C5 | G5 G4)
+    {
+      milestone: false,
+      notes: [
+        [0, N.D5, 0.34],
+        [Q, N.E5, 0.38, [N.G4]],
+        [Q * 2, N.D5, 0.36],
+        [Q * 3, N.C5, 0.36, [N.E4]],
+        [Q * 4, N.G5, 0.40, [N.B4]],
+        [Q * 5, N.G4, 0.56, [N.D4]],
+      ],
+    },
+    // 8. "and a Hap-py New Year!" (Grand cadence resolution with celesta arpeggio)
+    {
+      milestone: true,
+      notes: [
+        [0, N.G4, 0.22],
+        [E, N.G4, 0.24],
+        [Q, N.A4, 0.38, [N.F4]],
+        [Q * 2, N.D5, 0.38, [N.F4]],
+        [Q * 3, N.B4, 0.38, [N.G4]],
+        [Q * 4, N.C5, 0.96, [N.C4, N.E4, N.G4]],
+        [Q * 4 + 0.05, N.E5, 0.86],
+        [Q * 4 + 0.10, N.G5, 0.78],
+      ],
+    },
   ];
-  const PHRASE_MILESTONES = new Set([11, 25]);
 
   const CARD_I18N = {
     zh_cn: {
@@ -98,6 +203,8 @@
 
   // Interactive audio & snow-globe physics state
   let audioCtx = null;
+  let activePhraseBus = null;
+  let activePhraseOscs = [];
   let lastChimeAt = 0;
   let globeClicks = 0;
   let windGust = 0;
@@ -226,9 +333,61 @@
     overlayEl.dataset.cardLang = lang;
   }
 
-  function playChimeNote(stepIdx, isMilestone) {
+  function stopActivePhrase(fadeSec) {
+    if (!activePhraseBus || !audioCtx) return;
+    const bus = activePhraseBus;
+    const oscs = activePhraseOscs;
+    activePhraseBus = null;
+    activePhraseOscs = [];
+    try {
+      const now = audioCtx.currentTime;
+      const dur = Math.max(0.02, fadeSec || 0.045);
+      bus.gain.cancelScheduledValues(now);
+      bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value), now);
+      bus.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      const stopAt = now + dur + 0.02;
+      for (let i = 0; i < oscs.length; i++) {
+        try {
+          oscs[i].stop(stopAt);
+        } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  function scheduleCelestaTone(dest, start, freq, dur, peakGain, oscList) {
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const env = audioCtx.createGain();
+    const over = audioCtx.createGain();
+
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(freq, start);
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(freq * 2, start);
+
+    env.gain.setValueAtTime(0.0001, start);
+    env.gain.exponentialRampToValueAtTime(peakGain, start + 0.01);
+    env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+    over.gain.setValueAtTime(0.0001, start);
+    over.gain.exponentialRampToValueAtTime(peakGain * 0.24, start + 0.007);
+    over.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(0.18, dur * 0.45));
+
+    osc1.connect(env);
+    osc2.connect(over);
+    over.connect(env);
+    env.connect(dest);
+
+    osc1.start(start);
+    osc2.start(start);
+    osc1.stop(start + dur + 0.04);
+    osc2.stop(start + Math.min(0.22, dur * 0.52));
+    oscList.push(osc1, osc2);
+  }
+
+  function playWishPhrase(phraseIdx) {
     const nowMs = performance.now();
-    if (nowMs - lastChimeAt < 55) return;
+    if (nowMs - lastChimeAt < 110) return;
     lastChimeAt = nowMs;
     if (audioCloseTimer) {
       window.clearTimeout(audioCloseTimer);
@@ -240,40 +399,32 @@
       if (!audioCtx) audioCtx = new Ctx();
       if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
 
-      const now = audioCtx.currentTime;
-      const freq = JINGLE_NOTES[stepIdx % JINGLE_NOTES.length];
-      const freqs = isMilestone ? [freq, freq * 1.25, freq * 1.5] : [freq];
+      // Cleanly fade out previous phrase if user clicks briskly (zero overlap clutter, zero audio pop)
+      stopActivePhrase(0.045);
 
-      freqs.forEach((f, idx) => {
-        const start = now + idx * 0.045;
-        const osc1 = audioCtx.createOscillator();
-        const osc2 = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const overGain = audioCtx.createGain();
+      const phrase = WISH_PHRASES[phraseIdx % WISH_PHRASES.length];
+      const bus = audioCtx.createGain();
+      bus.gain.setValueAtTime(1.0, audioCtx.currentTime);
+      bus.connect(audioCtx.destination);
+      const oscList = [];
+      activePhraseBus = bus;
+      activePhraseOscs = oscList;
 
-        osc1.type = "sine";
-        osc1.frequency.setValueAtTime(f, start);
-        osc2.type = "triangle";
-        osc2.frequency.setValueAtTime(f * 2, start);
-
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(isMilestone ? 0.068 : 0.082, start + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + (isMilestone ? 0.62 : 0.44));
-
-        overGain.gain.setValueAtTime(0.0001, start);
-        overGain.gain.exponentialRampToValueAtTime(0.022, start + 0.008);
-        overGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
-
-        osc1.connect(gain);
-        osc2.connect(overGain);
-        overGain.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        osc1.start(start);
-        osc2.start(start);
-        osc1.stop(start + 0.68);
-        osc2.stop(start + 0.24);
-      });
+      const t0 = audioCtx.currentTime + 0.012;
+      for (let i = 0; i < phrase.notes.length; i++) {
+        const entry = phrase.notes[i];
+        const start = t0 + entry[0];
+        const freq = entry[1];
+        const dur = entry[2];
+        const harmony = entry[3];
+        scheduleCelestaTone(bus, start, freq, dur, 0.072, oscList);
+        if (harmony && harmony.length) {
+          const harmGain = harmony.length > 2 ? 0.024 : 0.032;
+          for (let h = 0; h < harmony.length; h++) {
+            scheduleCelestaTone(bus, start, harmony[h], dur + 0.14, harmGain, oscList);
+          }
+        }
+      }
     } catch (_) {}
   }
 
@@ -1026,6 +1177,25 @@
         100% { transform: rotate(0deg) translate3d(0, 0, 0) scale(1); }
       }
 
+      /* Pedestal engraved music-box plaque ornament gently pulses on chime */
+      .xmas-plaque-bar {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+      }
+      .xmas-globe-btn.is-shaking .xmas-plaque-bar-1 {
+        animation: xmasPlaqueBounce 0.42s ease-in-out 0s 2;
+      }
+      .xmas-globe-btn.is-shaking .xmas-plaque-bar-2 {
+        animation: xmasPlaqueBounce 0.42s ease-in-out 0.08s 2;
+      }
+      .xmas-globe-btn.is-shaking .xmas-plaque-bar-3 {
+        animation: xmasPlaqueBounce 0.42s ease-in-out 0.16s 2;
+      }
+      @keyframes xmasPlaqueBounce {
+        0%, 100% { transform: scaleY(1); }
+        50% { transform: scaleY(1.45); }
+      }
+
       /* Top star inside the crystal snow globe lights up on shake/hover (pure transform, zero GPU filter pass) */
       .xmas-globe-tree-star {
         transform-origin: 34px 12.6px;
@@ -1264,6 +1434,7 @@
         .xmas-bubble-star,
         .xmas-globe-btn,
         .xmas-globe-flakes,
+        .xmas-plaque-bar,
         .xmas-card-footer-wrap {
           animation: none !important;
         }
@@ -1831,17 +2002,13 @@
   function triggerSnowGlobeShake() {
     if (!overlayEl) return;
     const globeBtn = overlayEl.querySelector("#xmas-snow-globe-btn");
-    const countEl = overlayEl.querySelector("#xmas-globe-count");
     const bubble = overlayEl.querySelector(".xmas-speech-bubble");
     const stage = overlayEl.querySelector(".hud-stage");
     if (!globeBtn) return;
 
-    const noteIdx = globeClicks;
+    const phraseIdx = globeClicks % WISH_PHRASES.length;
     globeClicks += 1;
-    const cyclePos = ((globeClicks - 1) % JINGLE_NOTES.length) + 1;
-    const isMilestone = PHRASE_MILESTONES.has(cyclePos);
-
-    if (countEl) countEl.textContent = globeClicks > 99 ? "99+" : String(globeClicks);
+    const isMilestone = !!(WISH_PHRASES[phraseIdx] && WISH_PHRASES[phraseIdx].milestone);
 
     globeBtn.classList.remove("is-shaking");
     void globeBtn.offsetWidth;
@@ -1850,7 +2017,7 @@
     fxBurstUntil = performance.now() + 2400;
     windGust = Math.min(2.8, windGust + (isMilestone ? 2.2 : 1.25));
     impulseGlobePhysics(isMilestone ? 1.45 : 1.0);
-    playChimeNote(noteIdx, isMilestone);
+    playWishPhrase(phraseIdx);
     spawnGlobeFloater(globeBtn, isMilestone);
     triggerAvatarBoop(true);
 
@@ -2017,7 +2184,11 @@
                       <path d="M19 50.6 H49 L52.4 63.4 Q52.8 65.4 50.6 65.4 H17.4 Q15.2 65.4 15.6 63.4 Z" fill="url(#xmas-globe-base)" stroke="rgba(255,255,255,0.78)" stroke-width="0.95"/>
                       <path d="M18.6 63.2 H49.4" stroke="rgba(255,255,255,0.38)" stroke-width="0.9" stroke-linecap="round"/>
                       <rect x="22.5" y="53.6" width="23" height="8.2" rx="2" fill="rgba(255,255,255,0.92)" stroke="rgba(3,105,161,0.22)" stroke-width="0.7"/>
-                      <text id="xmas-globe-count" x="34" y="59.8" text-anchor="middle" font-size="6.8" font-weight="800" fill="#0369a1" font-family="system-ui, sans-serif">♪</text>
+                      <path d="M26.2 57.7 L27.3 56.6 L28.4 57.7 L27.3 58.8 Z" fill="#7dd3fc"/>
+                      <path d="M39.6 57.7 L40.7 56.6 L41.8 57.7 L40.7 58.8 Z" fill="#7dd3fc"/>
+                      <rect class="xmas-plaque-bar xmas-plaque-bar-1" x="30.6" y="56.5" width="1.5" height="3.1" rx="0.75" fill="#38bdf8"/>
+                      <rect class="xmas-plaque-bar xmas-plaque-bar-2" x="33.25" y="55.2" width="1.5" height="4.4" rx="0.75" fill="#0284c7"/>
+                      <rect class="xmas-plaque-bar xmas-plaque-bar-3" x="35.9" y="56.1" width="1.5" height="3.5" rx="0.75" fill="#0ea5e9"/>
                     </svg>
                     <canvas class="xmas-globe-canvas" width="68" height="74"></canvas>
                     <svg class="xmas-globe-gloss-overlay" viewBox="0 0 68 74" fill="none">
@@ -2069,8 +2240,9 @@
     window.removeEventListener("keydown", onKeyDown);
     window.removeEventListener("resize", onCardResize);
     document.removeEventListener("visibilitychange", onCardVisibilityChange);
-    // Release WebAudio hardware stream smoothly after the last chime note finishes ringing out
+    // Smoothly fade out any playing phrase and release WebAudio hardware stream on close
     if (audioCtx) {
+      stopActivePhrase(0.14);
       if (audioCloseTimer) window.clearTimeout(audioCloseTimer);
       audioCloseTimer = window.setTimeout(() => {
         audioCloseTimer = 0;
@@ -2079,7 +2251,7 @@
           audioCtx = null;
           ctxToClose.close().catch(() => {});
         }
-      }, 720);
+      }, 220);
     }
     overlayEl.classList.add("is-closing");
     if (closeTimer) window.clearTimeout(closeTimer);

@@ -369,7 +369,8 @@
           : FIREWORK_PALETTES[(fireworkCount + k) % FIREWORK_PALETTES.length];
       const baseDelay = offsets[k] !== undefined ? offsets[k] : 0.08 * (k + 1);
       pendingBursts.push({
-        fireAt: elapsedSec + Math.max(0.035, baseDelay + rand(-0.016, 0.016)),
+        // Countdown by frame dt (independent of elapsedSec clamping during opening/finale music)
+        delaySec: Math.max(0.035, baseDelay + rand(-0.016, 0.016)),
         x: bx,
         y: by,
         palette: pal,
@@ -715,17 +716,16 @@
       }
     }
 
-    // Fire staggered Dec 25 chain bursts on the animation timeline (pauses cleanly with modals/tab-hide)
+    // Fire staggered Dec 25 chain bursts via independent dt countdown so they ALWAYS fire across all phases
+    // (including when elapsedSec is clamped during opening phrases / auto-concert finale or late fade tail)
     if (pendingBursts.length) {
-      const cap = budget.maxBurstCap || 24;
       for (let i = pendingBursts.length - 1; i >= 0; i--) {
-        if (elapsedSec >= pendingBursts[i].fireAt) {
+        pendingBursts[i].delaySec -= dt;
+        if (pendingBursts[i].delaySec <= 0) {
           const pb = pendingBursts[i];
           pendingBursts.splice(i, 1);
-          if (bursts.length < cap) {
-            fireworkCount += 1;
-            spawnBurst(pb.x, pb.y, pb.palette, pb.size, pb.particles);
-          }
+          fireworkCount += 1;
+          spawnBurst(pb.x, pb.y, pb.palette, pb.size, pb.particles);
         }
       }
     }
