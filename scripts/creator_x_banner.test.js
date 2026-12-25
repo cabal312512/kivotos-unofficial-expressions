@@ -72,12 +72,12 @@ check("banner centered", bannerBlock.includes("align-self: center"), true);
 check("banner compact width", bannerBlock.includes("width: auto") && bannerBlock.includes("max-width: min(920px, 100%)"), true);
 check("banner square frame", bannerBlock.includes("border-radius: 0"), true);
 check("banner no old rounded radius", !bannerBlock.includes("border-radius: var(--radius"), true);
-check("banner emerald HUD ornaments & no left vertical bar", HTML.includes("creator-news-watermark") && cssLf.includes(".creator-news-banner::after {\n  content: \"\";\n  position: absolute;\n  inset: 3.5px;") && !cssLf.includes("width: 3px;\n  background: linear-gradient(180deg, #34d399"), true);
+check("banner emerald architectural dock & no left vertical bar", HTML.includes("creator-news-watermark") && bannerBlock.includes("linear-gradient(\n      108deg,") && !bannerBlock.includes("repeating-linear-gradient") && !cssLf.includes("width: 3px;\n  background: linear-gradient(180deg, #34d399"), true);
 check("green accent", CSS.includes("#10b981") && CSS.includes("#059669"), true);
 check("CTA square + hover", CSS.includes(".creator-news-cta {") && CSS.includes(".creator-news-cta:hover"), true);
 check("tablet full width", /@media \(max-width: 1024px\)[\s\S]*?\.creator-news-banner \{[\s\S]*?width: 100%/.test(CSS), true);
-check("mobile stacking at 679", /@media \(max-width: 679px\)[\s\S]*?\.creator-news-banner \{[\s\S]*?flex-wrap: wrap/.test(CSS), true);
-check("mobile CTA full width", /@media \(max-width: 679px\)[\s\S]*?\.creator-news-cta \{[\s\S]*?width: 100%/.test(CSS), true);
+check("mobile compact 2-row grid at 679", /@media \(max-width: 679px\)[\s\S]*?\.creator-news-banner \{[\s\S]*?display: grid/.test(CSS), true);
+check("mobile top-right compact CTA", /@media \(max-width: 679px\)[\s\S]*?\.creator-news-cta \{[\s\S]*?grid-column: 3;[\s\S]*?grid-row: 1;[\s\S]*?width: auto/.test(CSS), true);
 
 // ---- rebuild + docs consistency ----
 check("build_catalog keeps X link", BUILD.includes('"platform": "x", "url": "https://x.com/RMorXS"'), true);

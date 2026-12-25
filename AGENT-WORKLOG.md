@@ -6,24 +6,38 @@
 
 ---
 
-## 进度索引（需要时手动更新）
+## 当前快照
 
-- 线上版本：`style.css?v=20261216-01` / `app.js?v=20261216-01`（原生 ES Module + 7 子模块 + `modulepreload`）+ `christmas-loader.js?v=20261216-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`）
-- 最近一次线上部署：Pages `3da2db51`（`v=20261216-01`）；账号唯一 Worker `kivotos-archive-api` Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`
-- 最新本地提交：见 `git log --oneline -1`（均已 push）
-- 线上与本地部署产物是否一致：**是**（版本 `20261216-01`；全部 4 个变更静态产物 SHA256 逐字节一致，2026-12-16 19:24 复核）
-
-## 累计差异（相对接手基线 `eee3c1c`）
-
-- **文档**：`README.md` 图床章节 4-Tier → 6-Tier；新增 `AGENTS.md`（状态手册）与本文件。
-- **工具**：新增 `scripts/sync_r2.py`（R2 增量同步，默认只读；尚无真实上传记录）。
-- **网站代码（批次 3 起）**：`app.js`（四灯重写 + 数字更新）、`index.html`（版本号）、`style.css`（standby 灯样式）、`catalog.json`（68,670 张）。
-- **数据**：镜像仓库新增 597 张；R2 新增 597 个对象；`_meta/files.json` / `Char.json` 已更新。
-- **线上**：已部署（批次 16，`d22152b6`，版本 `20261121-28`，Functions/`_headers` 加固）。
-- **批次 10 精修**：更新日志/下载/注意/免责声明/保存弹层统一直角 HUD；内置浏览器提示与保存弹层仅在 in-app 出现（普通手机浏览器直接下载、无「存入相册」）；IP 失败默认日语；平板顶栏 761–1200 单行；品牌 KIVOTOSUE 连写。
-- **更新日志胶囊**：日期自动取最新条目；新增差分行用 `{ text, red: true }` → 弹窗红字 + 胶囊左侧 Schale 蓝点 0.26s 快闪（**整颗胶囊双闪已移除**）；弹层内最新一天的红色行左侧为 0.26s Schale 蓝圆点；无红字条目自动复位。
+- **线上版本**：核心 `style.css?v=20261226-02` / `app.js?v=20261226-02` + 圣诞 `christmas-loader.js?v=20261225-10`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
+- **最新远端提交**：本批次（`origin/main`）
+- **当前规模**：69,298 张差分 / 145 角色 / 359 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-26 02:20 · 批次 76：三联公告卡全面重设计（方案 B 机械键帽 + 斜切几何 + 对角 `01`/`02` 水印 + 按钮棱镜扫光）+ 文档体系重构（版本 `20261226-02`）
+- 完成了什么：① 中间绿卡全面重构：舍弃旧点阵/斜纹/双框/星形水印，改画桌面双平行 `108°` 阶梯薄荷斜带（手机保留单条 `108°`）+ 右侧裁切大号几何 `𝕏` 水印；头像加粗翠绿框与硬投影并去左上红绿杂点；`NEW` 改透亮浅薄荷印章+强化贴边呼吸绿光（修高 DPI 1px 缝）；对话框改纯白硬投影+双层精准三角尖嘴+右下折角；`@RMorXS` 改为去框青碧等宽裸标（`ID // @RMorXS`），「前往 X 关注 →」改为零塑料感直角白底硬投影机械键帽并承载 GPU 合成翠白棱镜扫光（开弹窗暂停）；手机改为紧凑 2 行并将关注键帽置右上；② 左右两张注意卡去旧杂纹与短蓝线，改画清晰天蓝眉栏 + 桌面左卡 `72°` 翼面与 `48%–67%` 平行双线斜带、右卡 `72°`/`108°` 轴对称翼面（手机合二为一去斜线保持清爽通栏分隔）、对角 `01`（右下）/`02`（左上）线框编号水印，并将「严禁用于非法用途」文案颜色恢复正常正文色；③ 彻底重构 `AGENTS.md`、收口 `HANDOVER.md`、补齐 `AGENT-WORKLOG.md` 断档。
+- 关键文件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`scripts/{creator_x_banner,ui_sharp_panels}.test.js`、`AGENTS.md`、`HANDOVER.md`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件全绿；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261226-02`），线上核心文件 SHA-256 逐字节一致。
+
+## 2026-12-26 00:14 · 批次 75：三联公告卡去角部短横线 + 用户名/注意徽标初改（版本 `20261226-01`）
+- 完成了什么：清除中间三张公告卡（含手机合并态）边框内侧冗余的 `38px × 2px` 左上/右下短横线，移除 `@RMorXS` 左侧 AI 竖条并调整「注意」小框（随后于批次 76 按反馈进一步优化对齐与重构绿框右侧）。
+- 关键文件：`public/css/style.css`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`npm test` 9/9 通过；提交 `b9edbd7` 已推送并部署 Pages `dd01d8e7`，线上 SHA-256 逐字节一致。
+
+## 2026-12-25 23:00–23:57 · 批次 74：圣诞弹窗延至 12.26 + 档期推迟至 12.15–12.28 + 顶栏无边框白雪花停雪图标 + 移除语言提示气泡（版本 `20261225-07` → `20261225-10`）
+- 完成了什么：① 圣诞贺卡弹窗生效期延长至 12.25–12.26；② 圣诞整体动画/圣诞帽档期从 12.01–12.28 推迟为 12.15–12.28；③ 顶栏新增 24 小时静音按钮 `#xmas-snow-mute-btn`（`localStorage` 单键 `kivotos_xmas_fx_mute_until`，桌面靠左紧贴 `KIVOTOSUE`、手机第二行紧贴线路按钮左侧），打磨为无边框发光白晶雪花 + 1.55px 浅冰蓝自绘斜线，悬停补成对称浅蓝 `×` 并触发 6 臂径向炸散、移开复原（纯 GPU 合成层，开弹窗自动暂停）；④ 彻底删除首屏选语言提示气泡 `lang-hint-bubble`；⑤ 新增 6 语 `2026-12-25` 极简更新日志（「虽然有些晚了」）；⑥ 核查上游 `ggg555ttt/MoeTalk` 提交 `4f1a95c`（12-24）仅含官图新角色，无 `CFID_*` 新增。
+- 关键文件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/{i18n,changelog}.js`、`public/js/seasonal/christmas-{loader,card,fx}.js`、`scripts/{lang_hint,changelog_pill,invariants,ui_sharp_panels}.test.js`。
+- 验证与线上情况：`npm test` 9/9 通过；提交 `d88d214` / `5214553` / `b2be225` / `ed85871` 已推送并部署 Pages `b9ebfc62`，线上 SHA-256 一致且内置浏览器子代理验收通过。
+
+## 2026-12-25 02:39–19:01 · 批次 73：圣诞节限定互动贺卡弹窗上线 + 144Hz 性能根治（版本 `20261225-01` → `20261225-06`）
+- 完成了什么：① 新增 `public/js/seasonal/christmas-card.js` 与圆头像 `xmas-card-avatar.webp`：蓝白三段半透明磨砂切角贺卡弹窗、社交消息样式 6 语「老师，圣诞快乐！🎉」气泡、右侧可点击物理雪景水晶球（28 粒子碰撞 + 完整 8 乐句 *We Wish You a Merry Christmas* WebAudio 演奏 + 软限幅增益提升），关闭后彻底自毁 DOM/样式/画布/音频并衔接下雪；取消曾试做的当日 3 倍密度与 5 连爆；② 针对 144Hz 混合显卡本风扇狂转与全屏瞬黑做 Chrome CDP 采样根治：移除弹窗内无限旋转 SVG（`Layerize 249.9 → 4.4 ms/s`）、桌面画布移除 `willReadFrequently: true`（`Paint 172.9 → 0.9 ms/s`）、将 `.xmas-glass-backdrop` 移出 `clip-path` 父层恢复模糊且去 `filter: drop-shadow`、修正 `style.css` 弹窗暂停背景动画的 4 条失效选择器（使声明/日志弹窗主线程降至 `0–0.8 ms/s`）。
+- 关键文件：`public/js/seasonal/christmas-{card,loader,fx}.js`、`public/js/seasonal/xmas-card-avatar.webp`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/particles.js`、`public/index.html`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`npm test` 9/9 通过；提交 `60b7512`..`362a9e3` 已推送并部署 Pages，线上 6 文件 SHA-256 一致。
+
+## 2026-12-16 – 2026-12-23 · 批次 72：12.16 小更新日志 + 安卓 Chrome 60Hz 圣诞动画卡顿深挖与根治（版本 `20261216-02` → `20261223-03`）
+- 完成了什么：① 补写 2026-12-16 6 语「小更新」日志（`eef15bb`）；② 针对安卓 Chrome 高亮度下圣诞画布与画师荣誉墙同步冻结/瞬移展开多轮真机控制变量排查（初判 LTPO 降频并写搞笑版 12.22「优化失败」长段日志 `838657a`）；③ 结合刷新率监控与 Chrome 实验项最终锁定真因：高亮度智能刷新率回落 60Hz 触发独立 Android Chrome 硬件加速 2D Canvas 管线阻塞，现仅对独立 Android Chrome 启用主画布与离屏素材配对软件 2D 上下文并优化限帧与插值（`18fb34b`），实测锁 60Hz 与满亮度均完全流畅且零影响 PC/iOS/内置浏览器；新增 2026-12-23 6 语正常总结日志（`d8b9f58`）。
+- 关键文件：`public/js/seasonal/christmas-{fx,sprites,loader}.js`、`public/js/modules/{changelog,i18n}.js`、`public/css/style.css`、`public/index.html`、`scripts/{changelog_pill,ui_sharp_panels}.test.js`。
+- 验证与线上情况：`npm test` 9/9 通过；提交 `eef15bb`..`d8b9f58` 已推送并部署上线。
 
 ## 2026-12-16 19:24 · 批次 71：彻底修复红底取消按钮悬停顶部白弧残留与 125% DPI 下 0.5px 亚像素偏移（版本 `20261216-01`）
 - 完成了什么：① 排查出 `#cancel-set-zip-btn` 悬停仍显偏斜的两大真因：其一 `.set-zip-cancel-btn:hover` 变实心红底 `#dc2626` 时未覆盖常态的实心白顶线 `box-shadow: inset 0 1px 0 #ffffff`（同批排查出 `.save-sheet-card .save-copy-link-btn:hover` 有完全相同漏改），悬停顶部出现一条生硬白弧视觉上把红框与叉号往下压；其二 `10×10` SVG 在 Windows 125% DPI 下缩成非整数 `12.5px` 导致右下偏移 `+0.5px`；② 为两处实心红悬停按钮清掉白内阴影改用柔和红投影（全表脚本校验 `0` 处残留），并将 `#cancel-set-zip-btn` 及全站关闭/清空按钮 SVG 统一为 1:1 整数 `viewBox` 偶数尺寸（`12×12` / `14×14` / `10×10`，`.hud-pop-close` 调为 `20×20`），在 100%/125%/150% DPI 下均实现整数像素严格居中。

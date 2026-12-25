@@ -38,9 +38,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20261226-01" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261226-01" />
-  <link rel="stylesheet" href="css/style.css?v=20261226-01" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20261226-02" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261226-02" />
+  <link rel="stylesheet" href="css/style.css?v=20261226-02" />
 </head>
 <body>
   <!-- Background Layer -->
@@ -212,35 +212,28 @@
           <span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span>
           <span class="notice-hud-code" aria-hidden="true">MEMO // 01</span>
           <span class="notice-head-rule" aria-hidden="true"></span>
-          <svg class="notice-head-glyph" width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true">
-            <path d="M1 8.5L5 1.5H7.2L3.2 8.5H1ZM6.5 8.5L10.5 1.5H12.7L8.7 8.5H6.5ZM12 8.5L16 1.5H18.2L14.2 8.5H12Z" fill="currentColor" opacity="0.45"/>
-            <rect x="21" y="3" width="4" height="4" transform="rotate(45 23 5)" fill="currentColor" opacity="0.72"/>
+          <svg class="notice-head-glyph" width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true">
+            <path d="M1 8.5L5.5 1.5M6.5 8.5L11 1.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" opacity="0.55"/>
+            <rect x="15" y="2.5" width="5" height="5" stroke="currentColor" stroke-width="1.25" opacity="0.78"/>
           </svg>
         </div>
         <p class="respect-text">
           <span class="respect-clause-credit" data-i18n="spotlightCreditNotice">When using these images for more formal public submissions (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the corresponding artist in the description, credits, or pinned comment.</span><span class="respect-clause-illegal" data-i18n="spotlightIllegalNotice">Strictly prohibited for any unlawful use.</span>
         </p>
-        <svg class="notice-card-watermark" width="54" height="54" viewBox="0 0 54 54" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
-          <circle cx="32" cy="32" r="11" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-          <path d="M32 10V17M32 47V54M10 32H17M47 32H54" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-          <path d="M32 25.5L33.8 30.2L38.5 32L33.8 33.8L32 38.5L30.2 33.8L25.5 32L30.2 30.2L32 25.5Z" fill="currentColor" opacity="0.65"/>
-          <path d="M14 14L15 16.8L17.8 17.8L15 18.8L14 21.6L13 18.8L10.2 17.8L13 16.8L14 14Z" fill="currentColor" opacity="0.5"/>
+        <svg class="notice-card-watermark" width="62" height="36" viewBox="0 0 76 44" fill="none" aria-hidden="true">
+          <path d="M14 6H30L35 11V33L30 38H14L9 33V11L14 6Z" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M15 31L29 13" stroke="currentColor" stroke-width="1.8" opacity="0.75"/>
+          <path d="M48 13L56 6V38M47 38H65" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
         </svg>
       </aside>
 
       <!-- Center: Creator X Announcement Banner (MomoTalk Artist Peeking & Bubble Card) -->
       <section class="creator-news-banner" role="note" aria-labelledby="creator-news-title">
-        <svg class="creator-news-watermark" width="52" height="52" viewBox="0 0 54 54" fill="none" aria-hidden="true">
-          <circle cx="28" cy="24" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.52"/>
-          <circle cx="28" cy="24" r="10" stroke="currentColor" stroke-width="1" opacity="0.68"/>
-          <path d="M28 4V11M28 37V44M8 24H15M41 24H48" stroke="currentColor" stroke-width="1" opacity="0.48"/>
-          <path d="M28 17.5L29.8 22.2L34.5 24L29.8 25.8L28 30.5L26.2 25.8L21.5 24L26.2 22.2L28 17.5Z" fill="currentColor" opacity="0.62"/>
-          <path d="M11 38L12 40.5L14.5 41.5L12 42.5L11 45L10 42.5L7.5 41.5L10 40.5L11 38Z" fill="currentColor" opacity="0.48"/>
+        <svg class="creator-news-watermark" width="88" height="88" viewBox="0 0 88 88" fill="none" aria-hidden="true">
+          <path d="M56.2 14h10.2L44.1 39.5 70.3 74H49.8L33.7 53 15.3 74H5.1l23.8-27.3L3.8 14h21.1l14.5 19.2L56.2 14Zm-3.6 54h5.7L21.7 19.8h-6.1L52.6 68Z" fill="currentColor"/>
         </svg>
         <div class="creator-news-avatar-slot">
           <img class="creator-news-avatar" src="assets/creators/CFID_6.jpg" alt="人名or朽神RM" width="50" height="50" decoding="async" draggable="false" />
-          <span class="creator-news-online" aria-hidden="true"></span>
           <span class="creator-news-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24h-6.657l-5.214-6.817-5.966 6.817H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z"/></svg>
           </span>
@@ -269,20 +262,18 @@
           <span class="respect-tag" data-i18n="spotlightRespectTag">NOTICE</span>
           <span class="notice-hud-code" aria-hidden="true">MEMO // 02</span>
           <span class="notice-head-rule" aria-hidden="true"></span>
-          <svg class="notice-head-glyph" width="26" height="10" viewBox="0 0 26 10" fill="none" aria-hidden="true">
-            <path d="M1 8.5L5 1.5H7.2L3.2 8.5H1ZM6.5 8.5L10.5 1.5H12.7L8.7 8.5H6.5ZM12 8.5L16 1.5H18.2L14.2 8.5H12Z" fill="currentColor" opacity="0.45"/>
-            <rect x="21" y="3" width="4" height="4" transform="rotate(45 23 5)" fill="currentColor" opacity="0.72"/>
+          <svg class="notice-head-glyph" width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true">
+            <path d="M1 8.5L5.5 1.5M6.5 8.5L11 1.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" opacity="0.55"/>
+            <rect x="15" y="2.5" width="5" height="5" stroke="currentColor" stroke-width="1.25" opacity="0.78"/>
           </svg>
         </div>
         <p class="respect-text">
           <span class="respect-text-body" data-i18n="spotlightRespectNotice">Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.</span>
         </p>
-        <svg class="notice-card-watermark" width="54" height="54" viewBox="0 0 54 54" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="17" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
-          <circle cx="32" cy="32" r="11" stroke="currentColor" stroke-width="1" opacity="0.7"/>
-          <path d="M32 10V17M32 47V54M10 32H17M47 32H54" stroke="currentColor" stroke-width="1" opacity="0.5"/>
-          <path d="M32 25.5L33.8 30.2L38.5 32L33.8 33.8L32 38.5L30.2 33.8L25.5 32L30.2 30.2L32 25.5Z" fill="currentColor" opacity="0.65"/>
-          <path d="M14 14L15 16.8L17.8 17.8L15 18.8L14 21.6L13 18.8L10.2 17.8L13 16.8L14 14Z" fill="currentColor" opacity="0.5"/>
+        <svg class="notice-card-watermark" width="62" height="36" viewBox="0 0 76 44" fill="none" aria-hidden="true">
+          <path d="M14 6H30L35 11V33L30 38H14L9 33V11L14 6Z" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M15 31L29 13" stroke="currentColor" stroke-width="1.8" opacity="0.75"/>
+          <path d="M45 12L50 6H63L68 11V18L63 23H49L45 27V38H69" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
         </svg>
       </aside>
     </div>
@@ -883,7 +874,7 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20261226-01"></script>
+  <script type="module" src="js/app.js?v=20261226-02"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 15-28) -->
   <script src="js/seasonal/christmas-loader.js?v=20261225-10" defer></script>
   <!-- Cloudflare Web Analytics -->
