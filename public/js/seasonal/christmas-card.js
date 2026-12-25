@@ -405,7 +405,14 @@
       const phrase = WISH_PHRASES[phraseIdx % WISH_PHRASES.length];
       const bus = audioCtx.createGain();
       bus.gain.setValueAtTime(1.0, audioCtx.currentTime);
-      bus.connect(audioCtx.destination);
+      const limiter = audioCtx.createDynamicsCompressor();
+      limiter.threshold.setValueAtTime(-6, audioCtx.currentTime);
+      limiter.knee.setValueAtTime(10, audioCtx.currentTime);
+      limiter.ratio.setValueAtTime(8, audioCtx.currentTime);
+      limiter.attack.setValueAtTime(0.003, audioCtx.currentTime);
+      limiter.release.setValueAtTime(0.08, audioCtx.currentTime);
+      bus.connect(limiter);
+      limiter.connect(audioCtx.destination);
       const oscList = [];
       activePhraseBus = bus;
       activePhraseOscs = oscList;
@@ -417,9 +424,9 @@
         const freq = entry[1];
         const dur = entry[2];
         const harmony = entry[3];
-        scheduleCelestaTone(bus, start, freq, dur, 0.072, oscList);
+        scheduleCelestaTone(bus, start, freq, dur, 0.21, oscList);
         if (harmony && harmony.length) {
-          const harmGain = harmony.length > 2 ? 0.024 : 0.032;
+          const harmGain = harmony.length > 2 ? 0.065 : 0.088;
           for (let h = 0; h < harmony.length; h++) {
             scheduleCelestaTone(bus, start, harmony[h], dur + 0.14, harmGain, oscList);
           }
