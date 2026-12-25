@@ -82,10 +82,11 @@ check("exact-sub removed from js", !APP.includes("downloadsExactSub"), true);
 
 // ---- D. respect twin HUD cards (no left vertical bar, sharp decorated frames) ----
 const rb = slice(CSS, ".spotlight-respect-banner {", ".section-title-wrap {");
+const rbFrame = slice(CSS, ".spotlight-respect-banner {", ".respect-tag {");
 check("respect block found", rb.length > 400, true);
-check("respect sharp frame", rb.includes("border-radius: 0 !important"), true);
-check("respect no rounded leftovers", radiusFree(rb).length, 0);
-check("respect tag square", rb.includes(".respect-tag {") && rb.includes("border-radius: 0 !important"), true);
+check("respect sharp frame", rbFrame.includes("border-radius: 0 !important"), true);
+check("respect frame no rounded leftovers", radiusFree(rbFrame).length, 0);
+check("respect tag refined rounded pill (no square dot, no 38px corner bars)", rb.includes(".respect-tag {") && rb.includes("border-radius: 999px;") && rb.includes("border-radius: 50%;") && !CSS.includes("38px 2px") && !CSS.includes("border-left: 2.5px solid #10b981"), true);
 check("respect left vertical blue bar removed", !HTML.includes("respect-accent-line") && !rb.includes(".respect-accent-line"), true);
 check("respect Schale decorative layers & paint containment", rb.includes("contain: layout paint style;") && rb.includes(".spotlight-respect-banner::before") && rb.includes(".spotlight-respect-banner::after") && rb.includes(".notice-card-watermark"), true);
 check("respect twin side cards in HTML (credit left, AI right)", HTML.includes("notice-card-credit") && HTML.includes("notice-card-ai") && HTML.indexOf("notice-card-credit") < HTML.indexOf("creator-news-banner") && HTML.indexOf("creator-news-banner") < HTML.indexOf("notice-card-ai"), true);
@@ -190,7 +191,7 @@ check("notices row tri-panel on desktop (Credit Left | Green X Center | AI Right
 check("NEW badge continuously flashes green light", CSS.includes("@keyframes creatorNewBadgeGlow") && CSS.includes("animation: creatorNewBadgeGlow") && /\.creator-news-badge::after\s*\{[\s\S]*?will-change:\s*opacity/.test(CSS), true);
 check("hero unofficial subtle blue text only", CSS.includes(".hero-unofficial {") && !CSS.includes("@keyframes unofficialShimmer") && APP.includes("function formatHeroTitle(") && HTML.includes('class="hero-unofficial"'), true);
 check("official disclaimer expanded cleanly", APP.includes("任何官方知识产权") && APP.includes("unofficial fan-made derivatives crafted by community artists"), true);
-check("version 20261225-09 with ES modulepreload", HTML.includes("style.css?v=20261225-09") && HTML.includes('type="module" src="js/app.js?v=20261225-09"') && HTML.includes('rel="modulepreload" href="js/modules/i18n.js?v=20261225-09"') && HTML.includes('rel="modulepreload" href="js/modules/telemetry.js?v=20261225-09"'), true);
+check("version 20261226-01 with ES modulepreload", HTML.includes("style.css?v=20261226-01") && HTML.includes('type="module" src="js/app.js?v=20261226-01"') && HTML.includes('rel="modulepreload" href="js/modules/i18n.js?v=20261226-01"') && HTML.includes('rel="modulepreload" href="js/modules/telemetry.js?v=20261226-01"'), true);
 check("CTA omits awkward plus glyph, hides handle on mobile, caps tablet width", !HTML.includes("creator-cta-plus") && CSS.includes("max-width: min(560px, 100%)") && CSS.includes("width: fit-content;") && /@media \(max-width: 679px\)[\s\S]*?\.creator-news-handle \{\s*display: none;\s*\}/.test(CSS.replace(/\r\n/g, "\n")), true);
 check("X copy renders official X glyph SVG and omits 与差分更新", HTML.includes('class="x-brand-glyph"') && HTML.includes("@RMorXS") && APP.includes("function formatXBrandHtml(") && !HTML.includes("与差分更新") && !APP.includes("与差分更新") && !APP.includes("與差分更新"), true);
 check("telemetry error/warn dots flash asynchronously", CSS.includes(".hud-dot.is-db.is-error") && CSS.includes("animation-delay: 0.13s;") && CSS.includes("animation-delay: 0.21s;") && !CSS.includes("dotFlashFast 0.32s ease-in-out infinite !important"), true);

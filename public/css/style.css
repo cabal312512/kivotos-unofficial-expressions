@@ -1686,28 +1686,20 @@ body {
       rgba(0, 174, 239, 0.16) 0 3px,
       transparent 3px 6px
     ),
-    linear-gradient(90deg, rgba(0, 174, 239, 0.62) 0%, rgba(18, 138, 250, 0.16) 100%),
-    linear-gradient(90deg, rgba(18, 138, 250, 0.16) 0%, rgba(0, 174, 239, 0.62) 100%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 32%),
     radial-gradient(rgba(18, 138, 250, 0.14) 0.75px, transparent 0.75px),
     linear-gradient(135deg, rgba(243, 249, 255, 0.96) 0%, rgba(255, 255, 255, 0.99) 50%, rgba(234, 245, 255, 0.95) 100%);
   background-size:
     56px 5px,
-    38px 2px,
-    38px 2px,
     100% 100%,
     11px 11px,
     100% 100%;
   background-position:
     bottom 4px left 12px,
-    top 0 left 16px,
-    bottom 0 right 16px,
     0 0,
     0 0,
     0 0;
   background-repeat:
-    no-repeat,
-    no-repeat,
     no-repeat,
     no-repeat,
     repeat,
@@ -1775,28 +1767,31 @@ body {
 .respect-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 1px 6px;
-  border-radius: 0 !important;
-  background: linear-gradient(135deg, #0ea5e9 0%, #128afa 100%);
-  border: 0;
+  gap: 5px;
+  padding: 1.5px 8px 1.5px 6.5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2cb9f8 0%, #1292f4 56%, #0b7be0 100%);
+  border: 1px solid rgba(125, 211, 252, 0.56);
   color: #ffffff;
   font-size: 0.59rem;
   font-weight: 800;
-  line-height: 1.5;
-  letter-spacing: 0.08em;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 2px 6px -2px rgba(18, 138, 250, 0.42);
   user-select: none;
   flex-shrink: 0;
 }
 
 .respect-tag::before {
   content: "";
-  width: 3px;
-  height: 3px;
-  border-radius: 0;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
   background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.26);
 }
 
 .notice-hud-code {
@@ -3098,28 +3093,20 @@ body {
       rgba(16, 185, 129, 0.16) 0 3px,
       transparent 3px 6px
     ),
-    linear-gradient(90deg, rgba(16, 185, 129, 0.62) 0%, rgba(5, 150, 105, 0.16) 100%),
-    linear-gradient(90deg, rgba(5, 150, 105, 0.16) 0%, rgba(16, 185, 129, 0.62) 100%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 34%),
     radial-gradient(rgba(16, 185, 129, 0.14) 0.75px, transparent 0.75px),
     linear-gradient(135deg, rgba(242, 253, 248, 0.97) 0%, rgba(252, 255, 254, 0.99) 50%, rgba(220, 250, 236, 0.95) 100%);
   background-size:
     56px 5px,
-    38px 2px,
-    38px 2px,
     100% 100%,
     11px 11px,
     100% 100%;
   background-position:
     bottom 4px left 12px,
-    top 0 left 16px,
-    bottom 0 right 16px,
     0 0,
     0 0,
     0 0;
   background-repeat:
-    no-repeat,
-    no-repeat,
     no-repeat,
     no-repeat,
     repeat,
@@ -3374,17 +3361,41 @@ body {
 .creator-news-handle {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(16, 185, 129, 0.34);
-  border-left: 2.5px solid #10b981;
+  gap: 5px;
+  padding: 2px 8px 2px 6.5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.92) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 2px 6px -3px rgba(5, 150, 105, 0.24);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.59rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.025em;
   line-height: 1.35;
-  color: #059669;
+  color: #047857;
   white-space: nowrap;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.creator-news-handle::before {
+  content: "";
+  width: 4.5px;
+  height: 4.5px;
+  flex-shrink: 0;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.16);
+}
+
+.creator-news-banner:hover .creator-news-handle {
+  border-color: rgba(16, 185, 129, 0.58);
+  background: linear-gradient(180deg, #ffffff 0%, #e4f9ee 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 8px -3px rgba(5, 150, 105, 0.32);
 }
 
 .creator-news-cta {
@@ -3574,19 +3585,15 @@ body {
     border-bottom: 0;
     box-shadow: none;
     background-image:
-      linear-gradient(90deg, rgba(0, 174, 239, 0.62) 0%, rgba(18, 138, 250, 0.16) 100%),
       radial-gradient(rgba(18, 138, 250, 0.14) 0.75px, transparent 0.75px),
       linear-gradient(180deg, #f4faff 0%, #fcfdff 100%);
     background-size:
-      38px 2px,
       11px 11px,
       100% 100%;
     background-position:
-      top 0 left 16px,
       0 0,
       0 0;
     background-repeat:
-      no-repeat,
       repeat,
       no-repeat;
   }
@@ -3626,21 +3633,17 @@ body {
         rgba(0, 174, 239, 0.16) 0 3px,
         transparent 3px 6px
       ),
-      linear-gradient(90deg, rgba(18, 138, 250, 0.16) 0%, rgba(0, 174, 239, 0.62) 100%),
       radial-gradient(rgba(18, 138, 250, 0.14) 0.75px, transparent 0.75px),
       linear-gradient(180deg, #fcfdff 0%, #ebf5ff 100%);
     background-size:
       56px 5px,
-      38px 2px,
       11px 11px,
       100% 100%;
     background-position:
       bottom 4px left 12px,
-      bottom 0 right 16px,
       0 0,
       0 0;
     background-repeat:
-      no-repeat,
       no-repeat,
       repeat,
       no-repeat;
