@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261226-04` / `app.js?v=20261226-04` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
+- **线上版本**：核心 `style.css?v=20261226-05` / `app.js?v=20261226-05` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,298 张差分 / 145 角色 / 359 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-26 02:54 · 批次 79：注意卡 `01`/`02` 水印统一回归右下角 + 手机合并卡 `01` 上 `02` 下顺排（版本 `20261226-05`）
+- 完成了什么：① 移除 `.notice-card-ai .notice-card-watermark` 左上定位，使桌面与手机两张注意卡的 `01`、`02` 编号水印全部回归右下角；② 手机端（`<=699px`）合并注意卡调整顺序为 `01`（署名说明）在上、`02`（AI 说明）在下，同步切换顶部眉栏与四角 L 折角归属。
+- 关键文件：`public/css/style.css`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件全绿；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261226-05`），线上核心文件 SHA-256 逐字节一致。
 
 ## 2026-12-26 02:45 · 批次 78：绿卡手机端头像垂直居中、`NEW` 与对话框左对齐及标题去黑去粗（版本 `20261226-04`）
 - 完成了什么：① 手机端（`<=679px`）绿卡头像跨两行垂直居中（`grid-row: 1 / 3`），`NEW` + 标题行右移至第 2 列贴近对话框并与对话框左缘对齐，紧凑微调 `NEW`/标题/右上键帽字号防止小屏挤压；② 全局优化 `.creator-news-title` 字重（`800 → 600` 消除英文假粗发黑）、字色（`#022c22 → #065f46`）与字距。

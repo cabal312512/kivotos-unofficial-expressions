@@ -1892,14 +1892,6 @@ body {
   pointer-events: none;
 }
 
-/* Place 02 diagonally opposite to 01 (top-left below header vs bottom-right) */
-.notice-card-ai .notice-card-watermark {
-  right: auto;
-  bottom: auto;
-  left: 10px;
-  top: 37px;
-}
-
 @media (max-width: 768px) {
   .spotlight-respect-banner {
     padding: 8px 11px 10px;
@@ -1921,11 +1913,6 @@ body {
     width: 44px;
     height: 26px;
     opacity: 0.11;
-  }
-
-  .notice-card-ai .notice-card-watermark {
-    left: 9px;
-    top: 36px;
   }
 }
 
@@ -3762,26 +3749,26 @@ body {
   order: 1;
 }
 
-.notices-dock-row .notice-card-ai {
+.notices-dock-row .notice-card-credit {
   order: 2;
 }
 
-.notices-dock-row .notice-card-credit {
+.notices-dock-row .notice-card-ai {
   order: 3;
 }
 
-/* Mobile (<= 699px): Merge the two blue notice cards seamlessly into ONE unified Schale HUD card */
+/* Mobile (<= 699px): Merge the two blue notice cards seamlessly into ONE unified Schale HUD card (01 top, 02 bottom) */
 @media (max-width: 699px) {
   .notices-dock-row {
     gap: 0;
   }
 
-  .notices-dock-row .notice-card-ai {
+  .notices-dock-row .notice-card-credit {
     margin-top: 9px;
     padding: 8px 11px 8px;
     border-bottom: 1px solid rgba(14, 165, 233, 0.22);
     box-shadow: none;
-    /* Mobile merged card: clean sky-blue header band + pure porcelain surface (no diagonal lines) */
+    /* Mobile merged card upper half (01): clean sky-blue header band + pure porcelain surface */
     background-image:
       linear-gradient(
         180deg,
@@ -3794,7 +3781,7 @@ body {
       linear-gradient(180deg, #ffffff 0%, #f8fcff 100%);
   }
 
-  .notices-dock-row .notice-card-ai::before {
+  .notices-dock-row .notice-card-credit::before {
     background-image:
       linear-gradient(#00aeef, #00aeef),
       linear-gradient(#00aeef, #00aeef),
@@ -3808,20 +3795,20 @@ body {
       top right, top right;
   }
 
-  .notices-dock-row .notice-card-ai .notice-hud-code,
-  .notices-dock-row .notice-card-credit .notice-card-head {
+  .notices-dock-row .notice-card-credit .notice-hud-code,
+  .notices-dock-row .notice-card-ai .notice-card-head {
     display: none;
   }
 
-  .notices-dock-row .notice-card-credit {
+  .notices-dock-row .notice-card-ai {
     padding: 8px 11px 10px;
     border-top: 0;
     box-shadow: none;
-    /* Mobile merged card lower half: clean porcelain-ice surface (no diagonal lines) */
+    /* Mobile merged card lower half (02): clean porcelain-ice surface (no diagonal lines) */
     background-image: linear-gradient(180deg, #f8fcff 0%, #eef6ff 100%);
   }
 
-  .notices-dock-row .notice-card-credit::before {
+  .notices-dock-row .notice-card-ai::before {
     background-image:
       linear-gradient(#128afa, #128afa),
       linear-gradient(#128afa, #128afa),
@@ -3835,7 +3822,7 @@ body {
       bottom right, bottom right;
   }
 
-  .notices-dock-row .notice-card-credit .respect-text {
+  .notices-dock-row .notice-card-ai .respect-text {
     padding-top: 0;
     border-top: 0;
   }
