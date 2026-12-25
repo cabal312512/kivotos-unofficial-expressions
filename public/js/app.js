@@ -16,16 +16,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261225-05";
+} from "./modules/i18n.js?v=20261225-06";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261225-05";
+} from "./modules/telemetry.js?v=20261225-06";
 
-const MODULE_VER = "20261225-05";
+const MODULE_VER = "20261225-06";
 
 (() => {
   "use strict";
@@ -193,7 +193,8 @@ const MODULE_VER = "20261225-05";
       (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) ||
       (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) ||
       (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden")) ||
-      (els.downloadConfirmModal && !els.downloadConfirmModal.classList.contains("hidden"))
+      (els.downloadConfirmModal && !els.downloadConfirmModal.classList.contains("hidden")) ||
+      (window.KivotosChristmasCard && window.KivotosChristmasCard.isOpen && window.KivotosChristmasCard.isOpen())
     );
   }
 

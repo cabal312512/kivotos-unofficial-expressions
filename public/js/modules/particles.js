@@ -192,6 +192,7 @@ export function initParticles({
   }
 
   document.addEventListener("visibilitychange", syncParticleLoop);
+  window.addEventListener("kivotos:xmas-card-closed", syncParticleLoop);
   reducedMotionMq.addEventListener?.("change", syncParticleLoop);
   if (typeof onScrollIdle === "function") onScrollIdle(syncParticleLoop);
   if (typeof MutationObserver !== "undefined" && Array.isArray(modalNodes)) {

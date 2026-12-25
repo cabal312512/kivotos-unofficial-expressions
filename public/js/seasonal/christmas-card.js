@@ -246,7 +246,19 @@
     typeof navigator !== "undefined" &&
     typeof navigator.hardwareConcurrency === "number" &&
     navigator.hardwareConcurrency <= 4;
-  const FX_IDLE_FRAME_MS = IS_LOW_CPU_CARD || IS_MOBILE_CARD ? 32 : 16;
+  // Only force software 2D on standalone Android Chrome (avoids Chrome Android 60Hz Accelerated 2D stall).
+  // On desktop, hardware 2D canvas drops main-thread Paint from ~170ms/s down to <1ms/s.
+  const USE_SOFT_2D_CARD = (() => {
+    try {
+      const ua = navigator.userAgent || "";
+      return /Android/i.test(ua) && /Chrome\/\d+/i.test(ua) && !/;\s*wv\)/i.test(ua) && !/Firefox|FxiOS/i.test(ua);
+    } catch (_) {
+      return false;
+    }
+  })();
+  const CANVAS_CTX_OPTS = USE_SOFT_2D_CARD ? { alpha: true, willReadFrequently: true } : { alpha: true };
+  // Calm 30fps at rest (silky smooth for gentle snow & slow blooms), boosting to 60fps during interactive shakes/sparks
+  const FX_IDLE_FRAME_MS = 32;
   const FX_ACTIVE_FRAME_MS = IS_LOW_CPU_CARD ? 24 : 16;
   let pointerX = -999;
   let pointerY = -999;
@@ -770,11 +782,15 @@
         color: #0ea5e9;
         opacity: 0.46;
         pointer-events: none;
-        animation: xmasSlowSpin 24s linear infinite;
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       }
-      @keyframes xmasSlowSpin {
-        from { transform: rotate(0deg); }
-        to { transform: rotate(360deg); }
+      .xmas-card-avatar-btn:hover .xmas-avatar-orbit {
+        transform: rotate(45deg);
+        opacity: 0.72;
+      }
+      .xmas-card-avatar-btn.is-booping .xmas-avatar-orbit {
+        transform: rotate(90deg);
+        opacity: 0.85;
       }
       .xmas-avatar-ring {
         position: relative;
@@ -837,7 +853,6 @@
         display: block;
         width: 100%;
         transform-origin: 64% 66%;
-        animation: xmasHatWiggle 4.4s ease-in-out 1.4s infinite;
       }
       .xmas-card-hat-img {
         display: block;
@@ -1029,7 +1044,7 @@
         z-index: 2;
       }
 
-      /* Subtle inner periodic gloss */
+      /* Single crisp entrance optical sheen (no infinite 144Hz pseudo-element compositing loop) */
       .xmas-speech-bubble-gloss {
         position: absolute;
         inset: 0;
@@ -1048,11 +1063,11 @@
           transparent 68%
         );
         transform: translate3d(-135%, 0, 0);
-        animation: xmasBubbleGloss 6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s infinite;
+        animation: xmasBubbleGloss 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.42s 1 forwards;
       }
       @keyframes xmasBubbleGloss {
         0% { transform: translate3d(-135%, 0, 0); }
-        15%, 100% { transform: translate3d(140%, 0, 0); }
+        100% { transform: translate3d(140%, 0, 0); }
       }
 
       /* Crisp, light-weight greeting text (zero chunky bold weight) */
@@ -1649,7 +1664,7 @@
       const c = document.createElement("canvas");
       c.width = 64;
       c.height = 64;
-      const gctx = c.getContext("2d", { alpha: true, willReadFrequently: true });
+      const gctx = c.getContext("2d", CANVAS_CTX_OPTS);
       if (gctx) {
         const g = gctx.createRadialGradient(32, 32, 1, 32, 32, 31);
         g.addColorStop(0, innerColor);
@@ -1670,7 +1685,7 @@
       const c = document.createElement("canvas");
       c.width = 16;
       c.height = 16;
-      const g = c.getContext("2d", { alpha: true, willReadFrequently: true });
+      const g = c.getContext("2d", CANVAS_CTX_OPTS);
       if (g) {
         g.fillStyle = color;
         g.beginPath();
@@ -1683,7 +1698,7 @@
       const c = document.createElement("canvas");
       c.width = 20;
       c.height = 20;
-      const g = c.getContext("2d", { alpha: true, willReadFrequently: true });
+      const g = c.getContext("2d", CANVAS_CTX_OPTS);
       if (g) {
         g.fillStyle = color;
         drawFourPointStar(g, 10, 10, 8.8);
@@ -1919,7 +1934,7 @@
   }
 
   function startFxLoop() {
-    if (!fxCanvas) return;
+    if (!openState || !fxCanvas) return;
     resizeFxCanvas();
     const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -2264,9 +2279,37 @@
     if (closeTimer) window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => {
       closeTimer = 0;
-      if (overlayEl) {
-        overlayEl.classList.add("hidden");
-        overlayEl.classList.remove("is-closing");
+      // Thoroughly destroy modal DOM, GPU canvas textures, sprites, observer & injected <style>
+      // so zero residual layers, listeners, or memory remain once the greeting card closes.
+      if (langObserver) {
+        langObserver.disconnect();
+        langObserver = null;
+      }
+      if (fxCanvas) {
+        fxCanvas.width = 0;
+        fxCanvas.height = 0;
+      }
+      if (globeCanvas) {
+        globeCanvas.width = 0;
+        globeCanvas.height = 0;
+      }
+      fxCanvas = null;
+      fxCtx = null;
+      globeCanvas = null;
+      globeCtx = null;
+      fxW = 0;
+      fxH = 0;
+      fxParticles = [];
+      globeMotes = [];
+      bloomSprites = null;
+      particleSprites = null;
+      if (overlayEl && overlayEl.parentNode) {
+        overlayEl.parentNode.removeChild(overlayEl);
+      }
+      overlayEl = null;
+      const styleEl = document.getElementById(STYLE_ID);
+      if (styleEl && styleEl.parentNode) {
+        styleEl.parentNode.removeChild(styleEl);
       }
       window.dispatchEvent(new CustomEvent("kivotos:xmas-card-closed"));
     }, 190);
@@ -2303,12 +2346,11 @@
         cardEl.addEventListener("pointermove", onCardPointerMove);
         cardEl.addEventListener("pointerleave", onCardPointerLeave);
       }
-      // Software-backed 2D contexts for these two tiny canvases (<0.2ms/frame):
-      // avoids spawning D3D11 DirectComposition/MPO hardware swapchain overlays inside a backdrop-filter + clip-path modal.
+      // Hardware-accelerated 2D contexts on desktop (<1ms/s Paint); software 2D only on standalone Android Chrome.
       fxCanvas = overlayEl.querySelector(".xmas-card-fx-canvas");
-      fxCtx = fxCanvas ? fxCanvas.getContext("2d", { alpha: true, willReadFrequently: true }) : null;
+      fxCtx = fxCanvas ? fxCanvas.getContext("2d", CANVAS_CTX_OPTS) : null;
       globeCanvas = overlayEl.querySelector(".xmas-globe-canvas");
-      globeCtx = globeCanvas ? globeCanvas.getContext("2d", { alpha: true, willReadFrequently: true }) : null;
+      globeCtx = globeCanvas ? globeCanvas.getContext("2d", CANVAS_CTX_OPTS) : null;
       document.body.appendChild(overlayEl);
 
       if (typeof MutationObserver !== "undefined" && !langObserver) {
