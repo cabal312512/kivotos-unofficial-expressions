@@ -27,7 +27,7 @@
     // Mobile haptic feedback on item pop (32ms crisp tap for Android motors; safe no-op on iOS Safari)
     hapticPopMs: 32,
     hapticCooldownMs: 55,
-    // On Dec 25, launch snowfall smoothly after the user closes the entry greeting card
+    // On Dec 25–26, launch snowfall smoothly after the user closes the entry greeting card
     christmasDayPostCardDelayMs: 900,
   };
 
@@ -48,7 +48,7 @@
       if (d === "1" || d === "true") return true;
     } catch (_) {}
     const dt = now || new Date();
-    return dt.getMonth() === 11 && dt.getDate() === 25;
+    return dt.getMonth() === 11 && (dt.getDate() === 25 || dt.getDate() === 26);
   }
 
   function shouldAutoStart(now) {
@@ -1138,7 +1138,7 @@
       mountGreenCardHat();
     }
     if (!shouldAutoStart(now)) return;
-    // On Dec 25, if the greeting card modal opens on entry, launch snowfall smoothly ~0.9s after the user closes it.
+    // On Dec 25–26, if the greeting card modal opens on entry, launch snowfall smoothly ~0.9s after the user closes it.
     if (isChristmasDay(now) && window.KivotosChristmasCard && window.KivotosChristmasCard.isOpen && window.KivotosChristmasCard.isOpen()) {
       window.addEventListener(
         "kivotos:xmas-card-closed",

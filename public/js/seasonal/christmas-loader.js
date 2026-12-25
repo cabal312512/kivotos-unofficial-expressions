@@ -1,7 +1,7 @@
 /* Date-gated seasonal loader: skips fetching ~86 KB of Christmas scripts outside Dec 1–28. */
 (() => {
   "use strict";
-  const VER = "20261225-06";
+  const VER = "20261225-07";
   function getQueryFlags() {
     try {
       const qs = new URLSearchParams(window.location.search);
@@ -20,7 +20,7 @@
     if (q.xmas === "25" || q.xmas === "day" || q.xmas === "card" || q.xmasday === "1" || q.xmasday === "true") {
       return true;
     }
-    return now.getMonth() === 11 && now.getDate() === 25;
+    return now.getMonth() === 11 && (now.getDate() === 25 || now.getDate() === 26);
   }
 
   function shouldLoad(now) {

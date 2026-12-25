@@ -1,5 +1,5 @@
 /* Kivotos Seasonal Module — Dec 25 Translucent 3-Band Interactive Christmas Modal
- * Loaded exclusively on December 25 (or via ?xmas=25 / ?xmasday=1 preview).
+ * Loaded exclusively on December 25–26 (or via ?xmas=25 / ?xmasday=1 preview).
  * Architecture:
  *   - Compact 3-band translucent blue-and-white chamfered HUD modal (tinted textured header + ultra-sheer
  *     middle stage + compact tinted textured footer) refracting the live page underneath.
@@ -274,7 +274,7 @@
       if (d === "1" || d === "true") return true;
     } catch (_) {}
     const dt = now || new Date();
-    return dt.getMonth() === 11 && dt.getDate() === 25;
+    return dt.getMonth() === 11 && (dt.getDate() === 25 || dt.getDate() === 26);
   }
 
   function normalizeLangCode(raw) {
