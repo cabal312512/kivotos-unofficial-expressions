@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261226-03` / `app.js?v=20261226-03` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
+- **线上版本**：核心 `style.css?v=20261226-04` / `app.js?v=20261226-04` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,298 张差分 / 145 角色 / 359 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-26 02:45 · 批次 78：绿卡手机端头像垂直居中、`NEW` 与对话框左对齐及标题去黑去粗（版本 `20261226-04`）
+- 完成了什么：① 手机端（`<=679px`）绿卡头像跨两行垂直居中（`grid-row: 1 / 3`），`NEW` + 标题行右移至第 2 列贴近对话框并与对话框左缘对齐，紧凑微调 `NEW`/标题/右上键帽字号防止小屏挤压；② 全局优化 `.creator-news-title` 字重（`800 → 600` 消除英文假粗发黑）、字色（`#022c22 → #065f46`）与字距。
+- 关键文件：`public/css/style.css`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件全绿；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261226-04`），线上核心文件 SHA-256 逐字节一致。
 
 ## 2026-12-26 02:30 · 批次 77：全量细节自检修复（圣诞帽悬停同步 + 按钮扫光对比度 + 箭头位移优先级）+ 12.26 极简更新日志（版本 `20261226-03` / 圣诞 `20261226-01`）
 - 完成了什么：① 修复绿卡头像圣诞帽 `.xmas-green-hat` 在卡片悬停时仍残留 `translateY(-2px) scale(1.06)` 导致与新头像 `scale(1.04)` 错位 2px 的问题，现严格同步 `scale(1.04)`；② 微调关注键帽 `::before` 棱镜扫光白色峰值（`0.78 → 0.58`）保障悬停实心绿底白字对比度，并修正桌面端悬停按钮箭头位移（`2px → 3px`）；③ 新增 6 语极简 `2026-12-26` 更新日志（「改动了一点外观。」）并同步 `LATEST_CHANGELOG_META` 与首屏兜底日期 `12.26`。
