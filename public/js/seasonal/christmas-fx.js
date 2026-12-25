@@ -2,16 +2,29 @@
  * Completely isolated from app.js & style.css. Safe to remove by deleting public/js/seasonal/
  * and the <script defer> lines in public/index.html.
  *
- * Active window (local date, inclusive): 12-01 ~ 12-28
- * Query overrides for preview: ?xmas=1 (force on), ?xmas=0 (force off)
+ * Active window (local date, inclusive): 12-15 ~ 12-28
+ * Query overrides for preview: ?xmas=1 (preview on), ?xmas=force (bypass 1-day mute), ?xmas=0 (force off)
  */
 (() => {
   "use strict";
 
+  const MUTE_STORAGE_KEY = "kivotos_xmas_fx_mute_until";
+  const MUTE_DURATION_MS = 24 * 60 * 60 * 1000;
+  const MUTE_BTN_ID = "xmas-snow-mute-btn";
+  const MUTE_STYLE_ID = "xmas-snow-mute-style";
+  const MUTE_LABELS = {
+    zh_cn: "关闭今日飘雪动画",
+    zh_tw: "關閉今日飄雪動畫",
+    en: "Hide snow animation for 24h",
+    jp: "今日の雪エフェクトをオフ",
+    kr: "오늘 눈 효과 끄기",
+    id: "Matikan efek salju hari ini",
+  };
+
   const CONFIG = {
-    // Active Christmas window (local date, inclusive): Dec 1 – Dec 28
+    // Active Christmas window (local date, inclusive): Dec 15 – Dec 28
     startMonth: 12,
-    startDay: 1,
+    startDay: 15,
     endMonth: 12,
     endDay: 28,
     // 3-phase choreography (starts 6s after site entry; long gentle snow-only ramp from off-screen top before stickers enter)
@@ -51,15 +64,48 @@
     return dt.getMonth() === 11 && (dt.getDate() === 25 || dt.getDate() === 26);
   }
 
+  function isMuted() {
+    try {
+      const raw = window.localStorage.getItem(MUTE_STORAGE_KEY);
+      if (!raw) return false;
+      const until = Number(raw);
+      if (!Number.isFinite(until) || Date.now() >= until) {
+        window.localStorage.removeItem(MUTE_STORAGE_KEY);
+        return false;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function muteForOneDay() {
+    const until = Date.now() + MUTE_DURATION_MS;
+    try {
+      window.localStorage.setItem(MUTE_STORAGE_KEY, String(until));
+    } catch (_) {}
+    return until;
+  }
+
+  function clearMute() {
+    try {
+      window.localStorage.removeItem(MUTE_STORAGE_KEY);
+    } catch (_) {}
+  }
+
   function shouldAutoStart(now) {
     try {
       const qs = new URLSearchParams(window.location.search);
       const p = (qs.get("xmas") || "").toLowerCase();
       if (p === "0" || p === "false" || p === "off") return false;
+      if (p === "force") return true;
+      if (isMuted()) return false;
       if (p === "1" || p === "true" || p === "25" || p === "day" || p === "card") return true;
       const d = (qs.get("xmasday") || "").toLowerCase();
       if (d === "1" || d === "true") return true;
-    } catch (_) {}
+    } catch (_) {
+      if (isMuted()) return false;
+    }
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return false;
@@ -491,8 +537,9 @@
   }
 
   function onPointerDown(e) {
-    if (!running || !items.length || isModalOpen()) return;
+    if (!running || muteDismissing || !items.length || isModalOpen()) return;
     if (typeof e.button === "number" && e.button !== 0) return;
+    if (e.target && typeof e.target.closest === "function" && e.target.closest("#" + MUTE_BTN_ID)) return;
 
     const px = e.clientX;
     const py = e.clientY;
@@ -878,11 +925,424 @@
     }
   }
 
+  let muteBtn = null;
+  let muteStyleEl = null;
+  let muteCdnResizeObs = null;
+  let muteLangObs = null;
+  let muteDismissing = false;
+  let muteDismissTimer = 0;
+  let muteRemoveTimer = 0;
+
+  function detectMuteLang() {
+    const raw = (document.documentElement.getAttribute("lang") || navigator.language || "en")
+      .trim()
+      .toLowerCase()
+      .replace(/_/g, "-");
+    if (raw === "zh-tw" || raw === "zh-hk" || raw === "zh-mo" || raw.startsWith("zh-hant")) return "zh_tw";
+    if (raw.startsWith("zh")) return "zh_cn";
+    if (raw === "jp" || raw.startsWith("ja")) return "jp";
+    if (raw === "kr" || raw.startsWith("ko")) return "kr";
+    if (raw === "id" || raw.startsWith("id-") || raw === "in" || raw.startsWith("in-")) return "id";
+    return "en";
+  }
+
+  function syncMuteButtonLabel() {
+    if (!muteBtn) return;
+    const text = MUTE_LABELS[detectMuteLang()] || MUTE_LABELS.en;
+    muteBtn.setAttribute("aria-label", text);
+    muteBtn.setAttribute("title", text);
+  }
+
+  function syncMuteBtnMobileOffset() {
+    if (!muteBtn) return;
+    const cdnBtn = document.getElementById("cdn-trigger-btn");
+    if (!cdnBtn) return;
+    const w = cdnBtn.offsetWidth;
+    if (w > 0) {
+      muteBtn.style.setProperty("--xmas-cdn-w", w + "px");
+    }
+  }
+
+  function injectMuteStyles() {
+    if (document.getElementById(MUTE_STYLE_ID)) {
+      muteStyleEl = document.getElementById(MUTE_STYLE_ID);
+      return;
+    }
+    const style = document.createElement("style");
+    style.id = MUTE_STYLE_ID;
+    style.textContent = `
+      .xmas-snow-mute-btn {
+        position: relative;
+        flex: 0 0 auto;
+        margin-right: auto;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 1px solid rgba(56, 166, 244, 0.36);
+        border-radius: 9px;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 247, 255, 0.9) 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.96),
+          0 2px 7px -2px rgba(14, 165, 233, 0.24);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        overflow: hidden;
+        color: #0ea5e9;
+        -webkit-tap-highlight-color: transparent;
+        animation: xmasMuteEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        transition:
+          transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+          border-color 0.2s ease,
+          box-shadow 0.22s ease,
+          background 0.2s ease,
+          opacity 0.26s ease;
+      }
+
+      /* One-shot porcelain frost sheen on entrance (0 idle GPU cost) */
+      .xmas-snow-mute-btn::before {
+        content: "";
+        position: absolute;
+        inset: -2px;
+        pointer-events: none;
+        background: linear-gradient(
+          118deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.88) 48%,
+          rgba(125, 211, 252, 0.28) 54%,
+          transparent 70%
+        );
+        transform: translate3d(-130%, 0, 0);
+        animation: xmasMuteSheen 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.1s 1 both;
+      }
+
+      /* Frost burst ring on click-dismiss */
+      .xmas-snow-mute-btn::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        border: 1.5px solid rgba(0, 174, 239, 0.72);
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.86);
+      }
+
+      .xmas-snow-mute-btn svg {
+        width: 19px;
+        height: 19px;
+        display: block;
+        overflow: visible;
+      }
+
+      .xmas-mute-flake {
+        transform-origin: 12px 12px;
+        animation: xmasMuteFlakeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+        transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+      }
+
+      .xmas-mute-slash-bg,
+      .xmas-mute-slash {
+        stroke-dasharray: 24;
+        stroke-dashoffset: 0;
+        animation: xmasMuteSlashDraw 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+        transition: stroke 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+        transform-origin: 12px 12px;
+      }
+
+      .xmas-snow-mute-btn:hover {
+        transform: translateY(-1px);
+        border-color: rgba(0, 174, 239, 0.72);
+        background: linear-gradient(155deg, #ffffff 0%, #e4f5ff 100%);
+        box-shadow:
+          inset 0 1px 0 #ffffff,
+          0 4px 12px -2px rgba(0, 174, 239, 0.36);
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-mute-flake {
+        transform: rotate(30deg) scale(0.96);
+        opacity: 0.74;
+      }
+
+      .xmas-snow-mute-btn:hover .xmas-mute-slash {
+        stroke: #0077cc;
+        transform: scale(1.04);
+      }
+
+      .xmas-snow-mute-btn:active {
+        transform: scale(0.9);
+      }
+
+      .xmas-snow-mute-btn:focus-visible {
+        outline: 2px solid #00aeef;
+        outline-offset: 2px;
+      }
+
+      .xmas-snow-mute-btn.is-dismissing {
+        pointer-events: none;
+        overflow: visible;
+        animation: xmasMuteDismiss 0.34s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      }
+
+      .xmas-snow-mute-btn.is-dismissing::after {
+        animation: xmasMuteRing 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .xmas-snow-mute-btn.is-dismissing .xmas-mute-flake {
+        transform: rotate(65deg) scale(0.45);
+        opacity: 0;
+      }
+
+      .xmas-snow-mute-btn.is-exiting {
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(0.76);
+      }
+
+      @keyframes xmasMuteEnter {
+        0% {
+          opacity: 0;
+          transform: scale(0.68) translateY(-2px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      @keyframes xmasMuteFlakeIn {
+        0% {
+          opacity: 0.2;
+          transform: rotate(-38deg) scale(0.72);
+        }
+        100% {
+          opacity: 1;
+          transform: rotate(0deg) scale(1);
+        }
+      }
+
+      @keyframes xmasMuteSlashDraw {
+        0% {
+          stroke-dashoffset: 24;
+        }
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes xmasMuteSheen {
+        0% {
+          transform: translate3d(-130%, 0, 0);
+        }
+        100% {
+          transform: translate3d(130%, 0, 0);
+        }
+      }
+
+      @keyframes xmasMuteDismiss {
+        0% {
+          opacity: 1;
+          transform: scale(0.92);
+        }
+        40% {
+          opacity: 0.92;
+          transform: scale(1.04);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.64);
+        }
+      }
+
+      @keyframes xmasMuteRing {
+        0% {
+          opacity: 0.78;
+          transform: scale(0.88);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(1.48);
+        }
+      }
+
+      @media (min-width: 761px) and (max-width: 1200px) {
+        .xmas-snow-mute-btn {
+          width: 26px;
+          height: 26px;
+          border-radius: 8px;
+          margin-right: 0;
+        }
+        .xmas-snow-mute-btn svg {
+          width: 17px;
+          height: 17px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .xmas-snow-mute-btn {
+          grid-column: 1 / 4;
+          grid-row: 2;
+          justify-self: end;
+          margin-right: calc(var(--xmas-cdn-w, 138px) + 7px);
+          width: 30px;
+          height: 30px;
+          border-radius: 9px;
+          z-index: 2;
+        }
+        .xmas-snow-mute-btn:hover {
+          transform: none;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+    muteStyleEl = style;
+  }
+
+  function mountMuteButton() {
+    if (muteRemoveTimer) {
+      window.clearTimeout(muteRemoveTimer);
+      muteRemoveTimer = 0;
+    }
+    if (muteBtn && muteBtn.parentNode) {
+      muteBtn.classList.remove("is-dismissing", "is-exiting");
+      syncMuteBtnMobileOffset();
+      syncMuteButtonLabel();
+      return;
+    }
+    const navInner = document.querySelector(".top-nav .nav-inner");
+    const brandCluster = navInner && navInner.querySelector(".brand-cluster");
+    if (!navInner || !brandCluster) return;
+
+    injectMuteStyles();
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = MUTE_BTN_ID;
+    btn.className = "xmas-snow-mute-btn";
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+        '<g class="xmas-mute-flake" stroke="#0ea5e9" stroke-linecap="round" stroke-linejoin="round">' +
+          '<g stroke-width="1.45">' +
+            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
+            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
+          '</g>' +
+          '<g transform="rotate(60 12 12)" stroke-width="1.45">' +
+            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
+            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
+          '</g>' +
+          '<g transform="rotate(120 12 12)" stroke-width="1.45">' +
+            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
+            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
+          '</g>' +
+          '<g transform="rotate(180 12 12)" stroke-width="1.45">' +
+            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
+            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
+          '</g>' +
+          '<g transform="rotate(240 12 12)" stroke-width="1.45">' +
+            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
+            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
+          '</g>' +
+          '<g transform="rotate(300 12 12)" stroke-width="1.45">' +
+            '<line x1="12" y1="3.7" x2="12" y2="9.7" />' +
+            '<path d="M10.15 5.25 L12 6.85 L13.85 5.25" stroke-width="1.28" />' +
+          '</g>' +
+          '<polygon points="12,9.75 13.95,10.88 13.95,13.12 12,14.25 10.05,13.12 10.05,10.88" fill="#e0f4ff" stroke="#0284c7" stroke-width="1.22" />' +
+        '</g>' +
+        '<line class="xmas-mute-slash-bg" x1="4.4" y1="4.4" x2="19.6" y2="19.6" stroke="#f4faff" stroke-width="3.7" stroke-linecap="round" />' +
+        '<line class="xmas-mute-slash" x1="4.7" y1="4.7" x2="19.3" y2="19.3" stroke="#0369a1" stroke-width="1.9" stroke-linecap="round" />' +
+      '</svg>';
+
+    btn.addEventListener("click", dismissForOneDay);
+    brandCluster.insertAdjacentElement("afterend", btn);
+    muteBtn = btn;
+    syncMuteButtonLabel();
+    syncMuteBtnMobileOffset();
+
+    const cdnBtn = document.getElementById("cdn-trigger-btn");
+    if (cdnBtn && typeof ResizeObserver !== "undefined") {
+      muteCdnResizeObs = new ResizeObserver(syncMuteBtnMobileOffset);
+      muteCdnResizeObs.observe(cdnBtn);
+    }
+    if (typeof MutationObserver !== "undefined") {
+      muteLangObs = new MutationObserver(syncMuteButtonLabel);
+      muteLangObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+  }
+
+  function cleanupMuteDom() {
+    if (muteRemoveTimer) {
+      window.clearTimeout(muteRemoveTimer);
+      muteRemoveTimer = 0;
+    }
+    if (muteCdnResizeObs) {
+      muteCdnResizeObs.disconnect();
+      muteCdnResizeObs = null;
+    }
+    if (muteLangObs) {
+      muteLangObs.disconnect();
+      muteLangObs = null;
+    }
+    if (muteBtn) {
+      muteBtn.removeEventListener("click", dismissForOneDay);
+      if (muteBtn.parentNode) muteBtn.parentNode.removeChild(muteBtn);
+      muteBtn = null;
+    }
+    if (muteStyleEl && muteStyleEl.parentNode) {
+      muteStyleEl.parentNode.removeChild(muteStyleEl);
+      muteStyleEl = null;
+    }
+  }
+
+  function unmountMuteButton(animate) {
+    if (!muteBtn) {
+      cleanupMuteDom();
+      return;
+    }
+    if (!animate) {
+      cleanupMuteDom();
+      return;
+    }
+    if (!muteBtn.classList.contains("is-dismissing")) {
+      muteBtn.classList.add("is-exiting");
+    }
+    if (muteRemoveTimer) window.clearTimeout(muteRemoveTimer);
+    muteRemoveTimer = window.setTimeout(cleanupMuteDom, 340);
+  }
+
+  function dismissForOneDay(e) {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    if (muteDismissing) return;
+    muteDismissing = true;
+    muteForOneDay();
+    if (muteBtn) {
+      muteBtn.classList.add("is-dismissing");
+    }
+    if (window.KivotosChristmasSound) {
+      window.KivotosChristmasSound.cleanup();
+    }
+    if (canvas) {
+      canvas.style.transition = "opacity 0.42s ease-out";
+      canvas.style.opacity = "0";
+    }
+    muteDismissTimer = window.setTimeout(() => {
+      muteDismissTimer = 0;
+      stop();
+    }, 430);
+  }
+
   function start() {
     if (bootDelayTimer) {
       window.clearTimeout(bootDelayTimer);
       bootDelayTimer = 0;
     }
+    if (muteDismissTimer) {
+      window.clearTimeout(muteDismissTimer);
+      muteDismissTimer = 0;
+    }
+    muteDismissing = false;
     if (running) return;
     if (!window.KivotosChristmasSprites) return;
 
@@ -963,6 +1423,8 @@
       }
     }
 
+    mountMuteButton();
+
     if (!document.hidden && !isModalOpen()) {
       rafId = window.requestAnimationFrame(tick);
     }
@@ -973,6 +1435,13 @@
       window.clearTimeout(bootDelayTimer);
       bootDelayTimer = 0;
     }
+    if (muteDismissTimer) {
+      window.clearTimeout(muteDismissTimer);
+      muteDismissTimer = 0;
+    }
+    const wasDismissing = muteDismissing;
+    muteDismissing = false;
+    unmountMuteButton(!wasDismissing);
     running = false;
     cascadeActive = false;
     lastBeatFired = -1;
@@ -1052,8 +1521,12 @@
 
   window.KivotosChristmasFx = {
     CONFIG,
+    MUTE_STORAGE_KEY,
     isWithinChristmasWindow,
     isChristmasDay,
+    isMuted,
+    muteForOneDay,
+    clearMute,
     shouldAutoStart,
     start,
     stop,

@@ -1,7 +1,7 @@
-/* Date-gated seasonal loader: skips fetching ~86 KB of Christmas scripts outside Dec 1–28. */
+/* Date-gated seasonal loader: skips fetching ~86 KB of Christmas scripts outside Dec 15–28. */
 (() => {
   "use strict";
-  const VER = "20261225-07";
+  const VER = "20261225-08";
   function getQueryFlags() {
     try {
       const qs = new URLSearchParams(window.location.search);
@@ -30,7 +30,7 @@
       return true;
     }
     const mmdd = (now.getMonth() + 1) * 100 + now.getDate();
-    return mmdd >= 1201 && mmdd <= 1228;
+    return mmdd >= 1215 && mmdd <= 1228;
   }
 
   const now = new Date();

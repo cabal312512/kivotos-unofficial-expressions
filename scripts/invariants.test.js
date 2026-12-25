@@ -213,8 +213,8 @@ async function main() {
   );
   check("christmas-fx spawnItem ensures item sprites ready", xmasFx.includes("if (!ensureItemSpritesReady()) return;"), true);
   check("christmas-fx pauses rAF on modal overlay", xmasFx.includes("function syncModalRafState()"), true);
-  check("christmas-loader gates on Dec 1-28 and xmas query param",
-    xmasLoader.includes("mmdd >= 1201 && mmdd <= 1228") && xmasLoader.includes('get("xmas")'),
+  check("christmas-loader gates on Dec 15-28 and xmas query param",
+    xmasLoader.includes("mmdd >= 1215 && mmdd <= 1228") && xmasLoader.includes('get("xmas")'),
     true
   );
 
