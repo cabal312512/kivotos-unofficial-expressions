@@ -27,9 +27,7 @@
     // Mobile haptic feedback on item pop (32ms crisp tap for Android motors; safe no-op on iOS Safari)
     hapticPopMs: 32,
     hapticCooldownMs: 55,
-    // Christmas Day (Dec 25) special boost: 3x falling density + 5 staggered random chain bursts per pop
-    christmasDayMultiplier: 3,
-    christmasDayChainBursts: 5,
+    // On Dec 25, launch snowfall smoothly after the user closes the entry greeting card
     christmasDayPostCardDelayMs: 900,
   };
 
@@ -99,33 +97,27 @@
     const isMobile = w <= 1024 || coarse;
     const lowMem = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 3;
     const lowCpu = typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4;
-    const christmasDay = isChristmasDay(new Date());
-    const dayMult = christmasDay ? CONFIG.christmasDayMultiplier : 1;
 
     if (isMobile) {
       const lowTier = lowMem || lowCpu;
       const scale = lowTier ? 0.78 : 1;
       // Mobile-only tuning: larger crisp items (38-52px), ~25% slower fall than desktop,
-      // and Little's-Law matched cap/rate so items flow evenly without gaps (3x on Dec 25).
+      // and Little's-Law matched cap/rate so items flow evenly from 1.5s to 19.5s without gaps.
       return {
         isMobile: true,
         isLowTier: lowTier,
         useSoft2d: USE_SOFT_2D,
-        christmasDay,
-        dayMult,
-        maxSnow: Math.round(32 * scale * dayMult),
-        maxItems: Math.round(14 * scale * dayMult),
-        snowRate: 4.0 * scale * dayMult,
-        itemRate: 1.65 * scale * dayMult,
-        seedCount: Math.round(8 * scale * dayMult),
+        maxSnow: Math.round(32 * scale),
+        maxItems: Math.round(14 * scale),
+        snowRate: 4.0 * scale,
+        itemRate: 1.65 * scale,
+        seedCount: Math.round(8 * scale),
         snowSize: [10, 22],
         itemSize: [38, 52],
         snowVyBase: [30, 62],
         snowVyDepth: [20, 44],
         itemVy: [54, 120],
         burstCount: lowTier ? 9 : 12,
-        chainBurstParticles: lowTier ? 7 : 9,
-        maxBurstCap: lowTier ? 11 : 16,
         dprCap: lowTier ? 1.5 : 2.0,
         // 10.2ms caps 120Hz at exact 60fps (2:1) & 144Hz at 72fps to keep CPU/GPU upload light,
         // while staying 1:1 on both 90Hz (11.1ms) and 60Hz (16.7ms); low-tier stays capped ~30fps.
@@ -133,28 +125,24 @@
       };
     }
 
-    // Desktop: exact 7383f60 visual density, speed, rotation & rhythm (3x on Dec 25),
+    // Desktop: exact 7383f60 visual density, speed, rotation & rhythm,
     // paired with 2.0x DPR cap + time-based <=60-72fps pacing for cool, silent GPU load.
     const scale = lowCpu ? 0.78 : 1;
     return {
       isMobile: false,
       isLowTier: lowCpu,
       useSoft2d: false,
-      christmasDay,
-      dayMult,
-      maxSnow: Math.round(72 * scale * dayMult),
-      maxItems: Math.round(24 * scale * dayMult),
-      snowRate: 16.0 * scale * dayMult,
-      itemRate: 4.8 * scale * dayMult,
-      seedCount: Math.round(14 * scale * dayMult),
+      maxSnow: Math.round(72 * scale),
+      maxItems: Math.round(24 * scale),
+      snowRate: 16.0 * scale,
+      itemRate: 4.8 * scale,
+      seedCount: Math.round(14 * scale),
       snowSize: [12, 30],
       itemSize: [38, 54],
       snowVyBase: [40, 82],
       snowVyDepth: [28, 62],
       itemVy: [68, 168],
       burstCount: 22,
-      chainBurstParticles: 15,
-      maxBurstCap: 30,
       dprCap: 2.0,
       minFrameMs: 12.8,
     };
@@ -196,7 +184,6 @@
   const snow = [];
   const items = [];
   const bursts = [];
-  const pendingBursts = [];
 
   function isModalOpen() {
     if (!modalOverlays) return false;
@@ -258,7 +245,7 @@
   function pickUniformNonOverlappingX(minX, maxX, size) {
     // Pure uniform random across full width; only retries if literally overlapping an item still entering at top
     let x = rand(minX, maxX);
-    const minDist = size * (budget && budget.christmasDay ? 0.62 : 0.85);
+    const minDist = size * 0.85;
     for (let attempt = 0; attempt < 4; attempt++) {
       let overlap = false;
       for (let i = 0; i < items.length; i++) {
@@ -297,8 +284,6 @@
   }
 
   function spawnBurst(x, y, palette, baseSize, customCount) {
-    const hardCap = (budget && budget.maxBurstCap) ? budget.maxBurstCap : 24;
-    if (bursts.length >= hardCap) bursts.shift();
     const particles = [];
     const count = customCount || budget.burstCount;
     for (let i = 0; i < count; i++) {
@@ -337,48 +322,6 @@
     ["#22c55e", "#facc15", "#ffffff", "#ef4444"],
     ["#f43f5e", "#f59e0b", "#38bdf8", "#ffffff"],
   ];
-
-  // Dec 25 special: popping any festive item launches 5 staggered random bursts across the viewport
-  function queueChristmasChainBursts(originX, originY, originSize, originPalette) {
-    if (!running || !budget || !budget.christmasDay || !viewW || !viewH) return;
-    const count = CONFIG.christmasDayChainBursts || 5;
-    const offsets = [0.068, 0.145, 0.228, 0.315, 0.405];
-    // Spread horizontally across 5 shuffled viewport bands so echoes blossom cleanly across the screen
-    const bands = [0, 1, 2, 3, 4];
-    for (let i = bands.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = bands[i];
-      bands[i] = bands[j];
-      bands[j] = tmp;
-    }
-    const maxPending = budget.isMobile ? 25 : 45;
-    for (let k = 0; k < count; k++) {
-      if (pendingBursts.length >= maxPending) pendingBursts.shift();
-      const b = bands[k % bands.length];
-      const xMin = 0.09 + b * 0.164;
-      const xMax = xMin + 0.145;
-      let bx = viewW * rand(xMin, xMax);
-      let by = viewH * rand(0.12, 0.78);
-      // Avoid piling directly on top of the clicked item's own explosion
-      if (Math.hypot(bx - originX, by - originY) < 68) {
-        by = originY > viewH * 0.45 ? viewH * rand(0.14, 0.36) : viewH * rand(0.56, 0.78);
-      }
-      const pal =
-        k === 0 && originPalette
-          ? originPalette
-          : FIREWORK_PALETTES[(fireworkCount + k) % FIREWORK_PALETTES.length];
-      const baseDelay = offsets[k] !== undefined ? offsets[k] : 0.08 * (k + 1);
-      pendingBursts.push({
-        // Countdown by frame dt (independent of elapsedSec clamping during opening/finale music)
-        delaySec: Math.max(0.035, baseDelay + rand(-0.016, 0.016)),
-        x: bx,
-        y: by,
-        palette: pal,
-        size: originSize * rand(0.84, 1.18),
-        particles: budget.chainBurstParticles,
-      });
-    }
-  }
 
   function spawnCelebrationFirework(kind) {
     if (!running || document.hidden || isScrolling || isModalOpen() || !viewW || !viewH) return;
@@ -562,9 +505,6 @@
         items.splice(i, 1);
         explodedCount += 1;
         spawnBurst(it.x, it.y, it.sprite.palette, it.size);
-        if (budget && budget.christmasDay) {
-          queueChristmasChainBursts(it.x, it.y, it.size, it.sprite.palette);
-        }
         triggerHapticPop(e);
         if (window.KivotosChristmasSound) {
           window.KivotosChristmasSound.playPop(it.sprite.id);
@@ -663,18 +603,16 @@
       itemMult = rampIn * rampOut;
     }
 
-    const snowCarryCap = 3 * (budget.dayMult || 1);
     if (snowMult > 0 && snow.length < budget.maxSnow) {
-      snowSpawnCarry = Math.min(snowCarryCap, snowSpawnCarry + clockDt * budget.snowRate * snowMult);
+      snowSpawnCarry = Math.min(3, snowSpawnCarry + clockDt * budget.snowRate * snowMult);
       while (snowSpawnCarry >= 1 && snow.length < budget.maxSnow) {
         snowSpawnCarry -= 1;
         spawnSnowflake();
       }
     }
 
-    const itemCarryCap = 2 * (budget.dayMult || 1);
     if (itemMult > 0 && items.length < budget.maxItems) {
-      itemSpawnCarry = Math.min(itemCarryCap, itemSpawnCarry + clockDt * budget.itemRate * itemMult);
+      itemSpawnCarry = Math.min(2, itemSpawnCarry + clockDt * budget.itemRate * itemMult);
       while (itemSpawnCarry >= 1 && items.length < budget.maxItems) {
         itemSpawnCarry -= 1;
         spawnItem();
@@ -704,8 +642,7 @@
       if (it.cascadePopAt && elapsedSec >= it.cascadePopAt) {
         items.splice(i, 1);
         fireworkCount += 1;
-        const cascadeRatio = items.length > 24 ? 0.52 : 0.72;
-        spawnBurst(it.x, it.y, it.sprite.palette, it.size * 1.04, Math.max(6, Math.round(budget.burstCount * cascadeRatio)));
+        spawnBurst(it.x, it.y, it.sprite.palette, it.size * 1.04, Math.max(7, Math.round(budget.burstCount * 0.72)));
         if (window.KivotosChristmasSound && window.KivotosChristmasSound.playCascadePop) {
           window.KivotosChristmasSound.playCascadePop();
         }
@@ -713,20 +650,6 @@
       }
       if (it.y > viewH + it.size + 16 || it.x < -it.size - 50 || it.x > viewW + it.size + 50) {
         items.splice(i, 1);
-      }
-    }
-
-    // Fire staggered Dec 25 chain bursts via independent dt countdown so they ALWAYS fire across all phases
-    // (including when elapsedSec is clamped during opening phrases / auto-concert finale or late fade tail)
-    if (pendingBursts.length) {
-      for (let i = pendingBursts.length - 1; i >= 0; i--) {
-        pendingBursts[i].delaySec -= dt;
-        if (pendingBursts[i].delaySec <= 0) {
-          const pb = pendingBursts[i];
-          pendingBursts.splice(i, 1);
-          fireworkCount += 1;
-          spawnBurst(pb.x, pb.y, pb.palette, pb.size, pb.particles);
-        }
       }
     }
 
@@ -948,7 +871,6 @@
       !hasPendingCascade &&
       elapsedSec >= CONFIG.snowStopSec &&
       bursts.length === 0 &&
-      pendingBursts.length === 0 &&
       ((snow.length === 0 && items.length === 0) || elapsedSec >= CONFIG.fadeEndSec);
 
     if (finishedDrain) {
@@ -1007,7 +929,6 @@
     snow.length = 0;
     items.length = 0;
     bursts.length = 0;
-    pendingBursts.length = 0;
     itemBag = [];
     elapsedSec = 0;
     snowSpawnCarry = 0;
@@ -1021,8 +942,8 @@
     isScrolling = false;
     running = true;
 
-    // Begin with sparse snowflakes strictly above the top edge (zero mid-screen pop-in)
-    const initialEdgeFlakes = budget.christmasDay ? (budget.isMobile ? 2 : 5) : (budget.isMobile ? 1 : 2);
+    // Begin with just 1–2 sparse snowflakes strictly above the top edge (zero mid-screen pop-in)
+    const initialEdgeFlakes = budget.isMobile ? 1 : 2;
     for (let i = 0; i < initialEdgeFlakes; i++) {
       spawnSnowflake();
     }
@@ -1084,7 +1005,6 @@
     snow.length = 0;
     items.length = 0;
     bursts.length = 0;
-    pendingBursts.length = 0;
     itemBag = [];
     modalOverlays = null;
     // Free offscreen sprite canvases from mobile RAM once seasonal animation completes
@@ -1113,8 +1033,6 @@
       isMobile: budget ? budget.isMobile : null,
       budget: budget
         ? {
-            christmasDay: budget.christmasDay,
-            dayMult: budget.dayMult,
             maxSnow: budget.maxSnow,
             maxItems: budget.maxItems,
             dprCap: budget.dprCap,
@@ -1125,7 +1043,6 @@
       snowCount: snow.length,
       itemCount: items.length,
       burstCount: bursts.length,
-      pendingBurstCount: pendingBursts.length,
       explodedCount,
       fireworkCount,
       finalePlaying: !!(window.KivotosChristmasSound && window.KivotosChristmasSound.isFinalePlaying()),
