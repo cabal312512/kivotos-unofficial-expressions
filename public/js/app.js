@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261226-02";
+} from "./modules/i18n.js?v=20261226-03";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261226-02";
+} from "./modules/telemetry.js?v=20261226-03";
 
-const MODULE_VER = "20261226-02";
+const MODULE_VER = "20261226-03";
 
 (() => {
   "use strict";

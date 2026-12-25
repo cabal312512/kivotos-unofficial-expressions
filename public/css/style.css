@@ -3504,9 +3504,9 @@ body {
     90deg,
     transparent 0%,
     rgba(16, 185, 129, 0.08) 24%,
-    rgba(52, 211, 153, 0.32) 56%,
-    rgba(255, 255, 255, 0.78) 68%,
-    rgba(16, 185, 129, 0.28) 78%,
+    rgba(52, 211, 153, 0.30) 56%,
+    rgba(255, 255, 255, 0.58) 68%,
+    rgba(16, 185, 129, 0.26) 78%,
     transparent 88%,
     transparent 100%
   );
@@ -3986,6 +3986,10 @@ body {
 
   .notices-dock-row .creator-news-banner:hover .creator-news-arrow {
     transform: translateX(2px);
+  }
+
+  .notices-dock-row .creator-news-cta:hover .creator-news-arrow {
+    transform: translateX(3px);
   }
 }
 

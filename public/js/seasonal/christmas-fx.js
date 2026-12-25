@@ -1858,10 +1858,10 @@
           user-select: none;
           z-index: 5;
           transform-origin: 18% 72%;
-          transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .creator-news-banner:hover .xmas-green-hat {
-          transform: translateY(-2px) scale(1.06);
+          transform: scale(1.04);
         }
         @media (prefers-reduced-motion: reduce) {
           .xmas-green-hat { transition: none; }

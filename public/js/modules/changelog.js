@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-26",
+    title: {
+      zh_cn: "外观微调",
+      zh_tw: "外觀微調",
+      en: "Visual Tweaks",
+      jp: "外観の微調整",
+      kr: "외관 소폭 조정",
+      id: "Penyesuaian Tampilan",
+    },
+    items: {
+      zh_cn: [
+        "改动了一点外观。",
+      ],
+      zh_tw: [
+        "改動了一點外觀。",
+      ],
+      en: [
+        "Made a few visual adjustments.",
+      ],
+      jp: [
+        "外観を少し調整しました。",
+      ],
+      kr: [
+        "외관을 조금 수정했습니다.",
+      ],
+      id: [
+        "Melakukan sedikit penyesuaian tampilan.",
+      ],
+    },
+  },
+  {
     date: "2026-12-25",
     title: {
       zh_cn: "新增关闭动画按钮",
