@@ -1501,10 +1501,12 @@ body {
 .hero-noncommercial-note {
   --nc-sparkle-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M7 1.5L8.35 5.65L12.5 7L8.35 8.35L7 12.5L5.65 8.35L1.5 7L5.65 5.65L7 1.5Z' fill='%23f43f5e' fill-opacity='0.62'/%3E%3Cpath d='M12.8 9.8L13.45 11.75L15.4 12.4L13.45 13.05L12.8 15L12.15 13.05L10.2 12.4L12.15 11.75L12.8 9.8Z' fill='%23fb7185' fill-opacity='0.78'/%3E%3C/svg%3E");
   position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  min-height: 30px;
   margin-top: 0;
-  padding: 3px 12px 3px 3.5px;
+  padding: 3px 12px 3px 3px;
   max-width: 100%;
   border-radius: 999px;
   overflow: hidden;
@@ -1516,8 +1518,8 @@ body {
     radial-gradient(75px 140% at 95% 50%, rgba(244, 114, 182, 0.14) 0%, transparent 72%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 247, 0.84) 54%, rgba(255, 234, 240, 0.9) 100%);
   box-shadow:
-    inset 0 1.5px 1px #ffffff,
-    inset 0 -1px 1.5px rgba(251, 113, 133, 0.16),
+    inset 0 1px 0.5px #ffffff,
+    inset 0 -1px 1px rgba(251, 113, 133, 0.16),
     0 4px 13px -4px rgba(244, 63, 94, 0.22);
   transition: transform 0.18s var(--spring), border-color 0.18s ease;
 }
@@ -1528,17 +1530,17 @@ body {
 }
 
 .hero-nc-stamp {
+  position: relative;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 4.5px;
   height: 22px;
-  padding: 0 10.5px 0 9px;
+  padding: 0 10.5px 0 8.5px;
   border-radius: 999px;
-  /* Single-pass blown-glass upper specular lens + ruby-berry gradient (no extra pseudo-element box) */
-  background-image:
-    radial-gradient(90% 54% at 50% 14%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 60%, transparent 100%),
-    linear-gradient(180deg, #ff708e 0%, #f43f5e 46%, #e11d48 100%);
-  border: 1px solid rgba(225, 29, 72, 0.32);
+  background: linear-gradient(180deg, #ff7491 0%, #f43f5e 48%, #e11d48 100%);
+  border: 1px solid rgba(225, 29, 72, 0.3);
   color: #ffffff;
   font-size: 0.66rem;
   font-weight: 700;
@@ -1548,14 +1550,41 @@ body {
   flex-shrink: 0;
   text-shadow: 0 1px 1px rgba(159, 18, 57, 0.26);
   box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.72),
-    inset 0 -1.5px 2px rgba(159, 18, 57, 0.26),
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.78),
+    inset 0 -1px 1.5px rgba(255, 228, 234, 0.26),
+    inset 0 -2px 2.5px rgba(159, 18, 57, 0.28),
     0 2px 7px -2px rgba(244, 63, 94, 0.44);
 }
 
+/* Curved pill-shaped blown-glass specular reflection along the upper dome */
+.hero-nc-stamp::before {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 5.5px;
+  right: 5.5px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.14) 68%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
 .hero-nc-icon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
   color: #ffffff;
+}
+
+.hero-nc-stamp > span {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  line-height: 1;
+  transform: translateY(-0.5px);
 }
 
 .hero-nc-body {
@@ -1563,14 +1592,20 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 1px 2px 1px 9px;
+  padding: 0 2px 0 9px;
   color: #be123c;
   font-size: 0.73rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  line-height: 1.35;
+  line-height: 1.32;
   text-align: center;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+.hero-nc-text {
+  display: inline-block;
+  text-align: center;
+  transform: translateY(-0.5px);
 }
 
 /* Delicate rose-crystal 4-point twin diamond sparkles adorning the capsule end */
@@ -1584,11 +1619,6 @@ body {
   background-size: contain;
   background-position: center;
   background-image: var(--nc-sparkle-svg);
-}
-
-.hero-nc-text {
-  display: inline;
-  text-align: center;
 }
 
 .hero-nc-tail {
@@ -9000,10 +9030,11 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
+    min-height: 0;
     width: fit-content;
     max-width: 100%;
     margin: 9px auto 1px;
-    padding: 12.5px 12px 6.5px;
+    padding: 14.5px 12px 7px;
     border-radius: 20px;
     overflow: visible;
     gap: 0;
@@ -9103,7 +9134,8 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    justify-content: center;
+    gap: 3.5px;
     height: 20px;
     padding: 0 9.5px 0 8px;
     border-radius: 999px;
@@ -9114,14 +9146,20 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     flex-shrink: 0;
     white-space: nowrap;
     box-shadow:
-      inset 0 1px 0.5px rgba(255, 255, 255, 0.74),
-      inset 0 -1.5px 2px rgba(159, 18, 57, 0.24),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.78),
+      inset 0 -1px 1.5px rgba(255, 228, 234, 0.24),
+      inset 0 -2px 2px rgba(159, 18, 57, 0.26),
       0 2.5px 8px -2px rgba(244, 63, 94, 0.42);
   }
 
+  .hero-nc-stamp::before {
+    left: 5px;
+    right: 5px;
+  }
+
   .hero-nc-icon {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
   }
 
   .hero-nc-body {
@@ -9132,9 +9170,13 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     padding: 0;
     font-size: 0.67rem;
     font-weight: 600;
-    line-height: 1.4;
+    line-height: 1.38;
     text-align: center;
     min-width: 0;
+  }
+
+  .hero-nc-text {
+    transform: none;
   }
 
   /* Symmetrical left rose-crystal sparkle balancing the right sparkle on mobile */
@@ -9596,7 +9638,7 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
 
 @media (max-width: 355px) {
   .hero-noncommercial-note {
-    padding: 12px 9px 6px;
+    padding: 14px 9px 6.5px;
   }
 
   .hero-nc-stamp {

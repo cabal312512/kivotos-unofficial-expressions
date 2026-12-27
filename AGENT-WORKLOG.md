@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261227-01` / `app.js?v=20261227-01` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
+- **线上版本**：核心 `style.css?v=20261227-02` / `app.js?v=20261227-02` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,298 张差分 / 145 角色 / 359 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-27 23:54 · 批次 81：恢复「禁止商用」胶囊圆弧吹制玻璃高光并校准桌面/移动垂直居中（版本 `20261227-02`）
+- 完成了什么：① 恢复并精修 `.hero-nc-stamp::before` 的 `999px` 圆弧吹制玻璃镜面高光与底缘内折射反光，找回饱满圆润的果冻宝石质感（保留去掉 `drop-shadow` 与单份 SVG 变量等零损性能优化）；② 精确校准垂直对齐：桌面外框 `min-height: 30px` + `padding: 3px` 配合内层 `22px` 红宝石胶囊实现上/下/左 `3px` 等距同心白边，修正图标与中文字体基线 `-0.5px` 视觉偏差，移动端补足顶缘镶嵌胶囊下方留白（`padding-top: 14.5px`）使正文居中。
+- 关键文件：`public/css/style.css`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件全绿；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261227-02`），线上核心文件 SHA-256 逐字节一致。
 
 ## 2026-12-27 23:45 · 批次 80：首屏「禁止商用」双层晶透红宝石胶囊重构 + 移动端顶缘镶嵌排版与渲染性能优化（版本 `20261227-01`）
 - 完成了什么：① 重设计 `.hero-noncommercial-note`：保留胶囊外形并改为玫瑰冰晶磨砂玻璃底 + 内嵌独立通透莓果红小胶囊（`#ff708e → #f43f5e → #e11d48` 吹制玻璃高光），胶囊尾端/两侧点缀玫瑰水晶四角星芒；② 移动端（`<=640px`）改为小红宝石胶囊居中镶嵌于玻璃胶囊顶缘（去除外圈 `2px` 白光环描边），使下方正文拥有完整宽度；③ 渲染性能优化：用单层 `radial-gradient` 合并顶部镜面高光省去 `.hero-nc-stamp::before` 伪元素与子级层叠上下文、移除 `.hero-nc-icon` 的 `filter: drop-shadow` 离屏滤镜、复用单份 `--nc-sparkle-svg` 资源、补充 `contain: layout style` 并移除 `box-shadow` 过渡重绘。
