@@ -1497,50 +1497,93 @@ body {
   line-height: 1;
 }
 
+/* Crystalline Frosted Rose-Quartz Capsule with Nested Ruby-Gel Gem Pill */
 .hero-noncommercial-note {
+  --nc-sparkle-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M7 1.5L8.35 5.65L12.5 7L8.35 8.35L7 12.5L5.65 8.35L1.5 7L5.65 5.65L7 1.5Z' fill='%23f43f5e' fill-opacity='0.62'/%3E%3Cpath d='M12.8 9.8L13.45 11.75L15.4 12.4L13.45 13.05L12.8 15L12.15 13.05L10.2 12.4L12.15 11.75L12.8 9.8Z' fill='%23fb7185' fill-opacity='0.78'/%3E%3C/svg%3E");
+  position: relative;
   display: inline-flex;
-  align-items: stretch;
+  align-items: center;
   margin-top: 0;
+  padding: 3px 12px 3px 3.5px;
   max-width: 100%;
   border-radius: 999px;
   overflow: hidden;
-  border: 1px solid rgba(225, 29, 72, 0.34);
-  background: linear-gradient(120deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 241, 242, 0.92) 100%);
+  contain: layout style;
+  border: 1px solid rgba(244, 63, 94, 0.28);
+  background-color: rgba(255, 250, 251, 0.9);
+  background-image:
+    radial-gradient(85px 140% at 10% 50%, rgba(251, 113, 133, 0.18) 0%, transparent 72%),
+    radial-gradient(75px 140% at 95% 50%, rgba(244, 114, 182, 0.14) 0%, transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 245, 247, 0.84) 54%, rgba(255, 234, 240, 0.9) 100%);
   box-shadow:
-    0 5px 14px -5px rgba(225, 29, 72, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    inset 0 1.5px 1px #ffffff,
+    inset 0 -1px 1.5px rgba(251, 113, 133, 0.16),
+    0 4px 13px -4px rgba(244, 63, 94, 0.22);
+  transition: transform 0.18s var(--spring), border-color 0.18s ease;
+}
+
+.hero-noncommercial-note:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 63, 94, 0.44);
 }
 
 .hero-nc-stamp {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4.5px 10px 4.5px 11px;
-  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 55%, #be123c 100%);
+  gap: 4.5px;
+  height: 22px;
+  padding: 0 10.5px 0 9px;
+  border-radius: 999px;
+  /* Single-pass blown-glass upper specular lens + ruby-berry gradient (no extra pseudo-element box) */
+  background-image:
+    radial-gradient(90% 54% at 50% 14%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.12) 60%, transparent 100%),
+    linear-gradient(180deg, #ff708e 0%, #f43f5e 46%, #e11d48 100%);
+  border: 1px solid rgba(225, 29, 72, 0.32);
   color: #ffffff;
-  font-size: 0.68rem;
-  font-weight: 800;
+  font-size: 0.66rem;
+  font-weight: 700;
   letter-spacing: 0.03em;
+  line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
-  text-shadow: 0 1px 1px rgba(136, 19, 55, 0.25);
+  text-shadow: 0 1px 1px rgba(159, 18, 57, 0.26);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(159, 18, 57, 0.26),
+    0 2px 7px -2px rgba(244, 63, 94, 0.44);
 }
 
 .hero-nc-icon {
   flex-shrink: 0;
-  color: #fff1f2;
+  color: #ffffff;
 }
 
 .hero-nc-body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4.5px 13px 4.5px 10px;
-  color: #9f1239;
-  font-size: 0.74rem;
-  font-weight: 700;
+  gap: 6px;
+  padding: 1px 2px 1px 9px;
+  color: #be123c;
+  font-size: 0.73rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   line-height: 1.35;
   text-align: center;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+}
+
+/* Delicate rose-crystal 4-point twin diamond sparkles adorning the capsule end */
+.hero-nc-body::after {
+  content: "";
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-image: var(--nc-sparkle-svg);
 }
 
 .hero-nc-text {
@@ -8951,17 +8994,23 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     margin-top: 10px;
   }
 
+  /* Mobile: Crown-mounted ruby crystal gem capsule atop frosted rose-quartz capsule */
   .hero-noncommercial-note {
-    display: flex;
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
     width: fit-content;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    margin: 0 auto;
-    border-radius: 999px;
-    overflow: hidden;
-    padding: 0;
-    gap: 0;
     max-width: 100%;
+    margin: 9px auto 1px;
+    padding: 12.5px 12px 6.5px;
+    border-radius: 20px;
+    overflow: visible;
+    gap: 0;
+    background-color: rgba(255, 251, 252, 0.92);
+    background-image:
+      radial-gradient(120px 26px at 50% 0%, rgba(251, 113, 133, 0.2) 0%, transparent 78%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 245, 247, 0.88) 56%, rgba(255, 234, 240, 0.92) 100%);
   }
 
   .hero-meta-chips {
@@ -9048,15 +9097,26 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
   }
 
   .hero-nc-stamp {
+    position: absolute;
+    top: -10.5px;
+    left: 50%;
+    transform: translateX(-50%);
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    padding: 5px 8px 5px 10px;
-    border-radius: 0;
-    font-size: 0.62rem;
-    line-height: 1.2;
+    height: 20px;
+    padding: 0 9.5px 0 8px;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1;
     flex-shrink: 0;
     white-space: nowrap;
+    box-shadow:
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.74),
+      inset 0 -1.5px 2px rgba(159, 18, 57, 0.24),
+      0 2.5px 8px -2px rgba(244, 63, 94, 0.42);
   }
 
   .hero-nc-icon {
@@ -9068,11 +9128,32 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5px 11px 5px 8px;
-    font-size: 0.66rem;
-    line-height: 1.32;
+    gap: 5px;
+    padding: 0;
+    font-size: 0.67rem;
+    font-weight: 600;
+    line-height: 1.4;
     text-align: center;
     min-width: 0;
+  }
+
+  /* Symmetrical left rose-crystal sparkle balancing the right sparkle on mobile */
+  .hero-nc-body::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    transform: scaleX(-1);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    background-image: var(--nc-sparkle-svg);
+  }
+
+  .hero-nc-body::after {
+    width: 11px;
+    height: 11px;
   }
 
   /* Single-row continuous marquee on mobile with soft luminous edge fade */
@@ -9514,14 +9595,19 @@ body:has(> .modal-overlay:not(.hidden)) .basket-dock::after {
 }
 
 @media (max-width: 355px) {
+  .hero-noncommercial-note {
+    padding: 12px 9px 6px;
+  }
+
   .hero-nc-stamp {
-    padding: 4.5px 7px 4.5px 9px;
-    font-size: 0.6rem;
+    height: 19px;
+    padding: 0 8.5px 0 7.5px;
+    font-size: 0.58rem;
   }
 
   .hero-nc-body {
-    padding: 4.5px 9px 4.5px 7px;
-    font-size: 0.61rem;
+    font-size: 0.63rem;
+    gap: 4px;
   }
 }
 
