@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261228-03` / `app.js?v=20261228-03` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261228-04` / `app.js?v=20261228-04` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-28 22:28 · 批次 85：全站无错位同心瓷晶按钮统一、荣誉墙眉栏重构、多语顶栏防挤出、Chromium 双箭头修复与批选悬浮条精修（版本 `20261228-04`）
+- 完成了什么：① 全站消除深色按钮/徽章/胶囊「外深边 + 仅顶白内线」造成的视觉下坠错位，统一改为无深框 + 四周等厚同心微光内环（覆盖 `.cta-btn`、`.nav-credits`、`.action-pill-primary`、下载须知 `01`/`02`、进度徽标、`#035`、`.play-btn.playing`、`.basket-count`、`.hero-nc-stamp` 等全站组件），红宝石「禁止商用」胶囊在零错位前提下保留饱满圆润吹制玻璃高光；② 金色 VIP 卡片外框降暗调为温润香槟金 `#e4b449` + 均匀同心内缘，横版（`641px–1259px`）维持经典双栏并温和内移右侧内容区、`✦ 全站约 90% 图片 ✦` 居中避开右上星芒；③ 移除冗余 `#clear-creator-filter` 按钮，重构 `.section-header` 为瓷晶横条 + 6 语精简一行标题（`作者荣誉墙`，降重 `600`）+ 冰晶四角星徽标 `.section-emblem`，并修复 `680px–960px` 窄屏收起按钮折行问题；④ 修复手机端（`360px`/`390px`）顶栏 6 语下 `#open-credits-btn` 溢出（`nav-fmt-group` 跨列释放首行空间、隐藏窄屏 `.geo-badge`）与 Chrome 152 `<select>` 双箭头（独立 `.select-wrap select::picker-icon { display: none; }`）；⑤ 精修 `#basket-dock` 紧凑瓷晶外观与图标，并去除桌面 `.basket-dock.glass-panel` 覆盖冲突与实时 `backdrop-filter` 模糊（改 `contain: layout style`）及 `.basket-actions .cta-btn.btn-sm` 悬停优先级遮挡。
+- 关键文件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/i18n.js`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 全部通过、`npm test` 9/9 套件 **570 passed, 0 failed**；桌面与 `360×740`/`390×844` 多语验收通过；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261228-04`），线上静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-28 18:24 · 批次 84：全站瓷晶视觉统一与交互体验打磨（筛选栏/145 晶体计数/检查器单行压缩/无外滚/角色卡双区铭牌/页脚，版本 `20261228-03`）
 - 完成了什么：① 修正首屏「禁止商用」红宝石胶囊桌面垂直同心居中；② 重构筛选栏：移除 `CharID` 排序并改为全语种 `Count ↓` / `A-Z` 滑动切换、精简 6 语搜索占位文案并加磨砂放大镜、作者筛选改为学园栏首行内嵌头像令牌、桌面单行/手机两行紧凑排布，`145` 计数重构为单数字四向晶边切换徽章（筛选态淡出淡入两阶段错峰轮播，滚动/弹窗/后台自动暂停，非动画态零 `will-change`）；③ 精修检查器：头部去 `CharID`/副名并统一手机端 HUD 关闭按钮、作者行与分组+ZIP 行均压为单行去多余计数/外链/左右滑动标签、桌面彻底消除检查器外层滚动条、手机底部操作栏去冗余 `默认 #000` 并压进单行（360px 多语零换行截断）；④ 3 处引导气泡恢复圆润胶囊外观并改用克制 `5px/4px` 纯透明度闪烁小蓝点（严格每次访问仅显示一次）；⑤ 角色卡片升级为紧致双区瓷白+浅天蓝副名铭牌，数量角标改为零 `backdrop-filter` 的清透半透明玻璃质感；⑥ 统一舞台/滑条/情绪筛选与站点页脚瓷晶样式，移除 `#active-creator-avatar` 空 `src` 避免首屏多余请求。

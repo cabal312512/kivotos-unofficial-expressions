@@ -38,9 +38,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20261228-03" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261228-03" />
-  <link rel="stylesheet" href="css/style.css?v=20261228-03" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20261228-04" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261228-04" />
+  <link rel="stylesheet" href="css/style.css?v=20261228-04" />
 </head>
 <body>
   <!-- Background Layer -->
@@ -297,13 +297,17 @@
       <div class="section-header">
         <div class="section-title-wrap">
           <div class="section-heading-row">
-            <span class="accent-bar" aria-hidden="true"></span>
-            <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight · 11 Community Artists</h2>
+            <span class="section-emblem" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
+                <path d="M9.5 2L11.35 7.65L17 9.5L11.35 11.35L9.5 17L7.65 11.35L2 9.5L7.65 7.65L9.5 2Z" fill="currentColor"/>
+                <path d="M16 2.5L16.75 4.45L18.7 5.2L16.75 5.95L16 7.9L15.25 5.95L13.3 5.2L15.25 4.45L16 2.5Z" fill="#38bdf8"/>
+              </svg>
+            </span>
+            <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight</h2>
           </div>
           <span class="section-hint" data-i18n="spotlightHint">Click a creator card to filter their students · Visit homepages to support them</span>
         </div>
         <div class="spotlight-actions">
-          <button type="button" class="text-btn hidden" id="clear-creator-filter" data-i18n="clearCreatorFilter">Show All Creators ✕</button>
           <button type="button" class="spotlight-collapse-btn" id="toggle-spotlight-btn" aria-expanded="true">
             <span class="collapse-label" data-i18n="collapseBtn">Collapse</span>
             <svg class="collapse-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -594,14 +598,16 @@
   <div class="basket-dock glass-panel hidden" id="basket-dock" role="region" aria-label="Batch Selection">
     <div class="basket-info">
       <span class="basket-count" id="basket-count">0</span>
-      <span data-i18n="basketSelected">sprites selected</span>
+      <span class="basket-selected-text" data-i18n="basketSelected">sprites selected</span>
     </div>
     <div class="basket-actions">
       <button type="button" class="text-btn" id="basket-clear-btn" data-i18n="clearBtn">Clear</button>
       <button type="button" class="icon-pill-btn basket-direct-btn" id="basket-direct-btn">
+        <svg class="basket-btn-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="basket-direct-label" data-i18n="downloadDirect">Direct Save</span>
       </button>
       <button type="button" class="cta-btn btn-sm shine-fx" id="basket-zip-btn">
+        <svg class="basket-btn-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
         <span id="basket-zip-label" data-i18n="downloadZip">Download ZIP</span>
       </button>
     </div>
@@ -899,7 +905,7 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20261228-03"></script>
+  <script type="module" src="js/app.js?v=20261228-04"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 15-28) -->
   <script src="js/seasonal/christmas-loader.js?v=20261226-01" defer></script>
   <!-- Cloudflare Web Analytics -->

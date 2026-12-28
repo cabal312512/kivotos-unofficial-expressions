@@ -31,7 +31,7 @@ export const I18N = {
       "All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:",
     upstreamFuture:
       "✦ Continuously Updated: Additional fan-made sprite packs from other artists & community sources will also be collected here over time.",
-    spotlightTitle: "Creator Spotlight · 11 Community Artists",
+    spotlightTitle: "Creator Spotlight",
     spotlightRespectTag: "NOTICE",
     spotlightRespectNotice:
       "Some sprites incorporate AI assistance (such as hand-drawn facial expressions on AI-assisted base poses). Regardless of workflow, all fan art represents dedicated effort—please respect the creators' hard work.",
@@ -48,7 +48,6 @@ export const I18N = {
     creatorBubble: "Switch expression creator",
     setsLabel: "Expression Sets",
     setsBubble: "Switch outfits & expression sets",
-    clearCreatorFilter: "Show All Creators ✕",
     collapseBtn: "Collapse",
     expandBtn: "Expand",
     searchPlaceholder: "Search...",
@@ -185,7 +184,7 @@ export const I18N = {
       "すべてのカスタム表情は MoeTalk リポジトリから収集されています。元プロジェクトと制作者を応援しましょう：",
     upstreamFuture:
       "✦ 継続アップデート予定：今後も他の制作者やコミュニティからの非公式差分を順次追加予定です。",
-    spotlightTitle: "制作者スポットライト · 11名のコミュニティ作家",
+    spotlightTitle: "制作者スポットライト",
     spotlightRespectTag: "注意",
     spotlightRespectNotice:
       "一部の画像には AI 補助（AI 生成の立ち絵素体をベースに手描きで表情差分を制作など）が用いられています。制作手法にかかわらず各作家の熱意と労力が注がれていますので、クリエイターの成果を尊重していただけますようお願いいたします。",
@@ -202,7 +201,6 @@ export const I18N = {
     creatorBubble: "ここで制作者を切替",
     setsLabel: "表情セット",
     setsBubble: "ここで衣装・種類を切替",
-    clearCreatorFilter: "全制作者を表示 ✕",
     collapseBtn: "折りたたむ",
     expandBtn: "展開する",
     searchPlaceholder: "検索...",
@@ -338,7 +336,7 @@ export const I18N = {
     upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
     upstreamFuture:
       "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
-    spotlightTitle: "크리에이터 스포트라이트 · 11명의 제작자",
+    spotlightTitle: "제작자 명예의 전당",
     spotlightRespectTag: "안내",
     spotlightRespectNotice:
       "일부 이미지에는 AI 보조 창작(AI 생성 바디에 수작업 표정 차분 결합 등)이 활용되었습니다. 제작 방식과 무관하게 모든 작품에는 작가들의 정성과 노력이 담겨 있으므로 창작자들의 노동 결과를 존중해 주시기 바랍니다.",
@@ -355,7 +353,6 @@ export const I18N = {
     creatorBubble: "여기서 제작자 전환",
     setsLabel: "표정 세트",
     setsBubble: "여기서 의상·종류 전환",
-    clearCreatorFilter: "전체 제작자 보기 ✕",
     collapseBtn: "접기",
     expandBtn: "펼치기",
     searchPlaceholder: "검색...",
@@ -491,7 +488,7 @@ export const I18N = {
     upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
     upstreamFuture:
       "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
-    spotlightTitle: "11 位原作者荣誉墙 · Creator Spotlight",
+    spotlightTitle: "作者荣誉墙",
     spotlightRespectTag: "注意",
     spotlightRespectNotice:
       "部分图片使用了 AI 辅助创作（例如表情为画师手绘、立绘底稿辅以 AI 生成等）。但不论何种形式，每份作品都凝聚着创作者的大量心血，请大家尊重画师们的劳动成果。",
@@ -508,7 +505,6 @@ export const I18N = {
     creatorBubble: "点此切换作者",
     setsLabel: "分组",
     setsBubble: "点此切换服装/差分类型",
-    clearCreatorFilter: "显示全部作者 ✕",
     collapseBtn: "收起",
     expandBtn: "展开",
     searchPlaceholder: "搜索...",
@@ -644,7 +640,7 @@ export const I18N = {
     upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
     upstreamFuture:
       "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
-    spotlightTitle: "11 位社群原作者榮譽牆 · Creator Spotlight",
+    spotlightTitle: "作者榮譽牆",
     spotlightRespectTag: "注意",
     spotlightRespectNotice:
       "部分圖片使用了 AI 輔助創作（例如表情為畫師手繪、立繪底稿輔以 AI 生成等）。但不論何種形式，每份作品都凝聚著創作者的大量心血，請大家尊重畫師們的勞動成果。",
@@ -661,7 +657,6 @@ export const I18N = {
     creatorBubble: "點此切換作者",
     setsLabel: "分組",
     setsBubble: "點此切換服裝/差分類型",
-    clearCreatorFilter: "顯示全部作者 ✕",
     collapseBtn: "收起",
     expandBtn: "展開",
     searchPlaceholder: "搜尋...",
@@ -798,7 +793,7 @@ export const I18N = {
       "Seluruh ekspresi kustom dan metadata dikurasi dari repositori MoeTalk. Dukung proyek sumber dan para kreatornya di bawah ini:",
     upstreamFuture:
       "✦ Terus Diperbarui: Paket ekspresi buatan penggemar dari kreator dan sumber komunitas lainnya juga akan terus dikumpulkan di sini secara berkala.",
-    spotlightTitle: "Sorotan Kreator · 11 Ilustrator Komunitas",
+    spotlightTitle: "Sorotan Kreator",
     spotlightRespectTag: "PERHATIAN",
     spotlightRespectNotice:
       "Sebagian gambar menggunakan bantuan AI (misalnya ekspresi wajah digambar manual di atas pose dasar berbantuan AI). Apa pun prosesnya, setiap karya memuat dedikasi kreatornya—mohon hormati kerja keras para ilustrator.",
@@ -814,7 +809,6 @@ export const I18N = {
     creatorBubble: "Ganti kreator ekspresi",
     setsLabel: "Set Ekspresi",
     setsBubble: "Ganti kostum & set ekspresi",
-    clearCreatorFilter: "Tampilkan Semua Kreator ✕",
     collapseBtn: "Ciutkan",
     expandBtn: "Perluas",
     searchPlaceholder: "Cari...",

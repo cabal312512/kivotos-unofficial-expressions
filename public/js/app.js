@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261228-03";
+} from "./modules/i18n.js?v=20261228-04";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261228-03";
+} from "./modules/telemetry.js?v=20261228-04";
 
-const MODULE_VER = "20261228-03";
+const MODULE_VER = "20261228-04";
 
 (() => {
   "use strict";
@@ -1302,7 +1302,6 @@ const MODULE_VER = "20261228-03";
         ? state.catalog.creators.map((c, idx) => creatorCardHtml(c, idx, true)).join("")
         : "";
     els.creatorStrip.innerHTML = primary + clones;
-    els.clearCreatorFilter.classList.toggle("hidden", !state.activeCreatorFilter);
     updateActiveCreatorChip();
   }
 
@@ -4242,7 +4241,6 @@ const MODULE_VER = "20261228-03";
       }
     });
 
-    els.clearCreatorFilter.addEventListener("click", clearCreatorFilter);
     els.activeCreatorChip.addEventListener("click", clearCreatorFilter);
 
     els.schoolPills.addEventListener("click", (e) => {
@@ -5014,7 +5012,6 @@ const MODULE_VER = "20261228-03";
       footerCreditsBtn: $("footer-credits-btn"),
       upstreamAvatar: $("upstream-avatar"),
       creatorStrip: $("creator-strip"),
-      clearCreatorFilter: $("clear-creator-filter"),
       toggleSpotlightBtn: $("toggle-spotlight-btn"),
       spotlightCopyUrlBtn: $("spotlight-copy-url-btn"),
       searchInput: $("search-input"),
