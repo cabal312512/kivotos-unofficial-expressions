@@ -14,21 +14,27 @@ export const CHANGELOG_ENTRIES = [
     items: {
       zh_cn: [
         { text: "新增朽神「时」347 张与「爱丽丝」341 张全新二创差分，全库总数更新至 69,986。", red: true },
+        "优化外观。",
       ],
       zh_tw: [
         { text: "新增朽神「季」347 張與「愛麗絲」341 張全新二創差分，全庫總數更新至 69,986。", red: true },
+        "最佳化外觀。",
       ],
       en: [
         { text: "Added 347 new Toki and 341 new Aris fan-crafted sprites (+688), bringing the archive total to 69,986.", red: true },
+        "Refined the visual appearance.",
       ],
       jp: [
         { text: "トキ 347 枚・アリス 341 枚の新規ファン制作差分（計 688 枚）を追加し、総数 69,986 枚に更新。", red: true },
+        "外観を最適化しました。",
       ],
       kr: [
         { text: "토키 347장·아리스 341장의 신규 2차 창작 차분(총 688장)을 추가하여 전체 69,986장으로 갱신.", red: true },
+        "외관을 최적화했습니다.",
       ],
       id: [
         { text: "Menambahkan 347 gambar baru Toki dan 341 gambar baru Aris (+688), menjadikan total arsip 69,986.", red: true },
+        "Menyempurnakan tampilan antarmuka.",
       ],
     },
   },
