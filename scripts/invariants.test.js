@@ -52,7 +52,7 @@ async function main() {
     true
   );
 
-  // 2. Exhaustive 359-set bijection between catalog.json and shared/valid_sprites.js
+  // 2. Exhaustive 361-set bijection between catalog.json and shared/valid_sprites.js
   const seenKeys = new Set();
   let badSkipBounds = 0;
   let badValidBoundary = 0;

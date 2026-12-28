@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261227-02` / `app.js?v=20261227-02` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `1bac96bf-e23f-4590-a1ac-c6ffce8fb43d`）
+- **线上版本**：核心 `style.css?v=20261228-01` / `app.js?v=20261228-01` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
-- **当前规模**：69,298 张差分 / 145 角色 / 359 组 / 11 作者 / 6 语
+- **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-28 11:57 · 批次 82：上游新增 688 张纯二创差分入库（时 +347、爱丽丝 +341）+ 手机端「禁止商用」胶囊排版收紧居中 + 更新日志 12.28（版本 `20261228-01`）
+- 完成了什么：① 同步上游 `ggg555ttt/MoeTalk`（`75b908b`）新增 `CFID_6` 两套纯二创差分：`CharID_84-355`（飞鸟马时 +347）与 `CharID_94-354`（天童爱丽丝 +341），全库更新至 **69,986** 张 / **361** 组（镜像仓 `12ca29e8f`、本地 `按角色/` 与 `_meta/files.json`、R2 688 张增量全量同步、`catalog.json`/`labels.json`/`shared/valid_sprites.js` 重建、6 语站内计数与 `2026-12-28` 红点加图更新日志同步）；② 优化移动端「禁止商用」胶囊：新增 `fitHeroNcCapsule()` 测算折行后实际文字宽度收紧外胶囊左右留白，外框改为上下等距 `padding: 9px 10px 9px`（极窄屏 `8.5px 8px 8.5px`），顶部小红宝石胶囊微抬至 `top: -13px`（`-12.5px`）避免压字；③ 在 `AGENTS.md §4.3` 写入「先组级粗判、纯二创跳过逐张精筛」去重分层原则。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,data/catalog.json,js/modules/{i18n,changelog,cdn-meta,credits-content}.js}`、`shared/valid_sprites.js`、`scripts/{changelog_pill,creator_x_banner,invariants,ui_sharp_panels}.test.js`、`README.md`、`AGENTS.md`。
+- 验证与线上情况：`node --check` 6 个 JS 全过、`npm test` 9/9 套件 **568 passed, 0 failed**；镜像仓与主仓均推送 `origin/main`；已部署 API Worker（`24d04eb3-2d17-4e95-bd42-81e28edc4a99`）与 Cloudflare Pages（`v=20261228-01`），线上静态核心文件 SHA-256 逐字节一致、新图 CDN 抽检 200、`/api/downloads` 与新路径白名单验证通过。
 
 ## 2026-12-27 23:54 · 批次 81：恢复「禁止商用」胶囊圆弧吹制玻璃高光并校准桌面/移动垂直居中（版本 `20261227-02`）
 - 完成了什么：① 恢复并精修 `.hero-nc-stamp::before` 的 `999px` 圆弧吹制玻璃镜面高光与底缘内折射反光，找回饱满圆润的果冻宝石质感（保留去掉 `drop-shadow` 与单份 SVG 变量等零损性能优化）；② 精确校准垂直对齐：桌面外框 `min-height: 30px` + `padding: 3px` 配合内层 `22px` 红宝石胶囊实现上/下/左 `3px` 等距同心白边，修正图标与中文字体基线 `-0.5px` 视觉偏差，移动端补足顶缘镶嵌胶囊下方留白（`padding-top: 14.5px`）使正文居中。

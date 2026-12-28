@@ -88,8 +88,8 @@ check("apply with no button", api.applyChangelogPillState(state, null), false);
 
 // ---- static wiring ----
 const redDataCount = (src.match(/red: true },/g) || []).length;
-check("30 red data lines", redDataCount, 30);
-check("latest entry red marker", src.includes("bringing the archive total to 69,299.\", red: true }") && src.includes("外观疑似和官方原图完全一致") && src.includes("外观疑似与官方完全一致"), true);
+check("36 red data lines", redDataCount, 36);
+check("latest entry red marker", src.includes("bringing the archive total to 69,986.\", red: true }") && src.includes("bringing the archive total to 69,299.\", red: true }") && src.includes("外观疑似和官方原图完全一致") && src.includes("外观疑似与官方完全一致"), true);
 check("renderer red class", src.includes('class="is-new-sprites"'), true);
 check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), true);
 
@@ -107,8 +107,8 @@ check("css modal red text kept", /\.changelog-items li\.is-new-sprites \{\s*colo
 check("css reduced motion", css.includes("prefers-reduced-motion"), true);
 check("css new dot animates opacity/transform only", /@keyframes changelogNewDotBlink \{[\s\S]*?opacity[\s\S]*?transform[\s\S]*?\}/.test(css), true);
 
-check("html fallback date", html.includes('<span class="hero-mini-ver">12.26</span>'), true);
-check("changelog 2026-12-26, 2026-12-25, 2026-12-23, 2026-12-22, 2026-12-16, 2026-12-15, 2026-12-14, 2026-12-13, 2026-12-12, 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-26"') && src.includes('date: "2026-12-25"') && src.includes('date: "2026-12-23"') && src.includes('date: "2026-12-22"') && src.includes('date: "2026-12-16"') && src.includes('date: "2026-12-15"') && src.includes('date: "2026-12-14"') && src.includes('date: "2026-12-13"') && src.includes('date: "2026-12-12"') && src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
+check("html fallback date", html.includes('<span class="hero-mini-ver">12.28</span>'), true);
+check("changelog 2026-12-28, 2026-12-26, 2026-12-25, 2026-12-23, 2026-12-22, 2026-12-16, 2026-12-15, 2026-12-14, 2026-12-13, 2026-12-12, 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-28"') && src.includes('date: "2026-12-26"') && src.includes('date: "2026-12-25"') && src.includes('date: "2026-12-23"') && src.includes('date: "2026-12-22"') && src.includes('date: "2026-12-16"') && src.includes('date: "2026-12-15"') && src.includes('date: "2026-12-14"') && src.includes('date: "2026-12-13"') && src.includes('date: "2026-12-12"') && src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);

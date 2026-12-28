@@ -15,7 +15,7 @@
   - API：`https://ba-api.somethingnicehere.com`（Worker `kivotos-archive-api`，`workers_dev` / `preview_urls` 已关，绑定 D1 `STATS_DB`）
   - 主图床：`https://ba-cdn.somethingnicehere.com`（R2 bucket `kivotos-expressions`，Zone `3a83eae357357e65132ff4dee1508211`，Account `170b42945c8a27a953e493f6ede010f7`；`r2.dev` 已关闭）
 - **仓库**：主站 `cabal312512/kivotos-unofficial-expressions`（private）；镜像图床 `cabal312512/kivotos-expressions-mirror`（`F:\TEST\kivotos-expressions-mirror`）。
-- **当前规模**：**69,298** 张差分 / **145** 名学生 / **359** 个差分组 / **11** 位作者 / **13** 所学院 / **6** 种语言（EN·JP·KR·ID·简·繁）。
+- **当前规模**：**69,986** 张差分 / **145** 名学生 / **361** 个差分组 / **11** 位作者 / **13** 所学院 / **6** 种语言（EN·JP·KR·ID·简·繁）。
 - **技术形态**：零构建原生 ES Modules（`public/js/app.js` + 7 个 `public/js/modules/*.js` 子模块）+ 日期门控圣诞季节模块（`public/js/seasonal/`，12.15–12.28 飘雪，12.25–12.26 互动贺卡）；本地回归测试 `npm test`（`9` 套件）。
 
 ---
@@ -57,7 +57,7 @@
 | `public/js/app.js` + `public/js/modules/*.js` | 核心前端（`i18n`/`telemetry` 预载；`changelog`/`credits-content`/`cdn-meta`/`celebration`/`particles` 懒加载） |
 | `public/js/seasonal/` | 独立圣诞模块：`christmas-loader.js`（12.15–12.28 门控）、`christmas-card.js`（12.25–12.26 贺卡）、`christmas-{fx,sprites,sound}.js` |
 | `public/data/{catalog,labels}.json` | 角色/画师/差分组索引（仅首屏 `cid=175/CFID_1` 内联标签，其余 71 组按需拉 `labels.json`） |
-| `worker/` + `shared/valid_sprites.js` | 独立 API Worker（`downloads`/`likes`/`download`/`geo` + 精确 Origin/CORS + 真域名 Edge Cache + 69,298 路径白名单） |
+| `worker/` + `shared/valid_sprites.js` | 独立 API Worker（`downloads`/`likes`/`download`/`geo` + 精确 Origin/CORS + 真域名 Edge Cache + 69,986 路径白名单） |
 | `scripts/` | `dev_server.py`（本地 `127.0.0.1:8080`）、`run_tests.js`（`npm test`）、`update_catalog.py`、`gen_valid_sprites.py`、`sync_r2.py` |
 | `F:\TEST\MoeTalk_BA_Faces\_meta` | 上游元数据（`Char.json`/`CharFaceInfo.json`/`files.json`）与 `cf_api_token.txt`（只读） |
 
@@ -90,6 +90,7 @@ Push-Location worker; npx --yes wrangler deploy; Pop-Location
 
 ### 4.3 上游更新检查与增量同步
 - 上游仓库为 `ggg555ttt/MoeTalk`（`GameData/BLDA/CharFace/CFID_*`）；判断是否有新增社区差分看 `GameData/BLDA/CharFace/CFID_*` 变更（官方 `CHxxxx` 不计入本库）。
+- **官方原图去重分层原则（先组级快筛，不盲目精筛）**：默认每个 `CharID_X-Y` 差分组内都是同一类图（上游大概率不会把不同组的图混放一起）。先做**组级简单检查/基底粗判**：若整组明显为纯二创自绘（非官图基底），直接跳过逐张精筛与核对 HTML，不做无用功；**仅对以官图为基底的差分组**再做逐张精筛并生成核对 HTML。
 - 增量顺序：更新镜像仓库与本地源/`_meta/files.json` → `python scripts/sync_r2.py`（先只读核对再 `--apply`）→ `python scripts/update_catalog.py --apply`（自动同步 `catalog.json`/`labels.json`/`shared/valid_sprites.js`）→ 如新增全新 `CFID_12+` 须同步更新 Zone WAF 规则 #3 白名单 → 测试并发布。
 
 ---

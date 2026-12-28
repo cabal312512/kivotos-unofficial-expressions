@@ -44,10 +44,10 @@ export const CDN_TIER_META = {
     why: {
       zh_cn: "经 jsDelivr 多网 CDN 代理本站独立 GitHub 全量镜像，内容与主源完全一致。",
       zh_tw: "經 jsDelivr 多網 CDN 代理本站獨立 GitHub 全量鏡像，內容與主源完全一致。",
-      en: "jsDelivr multi-CDN over our full 69,298-sprite GitHub mirror, matching the primary archive.",
-      jp: "独自保有の69,298枚 GitHub ミラーを jsDelivr 経由で配信し、主源と完全一致を保ちます。",
-      kr: "자체 보유한 69,298장 GitHub 미러를 jsDelivr로 중계해 원본 아카이브와 동일하게 유지합니다.",
-      id: "Multi-CDN jsDelivr atas mirror GitHub mandiri 69,298 gambar, isinya identik dengan sumber utama.",
+      en: "jsDelivr multi-CDN over our full 69,986-sprite GitHub mirror, matching the primary archive.",
+      jp: "独自保有の69,986枚 GitHub ミラーを jsDelivr 経由で配信し、主源と完全一致を保ちます。",
+      kr: "자체 보유한 69,986장 GitHub 미러를 jsDelivr로 중계해 원본 아카이브와 동일하게 유지합니다.",
+      id: "Multi-CDN jsDelivr atas mirror GitHub mandiri 69,986 gambar, isinya identik dengan sumber utama.",
     },
     risk: {
       zh_cn: "冷门图首次回源约数百毫秒延迟；极高并发时可能触发 jsDelivr 公共限流。",

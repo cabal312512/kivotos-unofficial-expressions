@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261227-02";
+} from "./modules/i18n.js?v=20261228-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261227-02";
+} from "./modules/telemetry.js?v=20261228-01";
 
-const MODULE_VER = "20261227-02";
+const MODULE_VER = "20261228-01";
 
 (() => {
   "use strict";
@@ -1079,6 +1079,34 @@ const MODULE_VER = "20261227-02";
     descEl.textContent = t("creatorNewsDesc").replace("{pct}", String(pct));
   }
 
+  let heroNcFitRaf = 0;
+  function fitHeroNcCapsule() {
+    const textEl = document.querySelector(".hero-noncommercial-note .hero-nc-text");
+    if (!textEl) return;
+    textEl.style.maxWidth = "";
+    const boxRect = textEl.getBoundingClientRect();
+    if (!boxRect.width || !boxRect.height) return;
+    const range = document.createRange();
+    range.selectNodeContents(textEl);
+    const rangeRect = range.getBoundingClientRect();
+    if (rangeRect.width > 36 && rangeRect.width < boxRect.width - 4) {
+      const prevH = boxRect.height;
+      const targetW = Math.ceil(rangeRect.width) + 3;
+      textEl.style.maxWidth = `${targetW}px`;
+      if (textEl.getBoundingClientRect().height > prevH + 4) {
+        textEl.style.maxWidth = `${targetW + 10}px`;
+      }
+    }
+  }
+
+  function scheduleFitHeroNcCapsule() {
+    if (heroNcFitRaf) return;
+    heroNcFitRaf = requestAnimationFrame(() => {
+      heroNcFitRaf = 0;
+      fitHeroNcCapsule();
+    });
+  }
+
   function applyI18n() {
     document.documentElement.lang = state.lang.replace("_", "-");
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1114,6 +1142,7 @@ const MODULE_VER = "20261227-02";
     refreshAllScrollAffordances();
     applyChangelogPill();
     updateCreatorNewsBanner();
+    fitHeroNcCapsule();
   }
 
   function canCopyWebp() {
@@ -1206,7 +1235,7 @@ const MODULE_VER = "20261227-02";
           <circle cx="25.6" cy="14" r="1.2" fill="#fb7185" stroke="#fffbeb" stroke-width="0.45"/>
         </svg>`
       : "";
-    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 69298;
+    const totalAll = (state.catalog && state.catalog.meta && state.catalog.meta.totalSprites) || 69986;
     const sharePct = Math.round((c.spriteCount / totalAll) * 100);
     const vipShareHtml = isVipGold
       ? `<div class="creator-vip-share"><span class="vip-star" aria-hidden="true">✦</span><span>${t("vipShareLine").replace("{pct}", String(sharePct))}</span><span class="vip-star" aria-hidden="true">✦</span></div>`
@@ -4940,6 +4969,15 @@ const MODULE_VER = "20261227-02";
     initStageSplitter();
     initHScrollAffordances();
     applyI18n();
+    if (typeof ResizeObserver === "function") {
+      const heroBar = document.querySelector(".hero-status-bar");
+      if (heroBar) new ResizeObserver(scheduleFitHeroNcCapsule).observe(heroBar);
+    } else {
+      window.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleFitHeroNcCapsule).catch(() => {});
+    }
     renderCreators();
     renderSchools();
     renderRoster(false);
