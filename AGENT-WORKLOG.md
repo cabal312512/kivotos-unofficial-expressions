@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261228-01` / `app.js?v=20261228-01` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261228-02` / `app.js?v=20261228-02` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-28 12:15 · 批次 83：精简重写 2026-12-22「优化失败」更新日志为正常简明表述（版本 `20261228-02`）
+- 完成了什么：将 `public/js/modules/changelog.js` 中 2026-12-22 条目 6 语首段由原无标点长段改为正常简明的排查总结，保留末段调低亮度提示，缓存版本升至 `20261228-02`。
+- 关键文件：`public/js/modules/changelog.js`、`public/index.html`、`public/js/app.js`、`scripts/ui_sharp_panels.test.js`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 全绿；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261228-02`），线上核心文件 SHA-256 逐字节一致。
 
 ## 2026-12-28 11:57 · 批次 82：上游新增 688 张纯二创差分入库（时 +347、爱丽丝 +341）+ 手机端「禁止商用」胶囊排版收紧居中 + 更新日志 12.28（版本 `20261228-01`）
 - 完成了什么：① 同步上游 `ggg555ttt/MoeTalk`（`75b908b`）新增 `CFID_6` 两套纯二创差分：`CharID_84-355`（飞鸟马时 +347）与 `CharID_94-354`（天童爱丽丝 +341），全库更新至 **69,986** 张 / **361** 组（镜像仓 `12ca29e8f`、本地 `按角色/` 与 `_meta/files.json`、R2 688 张增量全量同步、`catalog.json`/`labels.json`/`shared/valid_sprites.js` 重建、6 语站内计数与 `2026-12-28` 红点加图更新日志同步）；② 优化移动端「禁止商用」胶囊：新增 `fitHeroNcCapsule()` 测算折行后实际文字宽度收紧外胶囊左右留白，外框改为上下等距 `padding: 9px 10px 9px`（极窄屏 `8.5px 8px 8.5px`），顶部小红宝石胶囊微抬至 `top: -13px`（`-12.5px`）避免压字；③ 在 `AGENTS.md §4.3` 写入「先组级粗判、纯二创跳过逐张精筛」去重分层原则。
