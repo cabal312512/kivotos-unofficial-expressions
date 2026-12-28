@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261228-02` / `app.js?v=20261228-02` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261228-03` / `app.js?v=20261228-03` + 圣诞 `christmas-loader.js?v=20261226-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-28 18:24 · 批次 84：全站瓷晶视觉统一与交互体验打磨（筛选栏/145 晶体计数/检查器单行压缩/无外滚/角色卡双区铭牌/页脚，版本 `20261228-03`）
+- 完成了什么：① 修正首屏「禁止商用」红宝石胶囊桌面垂直同心居中；② 重构筛选栏：移除 `CharID` 排序并改为全语种 `Count ↓` / `A-Z` 滑动切换、精简 6 语搜索占位文案并加磨砂放大镜、作者筛选改为学园栏首行内嵌头像令牌、桌面单行/手机两行紧凑排布，`145` 计数重构为单数字四向晶边切换徽章（筛选态淡出淡入两阶段错峰轮播，滚动/弹窗/后台自动暂停，非动画态零 `will-change`）；③ 精修检查器：头部去 `CharID`/副名并统一手机端 HUD 关闭按钮、作者行与分组+ZIP 行均压为单行去多余计数/外链/左右滑动标签、桌面彻底消除检查器外层滚动条、手机底部操作栏去冗余 `默认 #000` 并压进单行（360px 多语零换行截断）；④ 3 处引导气泡恢复圆润胶囊外观并改用克制 `5px/4px` 纯透明度闪烁小蓝点（严格每次访问仅显示一次）；⑤ 角色卡片升级为紧致双区瓷白+浅天蓝副名铭牌，数量角标改为零 `backdrop-filter` 的清透半透明玻璃质感；⑥ 统一舞台/滑条/情绪筛选与站点页脚瓷晶样式，移除 `#active-creator-avatar` 空 `src` 避免首屏多余请求。
+- 关键文件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/i18n.js`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 全部通过、`npm test` 9/9 套件 **570 passed, 0 failed**；桌面 `1280×800` 与手机 `390×844` / `360×740` 多语实机验收通过；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261228-03`），线上静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-28 12:15 · 批次 83：精简重写 2026-12-22「优化失败」更新日志为正常简明表述（版本 `20261228-02`）
 - 完成了什么：将 `public/js/modules/changelog.js` 中 2026-12-22 条目 6 语首段由原无标点长段改为正常简明的排查总结，保留末段调低亮度提示，缓存版本升至 `20261228-02`。

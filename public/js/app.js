@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261228-02";
+} from "./modules/i18n.js?v=20261228-03";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261228-02";
+} from "./modules/telemetry.js?v=20261228-03";
 
-const MODULE_VER = "20261228-02";
+const MODULE_VER = "20261228-03";
 
 (() => {
   "use strict";
@@ -308,16 +308,6 @@ const MODULE_VER = "20261228-02";
     const detected = detectBrowserLanguage(navigator.languages, navigator.language);
     state.lang = detected || "en";
     els.geoBadge.textContent = state.lang === "zh_cn" ? "简" : state.lang === "zh_tw" ? "繁" : state.lang.toUpperCase();
-  }
-
-  const HINT_DOT_BREATH_MS = 2400;
-
-  function syncHintDotBreathPhase(bubbleEl) {
-    if (!bubbleEl) return;
-    const dot = bubbleEl._hintDot || (bubbleEl._hintDot = bubbleEl.querySelector(".hint-dot"));
-    if (!dot) return;
-    const offsetSec = -((performance.now() % HINT_DOT_BREATH_MS) / 1000).toFixed(3);
-    dot.style.setProperty("--hint-dot-delay", `${offsetSec}s`);
   }
 
   function triggerLangAttention() {
@@ -1125,6 +1115,19 @@ const MODULE_VER = "20261228-02";
     });
     els.searchInput.placeholder = t("searchPlaceholder");
     els.labelFilterInput.placeholder = t("filterLabelPlaceholder");
+    if (els.sortSeg) {
+      const sprBtn = els.sortSeg.querySelector('[data-sort="sprites"]');
+      const nameBtn = els.sortSeg.querySelector('[data-sort="name"]');
+      if (sprBtn) {
+        sprBtn.title = t("sortShortSprites");
+        sprBtn.setAttribute("aria-label", t("sortShortSprites"));
+      }
+      if (nameBtn) {
+        nameBtn.title = t("sortShortName");
+        nameBtn.setAttribute("aria-label", t("sortShortName"));
+      }
+    }
+    syncRosterCountTooltip();
     syncSpotlightCollapseBtn();
     els.autoplayBtn.textContent = state.autoPlayTimer ? t("autoPause") : t("autoPlay");
     if (els.splitterDragLabel) {
@@ -1178,12 +1181,27 @@ const MODULE_VER = "20261228-02";
 
   function updateActiveCreatorChip() {
     if (!state.activeCreatorFilter) {
-      els.activeCreatorChip.classList.add("hidden");
+      if (!els.activeCreatorChip.classList.contains("hidden")) {
+        els.activeCreatorChip.classList.add("hidden");
+        requestAnimationFrame(refreshAllScrollAffordances);
+      }
       return;
     }
     const cr = state.creatorById.get(state.activeCreatorFilter);
-    els.activeCreatorChip.textContent = `${t("creatorFilterPrefix")}${cr ? cr.name : state.activeCreatorFilter} ✕`;
+    const displayName = cr ? cr.name : state.activeCreatorFilter;
+    const avatarSrc = (cr && cr.avatar) || "assets/creators/moetalk.jpg";
+    if (els.activeCreatorAvatar && els.activeCreatorAvatar.getAttribute("src") !== avatarSrc) {
+      els.activeCreatorAvatar.src = avatarSrc;
+    }
+    if (els.activeCreatorName) {
+      els.activeCreatorName.textContent = displayName;
+    }
+    const tip = `${t("creatorFilterPrefix")}${displayName}`;
+    els.activeCreatorChip.title = tip;
+    els.activeCreatorChip.setAttribute("aria-label", `${tip} ✕`);
+    const wasHidden = els.activeCreatorChip.classList.contains("hidden");
     els.activeCreatorChip.classList.remove("hidden");
+    if (wasHidden) requestAnimationFrame(refreshAllScrollAffordances);
   }
 
   /* ==================== Creator Spotlight & Mobile Continuous Marquee ==================== */
@@ -1452,9 +1470,6 @@ const MODULE_VER = "20261228-02";
   function applyHScrollWrapState(wrap, scrollable, hasLeft, hasRight) {
     wrap.classList.toggle("has-left", hasLeft);
     wrap.classList.toggle("has-right", hasRight);
-    if (wrap.id === "creator-tabs-wrap" && els.artistScrollCue) {
-      els.artistScrollCue.classList.toggle("visible", scrollable);
-    }
   }
 
   function updateHScrollWrap(wrap) {
@@ -1678,8 +1693,6 @@ const MODULE_VER = "20261228-02";
           ? defaultCharCollator.compare(getCharName(a), getCharName(b))
           : getCharName(a).localeCompare(getCharName(b))
       );
-    } else if (state.sortBy === "cid") {
-      list.sort((a, b) => a.cid - b.cid);
     } else {
       list.sort((a, b) => {
         const countA = creatorFilter
@@ -1694,9 +1707,129 @@ const MODULE_VER = "20261228-02";
     return list;
   }
 
+  /* ==================== Animated Single-Number Roster Counter ==================== */
+  const rosterCountCtrl = {
+    shown: 145,
+    total: 145,
+    mode: "total",
+    activeSlot: "a",
+    timer: 0,
+    initialized: false,
+  };
+
+  function isAnyModalOpen() {
+    return Boolean(document.querySelector(".modal-overlay:not(.hidden)"));
+  }
+
+  function syncRosterCountTooltip() {
+    const badge = els.rosterCountBadge;
+    if (!badge) return;
+    const { shown, total } = rosterCountCtrl;
+    const isFiltered = shown !== total;
+    const tpl = isFiltered ? t("countBadgeFilteredTitle") : t("countBadgeTotalTitle");
+    const msg = String(tpl || "{shown} / {total}")
+      .replace("{shown}", String(shown))
+      .replace("{total}", String(total));
+    badge.title = msg;
+    badge.setAttribute("aria-label", msg);
+  }
+
+  function renderRosterCountFace(targetMode, animate = true) {
+    const badge = els.rosterCountBadge;
+    const slotA = els.rosterCountA;
+    const slotB = els.rosterCountB;
+    if (!badge || !slotA || !slotB) return;
+
+    const { shown, total } = rosterCountCtrl;
+    const isFiltered = targetMode === "filtered";
+    const valueStr = String(isFiltered ? shown : total);
+    const alternating = shown !== total;
+
+    badge.classList.toggle("is-filtered", isFiltered);
+    badge.classList.toggle("is-total", !isFiltered);
+    badge.classList.toggle("is-empty", isFiltered && shown === 0);
+    badge.classList.toggle("is-alternating", alternating);
+    rosterCountCtrl.mode = targetMode;
+
+    const curEl = rosterCountCtrl.activeSlot === "a" ? slotA : slotB;
+    const nextEl = rosterCountCtrl.activeSlot === "a" ? slotB : slotA;
+    const toneCls = isFiltered ? (shown === 0 ? "is-num-empty" : "is-num-filtered") : "is-num-total";
+
+    const reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!animate || reduceMotion || curEl.textContent === valueStr) {
+      curEl.textContent = valueStr;
+      curEl.className = `rb-num ${toneCls} is-current`;
+      curEl.removeAttribute("aria-hidden");
+      nextEl.textContent = valueStr;
+      nextEl.className = `rb-num ${toneCls} is-standby`;
+      nextEl.setAttribute("aria-hidden", "true");
+      return;
+    }
+
+    const prevToneCls = curEl.classList.contains("is-num-empty")
+      ? "is-num-empty"
+      : curEl.classList.contains("is-num-filtered")
+        ? "is-num-filtered"
+        : "is-num-total";
+
+    nextEl.textContent = valueStr;
+    nextEl.className = `rb-num ${toneCls} is-standby`;
+    curEl.className = `rb-num ${prevToneCls} is-current`;
+    void nextEl.offsetWidth;
+
+    curEl.className = `rb-num ${prevToneCls} is-leaving`;
+    curEl.setAttribute("aria-hidden", "true");
+    nextEl.className = `rb-num ${toneCls} is-entering`;
+    nextEl.removeAttribute("aria-hidden");
+    rosterCountCtrl.activeSlot = rosterCountCtrl.activeSlot === "a" ? "b" : "a";
+  }
+
+  function scheduleRosterCountFlip() {
+    clearTimeout(rosterCountCtrl.timer);
+    rosterCountCtrl.timer = 0;
+    if (rosterCountCtrl.shown === rosterCountCtrl.total) return;
+    if (document.hidden) return;
+    const delay = rosterCountCtrl.mode === "filtered" ? 3400 : 2200;
+    rosterCountCtrl.timer = setTimeout(() => {
+      rosterCountCtrl.timer = 0;
+      if (rosterCountCtrl.shown === rosterCountCtrl.total || document.hidden) return;
+      if (isAnyModalOpen() || state.isPageScrolling) {
+        scheduleRosterCountFlip();
+        return;
+      }
+      const nextMode = rosterCountCtrl.mode === "filtered" ? "total" : "filtered";
+      renderRosterCountFace(nextMode, true);
+      scheduleRosterCountFlip();
+    }, delay);
+  }
+
+  function updateRosterCountBadge(shown, total) {
+    const prevShown = rosterCountCtrl.shown;
+    const prevTotal = rosterCountCtrl.total;
+    const wasInit = rosterCountCtrl.initialized;
+    rosterCountCtrl.shown = shown;
+    rosterCountCtrl.total = total;
+    rosterCountCtrl.initialized = true;
+    syncRosterCountTooltip();
+
+    clearTimeout(rosterCountCtrl.timer);
+    rosterCountCtrl.timer = 0;
+
+    const isFiltered = shown !== total;
+    const targetMode = isFiltered ? "filtered" : "total";
+    const changed =
+      wasInit && (prevShown !== shown || prevTotal !== total || rosterCountCtrl.mode !== targetMode);
+    renderRosterCountFace(targetMode, changed);
+    if (isFiltered) {
+      scheduleRosterCountFlip();
+    }
+  }
+
   function renderRoster(withTransition = false) {
     const filtered = getFilteredCharacters();
-    els.rosterCountBadge.textContent = `${filtered.length} / ${state.catalog.characters.length}`;
+    updateRosterCountBadge(filtered.length, state.catalog.characters.length);
     els.rosterEmpty.classList.toggle("hidden", filtered.length > 0);
     const creatorFilter = state.activeCreatorFilter;
 
@@ -1715,11 +1848,18 @@ const MODULE_VER = "20261228-02";
           <article class="char-card ${active}" data-cid="${ch.cid}" tabindex="0">
             <div class="char-avatar-box">
               <img src="${ch.avatar}" alt="${mainName}" width="160" height="160" ${imgAttrs} decoding="async" draggable="false" />
-              ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" width="22" height="22" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
+              ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" width="20" height="20" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
               <div class="char-count-pill"><span>${count.toLocaleString()}</span></div>
             </div>
-            <div class="char-name-main" title="${mainName}">${mainName}</div>
-            <div class="char-name-sub" title="${subName}">${subName}</div>
+            <div class="char-meta">
+              <div class="char-meta-top">
+                <div class="char-name-main" title="${mainName}">${mainName}</div>
+                <span class="char-meta-ticks" aria-hidden="true"><i></i><i></i></span>
+              </div>
+              <div class="char-meta-sub-band">
+                <div class="char-name-sub" title="${subName}">${subName}</div>
+              </div>
+            </div>
           </article>`;
         })
         .join("");
@@ -1730,7 +1870,12 @@ const MODULE_VER = "20261228-02";
       typeof document.startViewTransition === "function" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      document.startViewTransition(draw);
+      try {
+        const vt = document.startViewTransition(draw);
+        if (vt && vt.finished) vt.finished.catch(() => {});
+      } catch {
+        draw();
+      }
     } else {
       draw();
     }
@@ -1854,13 +1999,18 @@ const MODULE_VER = "20261228-02";
     dismissHintBubble("splitterBubbleDismissed", els.splitterHintBubble);
   }
 
-  function triggerStepFlash(boxEl, boxClass, bubbleEl, isDismissed) {
+  function dismissAllInspectorBubbles() {
+    dismissCreatorBubble();
+    dismissSetsBubble();
+    dismissSplitterBubble();
+  }
+
+  function triggerStepFlash(boxEl, boxClass, bubbleEl, isDismissed, dismissFn) {
     if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
     const seqToken = inspectorGuideSeqToken;
     const showBubble = Boolean(bubbleEl && !isDismissed());
     if (boxEl) boxEl.classList.remove(boxClass);
     if (showBubble) {
-      syncHintDotBreathPhase(bubbleEl);
       bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
     }
     // Wait until the unhidden bubble completes initial layout/paint so box + bubble ::after start on the exact same frame.
@@ -1874,12 +2024,20 @@ const MODULE_VER = "20261228-02";
           if (showBubble) bubbleEl.classList.remove("bubble-flash");
         }, 1150)
       );
+      if (showBubble && typeof dismissFn === "function") {
+        inspectorGuideTimers.push(
+          setTimeout(() => {
+            dismissFn();
+          }, 3600)
+        );
+      }
     });
     inspectorGuideRafs.push(rafId);
   }
 
   function runInspectorGuideSequence(startDelayMs = 260) {
-    if (state.inspectorGuideRuns >= 2) return;
+    if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
+    if (state.inspectorGuideRuns >= 1) return;
     clearInspectorGuideTimers();
     state.inspectorGuideRuns += 1;
 
@@ -1889,18 +2047,21 @@ const MODULE_VER = "20261228-02";
         boxClass: "hint-flash",
         bubble: els.creatorHintBubble,
         isDismissed: () => state.creatorBubbleDismissed,
+        dismiss: dismissCreatorBubble,
       },
       {
         box: els.setsControlBox,
         boxClass: "hint-flash",
         bubble: els.setsHintBubble,
         isDismissed: () => state.setsBubbleDismissed,
+        dismiss: dismissSetsBubble,
       },
       {
         box: els.thumbSplitterBar,
         boxClass: "splitter-flash",
         bubble: els.splitterHintBubble,
         isDismissed: () => state.splitterBubbleDismissed,
+        dismiss: dismissSplitterBubble,
       },
     ];
 
@@ -1911,7 +2072,7 @@ const MODULE_VER = "20261228-02";
       offset += 1200;
       inspectorGuideTimers.push(
         setTimeout(() => {
-          triggerStepFlash(step.box, step.boxClass, step.bubble, step.isDismissed);
+          triggerStepFlash(step.box, step.boxClass, step.bubble, step.isDismissed, step.dismiss);
         }, fireAt)
       );
     }
@@ -2184,19 +2345,32 @@ const MODULE_VER = "20261228-02";
 
     renderInspector();
 
-    if (openMobileSheet && window.innerWidth <= 1024) {
+    if (state.inspectorGuideRuns >= 1) {
+      clearInspectorGuideTimers();
+      dismissAllInspectorBubbles();
+    } else if (openMobileSheet && window.innerWidth <= 1024) {
       els.inspectorPane.classList.add("sheet-open");
       els.inspectorBackdrop.classList.add("open");
       document.body.style.overflow = "hidden";
       runInspectorGuideSequence(300);
+      return;
     } else if (window.innerWidth > 1024) {
       runInspectorGuideSequence(opts ? 520 : 180);
+    }
+
+    if (openMobileSheet && window.innerWidth <= 1024) {
+      els.inspectorPane.classList.add("sheet-open");
+      els.inspectorBackdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
     }
   }
 
   function closeMobileSheet() {
     stopAutoPlay();
     clearInspectorGuideTimers();
+    if (state.inspectorGuideRuns >= 1) {
+      dismissAllInspectorBubbles();
+    }
     els.inspectorPane.classList.remove("sheet-open");
     els.inspectorBackdrop.classList.remove("open");
     document.body.style.overflow = "";
@@ -2210,8 +2384,6 @@ const MODULE_VER = "20261228-02";
     els.inspAvatar.src = ch.avatar;
     els.inspAvatar.alt = getCharName(ch);
     els.inspName.textContent = getCharName(ch);
-    els.inspCid.textContent = `CharID_${ch.cid}`;
-    els.inspSubnames.textContent = `${ch.names.en} · ${ch.names.jp} · ${ch.names.kr} · ${ch.names.zh_cn}`;
     if (school) {
       els.inspSchoolIcon.src = school.icon;
       els.inspSchoolClub.textContent = `${getSchoolName(school)} · ${ch.clubNames[state.lang] || ch.clubNames.en}`;
@@ -2224,13 +2396,11 @@ const MODULE_VER = "20261228-02";
         const sum = (ch._creatorCounts && ch._creatorCounts[cfid]) || ch.sets.filter((s) => s.cfid === cfid).reduce((a, s) => a + s.count, 0);
         const active = cfid === state.activeCreatorTab ? "active" : "";
         const avatarImg = cr && cr.avatar ? `<img class="creator-tab-avatar" src="${cr.avatar}" alt="" decoding="async" draggable="false" />` : "";
-        const primaryUrl = cr ? getCreatorLinks(cr)[0].url : "";
         return `
         <div class="creator-tab ${active}" data-cfid="${cfid}" role="tab" tabindex="0" aria-selected="${Boolean(active)}" title="${cr && cr.formerName ? cr.formerName : ""}">
           ${avatarImg}
           <span class="creator-tab-name">${cr ? cr.name : cfid}</span>
-          <span>(${sum.toLocaleString()})</span>
-          ${primaryUrl ? `<a href="${primaryUrl}" target="_blank" rel="noopener noreferrer" title="Homepage">↗</a>` : ""}
+          <span class="creator-tab-count">${sum.toLocaleString()}</span>
         </div>`;
       })
       .join("");
@@ -2238,12 +2408,12 @@ const MODULE_VER = "20261228-02";
     const sets = getSetsForActiveTab(ch);
     if (state.activeSetIdx >= sets.length) state.activeSetIdx = 0;
     if (els.setGroupLabel) {
-      els.setGroupLabel.textContent = `${t("setsLabel")} (${sets.length})`;
+      els.setGroupLabel.textContent = t("setsLabel");
     }
     els.inspSetPills.innerHTML = sets
       .map((s, idx) => {
         const active = idx === state.activeSetIdx ? "active" : "";
-        return `<button type="button" class="set-pill ${active}" data-set-idx="${idx}">${localizeGroup(s.group)} (${s.count})</button>`;
+        return `<button type="button" class="set-pill ${active}" data-set-idx="${idx}"><span>${localizeGroup(s.group)}</span><span class="set-pill-count">${s.count}</span></button>`;
       })
       .join("");
 
@@ -2251,7 +2421,7 @@ const MODULE_VER = "20261228-02";
     if (activeSetZipJob) {
       syncSetZipControlUI();
     } else {
-      els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${activeSet.count})`;
+      els.downloadSetZipLabel.textContent = t("downloadSetZip");
     }
 
     hydrateActiveSetLabels(activeSet);
@@ -2333,14 +2503,18 @@ const MODULE_VER = "20261228-02";
     const activeTier = getActiveEffectiveTier();
     const url = getUrlForTier(activeTier, rel);
     const rawLabel = (set.labels && set.labels[String(spriteIndex)]) || "";
-    const labelText = rawLabel ? formatSpriteLabel(rawLabel) : `${localizeGroup(set.group)} #${padIndex(spriteIndex)}`;
+    const formattedMood = rawLabel ? formatSpriteLabel(rawLabel) : "";
+    const altLabel = formattedMood || `#${padIndex(spriteIndex)}`;
 
     els.activeSpriteIdx.textContent = `#${padIndex(spriteIndex)}`;
     if (els.splitterMiniBadge) {
       els.splitterMiniBadge.textContent = `#${padIndex(spriteIndex)}`;
     }
-    els.activeSpriteLabel.textContent = labelText;
-    els.activeSpriteLabel.title = rawLabel || labelText;
+    if (els.activeSpriteLabel) {
+      els.activeSpriteLabel.textContent = formattedMood;
+      els.activeSpriteLabel.title = rawLabel || formattedMood;
+      els.activeSpriteLabel.classList.toggle("hidden", !formattedMood);
+    }
     syncActiveSpriteLike(rel);
 
     const cached = preloadCache.get(url);
@@ -2361,7 +2535,7 @@ const MODULE_VER = "20261228-02";
     els.stageImg.dataset.tier = activeTier;
     els.stageImg.dataset.fbIdx = String(Math.max(0, AUTO_FALLBACK_TIERS.indexOf(activeTier)));
     els.stageImg.src = url;
-    els.stageImg.alt = `${getCharName(ch)} ${labelText}`;
+    els.stageImg.alt = `${getCharName(ch)} ${altLabel}`;
 
     const pos = state.visibleItems.findIndex((x) => x.index === spriteIndex);
     for (const offset of [-1, 1, 2, 3]) {
@@ -3181,8 +3355,7 @@ const MODULE_VER = "20261228-02";
     } else {
       els.downloadSetZipBtn.classList.remove("is-zip-running", "is-zip-paused");
       if (els.cancelSetZipBtn) els.cancelSetZipBtn.classList.add("hidden");
-      const curSet = getActiveSet();
-      if (curSet) els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${curSet.count})`;
+      els.downloadSetZipLabel.textContent = t("downloadSetZip");
     }
   }
 
@@ -4019,7 +4192,26 @@ const MODULE_VER = "20261228-02";
       els.sortSeg.querySelectorAll("[data-sort]").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.sortBy = btn.dataset.sort;
+      els.sortSeg.dataset.active = state.sortBy;
       renderRoster(true);
+    });
+
+    if (els.rosterCountBadge) {
+      els.rosterCountBadge.addEventListener("click", () => {
+        if (rosterCountCtrl.shown === rosterCountCtrl.total) return;
+        const nextMode = rosterCountCtrl.mode === "filtered" ? "total" : "filtered";
+        renderRosterCountFace(nextMode, true);
+        scheduleRosterCountFlip();
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        clearTimeout(rosterCountCtrl.timer);
+        rosterCountCtrl.timer = 0;
+      } else if (rosterCountCtrl.shown !== rosterCountCtrl.total) {
+        scheduleRosterCountFlip();
+      }
     });
 
     els.toggleSpotlightBtn.addEventListener("click", () => {
@@ -4179,7 +4371,7 @@ const MODULE_VER = "20261228-02";
       const set = getActiveSet();
       state.activeSpriteIdx = getSetIndices(set)[0] ?? 0;
       if (activeSetZipJob) syncSetZipControlUI();
-      else els.downloadSetZipLabel.textContent = `${t("downloadSetZip")} (${set.count})`;
+      else els.downloadSetZipLabel.textContent = t("downloadSetZip");
       document.querySelectorAll(".set-pill").forEach((p, idx) => p.classList.toggle("active", idx === state.activeSetIdx));
       hydrateActiveSetLabels(set);
       renderMoodChips(set);
@@ -4828,8 +5020,12 @@ const MODULE_VER = "20261228-02";
       searchInput: $("search-input"),
       searchClearBtn: $("search-clear-btn"),
       activeCreatorChip: $("active-creator-chip"),
+      activeCreatorAvatar: $("active-creator-avatar"),
+      activeCreatorName: $("active-creator-name"),
       sortSeg: $("sort-seg"),
       rosterCountBadge: $("roster-count-badge"),
+      rosterCountA: $("roster-count-a"),
+      rosterCountB: $("roster-count-b"),
       schoolPills: $("school-pills"),
       rosterGrid: $("roster-grid"),
       rosterEmpty: $("roster-empty"),
@@ -4840,13 +5036,10 @@ const MODULE_VER = "20261228-02";
       closeSheetBtn: $("close-sheet-btn"),
       inspAvatar: $("insp-avatar"),
       inspName: $("insp-name"),
-      inspCid: $("insp-cid"),
-      inspSubnames: $("insp-subnames"),
       inspSchoolIcon: $("insp-school-icon"),
       inspSchoolClub: $("insp-school-club"),
       inspTotalCount: $("insp-total-count"),
       copyStudentCreditBtn: $("copy-student-credit-btn"),
-      artistScrollCue: $("artist-scroll-cue"),
       creatorControlBox: $("creator-control-box"),
       creatorHintBubble: $("creator-hint-bubble"),
       creatorTabsWrap: $("creator-tabs-wrap"),
