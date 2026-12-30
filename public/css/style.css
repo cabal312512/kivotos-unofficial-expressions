@@ -1044,6 +1044,7 @@ body {
 .hero-main {
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 
 .hero-banner.hud-frame::after {
@@ -1111,6 +1112,8 @@ body {
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.26;
+  white-space: nowrap;
+  max-width: 100%;
   color: #102a54;
 }
 
@@ -9851,12 +9854,12 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
     transition: transform 0.32s var(--spring), opacity 0.16s ease, visibility 0s linear 0s;
   }
 
-  /* Edge-to-Edge Layered Sky-Gradient Architectural Header (No Outer Rounded Box) */
+  /* Edge-to-Edge Layered Sky-Gradient Architectural Header (True 1fr | auto | 1fr Geometric Center) */
   .sheet-top-bar {
     position: relative;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
     margin: 0 -11px 0;
     padding: calc(9px + env(safe-area-inset-top)) 11px 9px;
@@ -9897,6 +9900,7 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   .sheet-top-crest {
     position: relative;
     z-index: 1;
+    justify-self: center;
     display: inline-flex;
     align-items: center;
     gap: 5.5px;
@@ -9941,6 +9945,7 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   .sheet-back-btn {
     position: relative;
     z-index: 1;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -9982,6 +9987,7 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   .close-sheet-btn {
     position: relative;
     z-index: 1;
+    justify-self: end;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -10390,6 +10396,10 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   /* Single-row continuous marquee on mobile with soft luminous edge fade */
+  .spotlight-section {
+    margin: -5px 0 -6px;
+  }
+
   .creator-marquee-shell {
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%);
     mask-image: linear-gradient(90deg, transparent 0%, #000 18px, #000 calc(100% - 22px), transparent 100%);
@@ -10400,7 +10410,7 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
     flex-wrap: nowrap;
     overflow-x: auto;
     gap: 10px;
-    padding: 5px 14px 10px;
+    padding: 3px 14px 4px;
     scroll-behavior: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;

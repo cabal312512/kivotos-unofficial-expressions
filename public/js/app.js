@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261230-03";
+} from "./modules/i18n.js?v=20261230-04";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261230-03";
+} from "./modules/telemetry.js?v=20261230-04";
 
-const MODULE_VER = "20261230-03";
+const MODULE_VER = "20261230-04";
 
 (() => {
   "use strict";
@@ -1056,6 +1056,24 @@ const MODULE_VER = "20261230-03";
     descEl.textContent = t("creatorNewsDesc").replace("{pct}", String(pct));
   }
 
+  function fitHeroHeading() {
+    const el = document.querySelector(".hero-heading");
+    if (!el) return;
+    el.style.fontSize = "";
+    const avail = el.clientWidth;
+    if (!avail) return;
+    const needed = el.scrollWidth;
+    if (needed > avail + 0.5) {
+      const basePx = parseFloat(window.getComputedStyle(el).fontSize) || 24;
+      let size = Math.max(10.5, Math.floor(basePx * (avail / needed) * 100) / 100);
+      el.style.fontSize = `${size}px`;
+      for (let i = 0; i < 3 && el.scrollWidth > avail + 0.5 && size > 10.5; i++) {
+        size = Math.max(10.5, Number((size - 0.4).toFixed(2)));
+        el.style.fontSize = `${size}px`;
+      }
+    }
+  }
+
   let heroNcFitRaf = 0;
   function fitHeroNcCapsule() {
     const textEl = document.querySelector(".hero-noncommercial-note .hero-nc-text");
@@ -1080,6 +1098,7 @@ const MODULE_VER = "20261230-03";
     if (heroNcFitRaf) return;
     heroNcFitRaf = requestAnimationFrame(() => {
       heroNcFitRaf = 0;
+      fitHeroHeading();
       fitHeroNcCapsule();
     });
   }
@@ -1126,6 +1145,7 @@ const MODULE_VER = "20261230-03";
     refreshAllScrollAffordances();
     applyChangelogPill();
     updateCreatorNewsBanner();
+    fitHeroHeading();
     fitHeroNcCapsule();
   }
 
@@ -4573,8 +4593,11 @@ const MODULE_VER = "20261230-03";
     initHScrollAffordances();
     applyI18n();
     if (typeof ResizeObserver === "function") {
+      const heroFitRo = new ResizeObserver(scheduleFitHeroNcCapsule);
+      const heroMain = document.querySelector(".hero-main");
       const heroBar = document.querySelector(".hero-status-bar");
-      if (heroBar) new ResizeObserver(scheduleFitHeroNcCapsule).observe(heroBar);
+      if (heroMain) heroFitRo.observe(heroMain);
+      if (heroBar) heroFitRo.observe(heroBar);
     } else {
       window.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
     }

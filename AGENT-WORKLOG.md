@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261230-03` / `app.js?v=20261230-03` + 圣诞 `christmas-loader.js?v=20261230-03` + 12.31 生日 `rm-birthday.js?v=20261230-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261230-04` / `app.js?v=20261230-04` + 圣诞 `christmas-loader.js?v=20261230-04` + 12.31 生日 `rm-birthday.js?v=20261230-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-30 23:22 · 批次 90：主标题单行自适应缩放、手机端荣誉墙上下间距收紧与顶部徽标真正居中（版本 `20261230-04`）
+- 完成了什么：① 主标题 `.hero-heading` 设为 `white-space: nowrap`（`.hero-main` 补 `min-width: 0`）并新增 `fitHeroHeading()`（联动 `applyI18n()`、`ResizeObserver` 与 `document.fonts.ready`），在 6 语任意屏幕宽度下均自动微缩保持单行无孤字折行；② 手机端（`<=640px`）收紧荣誉墙上下留白（`.spotlight-section { margin: -5px 0 -6px; }` + `.creator-strip { padding: 3px 14px 4px; }`），上下视觉间距统一缩至 ~12px；③ 手机端全屏检查器顶栏 `.sheet-top-bar` 由 `flex: space-between`（受左右按钮宽度不对称影响偏右 ~16px）改为 `grid-template-columns: 1fr auto 1fr`，使中间 `✦ KIVOTOSUE ✦` 严格几何居中。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/seasonal/{christmas-loader,rm-birthday}.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **570 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261230-04`），线上静态核心文件 SHA-256 逐字节一致。
 
 ## 2026-12-30 23:05 · 批次 89：检查器 2|1+3 控制台全面重构、手机端全屏沉浸+硬件返回栈、主标题与缩略图卡片精修 + 12.31 更新日志（版本 `20261230-03`）
 - 完成了什么：① 重构 `#inspector-pane` 为 `2|1 + 3` 架构并移除缩放拖动、3D 折叠滑条、背景色块、标签/情绪筛选、复制 PNG、加入打包、轮播、四角直角、引导提示气泡、下载完成弹窗与荣誉墙标题行/收起功能；左列拆分为自适应贴合学生卡 `.insp-identity-card` + 外置靠右精巧「复制署名/张数」组 `.insp-head-aside` + 独立横向「作者/分组」滑轨卡 `.set-controls`（双端均保留 `< >` 按钮）+ 底部统一操作栏 `.deck-action-bar`（`PNG|WebP` 滑块移入、全选本组完整显示、整组 ZIP 移入且仅暂停时隐藏 `↓`、单张按钮精简为 `PNG`/`WebP`）；右列 `1:1` 满幅展示框取消多余裁切保留爱心波纹；下区缩略图网格改为对称居中并精修瓷白+浅天蓝微光环铭牌卡片，默认展示联邦学生会长默认组 `#177` 且网格滚条位于最顶；② 手机端检查器改为 `100dvh` 全屏覆盖配通栏天蓝向下渐变顶栏（`← 返回` + `✦ KIVOTOSUE ✦` + `×`）及多弹窗/断点安全 `popstate` 实体返回键支持；单行手机顶栏（隐藏 Logo、左置线路选择与四点遥测）并优化 `#cdn-trigger-btn` 字重比例与平板省略防护；③ 主标题去掉右上直角与左蓝粗线，新增无框 `✦ KIVOTOS · UE` 天际眉线与平滑渐隐长基线，修复 `text-shadow` 导致的「非官方」发白问题；④ 性能与边界审计修复：缓存虚拟网格 padding、消除重复 reflow、防冷加载格式竞态、窄屏 ZIP 运行态防溢出；新增 6 语 `2026-12-31` 更新日志（大幅改动外观）。

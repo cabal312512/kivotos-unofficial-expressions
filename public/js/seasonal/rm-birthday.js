@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const MODULE_VER = "20261230-03";
+  const MODULE_VER = "20261230-04";
   const COOLDOWN_MS = 620;
 
   function shouldActivate(now) {
