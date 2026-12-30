@@ -130,6 +130,8 @@ img {
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -1036,7 +1038,7 @@ body {
 .hero-grid {
   position: relative;
   display: grid;
-  grid-template-columns: 1.32fr 0.98fr;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.98fr);
   gap: 22px;
   align-items: center;
 }
@@ -1045,6 +1047,8 @@ body {
   position: relative;
   z-index: 1;
   min-width: 0;
+  max-width: 100%;
+  container-type: inline-size;
 }
 
 .hero-banner.hud-frame::after {
@@ -1108,13 +1112,19 @@ body {
   margin: 0 0 11px;
   padding: 0 0 10px;
   border-left: none;
-  font-size: clamp(1.4rem, 2.25vw, 1.94rem);
+  font-size: clamp(0.85rem, 5.1cqi, 1.94rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.26;
   white-space: nowrap;
   max-width: 100%;
   color: #102a54;
+}
+
+.hero-heading-inner {
+  display: inline-block;
+  transform-origin: left center;
+  vertical-align: top;
 }
 
 .hero-heading::before {
@@ -9805,7 +9815,7 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .workbench {
@@ -10157,7 +10167,7 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   .hero-heading {
-    font-size: 1.24rem;
+    font-size: clamp(0.76rem, 5.15cqi, 1.24rem);
     padding: 0 0 8px;
     border-left: none;
     margin-bottom: 9px;

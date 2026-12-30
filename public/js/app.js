@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261230-04";
+} from "./modules/i18n.js?v=20261230-05";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261230-04";
+} from "./modules/telemetry.js?v=20261230-05";
 
-const MODULE_VER = "20261230-04";
+const MODULE_VER = "20261230-05";
 
 (() => {
   "use strict";
@@ -1056,20 +1056,37 @@ const MODULE_VER = "20261230-04";
     descEl.textContent = t("creatorNewsDesc").replace("{pct}", String(pct));
   }
 
+  let heroFitRo = null;
+
   function fitHeroHeading() {
     const el = document.querySelector(".hero-heading");
     if (!el) return;
+    let inner = el.querySelector(".hero-heading-inner");
+    if (!inner) {
+      inner = document.createElement("span");
+      inner.className = "hero-heading-inner";
+      while (el.firstChild) inner.appendChild(el.firstChild);
+      el.appendChild(inner);
+    }
     el.style.fontSize = "";
-    const avail = el.clientWidth;
-    if (!avail) return;
-    const needed = el.scrollWidth;
-    if (needed > avail + 0.5) {
-      const basePx = parseFloat(window.getComputedStyle(el).fontSize) || 24;
-      let size = Math.max(10.5, Math.floor(basePx * (avail / needed) * 100) / 100);
+    inner.style.transform = "";
+    const avail = Math.floor(el.clientWidth);
+    if (avail <= 0) return;
+    const measure = () => inner.getBoundingClientRect().width;
+    let needed = measure();
+    if (needed > avail) {
+      const basePx = parseFloat(window.getComputedStyle(el).fontSize) || 20;
+      let size = Math.max(10, Math.floor((basePx * ((avail - 1) / needed)) * 100) / 100);
       el.style.fontSize = `${size}px`;
-      for (let i = 0; i < 3 && el.scrollWidth > avail + 0.5 && size > 10.5; i++) {
-        size = Math.max(10.5, Number((size - 0.4).toFixed(2)));
+      for (let i = 0; i < 8 && measure() > avail && size > 10; i++) {
+        const curW = measure();
+        size = Math.max(10, Math.floor(Math.min(size - 0.35, size * ((avail - 1) / curW)) * 100) / 100);
         el.style.fontSize = `${size}px`;
+      }
+      const finalW = measure();
+      if (finalW > avail) {
+        const scale = Math.max(0.55, (avail - 1) / finalW);
+        inner.style.transform = `scale(${scale.toFixed(4)})`;
       }
     }
   }
@@ -1108,7 +1125,7 @@ const MODULE_VER = "20261230-04";
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
       if (k === "heroTitle") {
-        el.innerHTML = formatHeroTitle(t(k));
+        el.innerHTML = `<span class="hero-heading-inner">${formatHeroTitle(t(k))}</span>`;
       } else if (k === "heroDesc") {
         el.innerHTML = formatHeroDescWithNums(t(k));
       } else if (k === "heroNonCommercial") {
@@ -4553,6 +4570,7 @@ const MODULE_VER = "20261230-04";
 
     initPageScrollGuard();
     detectVisitorLanguage();
+    fitHeroHeading();
 
     const catalogData = await fetch("data/catalog.json").then((r) => r.json());
 
@@ -4593,13 +4611,18 @@ const MODULE_VER = "20261230-04";
     initHScrollAffordances();
     applyI18n();
     if (typeof ResizeObserver === "function") {
-      const heroFitRo = new ResizeObserver(scheduleFitHeroNcCapsule);
+      heroFitRo = new ResizeObserver(scheduleFitHeroNcCapsule);
+      const heroBanner = document.querySelector(".hero-banner");
       const heroMain = document.querySelector(".hero-main");
       const heroBar = document.querySelector(".hero-status-bar");
+      if (heroBanner) heroFitRo.observe(heroBanner);
       if (heroMain) heroFitRo.observe(heroMain);
       if (heroBar) heroFitRo.observe(heroBar);
-    } else {
-      window.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
+    }
+    window.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
+    window.addEventListener("orientationchange", scheduleFitHeroNcCapsule, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
     }
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(scheduleFitHeroNcCapsule).catch(() => {});

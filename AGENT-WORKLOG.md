@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261230-04` / `app.js?v=20261230-04` + 圣诞 `christmas-loader.js?v=20261230-04` + 12.31 生日 `rm-birthday.js?v=20261230-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261230-05` / `app.js?v=20261230-05` + 圣诞 `christmas-loader.js?v=20261230-05` + 12.31 生日 `rm-birthday.js?v=20261230-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-30 23:34 · 批次 91：加固主标题单行自适应缩放（纯 CSS `cqi` + 真实渲染宽度测量 + 最小字号兜底，版本 `20261230-05`）
+- 完成了什么：修复真机与视口缩放时 `.hero-heading` 短暂/持续右溢问题：① `html` 补齐 `-webkit-text-size-adjust: 100%; text-size-adjust: 100%`，`.hero-grid` 改为 `minmax(0, ...)`、`.hero-main` 启用 `container-type: inline-size`，主标题改用 `clamp(0.76rem, 5.15cqi, 1.24rem)`（桌面 `5.1cqi`）在 JS 执行前即纯 CSS 贴合单行；② 新增 `.hero-heading-inner` 内联包裹层，`fitHeroHeading()` 改测真实 `getBoundingClientRect().width`（而非 `scrollWidth`），并补齐首屏 `init()` 抢先测量、常驻 `window.resize` / `visualViewport.resize` / `orientationchange` 与模块级 `ResizeObserver`（监听 `.hero-banner`/`.hero-main`/`.hero-status-bar`），若真机系统强制锁死最小字号则自动兜底等比 `scale()` 杜绝右溢。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/seasonal/{christmas-loader,rm-birthday}.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **570 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261230-05`），线上文件 SHA-256 逐字节一致，内置浏览器 `390×844` 与 `360×740` 实测单行零右溢。
 
 ## 2026-12-30 23:22 · 批次 90：主标题单行自适应缩放、手机端荣誉墙上下间距收紧与顶部徽标真正居中（版本 `20261230-04`）
 - 完成了什么：① 主标题 `.hero-heading` 设为 `white-space: nowrap`（`.hero-main` 补 `min-width: 0`）并新增 `fitHeroHeading()`（联动 `applyI18n()`、`ResizeObserver` 与 `document.fonts.ready`），在 6 语任意屏幕宽度下均自动微缩保持单行无孤字折行；② 手机端（`<=640px`）收紧荣誉墙上下留白（`.spotlight-section { margin: -5px 0 -6px; }` + `.creator-strip { padding: 3px 14px 4px; }`），上下视觉间距统一缩至 ~12px；③ 手机端全屏检查器顶栏 `.sheet-top-bar` 由 `flex: space-between`（受左右按钮宽度不对称影响偏右 ~16px）改为 `grid-template-columns: 1fr auto 1fr`，使中间 `✦ KIVOTOSUE ✦` 严格几何居中。
