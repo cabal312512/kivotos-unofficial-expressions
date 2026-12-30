@@ -26,7 +26,6 @@ export const I18N = {
     telemetryRecheckBtn: "Ping",
     likeTooltipPrefix: "Likes",
     upstreamLabel: "UPSTREAM OPEN-SOURCE PROJECT",
-    upstreamBased: "Based on Raun0129/MolluTalk",
     upstreamNote:
       "All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:",
     upstreamFuture:
@@ -179,7 +178,6 @@ export const I18N = {
     telemetryRecheckBtn: "測定",
     likeTooltipPrefix: "いいね",
     upstreamLabel: "元のオープンソースプロジェクト",
-    upstreamBased: "Raun0129/MolluTalk 派生",
     upstreamNote:
       "すべてのカスタム表情は MoeTalk リポジトリから収集されています。元プロジェクトと制作者を応援しましょう：",
     upstreamFuture:
@@ -332,7 +330,6 @@ export const I18N = {
     telemetryRecheckBtn: "측정",
     likeTooltipPrefix: "좋아요",
     upstreamLabel: "원본 오픈소스 프로젝트",
-    upstreamBased: "Raun0129/MolluTalk 기반",
     upstreamNote: "모든 확장 표정은 MoeTalk 저장소에서 수집되었습니다. 원작자와 프로젝트를 응원해 주세요:",
     upstreamFuture:
       "✦ 지속 업데이트 예정: 앞으로도 다양한 작가와 다른 출처의 비공식 표정 차분을 꾸준히 추가 수집할 예정입니다.",
@@ -484,7 +481,6 @@ export const I18N = {
     telemetryRecheckBtn: "测速",
     likeTooltipPrefix: "获赞",
     upstreamLabel: "上游开源项目致谢",
-    upstreamBased: "基于 Raun0129/MolluTalk 衍生",
     upstreamNote: "本站所有差分数据与元数据均提取自开源项目 MoeTalk，欢迎前往支持原作者与仓库：",
     upstreamFuture:
       "✦ 持续扩展中：本站后续还将陆续收集更多来源与其他创作者的优质非官方差分，保持长期更新。",
@@ -636,7 +632,6 @@ export const I18N = {
     telemetryRecheckBtn: "測速",
     likeTooltipPrefix: "獲讚",
     upstreamLabel: "上游開源專案致謝",
-    upstreamBased: "基於 Raun0129/MolluTalk 衍生",
     upstreamNote: "本站所有差分與元數據均提取自開源專案 MoeTalk，歡迎前往支持原作者：",
     upstreamFuture:
       "✦ 持續擴展中：本站後續還將陸續收錄更多來源與創作者的優質非官方差分，保持長期更新。",
@@ -788,7 +783,6 @@ export const I18N = {
     telemetryRecheckBtn: "Cek Ulang",
     likeTooltipPrefix: "Suka",
     upstreamLabel: "PROYEK OPEN-SOURCE SUMBER",
-    upstreamBased: "Berbasis Raun0129/MolluTalk",
     upstreamNote:
       "Seluruh ekspresi kustom dan metadata dikurasi dari repositori MoeTalk. Dukung proyek sumber dan para kreatornya di bawah ini:",
     upstreamFuture:

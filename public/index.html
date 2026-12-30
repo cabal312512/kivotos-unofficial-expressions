@@ -38,9 +38,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20261230-01" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261230-01" />
-  <link rel="stylesheet" href="css/style.css?v=20261230-01" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20261230-02" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261230-02" />
+  <link rel="stylesheet" href="css/style.css?v=20261230-02" />
 </head>
 <body>
   <!-- Background Layer -->
@@ -178,13 +178,55 @@
         </div>
 
         <aside class="upstream-card glass-subpanel">
+          <svg class="upstream-art-vignette" width="128" height="74" viewBox="0 0 128 74" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="upHaloGrad" x1="20" y1="8" x2="112" y2="62" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.62"/>
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.22"/>
+              </linearGradient>
+              <linearGradient id="upBubbleGrad" x1="46" y1="14" x2="104" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+                <stop offset="100%" stop-color="#dff2ff" stop-opacity="0.82"/>
+              </linearGradient>
+            </defs>
+            <!-- Tilted Kivotos double halo rings -->
+            <g class="up-art-halo">
+              <ellipse cx="76" cy="37" rx="44" ry="15" transform="rotate(-14 76 37)" stroke="url(#upHaloGrad)" stroke-width="1.6"/>
+              <ellipse cx="76" cy="37" rx="33" ry="10.5" transform="rotate(-14 76 37)" stroke="#7dd3fc" stroke-opacity="0.52" stroke-width="1.1" stroke-dasharray="4 4"/>
+            </g>
+            <!-- Back translucent dialogue pill -->
+            <rect class="up-art-bubble-back" x="62" y="10" width="44" height="22" rx="11" fill="#e0f2fe" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1.1"/>
+            <!-- Front frosted MomoTalk speech bubble -->
+            <g class="up-art-bubble-front">
+              <path d="M48 25C48 20.03 52.03 16 57 16H91C95.97 16 100 20.03 100 25V36C100 40.97 95.97 45 91 45H66L57 52.5V45H57C52.03 45 48 40.97 48 36V25Z" fill="url(#upBubbleGrad)" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.25" stroke-linejoin="round"/>
+              <circle cx="65" cy="30.5" r="2.3" fill="#0ea5e9" opacity="0.85"/>
+              <circle cx="74" cy="30.5" r="2.3" fill="#38bdf8" opacity="0.9"/>
+              <circle cx="83" cy="30.5" r="2.3" fill="#7dd3fc" opacity="0.95"/>
+            </g>
+            <!-- Delicate 4-point crystal stars -->
+            <path d="M32 16L33.6 20.4L38 22L33.6 23.6L32 28L30.4 23.6L26 22L30.4 20.4L32 16Z" fill="#38bdf8" opacity="0.62"/>
+            <path d="M111 46L112.1 49L115 50.1L112.1 51.2L111 54.2L109.9 51.2L107 50.1L109.9 49L111 46Z" fill="#0ea5e9" opacity="0.52"/>
+            <circle cx="109" cy="18" r="2" fill="#38bdf8" opacity="0.42"/>
+          </svg>
           <div class="upstream-head-row">
-            <img id="upstream-avatar" src="assets/creators/moetalk.jpg" alt="ggg555ttt" class="upstream-avatar" draggable="false" />
+            <div class="upstream-avatar-frame">
+              <img id="upstream-avatar" src="assets/creators/moetalk.jpg" alt="ggg555ttt" class="upstream-avatar" width="46" height="46" draggable="false" />
+              <span class="upstream-avatar-badge" aria-hidden="true">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="6" r="3"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="18" cy="9" r="3"/>
+                  <path d="M6 9v6"/>
+                  <path d="M9 17.5c4.5-.5 8-3 8.8-5.6"/>
+                </svg>
+              </span>
+            </div>
             <div class="upstream-head-meta">
-              <div class="upstream-badge" data-i18n="upstreamLabel">UPSTREAM OPEN-SOURCE PROJECT</div>
+              <span class="upstream-badge" data-i18n="upstreamLabel">UPSTREAM OPEN-SOURCE PROJECT</span>
               <div class="upstream-title-row">
-                <strong>ggg555ttt / MoeTalk</strong>
-                <span class="pill-tag" data-i18n="upstreamBased">Based on Raun0129/MolluTalk</span>
+                <span class="upstream-owner">ggg555ttt</span>
+                <span class="upstream-slash" aria-hidden="true">/</span>
+                <strong class="upstream-repo">MoeTalk</strong>
               </div>
             </div>
           </div>
@@ -192,10 +234,26 @@
             All custom expressions are curated from the MoeTalk repository. Support the original project and creators below:
           </p>
           <div class="upstream-links">
-            <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip">GitHub ↗</a>
-            <a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip">GitLab ↗</a>
-            <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer" class="ext-chip ext-bili">Bilibili ↗</a>
-            <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer" class="ext-chip ext-tieba">Tieba ↗</a>
+            <a href="https://github.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip ext-gh">
+              <svg class="ext-chip-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.04 11.04 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>GitHub</span>
+              <span class="ext-chip-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://gitlab.com/ggg555ttt/MoeTalk" target="_blank" rel="noopener noreferrer" class="ext-chip ext-gl">
+              <svg class="ext-chip-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.65 14.39 12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51A.42.42 0 0 1 18.6 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51L23 13.45a.84.84 0 0 1-.35.94Z"/></svg>
+              <span>GitLab</span>
+              <span class="ext-chip-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://space.bilibili.com/13973390" target="_blank" rel="noopener noreferrer" class="ext-chip ext-bili">
+              <svg class="ext-chip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.2 10 6.8M16.5 4.2 14 6.8"/><rect x="3.5" y="7" width="17" height="12.5" rx="3.5"/><path d="M9 11.8v2.4M15 11.8v2.4" stroke-width="2.3"/></svg>
+              <span>Bilibili</span>
+              <span class="ext-chip-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a href="https://tieba.baidu.com/home/main?id=tb.1.d2d4f09b.LxF8uVhDXtkxCW64CyB4PQ" target="_blank" rel="noopener noreferrer" class="ext-chip ext-tieba">
+              <svg class="ext-chip-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="7.4" cy="9.2" r="2.2"/><circle cx="12" cy="6.8" r="2.3"/><circle cx="16.6" cy="9.2" r="2.2"/><path d="M12 11.2c-3.1 0-5.4 2.1-5.4 4.7 0 1.8 1.3 3.1 3.1 3.1 1 0 1.6-.3 2.3-.3s1.3.3 2.3.3c1.8 0 3.1-1.3 3.1-3.1 0-2.6-2.3-4.7-5.4-4.7Z"/></svg>
+              <span>Tieba</span>
+              <span class="ext-chip-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
           <p class="upstream-future-note" data-i18n="upstreamFuture">
             ✦ Continuously Updated: Additional fan-made sprite packs from other artists &amp; community sources will also be collected here over time.
@@ -905,11 +963,11 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20261230-01"></script>
+  <script type="module" src="js/app.js?v=20261230-02"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 15-28) -->
   <script src="js/seasonal/christmas-loader.js?v=20261226-01" defer></script>
   <!-- Isolated Dec 31 RMorXS birthday mini-hat & hover confetti (0 overhead outside Dec 31) -->
-  <script src="js/seasonal/rm-birthday.js?v=20261230-01" defer></script>
+  <script src="js/seasonal/rm-birthday.js?v=20261230-02" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

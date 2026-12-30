@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261230-01` / `app.js?v=20261230-01` + 圣诞 `christmas-loader.js?v=20261226-01` + 12.31 生日 `rm-birthday.js?v=20261230-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261230-02` / `app.js?v=20261230-02` + 圣诞 `christmas-loader.js?v=20261226-01` + 12.31 生日 `rm-birthday.js?v=20261230-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-30 13:08 · 批次 88：上游开源致谢卡重设计（移除衍生标签 + 光环气泡轻插画 + 品牌图标链接）与角色卡片铭牌区精修（版本 `20261230-02`）
+- 完成了什么：① 重设计 Hero 右侧 `.upstream-card`：彻底移除 6 语「基于 Raun0129/MolluTalk 衍生」（`upstreamBased`）与废弃 `.pill-tag`；改为一体式通透瓷白流光卡面（无横线/斜线），右上绘制原创 MoeTalk 双层光环 × 悬浮对话气泡 SVG 轻插画（仅悬停轻动、静止零开销，`<=480px` 自动隐藏避免挤碰长语种眉标），头像配瓷白双框与天蓝 Git 分支角标，眉标改为无圆点冰蓝磨砂胶囊、`ggg555ttt / MoeTalk` 改用浅灰蓝与深海→晴空蓝渐变层级字色，4 枚链接补齐 GitHub/GitLab/Bilibili/Tieba 品牌矢量图标并保留底部圆角虚线更新提示框；② 精修 145 张 `.char-card` 的 `.char-meta` 铭牌区：角色主名去死黑粗体改为深海蓝 `600`，右侧 `//` 斜杠换为蓝档标志性微光环 `— ○`（选中点亮实心 `— ●`，复用原 DOM 零新增节点），副名区改为无满宽硬切线的内嵌圆角浅蓝玻璃槽（全程零 `backdrop-filter` / `will-change`）。
+- 关键文件：`public/index.html`、`public/css/style.css`、`public/js/app.js`、`public/js/modules/i18n.js`、`public/js/seasonal/rm-birthday.js`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 全部通过、`npm test` 9/9 套件 **572 passed, 0 failed**；桌面 `1280×800` 与手机 `390×844` / `360×740`（`zh_cn`/`en`/`id`）验收通过；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261230-02`），线上静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-30 12:18 · 批次 87：修复筛选闪屏/顶栏消失/荣誉墙重载、手机舞台拖动断触 + 新增 12.31 朽神生日帽与悬停礼花 + 12.30 更新日志（版本 `20261230-01`）
 - 完成了什么：① 修复手机端 `.stage-viewport` 拖动几像素就断触：补齐 `touch-action: none; overscroll-behavior: contain`（`.stage-arrow` 设 `touch-action: manipulation`）与 `activePointerId` 单指锁定、非被动 `touchmove` 兜底及 `lostpointercapture` 清理；② 根治手机端筛选时粘性顶栏消失重现与电脑端整屏轻闪：移除 `renderRoster()` 无 `view-transition-name` 的全页 `document.startViewTransition(draw)`，并将学院边缘居中改为纯横向 `els.schoolPills.scrollTo({ left })` 杜绝纵向联动；③ 根治电脑端点击作者时整个荣誉墙重播入场动画：新增 `syncActiveCreatorCards()` 在点击/清空/重置时原地同步 `.active` 与 `aria-pressed`（含手机克隆卡），不再重写 `innerHTML`；④ 新增日期门控 `public/js/seasonal/rm-birthday.js`（仅 12 月 31 日生效，支持 `?bday=1`/`0`，其余日期零加载）：在绿卡头像佩戴精致摆正 SVG 迷你生日帽（桌面 `20×22.5px` / 手机 `18×20px`，`rotate(9deg)` 绿框内无裁切），并复用 `celebration.js` 新增 `launchCardConfetti()` 实现悬停绿卡时以头像为中心 360° 喷发礼花且画布 `z-index: 3` 严格压在头像 `z-index: 4` 之下不遮挡头像；⑤ 新增 6 语简明 `2026-12-30` 更新日志并同步 `LATEST_CHANGELOG_META` 与首屏兜底日期 `12.30`。
