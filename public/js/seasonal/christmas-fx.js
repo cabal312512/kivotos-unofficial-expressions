@@ -927,7 +927,6 @@
 
   let muteBtn = null;
   let muteStyleEl = null;
-  let muteCdnResizeObs = null;
   let muteLangObs = null;
   let muteDismissing = false;
   let muteDismissTimer = 0;
@@ -951,16 +950,6 @@
     const text = MUTE_LABELS[detectMuteLang()] || MUTE_LABELS.en;
     muteBtn.setAttribute("aria-label", text);
     muteBtn.setAttribute("title", text);
-  }
-
-  function syncMuteBtnMobileOffset() {
-    if (!muteBtn) return;
-    const cdnBtn = document.getElementById("cdn-trigger-btn");
-    if (!cdnBtn) return;
-    const w = cdnBtn.offsetWidth;
-    if (w > 0) {
-      muteBtn.style.setProperty("--xmas-cdn-w", w + "px");
-    }
   }
 
   function injectMuteStyles() {
@@ -1445,17 +1434,22 @@
 
       @media (max-width: 640px) {
         .xmas-snow-mute-btn {
-          grid-column: 1 / 4;
-          grid-row: 2;
-          justify-self: end;
-          margin-right: calc(var(--xmas-cdn-w, 138px) + 6px);
-          width: 32px;
-          height: 32px;
+          order: 3;
+          flex: 0 0 auto;
+          margin-right: 2px;
+          width: 26px;
+          height: 26px;
           z-index: 2;
         }
         .xmas-snow-mute-btn svg.xmas-mute-svg {
-          width: 27px;
-          height: 27px;
+          width: 22px;
+          height: 22px;
+        }
+        .xmas-slash-ghost,
+        .xmas-slash-main,
+        .xmas-slash-cross {
+          width: 19px;
+          margin-left: -9.5px;
         }
       }
 
@@ -1506,7 +1500,6 @@
     }
     if (muteBtn && muteBtn.parentNode) {
       muteBtn.classList.remove("is-dismissing", "is-exiting");
-      syncMuteBtnMobileOffset();
       syncMuteButtonLabel();
       return;
     }
@@ -1549,13 +1542,7 @@
     brandCluster.insertAdjacentElement("afterend", btn);
     muteBtn = btn;
     syncMuteButtonLabel();
-    syncMuteBtnMobileOffset();
 
-    const cdnBtn = document.getElementById("cdn-trigger-btn");
-    if (cdnBtn && typeof ResizeObserver !== "undefined") {
-      muteCdnResizeObs = new ResizeObserver(syncMuteBtnMobileOffset);
-      muteCdnResizeObs.observe(cdnBtn);
-    }
     if (typeof MutationObserver !== "undefined") {
       muteLangObs = new MutationObserver(syncMuteButtonLabel);
       muteLangObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -1566,10 +1553,6 @@
     if (muteRemoveTimer) {
       window.clearTimeout(muteRemoveTimer);
       muteRemoveTimer = 0;
-    }
-    if (muteCdnResizeObs) {
-      muteCdnResizeObs.disconnect();
-      muteCdnResizeObs = null;
     }
     if (muteLangObs) {
       muteLangObs.disconnect();

@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261230-02` / `app.js?v=20261230-02` + 圣诞 `christmas-loader.js?v=20261226-01` + 12.31 生日 `rm-birthday.js?v=20261230-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261230-03` / `app.js?v=20261230-03` + 圣诞 `christmas-loader.js?v=20261230-03` + 12.31 生日 `rm-birthday.js?v=20261230-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-30 23:05 · 批次 89：检查器 2|1+3 控制台全面重构、手机端全屏沉浸+硬件返回栈、主标题与缩略图卡片精修 + 12.31 更新日志（版本 `20261230-03`）
+- 完成了什么：① 重构 `#inspector-pane` 为 `2|1 + 3` 架构并移除缩放拖动、3D 折叠滑条、背景色块、标签/情绪筛选、复制 PNG、加入打包、轮播、四角直角、引导提示气泡、下载完成弹窗与荣誉墙标题行/收起功能；左列拆分为自适应贴合学生卡 `.insp-identity-card` + 外置靠右精巧「复制署名/张数」组 `.insp-head-aside` + 独立横向「作者/分组」滑轨卡 `.set-controls`（双端均保留 `< >` 按钮）+ 底部统一操作栏 `.deck-action-bar`（`PNG|WebP` 滑块移入、全选本组完整显示、整组 ZIP 移入且仅暂停时隐藏 `↓`、单张按钮精简为 `PNG`/`WebP`）；右列 `1:1` 满幅展示框取消多余裁切保留爱心波纹；下区缩略图网格改为对称居中并精修瓷白+浅天蓝微光环铭牌卡片，默认展示联邦学生会长默认组 `#177` 且网格滚条位于最顶；② 手机端检查器改为 `100dvh` 全屏覆盖配通栏天蓝向下渐变顶栏（`← 返回` + `✦ KIVOTOSUE ✦` + `×`）及多弹窗/断点安全 `popstate` 实体返回键支持；单行手机顶栏（隐藏 Logo、左置线路选择与四点遥测）并优化 `#cdn-trigger-btn` 字重比例与平板省略防护；③ 主标题去掉右上直角与左蓝粗线，新增无框 `✦ KIVOTOS · UE` 天际眉线与平滑渐隐长基线，修复 `text-shadow` 导致的「非官方」发白问题；④ 性能与边界审计修复：缓存虚拟网格 padding、消除重复 reflow、防冷加载格式竞态、窄屏 ZIP 运行态防溢出；新增 6 语 `2026-12-31` 更新日志（大幅改动外观）。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/{i18n,changelog,particles}.js,js/seasonal/{christmas-fx,christmas-loader,rm-birthday}.js}`、`scripts/{ui_sharp_panels,changelog_pill,creator_x_banner}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 全部通过、`npm test` 9/9 套件 **570 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261230-03`），线上静态核心文件 SHA-256 逐字节一致。
 
 ## 2026-12-30 13:08 · 批次 88：上游开源致谢卡重设计（移除衍生标签 + 光环气泡轻插画 + 品牌图标链接）与角色卡片铭牌区精修（版本 `20261230-02`）
 - 完成了什么：① 重设计 Hero 右侧 `.upstream-card`：彻底移除 6 语「基于 Raun0129/MolluTalk 衍生」（`upstreamBased`）与废弃 `.pill-tag`；改为一体式通透瓷白流光卡面（无横线/斜线），右上绘制原创 MoeTalk 双层光环 × 悬浮对话气泡 SVG 轻插画（仅悬停轻动、静止零开销，`<=480px` 自动隐藏避免挤碰长语种眉标），头像配瓷白双框与天蓝 Git 分支角标，眉标改为无圆点冰蓝磨砂胶囊、`ggg555ttt / MoeTalk` 改用浅灰蓝与深海→晴空蓝渐变层级字色，4 枚链接补齐 GitHub/GitLab/Bilibili/Tieba 品牌矢量图标并保留底部圆角虚线更新提示框；② 精修 145 张 `.char-card` 的 `.char-meta` 铭牌区：角色主名去死黑粗体改为深海蓝 `600`，右侧 `//` 斜杠换为蓝档标志性微光环 `— ○`（选中点亮实心 `— ●`，复用原 DOM 零新增节点），副名区改为无满宽硬切线的内嵌圆角浅蓝玻璃槽（全程零 `backdrop-filter` / `will-change`）。

@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-31",
+    title: {
+      zh_cn: "大幅改动外观",
+      zh_tw: "大幅改動外觀",
+      en: "Major Visual Redesign",
+      jp: "外観を大幅に刷新",
+      kr: "외관 대폭 개편",
+      id: "Perombakan Tampilan Besar",
+    },
+    items: {
+      zh_cn: [
+        "大幅改动外观。",
+      ],
+      zh_tw: [
+        "大幅改動外觀。",
+      ],
+      en: [
+        "Major redesign of the site's visual appearance.",
+      ],
+      jp: [
+        "サイトの外観を大幅に刷新しました。",
+      ],
+      kr: [
+        "사이트 외관을 대폭 개편했습니다.",
+      ],
+      id: [
+        "Melakukan perombakan besar pada tampilan situs.",
+      ],
+    },
+  },
+  {
     date: "2026-12-30",
     title: {
       zh_cn: "筛选闪烁与移动端拖动修复",

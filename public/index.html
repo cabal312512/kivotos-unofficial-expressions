@@ -38,9 +38,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20261230-02" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261230-02" />
-  <link rel="stylesheet" href="css/style.css?v=20261230-02" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20261230-03" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20261230-03" />
+  <link rel="stylesheet" href="css/style.css?v=20261230-03" />
 </head>
 <body>
   <!-- Background Layer -->
@@ -81,27 +81,21 @@
           <span>MoeTalk</span>
         </a>
 
-        <div class="nav-fmt-group">
-          <div class="seg-control nav-fmt" role="group" aria-label="Export Format">
-            <button type="button" class="seg-btn active" data-format="png" id="fmt-png">PNG</button>
-            <button type="button" class="seg-btn" data-format="webp" id="fmt-webp">WebP</button>
-          </div>
-          <button type="button" class="net-status-pill" id="net-status-btn" aria-haspopup="dialog" aria-expanded="false" title="系统链路 · System Telemetry">
-            <span class="hud-dots-col" aria-hidden="true">
-              <span class="hud-dot is-fnc is-ok" id="hud-cell-fnc" title="API"></span>
-              <span class="hud-dot is-db is-ok" id="hud-cell-db" title="Database"></span>
-              <span class="hud-dot is-cdn is-ok" id="hud-cell-cdn" title="CDN"></span>
-              <span class="hud-dot is-net is-ok" id="hud-cell-net" title="Edge"></span>
-            </span>
-          </button>
-        </div>
-
         <button type="button" class="cdn-trigger-btn nav-cdn tier-r2_cdn" id="cdn-trigger-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Sprite Route">
           <span class="cdn-led-bezel" aria-hidden="true">
             <span class="cdn-led tier-r2_cdn is-selected" id="cdn-trigger-led"></span>
           </span>
           <span class="cdn-trigger-label" id="cdn-trigger-label">Cloudflare CDN</span>
           <span class="cdn-tech-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+
+        <button type="button" class="net-status-pill" id="net-status-btn" aria-haspopup="dialog" aria-expanded="false" title="系统链路 · System Telemetry">
+          <span class="hud-dots-col" aria-hidden="true">
+            <span class="hud-dot is-fnc is-ok" id="hud-cell-fnc" title="API"></span>
+            <span class="hud-dot is-db is-ok" id="hud-cell-db" title="Database"></span>
+            <span class="hud-dot is-cdn is-ok" id="hud-cell-cdn" title="CDN"></span>
+            <span class="hud-dot is-net is-ok" id="hud-cell-net" title="Edge"></span>
+          </span>
         </button>
 
         <div class="lang-cluster" id="lang-cluster">
@@ -134,6 +128,15 @@
       <div class="hero-deco" aria-hidden="true"></div>
       <div class="hero-grid">
         <div class="hero-main">
+          <div class="hero-kicker" aria-hidden="true">
+            <svg class="hero-kicker-star" width="10" height="10" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L9.65 6.35L15 8L9.65 9.65L8 15L6.35 9.65L1 8L6.35 6.35L8 1Z" fill="currentColor"/>
+            </svg>
+            <span class="hero-kicker-label font-ba">KIVOTOS</span>
+            <span class="hero-kicker-dot"></span>
+            <span class="hero-kicker-sub font-ba">UE</span>
+            <span class="hero-kicker-rule"></span>
+          </div>
           <h1 class="hero-heading" data-i18n="heroTitle">
             Blue Archive <span class="hero-unofficial">Unofficial</span> Expression Archive
           </h1>
@@ -155,7 +158,7 @@
               <button type="button" class="hero-mini-chip is-changelog" id="open-changelog-btn">
                 <span class="hero-mini-dot" aria-hidden="true"></span>
                 <span data-i18n="changelogBtn">Changelog</span>
-                <span class="hero-mini-ver">12.30</span>
+                <span class="hero-mini-ver">12.31</span>
               </button>
               <button type="button" class="hero-mini-chip is-downloads" id="hero-downloads-pill" aria-haspopup="dialog" aria-expanded="false" aria-controls="downloads-popover" title="0">
                 <svg class="hero-dl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -337,7 +340,7 @@
     </div>
 
     <!-- Creator Spotlight Wall -->
-    <section class="spotlight-section" aria-labelledby="spotlight-heading">
+    <section class="spotlight-section" aria-label="Creator Spotlight">
       <!-- Subtle Mobile In-App Browser Notice -->
       <div class="mobile-inapp-tip" id="mobile-inapp-tip" role="note">
         <span class="mobile-tip-icon" aria-hidden="true">
@@ -352,28 +355,6 @@
         </button>
       </div>
 
-      <div class="section-header">
-        <div class="section-title-wrap">
-          <div class="section-heading-row">
-            <span class="section-emblem" aria-hidden="true">
-              <svg width="13" height="13" viewBox="0 0 20 20" fill="none">
-                <path d="M9.5 2L11.35 7.65L17 9.5L11.35 11.35L9.5 17L7.65 11.35L2 9.5L7.65 7.65L9.5 2Z" fill="currentColor"/>
-                <path d="M16 2.5L16.75 4.45L18.7 5.2L16.75 5.95L16 7.9L15.25 5.95L13.3 5.2L15.25 4.45L16 2.5Z" fill="#38bdf8"/>
-              </svg>
-            </span>
-            <h2 id="spotlight-heading" data-i18n="spotlightTitle">Creator Spotlight</h2>
-          </div>
-          <span class="section-hint" data-i18n="spotlightHint">Click a creator card to filter their students · Visit homepages to support them</span>
-        </div>
-        <div class="spotlight-actions">
-          <button type="button" class="spotlight-collapse-btn" id="toggle-spotlight-btn" aria-expanded="true">
-            <span class="collapse-label" data-i18n="collapseBtn">Collapse</span>
-            <svg class="collapse-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="18 15 12 9 6 15"/>
-            </svg>
-          </button>
-        </div>
-      </div>
       <div class="creator-marquee-shell">
         <div class="creator-strip" id="creator-strip">
           <!-- Populated by app.js -->
@@ -449,174 +430,146 @@
       <!-- Right Column (Desktop Sticky) / Bottom Sheet (Mobile): Stage Inspector & Virtual Grid -->
       <aside class="inspector-backdrop" id="inspector-backdrop" aria-hidden="true"></aside>
       <section class="inspector-pane glass-panel hud-frame" id="inspector-pane" aria-label="Expression Inspector">
-        <div class="sheet-handle-bar" id="sheet-handle" aria-hidden="true">
-          <span class="sheet-handle-pill"></span>
+        <!-- Full-Screen Mobile / Tablet Top Architectural Header (Hidden on Desktop) -->
+        <div class="sheet-top-bar" id="sheet-handle">
+          <button type="button" class="sheet-back-btn" id="sheet-back-btn" aria-label="Back to Roster">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+            <span data-i18n="backToRoster">Back</span>
+          </button>
+          <div class="sheet-top-crest" aria-hidden="true">
+            <span class="sheet-crest-wing is-left"></span>
+            <svg class="sheet-crest-star" width="9" height="9" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z" fill="currentColor"/>
+            </svg>
+            <span class="sheet-crest-word font-ba">KIVOTOS<span class="sheet-crest-ue">UE</span></span>
+            <svg class="sheet-crest-star" width="9" height="9" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z" fill="currentColor"/>
+            </svg>
+            <span class="sheet-crest-wing is-right"></span>
+          </div>
+          <button type="button" class="close-sheet-btn" id="close-sheet-btn" aria-label="Close Inspector"><span class="hud-close-x"><svg width="11.5" height="11.5" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"/></svg></span></button>
         </div>
 
-        <!-- Student Inspector Header -->
-        <div class="inspector-head">
-          <div class="inspector-student">
-            <img id="insp-avatar" src="" alt="" class="insp-avatar" draggable="false" />
-            <div class="insp-titles">
-              <div class="insp-name-line">
-                <h2 id="insp-name">Select a Student</h2>
-              </div>
-              <div class="insp-club-line">
-                <span class="mini-school-badge"><img id="insp-school-icon" src="" alt="" class="mini-school-icon" draggable="false" /></span>
-                <span class="insp-club-text" id="insp-school-club"></span>
-                <span class="insp-count-badge" id="insp-total-count"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="insp-head-actions">
-            <button type="button" class="icon-pill-btn" id="copy-student-credit-btn" title="Copy Creator Credit">
-              <svg class="icon-pill-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span data-i18n="copyCreditShort">Copy Credit</span>
-            </button>
-            <button type="button" class="close-sheet-btn" id="close-sheet-btn" aria-label="Close Inspector"><span class="hud-close-x"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"/></svg></span></button>
-          </div>
-        </div>
-
-        <!-- Unified Compact Single-Row Creator & Set Control Docks -->
-        <div class="set-controls">
-          <div class="control-group-box creator-control-box" id="creator-control-box">
-            <button type="button" class="creator-hint-bubble hint-bubble hidden" id="creator-hint-bubble" aria-live="polite">
-              <span class="hint-dot" aria-hidden="true"></span>
-              <span id="creator-hint-text" data-i18n="creatorBubble">Switch expression creator</span>
-            </button>
-            <span class="row-prefix-label" data-i18n="artistLabel">Artist</span>
-            <span class="ctrl-inline-sep" aria-hidden="true"></span>
-            <div class="h-scroll-wrap ctrl-scroll-wrap" id="creator-tabs-wrap">
-              <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll artists left">‹</button>
-              <div class="creator-tabs h-scroll-track" id="insp-creator-tabs" role="tablist"></div>
-              <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll artists right">›</button>
-            </div>
-          </div>
-
-          <div class="control-group-box sets-control-box" id="sets-control-box">
-            <button type="button" class="sets-hint-bubble hint-bubble hidden" id="sets-hint-bubble" aria-live="polite">
-              <span class="hint-dot" aria-hidden="true"></span>
-              <span id="sets-hint-text" data-i18n="setsBubble">Switch outfits &amp; expression sets</span>
-            </button>
-            <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Sets</span>
-            <span class="ctrl-inline-sep" aria-hidden="true"></span>
-            <div class="h-scroll-wrap ctrl-scroll-wrap" id="set-pills-wrap">
-              <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll sets left">‹</button>
-              <div class="set-pills h-scroll-track" id="insp-set-pills"></div>
-              <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll sets right">›</button>
-            </div>
-            <div class="set-zip-controls" id="set-zip-controls">
-              <button type="button" class="cta-btn btn-xs" id="download-set-zip-btn">
-                <svg width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span id="download-set-zip-label" data-i18n="downloadSetZip">Set ZIP</span>
-              </button>
-              <button type="button" class="set-zip-cancel-btn hidden" id="cancel-set-zip-btn" aria-label="Cancel ZIP download" title="Cancel"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3 3 9 9M9 3 3 9"/></svg></button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3D Foldable Stage Preview Area -->
-        <div class="stage-fold-shell" id="stage-fold-shell">
-          <div class="stage-card" id="stage-card">
-            <div class="stage-toolbar">
-              <div class="stage-bg-group" role="group" aria-label="Stage Background">
-                <button type="button" class="bg-swatch swatch-check active" data-bg="checker" title="Checkerboard Grid"></button>
-                <button type="button" class="bg-swatch swatch-white" data-bg="white" title="Pure White"></button>
-                <button type="button" class="bg-swatch swatch-green" data-bg="green" title="Chroma Key Green (#00FF00)"></button>
-                <button type="button" class="bg-swatch swatch-navy" data-bg="navy" title="Deep Navy"></button>
+        <!-- Top Split Console: Region 2 (Left Command Deck) | Region 1 (Right Fixed Full-Bleed Showcase) -->
+        <div class="inspector-console" id="inspector-console">
+          <!-- Region 2: Unified Command Deck -->
+          <div class="insp-deck-zone" id="insp-deck-zone">
+            <div class="insp-deck-main" id="insp-deck-main">
+              <!-- Row A: Snug Sculpted Student ID Card (Left) + Detached Right-Aligned Action & Count Stack (Right) -->
+              <div class="inspector-head">
+                <div class="insp-identity-card">
+                  <span class="insp-card-ornament" aria-hidden="true">
+                    <svg width="24" height="10" viewBox="0 0 24 10" fill="none">
+                      <path d="M4.5 1.5L5.3 4.2L8 5L5.3 5.8L4.5 8.5L3.7 5.8L1 5L3.7 4.2L4.5 1.5Z" fill="#38bdf8" opacity="0.78"/>
+                      <circle cx="12.5" cy="5" r="1.35" fill="#38bdf8" opacity="0.46"/>
+                      <circle cx="17.5" cy="5" r="1.1" fill="#7dd3fc" opacity="0.54"/>
+                      <rect x="21" y="3.5" width="2.4" height="3" rx="0.8" fill="#0ea5e9" opacity="0.5"/>
+                    </svg>
+                  </span>
+                  <div class="insp-avatar-frame">
+                    <svg class="insp-avatar-spark" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M8 1L9.55 6.45L15 8L9.55 9.55L8 15L6.45 9.55L1 8L6.45 6.45L8 1Z" fill="#38bdf8"/>
+                      <path d="M8 3.6L8.85 7.15L12.4 8L8.85 8.85L8 12.4L7.15 8.85L3.6 8L7.15 7.15L8 3.6Z" fill="#ffffff"/>
+                    </svg>
+                    <img id="insp-avatar" src="" alt="" class="insp-avatar" draggable="false" />
+                    <span class="insp-avatar-bead" aria-hidden="true"></span>
+                  </div>
+                  <div class="insp-identity-meta">
+                    <h2 id="insp-name">Select a Student</h2>
+                    <div class="insp-club-line">
+                      <span class="mini-school-badge"><img id="insp-school-icon" src="" alt="" class="mini-school-icon" draggable="false" /></span>
+                      <span class="insp-club-text" id="insp-school-club"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="insp-head-aside">
+                  <button type="button" class="icon-pill-btn insp-credit-btn" id="copy-student-credit-btn" title="Copy Creator Credit">
+                    <svg class="icon-pill-svg" width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span data-i18n="copyCreditShort">Copy Credit</span>
+                  </button>
+                  <span class="insp-count-badge" id="insp-total-count"></span>
+                </div>
               </div>
 
-              <div class="stage-mode-group">
-                <button type="button" class="mini-ctrl-btn play-btn" id="autoplay-btn" title="Auto-play expressions like a flipbook">▶ Auto</button>
-                <div class="zoom-controls">
-                  <button type="button" class="mini-ctrl-btn" id="zoom-out-btn" title="Zoom Out">−</button>
-                  <span id="zoom-readout">100%</span>
-                  <button type="button" class="mini-ctrl-btn" id="zoom-in-btn" title="Zoom In">+</button>
-                  <button type="button" class="mini-ctrl-btn" id="zoom-reset-btn" title="Reset View">↺</button>
+              <!-- Card B: Independent Horizontal Creator & Set Tracks -->
+              <div class="set-controls">
+                <div class="control-group-box creator-control-box" id="creator-control-box">
+                  <span class="row-prefix-label" data-i18n="artistLabel">Artist</span>
+                  <span class="ctrl-inline-sep" aria-hidden="true"></span>
+                  <div class="h-scroll-wrap ctrl-scroll-wrap" id="creator-tabs-wrap">
+                    <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll artists left">‹</button>
+                    <div class="creator-tabs h-scroll-track" id="insp-creator-tabs" role="tablist"></div>
+                    <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll artists right">›</button>
+                  </div>
+                </div>
+
+                <div class="control-group-box sets-control-box" id="sets-control-box">
+                  <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Sets</span>
+                  <span class="ctrl-inline-sep" aria-hidden="true"></span>
+                  <div class="h-scroll-wrap ctrl-scroll-wrap" id="set-pills-wrap">
+                    <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll sets left">‹</button>
+                    <div class="set-pills h-scroll-track" id="insp-set-pills"></div>
+                    <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll sets right">›</button>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="stage-viewport bg-checker" id="stage-viewport">
+            <!-- Unified Export Action Dock: Format Switch + Select All + Set ZIP + Single-Sprite Download -->
+            <div class="deck-action-bar" id="deck-action-bar">
+              <div class="deck-action-left">
+                <div class="seg-control deck-fmt-seg" id="deck-fmt-seg" data-format-active="png" role="group" aria-label="Export Format">
+                  <span class="fmt-seg-thumb" aria-hidden="true"></span>
+                  <button type="button" class="seg-btn active" data-format="png" id="fmt-png">PNG</button>
+                  <button type="button" class="seg-btn" data-format="webp" id="fmt-webp">WebP</button>
+                </div>
+              </div>
+
+              <div class="deck-action-right">
+                <button type="button" class="action-pill deck-select-all-btn" id="select-visible-btn" title="Select all visible in set" aria-label="Select all visible in set">
+                  <svg class="action-sel-svg" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3.2"/><path class="sel-check-mark" d="M6.8 10.2 9.1 12.5 13.5 7.8"/></svg>
+                  <span class="action-sel-label">All</span>
+                </button>
+                <div class="set-zip-controls" id="set-zip-controls">
+                  <button type="button" class="action-pill set-zip-btn" id="download-set-zip-btn">
+                    <svg class="set-zip-dl-svg" width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span id="download-set-zip-label" data-i18n="downloadSetZip">Set ZIP</span>
+                  </button>
+                  <button type="button" class="set-zip-cancel-btn hidden" id="cancel-set-zip-btn" aria-label="Cancel ZIP download" title="Cancel"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M3 3 9 9M9 3 3 9"/></svg></button>
+                </div>
+                <button type="button" class="action-pill action-pill-primary shine-fx" id="download-single-btn">
+                  <svg class="action-dl-svg" width="11.5" height="11.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span id="download-single-label">PNG</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Region 1: Fixed-Size Edge-to-Edge Showcase Frame -->
+          <div class="insp-preview-zone" id="insp-preview-zone">
+            <div class="stage-viewport" id="stage-viewport">
+              <span class="stage-switch-sheen" aria-hidden="true"></span>
               <div class="stage-frame">
                 <img id="stage-img" src="" alt="" crossorigin="anonymous" draggable="false" />
               </div>
               <div class="stage-spinner hidden" id="stage-spinner"></div>
-              <div class="stage-nav-arrows">
-                <button type="button" class="stage-arrow" id="prev-sprite-btn" aria-label="Previous Sprite">‹</button>
-                <button type="button" class="stage-arrow" id="next-sprite-btn" aria-label="Next Sprite">›</button>
-              </div>
-              <div class="stage-kbd-tip" data-i18n="stageShortcuts">Click Thumbnail · ← → Step · Scroll Zoom</div>
             </div>
-
-            <!-- Active Sprite Action Bar -->
-            <div class="sprite-action-bar">
-              <div class="sprite-meta">
+            <div class="preview-meta-bar">
+              <div class="preview-meta-id">
                 <span class="sprite-index-badge" id="active-sprite-idx">#000</span>
                 <span class="sprite-label-text hidden" id="active-sprite-label"></span>
-                <button type="button" class="sprite-like-btn" id="sprite-like-btn" aria-pressed="false" title="0">
-                  <svg class="sprite-heart-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                  </svg>
-                  <span class="sprite-like-count" id="sprite-like-count">0</span>
-                </button>
               </div>
-              <div class="sprite-btns">
-                <button type="button" class="action-pill" id="select-current-btn">
-                  <span data-i18n="selectSprite">+ Basket</span>
-                </button>
-                <button type="button" class="action-pill" id="copy-png-btn">
-                  <span data-i18n="copyPng">Copy PNG</span>
-                </button>
-                <button type="button" class="action-pill action-pill-primary shine-fx" id="download-single-btn">
-                  <span id="download-single-label">Download PNG</span>
-                </button>
-              </div>
+              <button type="button" class="sprite-like-btn" id="sprite-like-btn" aria-pressed="false" title="0">
+                <svg class="sprite-heart-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="sprite-like-count" id="sprite-like-count">0</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- Tactile 3D Pull-Up / Resizable Drawer Handle -->
-        <div class="thumb-splitter-bar" id="thumb-splitter-bar" role="separator" aria-orientation="horizontal" title="Drag up to fold preview & expand grid">
-          <div class="splitter-shine-layer" aria-hidden="true"></div>
-          <button type="button" class="splitter-hint-bubble hint-bubble hidden" id="splitter-hint-bubble" aria-live="polite">
-            <span class="hint-dot" aria-hidden="true"></span>
-            <span id="splitter-hint-text" data-i18n="splitterBubble">↕ Drag up to expand grid</span>
-          </button>
-          <div class="splitter-left">
-            <span class="splitter-mini-badge hidden" id="splitter-mini-badge">#035</span>
-          </div>
-          <div class="splitter-grip" aria-hidden="true">
-            <span class="splitter-grip-pill"></span>
-            <span class="splitter-drag-label" id="splitter-drag-label">Drag Up / Expand Grid</span>
-          </div>
-          <div class="splitter-right">
-            <button type="button" class="splitter-toggle-btn" id="toggle-stage-fold-btn" aria-expanded="true" aria-label="Toggle stage preview">
-              <span class="splitter-chevron">▴</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Bilingual Emotion Tag Filter (when labels exist) & Thumb Search -->
-        <div class="emotion-bar" id="emotion-bar">
-          <div class="h-scroll-wrap ctrl-scroll-wrap emotion-scroll-wrap" id="emotion-chips-wrap">
-            <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll moods left">‹</button>
-            <div class="emotion-chips h-scroll-track" id="emotion-chips"></div>
-            <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll moods right">›</button>
-          </div>
-          <div class="thumb-tools">
-            <div class="thumb-filter-box">
-              <span class="thumb-filter-icon-badge" aria-hidden="true">
-                <svg width="10.5" height="10.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.1-4.1"/></svg>
-              </span>
-              <input type="search" id="label-filter-input" class="thumb-filter-input" placeholder="Filter # or mood..." />
-            </div>
-            <button type="button" class="mini-ctrl-btn thumb-select-all-btn" id="select-visible-btn" title="Select all visible in set">☑ All</button>
-          </div>
-        </div>
-
-        <!-- Virtual Scrolling Thumbnail Grid -->
+        <!-- Region 3: Recessed Symmetrical Virtual Scrolling Thumbnail Grid -->
         <div class="thumb-viewport" id="thumb-viewport" tabindex="0">
           <div class="thumb-spacer" id="thumb-spacer">
             <div class="thumb-grid" id="thumb-grid"></div>
@@ -668,20 +621,6 @@
         <svg class="basket-btn-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
         <span id="basket-zip-label" data-i18n="downloadZip">Download ZIP</span>
       </button>
-    </div>
-  </div>
-
-  <!-- 1-Click Credit Copy Toast -->
-  <div class="credit-toast glass-panel hidden" id="credit-toast" role="status" aria-live="polite">
-    <div class="toast-body">
-      <div class="toast-title" id="toast-title">Saved Hayase_Yuuka_000.png</div>
-      <div class="toast-sub" id="toast-sub">Sprites by 人名or朽神RM (Bilibili) · via MoeTalk</div>
-    </div>
-    <div class="toast-actions">
-      <button type="button" class="cta-btn btn-sm" id="toast-copy-credit-btn">
-        <span data-i18n="copyCreditToast">Copy Credit</span>
-      </button>
-      <button type="button" class="toast-close" id="toast-close-btn" aria-label="Dismiss"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5 9.5 9.5M9.5 2.5 2.5 9.5"/></svg></button>
     </div>
   </div>
 
@@ -963,11 +902,11 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20261230-02"></script>
+  <script type="module" src="js/app.js?v=20261230-03"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 15-28) -->
-  <script src="js/seasonal/christmas-loader.js?v=20261226-01" defer></script>
+  <script src="js/seasonal/christmas-loader.js?v=20261230-03" defer></script>
   <!-- Isolated Dec 31 RMorXS birthday mini-hat & hover confetti (0 overhead outside Dec 31) -->
-  <script src="js/seasonal/rm-birthday.js?v=20261230-02" defer></script>
+  <script src="js/seasonal/rm-birthday.js?v=20261230-03" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -39,7 +39,7 @@ check("CFID_6 primary platform unchanged", cfid6.platform, "bilibili");
 check("banner exists", HTML.includes('class="creator-news-banner"'), true);
 check("banner CTA target", HTML.includes(`href="${X_URL}"`), true);
 check("banner i18n keys", ["creatorNewsTag", "creatorNewsTitle", "creatorNewsDesc", "creatorNewsCta"].every((k) => HTML.includes(`data-i18n="${k}"`)), true);
-check("banner sits above spotlight", HTML.indexOf("creator-news-banner") < HTML.indexOf("spotlight-heading"), true);
+check("banner sits above spotlight", HTML.indexOf("creator-news-banner") < HTML.indexOf('class="spotlight-section"'), true);
 check("banner is before creator strip", HTML.indexOf("creator-news-banner") < HTML.indexOf('id="creator-strip"'), true);
 check("desc has id for dynamic pct", HTML.includes('id="creator-news-desc"'), true);
 check("banner has X svg", HTML.includes('<svg viewBox="0 0 24 24"'), true);

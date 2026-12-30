@@ -3,7 +3,6 @@
 export function initParticles({
   canvas,
   isPageScrolling,
-  isDraggingStage,
   isAnyOverlayModalOpen,
   onScrollIdle,
   modalNodes,
@@ -110,7 +109,7 @@ export function initParticles({
     if (!shouldRunParticles()) return;
 
     const elapsed = lastDraw ? ts - lastDraw : frameInterval;
-    if (elapsed < frameInterval || isDraggingStage()) {
+    if (elapsed < frameInterval) {
       particleRaf = requestAnimationFrame(frame);
       return;
     }

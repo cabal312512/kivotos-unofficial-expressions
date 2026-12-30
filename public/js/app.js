@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261230-02";
+} from "./modules/i18n.js?v=20261230-03";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261230-02";
+} from "./modules/telemetry.js?v=20261230-03";
 
-const MODULE_VER = "20261230-02";
+const MODULE_VER = "20261230-03";
 
 (() => {
   "use strict";
@@ -57,27 +57,11 @@ const MODULE_VER = "20261230-02";
     selectedCid: null,
     activeCreatorTab: null,
     activeSetIdx: 0,
-    activeMoodFilter: "ALL",
-    labelFilter: "",
     activeSpriteIdx: 0,
-    stageBg: "checker",
-    autoPlayTimer: null,
-    zoom: 1,
-    panX: 0,
-    panY: 0,
     basket: new Map(),
     visibleItems: [],
-    spotlightCollapsed: false,
-    stageCollapsed: false,
-    customStageHeight: null,
-    isDraggingStage: false,
     isPageScrolling: false,
     basketShownOnce: false,
-    inspectorGuideRuns: 0,
-    creatorBubbleDismissed: false,
-    setsBubbleDismissed: false,
-    splitterBubbleDismissed: false,
-    lastToastCredit: "",
     modalTab: "en",
     totalDownloads: 0,
     downloadsSource: "init",
@@ -105,8 +89,12 @@ const MODULE_VER = "20261230-02";
   let vCellW = 100;
   let vCellH = 124;
   let vGap = 8;
+  let vOffsetX = 0;
+  let vPadX = 12;
+  let vPadTop = 8;
+  let vPadCached = false;
+  let stageSwitchTimer = 0;
   let audioCtx = null;
-  let stageFoldGridTimer = 0;
   let labelsMap = null;
   let labelsLoadPromise = null;
   let fflateLoadPromise = null;
@@ -248,7 +236,6 @@ const MODULE_VER = "20261230-02";
     ensureSetLabels(activeSet).then(() => {
       const cur = getActiveSet();
       if (cur && cur.labels && `${cur.cfid}/${cur.folder}` === targetKey) {
-        renderMoodChips(cur);
         rebuildVisibleItems(cur);
         renderVirtualGrid(false);
         updateStageSprite(state.activeSpriteIdx, false, false);
@@ -1114,7 +1101,6 @@ const MODULE_VER = "20261230-02";
       }
     });
     els.searchInput.placeholder = t("searchPlaceholder");
-    els.labelFilterInput.placeholder = t("filterLabelPlaceholder");
     if (els.sortSeg) {
       const sprBtn = els.sortSeg.querySelector('[data-sort="sprites"]');
       const nameBtn = els.sortSeg.querySelector('[data-sort="name"]');
@@ -1128,11 +1114,6 @@ const MODULE_VER = "20261230-02";
       }
     }
     syncRosterCountTooltip();
-    syncSpotlightCollapseBtn();
-    els.autoplayBtn.textContent = state.autoPlayTimer ? t("autoPause") : t("autoPlay");
-    if (els.splitterDragLabel) {
-      els.splitterDragLabel.textContent = state.stageCollapsed ? t("splitterRestore") : t("splitterExpand");
-    }
     updateExportButtonLabels();
     syncSetZipControlUI();
     updateActiveCreatorChip();
@@ -1148,30 +1129,17 @@ const MODULE_VER = "20261230-02";
     fitHeroNcCapsule();
   }
 
-  function canCopyWebp() {
-    return (
-      typeof ClipboardItem !== "undefined" &&
-      typeof ClipboardItem.supports === "function" &&
-      ClipboardItem.supports("image/webp")
-    );
-  }
-
   function updateExportButtonLabels() {
     const isPng = state.exportFormat === "png";
     const fmt = isPng ? "PNG" : "WebP";
-    els.downloadSingleLabel.textContent = isPng ? t("downloadPng") : t("downloadWebp");
-    if (els.copyPngBtn) {
-      const span = els.copyPngBtn.querySelector("span");
-      if (isPng) {
-        if (span) span.textContent = t("copyPng");
-        els.copyPngBtn.title = "";
-      } else if (canCopyWebp()) {
-        if (span) span.textContent = t("copyWebp");
-        els.copyPngBtn.title = "";
-      } else {
-        if (span) span.textContent = t("copyImage");
-        els.copyPngBtn.title = t("copyWebpClipboardHint");
-      }
+    const fullLabel = isPng ? t("downloadPng") : t("downloadWebp");
+    els.downloadSingleLabel.textContent = fmt;
+    if (els.downloadSingleBtn) {
+      els.downloadSingleBtn.title = fullLabel;
+      els.downloadSingleBtn.setAttribute("aria-label", fullLabel);
+    }
+    if (els.deckFmtSeg) {
+      els.deckFmtSeg.dataset.formatActive = state.exportFormat;
     }
     if (els.basketDirectLabel) {
       els.basketDirectLabel.textContent = `${t("downloadDirect")} (${fmt})`;
@@ -1429,7 +1397,6 @@ const MODULE_VER = "20261230-02";
       if (
         marqueeVisible &&
         ts >= scrollingPageUntil &&
-        !state.spotlightCollapsed &&
         !sheetOpen &&
         !modalOpen &&
         activeTouches === 0 &&
@@ -1538,7 +1505,6 @@ const MODULE_VER = "20261230-02";
     const sharedRo =
       typeof ResizeObserver === "function"
         ? new ResizeObserver((entries) => {
-            if (state.isDraggingStage) return;
             for (const entry of entries) {
               const wrap = entry.target._hWrap || (entry.target.classList.contains("h-scroll-wrap") ? entry.target : null);
               if (wrap) scheduleUpdate(wrap);
@@ -1946,378 +1912,33 @@ const MODULE_VER = "20261230-02";
   }
 
   /* ==================== Inspector & Virtual Thumbnail Grid ==================== */
-  function stopAutoPlay() {
-    if (state.autoPlayTimer) {
-      clearInterval(state.autoPlayTimer);
-      state.autoPlayTimer = null;
-      els.autoplayBtn.classList.remove("playing");
-      els.autoplayBtn.textContent = t("autoPlay");
-      syncActiveSpriteLike(getCurrentSpriteRel());
+  let mobileSheetHistoryPushed = false;
+  let mobileSheetHistoryToken = 0;
+  let pendingSheetHistoryBacks = 0;
+
+  function openMobileInspectorSheet(cid) {
+    const wasOpen = els.inspectorPane.classList.contains("sheet-open");
+    els.inspectorPane.classList.add("sheet-open");
+    els.inspectorBackdrop.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if (els.thumbGrid && els.thumbGrid.childElementCount === 0 && state.visibleItems.length > 0) {
+      renderVirtualGrid(true);
     }
-  }
-
-  let inspectorGuideTimers = [];
-  let inspectorGuideRafs = [];
-  let inspectorGuideSeqToken = 0;
-
-  function clearInspectorGuideTimers() {
-    inspectorGuideSeqToken += 1;
-    while (inspectorGuideTimers.length) {
-      clearTimeout(inspectorGuideTimers.pop());
+    if (!wasOpen && !mobileSheetHistoryPushed && typeof history !== "undefined" && history.pushState) {
+      try {
+        mobileSheetHistoryToken += 1;
+        history.pushState({ kivotosSheet: true, cid, token: mobileSheetHistoryToken }, "");
+        mobileSheetHistoryPushed = true;
+      } catch {
+        // Ignore history restrictions in sandboxed environments
+      }
     }
-    while (inspectorGuideRafs.length) {
-      cancelAnimationFrame(inspectorGuideRafs.pop());
-    }
-    if (els.creatorControlBox) els.creatorControlBox.classList.remove("hint-flash");
-    if (els.setsControlBox) els.setsControlBox.classList.remove("hint-flash", "sets-flash");
-    if (els.thumbSplitterBar) els.thumbSplitterBar.classList.remove("splitter-flash");
-    if (els.creatorHintBubble) els.creatorHintBubble.classList.remove("bubble-flash");
-    if (els.setsHintBubble) els.setsHintBubble.classList.remove("bubble-flash");
-    if (els.splitterHintBubble) els.splitterHintBubble.classList.remove("bubble-flash");
-  }
-
-  function dismissHintBubble(flagKey, bubbleEl) {
-    state[flagKey] = true;
-    if (!bubbleEl || bubbleEl.classList.contains("hidden")) return;
-    bubbleEl.classList.remove("bubble-flash");
-    bubbleEl.classList.add("fade-out");
-    setTimeout(() => bubbleEl.classList.add("hidden"), 280);
-  }
-
-  function dismissCreatorBubble() {
-    dismissHintBubble("creatorBubbleDismissed", els.creatorHintBubble);
-  }
-
-  function dismissSetsBubble() {
-    dismissHintBubble("setsBubbleDismissed", els.setsHintBubble);
-  }
-
-  function dismissSplitterBubble() {
-    dismissHintBubble("splitterBubbleDismissed", els.splitterHintBubble);
-  }
-
-  function dismissAllInspectorBubbles() {
-    dismissCreatorBubble();
-    dismissSetsBubble();
-    dismissSplitterBubble();
-  }
-
-  function triggerStepFlash(boxEl, boxClass, bubbleEl, isDismissed, dismissFn) {
-    if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
-    const seqToken = inspectorGuideSeqToken;
-    const showBubble = Boolean(bubbleEl && !isDismissed());
-    if (boxEl) boxEl.classList.remove(boxClass);
-    if (showBubble) {
-      bubbleEl.classList.remove("hidden", "fade-out", "bubble-flash");
-    }
-    // Wait until the unhidden bubble completes initial layout/paint so box + bubble ::after start on the exact same frame.
-    const rafId = requestAnimationFrame(() => {
-      if (seqToken !== inspectorGuideSeqToken) return;
-      if (boxEl) boxEl.classList.add(boxClass);
-      if (showBubble) bubbleEl.classList.add("bubble-flash");
-      inspectorGuideTimers.push(
-        setTimeout(() => {
-          if (boxEl) boxEl.classList.remove(boxClass);
-          if (showBubble) bubbleEl.classList.remove("bubble-flash");
-        }, 1150)
-      );
-      if (showBubble && typeof dismissFn === "function") {
-        inspectorGuideTimers.push(
-          setTimeout(() => {
-            dismissFn();
-          }, 3600)
-        );
-      }
-    });
-    inspectorGuideRafs.push(rafId);
-  }
-
-  function runInspectorGuideSequence(startDelayMs = 260) {
-    if (window.innerWidth <= 1024 && !els.inspectorPane.classList.contains("sheet-open")) return;
-    if (state.inspectorGuideRuns >= 1) return;
-    clearInspectorGuideTimers();
-    state.inspectorGuideRuns += 1;
-
-    const steps = [
-      {
-        box: els.creatorControlBox,
-        boxClass: "hint-flash",
-        bubble: els.creatorHintBubble,
-        isDismissed: () => state.creatorBubbleDismissed,
-        dismiss: dismissCreatorBubble,
-      },
-      {
-        box: els.setsControlBox,
-        boxClass: "hint-flash",
-        bubble: els.setsHintBubble,
-        isDismissed: () => state.setsBubbleDismissed,
-        dismiss: dismissSetsBubble,
-      },
-      {
-        box: els.thumbSplitterBar,
-        boxClass: "splitter-flash",
-        bubble: els.splitterHintBubble,
-        isDismissed: () => state.splitterBubbleDismissed,
-        dismiss: dismissSplitterBubble,
-      },
-    ];
-
-    let offset = startDelayMs;
-    for (const step of steps) {
-      if (step.isDismissed()) continue;
-      const fireAt = offset;
-      offset += 1200;
-      inspectorGuideTimers.push(
-        setTimeout(() => {
-          triggerStepFlash(step.box, step.boxClass, step.bubble, step.isDismissed, step.dismiss);
-        }, fireAt)
-      );
-    }
-  }
-
-  function setStageCollapsed(collapsed, customHeight = null) {
-    state.stageCollapsed = Boolean(collapsed);
-    state.customStageHeight = collapsed ? null : customHeight;
-    state.isDraggingStage = false;
-    const shell = els.stageFoldShell;
-    const pane = els.inspectorPane;
-    if (!shell || !pane) return;
-
-    shell.classList.remove("dragging", "fold-locked");
-    pane.classList.remove("dragging-stage");
-    els.stageCard.style.height = "";
-    els.thumbSplitterBar.classList.remove("active-drag");
-
-    if (collapsed) {
-      pane.classList.add("stage-collapsed");
-      pane.classList.remove("has-custom-stage");
-      shell.classList.remove("has-custom-height");
-      shell.style.height = "0px";
-      els.stageCard.style.setProperty("--fold", "1");
-      els.splitterMiniBadge.classList.remove("hidden");
-    } else if (typeof customHeight === "number" && customHeight > 0) {
-      pane.classList.remove("stage-collapsed");
-      pane.classList.add("has-custom-stage");
-      shell.classList.add("has-custom-height");
-      shell.style.height = `${Math.round(customHeight)}px`;
-      els.stageCard.style.setProperty("--fold", "0");
-      els.splitterMiniBadge.classList.add("hidden");
-    } else {
-      pane.classList.remove("stage-collapsed", "has-custom-stage");
-      shell.classList.remove("has-custom-height");
-      shell.style.height = "";
-      els.stageCard.style.removeProperty("--fold");
-      els.splitterMiniBadge.classList.add("hidden");
-    }
-
-    els.toggleStageFoldBtn.setAttribute("aria-expanded", String(!collapsed));
-    els.splitterDragLabel.textContent = collapsed ? t("splitterRestore") : t("splitterExpand");
-    if (stageFoldGridTimer) clearTimeout(stageFoldGridTimer);
-    stageFoldGridTimer = setTimeout(() => {
-      stageFoldGridTimer = 0;
-      if (!state.isDraggingStage) renderVirtualGrid(false);
-    }, 380);
-  }
-
-  function initStageSplitter() {
-    const bar = els.thumbSplitterBar;
-    const shell = els.stageFoldShell;
-    if (!bar || !shell) return;
-
-    let dragging = false;
-    let activePointerId = null;
-    let startY = 0;
-    let startH = 0;
-    let baseNaturalH = 260;
-    let maxStageH = 420;
-    let lastY = 0;
-    let lastTime = 0;
-    let lastVy = 0;
-    let moved = false;
-    let dragRaf = 0;
-    let latestClientY = 0;
-    let latestMoveTime = 0;
-    let foldCardLocked = false;
-    let baseVpH = 220;
-
-    const getNaturalStageHeight = () => {
-      const wasCollapsed = state.stageCollapsed;
-      const hadCustom = shell.classList.contains("has-custom-height");
-      if (!wasCollapsed && !hadCustom) {
-        return Math.max(190, shell.getBoundingClientRect().height || 260);
-      }
-      return Math.min(300, Math.max(210, Math.round(els.inspectorPane.clientHeight * 0.36)));
-    };
-
-    const applyDragFrame = () => {
-      dragRaf = 0;
-      if (!dragging) return;
-
-      const dy = latestClientY - startY;
-      if (Math.abs(dy) > 3) moved = true;
-      const nextH = Math.max(0, Math.min(maxStageH, startH + dy));
-      const dt = latestMoveTime - lastTime;
-      if (dt > 0) {
-        lastVy = (latestClientY - lastY) / dt;
-        lastY = latestClientY;
-        lastTime = latestMoveTime;
-      }
-
-      const isMobileLayout = window.innerWidth <= 1024;
-      const lockThreshold = isMobileLayout
-        ? Math.round(baseNaturalH)
-        : Math.min(180, Math.max(120, Math.round(baseNaturalH * 0.68)));
-      const foldThreshold = isMobileLayout ? Math.round(baseNaturalH * 0.94) : lockThreshold;
-
-      const shouldLockCard = nextH < lockThreshold;
-      if (shouldLockCard !== foldCardLocked) {
-        foldCardLocked = shouldLockCard;
-        if (shouldLockCard) {
-          els.stageCard.style.height = `${lockThreshold}px`;
-          shell.classList.add("fold-locked");
-        } else {
-          els.stageCard.style.height = "";
-          shell.classList.remove("fold-locked");
-        }
-      }
-
-      const roundedH = Math.round(nextH);
-      shell.style.height = `${roundedH}px`;
-
-      const foldProgress = nextH < foldThreshold ? Math.min(1, (foldThreshold - nextH) / foldThreshold) : 0;
-      els.stageCard.style.setProperty("--fold", foldProgress.toFixed(3));
-
-      // Skip mid-drag virtual grid reflows unless expanded beyond pre-rendered bottom overscan rows
-      const approxExpandedVp = baseVpH + (startH - roundedH);
-      if (hasMoreRowsBelow && lastScrollTop + approxExpandedVp > lastRenderedBottomPx - 24) {
-        renderVirtualGrid(false);
-      }
-    };
-
-    const onPointerMove = (e) => {
-      if (!dragging || e.pointerId !== activePointerId) return;
-      latestClientY = e.clientY;
-      latestMoveTime = performance.now();
-      if (!dragRaf) {
-        dragRaf = requestAnimationFrame(applyDragFrame);
-      }
-    };
-
-    const finishDrag = (e) => {
-      if (!dragging || (e && e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
-      if (dragRaf) {
-        cancelAnimationFrame(dragRaf);
-        dragRaf = 0;
-        applyDragFrame();
-      }
-      dragging = false;
-      state.isDraggingStage = false;
-      activePointerId = null;
-      bar.releasePointerCapture?.(e?.pointerId);
-
-      const finalH = shell.getBoundingClientRect().height;
-      if (!moved) {
-        // Restore cleanly without altering state if it wasn't dragged
-        if (state.stageCollapsed) setStageCollapsed(true);
-        else setStageCollapsed(false, state.customStageHeight);
-        return;
-      }
-
-      if ((lastVy < -0.45 && finalH < baseNaturalH + 20) || finalH < 105) {
-        setStageCollapsed(true);
-      } else if (lastVy > 0.45 && startH <= 10 && finalH > 20) {
-        setStageCollapsed(false, null);
-      } else if (Math.abs(finalH - baseNaturalH) <= 22) {
-        setStageCollapsed(false, null);
-      } else {
-        setStageCollapsed(false, Math.max(130, Math.round(finalH)));
-      }
-      renderVirtualGrid(false);
-    };
-
-    if (els.splitterHintBubble) {
-      els.splitterHintBubble.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
-      });
-      els.splitterHintBubble.addEventListener("click", (e) => {
-        e.stopPropagation();
-        dismissSplitterBubble();
-      });
-    }
-
-    bar.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#toggle-stage-fold-btn") || e.target.closest("#splitter-hint-bubble")) return;
-      if (e.button !== undefined && e.button !== 0) return;
-      dismissSplitterBubble();
-
-      baseNaturalH = getNaturalStageHeight();
-      maxStageH = Math.max(260, Math.min(440, Math.round(els.inspectorPane.clientHeight * 0.56)));
-      startH = state.stageCollapsed ? 0 : shell.getBoundingClientRect().height || baseNaturalH;
-      baseVpH = els.thumbViewport.clientHeight || 220;
-      startY = e.clientY;
-      lastY = e.clientY;
-      latestClientY = e.clientY;
-      lastTime = performance.now();
-      latestMoveTime = lastTime;
-      lastVy = 0;
-      moved = false;
-      foldCardLocked = false;
-      dragging = true;
-      state.isDraggingStage = true;
-      activePointerId = e.pointerId;
-
-      els.inspectorPane.classList.remove("stage-collapsed");
-      els.inspectorPane.classList.add("has-custom-stage", "dragging-stage");
-      shell.classList.add("dragging", "has-custom-height");
-      bar.classList.add("active-drag");
-      shell.style.height = `${Math.round(startH)}px`;
-      if (startH < Math.round(baseNaturalH)) {
-        const lockH =
-          window.innerWidth <= 1024
-            ? Math.round(baseNaturalH)
-            : Math.min(180, Math.max(120, Math.round(baseNaturalH * 0.68)));
-        if (startH < lockH) {
-          els.stageCard.style.height = `${lockH}px`;
-          shell.classList.add("fold-locked");
-          foldCardLocked = true;
-        }
-      }
-      bar.setPointerCapture?.(e.pointerId);
-    });
-
-    bar.addEventListener("pointermove", onPointerMove);
-    bar.addEventListener("pointerup", finishDrag);
-    bar.addEventListener("pointercancel", finishDrag);
-
-    bar.addEventListener("dblclick", (e) => {
-      if (e.target.closest("#toggle-stage-fold-btn") || e.target.closest("#splitter-hint-bubble")) return;
-      dismissSplitterBubble();
-      setStageCollapsed(!state.stageCollapsed);
-    });
-
-    els.toggleStageFoldBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      dismissSplitterBubble();
-      setStageCollapsed(!state.stageCollapsed);
-    });
-  }
-
-  let labelFilterDebounce = 0;
-
-  function clearLabelFilterState() {
-    clearTimeout(labelFilterDebounce);
-    labelFilterDebounce = 0;
-    state.labelFilter = "";
-    if (els.labelFilterInput) els.labelFilterInput.value = "";
   }
 
   function selectCharacter(cid, openMobileSheet = false, opts = null) {
     const ch = state.charByCid.get(cid);
     if (!ch) return;
-    stopAutoPlay();
     state.selectedCid = cid;
-    state.activeMoodFilter = "ALL";
-    clearLabelFilterState();
 
     if (opts && opts.creatorTab && ch.creatorIds.includes(opts.creatorTab)) {
       state.activeCreatorTab = opts.creatorTab;
@@ -2334,7 +1955,6 @@ const MODULE_VER = "20261230-02";
       opts && Number.isFinite(opts.spriteIdx) && validIndices.includes(opts.spriteIdx)
         ? opts.spriteIdx
         : validIndices[0] ?? 0;
-    resetStageTransform();
 
     document.querySelectorAll(".char-card.active").forEach((el) => el.classList.remove("active"));
     const card = els.rosterGrid.querySelector(`.char-card[data-cid="${cid}"]`);
@@ -2342,35 +1962,28 @@ const MODULE_VER = "20261230-02";
 
     renderInspector();
 
-    if (state.inspectorGuideRuns >= 1) {
-      clearInspectorGuideTimers();
-      dismissAllInspectorBubbles();
-    } else if (openMobileSheet && window.innerWidth <= 1024) {
-      els.inspectorPane.classList.add("sheet-open");
-      els.inspectorBackdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-      runInspectorGuideSequence(300);
-      return;
-    } else if (window.innerWidth > 1024) {
-      runInspectorGuideSequence(opts ? 520 : 180);
-    }
-
     if (openMobileSheet && window.innerWidth <= 1024) {
-      els.inspectorPane.classList.add("sheet-open");
-      els.inspectorBackdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
+      openMobileInspectorSheet(cid);
     }
   }
 
-  function closeMobileSheet() {
-    stopAutoPlay();
-    clearInspectorGuideTimers();
-    if (state.inspectorGuideRuns >= 1) {
-      dismissAllInspectorBubbles();
-    }
+  function closeMobileSheet(opts = null) {
+    const fromPopstate = Boolean(opts && opts.fromPopstate);
+    const wasOpen = els.inspectorPane.classList.contains("sheet-open");
     els.inspectorPane.classList.remove("sheet-open");
     els.inspectorBackdrop.classList.remove("open");
     document.body.style.overflow = "";
+    if (fromPopstate) {
+      mobileSheetHistoryPushed = false;
+    } else if (wasOpen && mobileSheetHistoryPushed && typeof history !== "undefined" && history.back) {
+      mobileSheetHistoryPushed = false;
+      pendingSheetHistoryBacks += 1;
+      try {
+        history.back();
+      } catch {
+        pendingSheetHistoryBacks = Math.max(0, pendingSheetHistoryBacks - 1);
+      }
+    }
   }
 
   function renderInspector() {
@@ -2423,64 +2036,17 @@ const MODULE_VER = "20261230-02";
 
     hydrateActiveSetLabels(activeSet);
 
-    renderMoodChips(activeSet);
     rebuildVisibleItems(activeSet);
     renderVirtualGrid(true);
-    const firstIdx = getSetIndices(activeSet)[0] ?? 0;
-    updateStageSprite(state.activeSpriteIdx, state.activeSpriteIdx > firstIdx, false);
-    refreshAllScrollAffordances();
-  }
-
-  function renderMoodChips(activeSet) {
-    const labels = activeSet.labels || {};
-    const keys = Object.keys(labels);
-    if (keys.length === 0) {
-      els.emotionChips.innerHTML = "";
-      refreshAllScrollAffordances();
-      return;
-    }
-    const catMap = new Map();
-    for (const k of keys) {
-      const raw = labels[k];
-      const cat = raw.includes("/") ? raw.split("/")[0] : "";
-      if (cat && !catMap.has(cat)) {
-        catMap.set(cat, translateMoodCategory(cat));
-      }
-    }
-    if (catMap.size === 0) {
-      els.emotionChips.innerHTML = "";
-      refreshAllScrollAffordances();
-      return;
-    }
-    const chips = [
-      `<button type="button" class="emotion-chip ${state.activeMoodFilter === "ALL" ? "active" : ""}" data-mood="ALL">${t("allMoods")}</button>`,
-    ];
-    for (const [rawCat, translated] of catMap.entries()) {
-      const active = state.activeMoodFilter === rawCat ? "active" : "";
-      chips.push(
-        `<button type="button" class="emotion-chip ${active}" data-mood="${rawCat.replace(/"/g, "&quot;")}">${translated}</button>`
-      );
-    }
-    els.emotionChips.innerHTML = chips.join("");
+    updateStageSprite(state.activeSpriteIdx, false, false);
     refreshAllScrollAffordances();
   }
 
   function rebuildVisibleItems(activeSet) {
-    const q = state.labelFilter.trim().toLowerCase();
     const labels = activeSet.labels || {};
     const items = [];
     for (const i of getSetIndices(activeSet)) {
       const rawLabel = labels[String(i)] || "";
-      if (state.activeMoodFilter !== "ALL") {
-        if (!rawLabel.startsWith(state.activeMoodFilter + "/")) continue;
-      }
-      if (q) {
-        const display = formatSpriteLabel(rawLabel).toLowerCase();
-        const pad = padIndex(i);
-        if (!pad.includes(q) && !String(i).includes(q) && !rawLabel.toLowerCase().includes(q) && !display.includes(q)) {
-          continue;
-        }
-      }
       items.push({ index: i, rawLabel });
     }
     state.visibleItems = items;
@@ -2504,9 +2070,6 @@ const MODULE_VER = "20261230-02";
     const altLabel = formattedMood || `#${padIndex(spriteIndex)}`;
 
     els.activeSpriteIdx.textContent = `#${padIndex(spriteIndex)}`;
-    if (els.splitterMiniBadge) {
-      els.splitterMiniBadge.textContent = `#${padIndex(spriteIndex)}`;
-    }
     if (els.activeSpriteLabel) {
       els.activeSpriteLabel.textContent = formattedMood;
       els.activeSpriteLabel.title = rawLabel || formattedMood;
@@ -2525,8 +2088,17 @@ const MODULE_VER = "20261230-02";
     }
     if (animatePop) {
       els.stageImg.classList.remove("stage-img-pop");
+      if (els.stageViewport) els.stageViewport.classList.remove("is-switching");
       void els.stageImg.offsetWidth;
       els.stageImg.classList.add("stage-img-pop");
+      if (els.stageViewport) {
+        els.stageViewport.classList.add("is-switching");
+        clearTimeout(stageSwitchTimer);
+        stageSwitchTimer = setTimeout(() => {
+          stageSwitchTimer = 0;
+          if (els.stageViewport) els.stageViewport.classList.remove("is-switching");
+        }, 440);
+      }
     }
     els.stageImg.dataset.rel = rel;
     els.stageImg.dataset.tier = activeTier;
@@ -2560,49 +2132,70 @@ const MODULE_VER = "20261230-02";
     const nextActive = els.thumbGrid.querySelector(`.thumb-cell[data-idx="${spriteIndex}"]`);
     if (nextActive) nextActive.classList.add("active");
 
-    const bKey = basketKey(ch.cid, set.cfid, set.folder, spriteIndex);
-    const inBasket = state.basket.has(bKey);
-    els.selectCurrentBtn.classList.toggle("selected", inBasket);
-    els.selectCurrentBtn.querySelector("span").textContent = inBasket ? t("selectedSprite") : t("selectSprite");
-
     if (scrollThumb && pos >= 0) {
       const row = Math.floor(pos / vCols);
-      const top = row * (vCellH + vGap);
+      const top = vPadTop + row * (vCellH + vGap);
       const bottom = top + vCellH;
       const vp = els.thumbViewport;
-      if (top < vp.scrollTop) vp.scrollTop = top;
+      if (top < vp.scrollTop) vp.scrollTop = Math.max(0, top - vPadTop);
       else if (bottom > vp.scrollTop + vp.clientHeight - 16) vp.scrollTop = bottom - vp.clientHeight + 24;
       renderVirtualGrid(false);
     }
   }
 
-  /* ==================== Virtual Grid Engine ==================== */
+  /* ==================== Virtual Grid Engine (Pixel-Symmetrical) ==================== */
+  function refreshVirtualPaddingCache() {
+    const cs = window.getComputedStyle ? window.getComputedStyle(els.thumbViewport) : null;
+    if (cs) {
+      vPadX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+      vPadTop = parseFloat(cs.paddingTop) || 0;
+    }
+    vPadCached = true;
+  }
+
   function computeVirtualLayout(clientW = els.thumbViewport.clientWidth) {
-    const w = Math.max(240, clientW - 14);
+    if (!vPadCached) refreshVirtualPaddingCache();
+    const w = Math.max(220, clientW - vPadX);
     const minCard = window.innerWidth <= 640 ? 74 : 90;
     vGap = 8;
     vCols = Math.max(3, Math.floor((w + vGap) / (minCard + vGap)));
-    vCellW = (w - vGap * (vCols - 1)) / vCols;
+    vCellW = Math.floor((w - vGap * (vCols - 1)) / vCols);
+    const usedW = vCols * vCellW + vGap * (vCols - 1);
+    vOffsetX = Math.max(0, Math.floor((w - usedW) / 2));
     vCellH = Math.round(vCellW + 24);
   }
 
-  function renderVirtualGrid(resetScroll = false) {
+  function renderVirtualGrid(resetScroll = false, targetSpriteIdx = null) {
     const vp = els.thumbViewport;
-    if (resetScroll) {
-      vp.scrollTop = 0;
-      lastGridSignature = "";
-      lastSpacerHeight = -1;
-    }
-
-    // Batch all layout reads before any DOM style writes to avoid forced synchronous reflow
     const vpWidth = vp.clientWidth;
+    if (vpWidth <= 0) return;
     const vpHeight = vp.clientHeight || 360;
-    const scrollTop = vp.scrollTop;
 
     computeVirtualLayout(vpWidth);
     const items = state.visibleItems;
     const totalRows = Math.ceil(items.length / vCols);
     const totalHeight = Math.max(120, totalRows * (vCellH + vGap) - vGap);
+
+    if (resetScroll) {
+      lastGridSignature = "";
+      lastSpacerHeight = -1;
+      if (targetSpriteIdx !== null && items.length > 0) {
+        const pos = items.findIndex((x) => x.index === targetSpriteIdx);
+        if (pos > 0) {
+          els.thumbSpacer.style.height = `${totalHeight}px`;
+          lastSpacerHeight = totalHeight;
+          const row = Math.floor(pos / vCols);
+          const rowTop = vPadTop + row * (vCellH + vGap);
+          vp.scrollTop = Math.max(0, rowTop - Math.max(0, Math.floor((vpHeight - vCellH) / 2)));
+        } else {
+          vp.scrollTop = 0;
+        }
+      } else {
+        vp.scrollTop = 0;
+      }
+    }
+
+    const scrollTop = vp.scrollTop;
 
     const rowStep = vCellH + vGap;
     const startRow = Math.max(0, Math.floor(scrollTop / rowStep) - 2);
@@ -2617,8 +2210,8 @@ const MODULE_VER = "20261230-02";
     const hasSetLabels = Boolean(set.hasLabels || (set.labels && Object.keys(set.labels).length > 0));
     const langKey = hasSetLabels ? state.lang : "_";
     const labelStateKey = set.labels ? "L1" : "L0";
-    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${state.activeMoodFilter}|${state.labelFilter}|${langKey}|${labelStateKey}|${state.cdnMode}|${activeTier}`;
-    const sig = `${datasetKey}|${vCols}|${startRow}|${endRow}`;
+    const datasetKey = `${ch.cid}|${set.cfid}|${set.folder}|${langKey}|${labelStateKey}|${state.cdnMode}|${activeTier}`;
+    const sig = `${datasetKey}|${vCols}|${vCellW}|${vOffsetX}|${startRow}|${endRow}`;
 
     if (lastSpacerHeight !== totalHeight) {
       els.thumbSpacer.style.height = `${totalHeight}px`;
@@ -2653,7 +2246,7 @@ const MODULE_VER = "20261230-02";
         const item = items[i];
         needed.add(item.index);
 
-        const x = Math.round(c * (vCellW + vGap));
+        const x = Math.round(vOffsetX + c * (vCellW + vGap));
         const y = Math.round(r * rowStep);
         const isActive = item.index === state.activeSpriteIdx;
         const bKey = basketKey(ch.cid, set.cfid, set.folder, item.index);
@@ -2671,7 +2264,10 @@ const MODULE_VER = "20261230-02";
             prev.style.transform = `translate3d(${x}px, ${y}px, 0)`;
             prev._layoutSig = layoutSig;
           }
-          if (prev._chkBtn) prev._chkBtn.classList.toggle("checked", checked);
+          if (prev._chkBtn) {
+            prev._chkBtn.classList.toggle("checked", checked);
+            prev._chkBtn.setAttribute("aria-pressed", String(checked));
+          }
           continue;
         }
 
@@ -2688,7 +2284,7 @@ const MODULE_VER = "20261230-02";
         cell.innerHTML = `
           <div class="thumb-img-wrap">
             <img src="${getUrlForTier(activeTier, itemRel)}" alt="#${padIndex(item.index)}" crossorigin="anonymous" loading="lazy" decoding="async" draggable="false" />
-            <button type="button" class="thumb-check ${checked ? "checked" : ""}" data-check="${item.index}" aria-label="Select sprite">✓</button>
+            <button type="button" class="thumb-check ${checked ? "checked" : ""}" data-check="${item.index}" aria-label="Select sprite" aria-pressed="${checked}"><svg class="thumb-check-svg" width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path class="thumb-check-path" d="M2.2 6.3 4.85 8.9 9.85 3.35" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
           <div class="thumb-caption">
             <span>#${padIndex(item.index)}</span>
@@ -2752,19 +2348,6 @@ const MODULE_VER = "20261230-02";
     if (frag.childNodes.length) {
       els.thumbGrid.appendChild(frag);
     }
-  }
-
-  /* ==================== Stage Zoom & Pan ==================== */
-  function applyStageTransform() {
-    els.stageImg.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.zoom})`;
-    els.zoomReadout.textContent = `${Math.round(state.zoom * 100)}%`;
-  }
-
-  function resetStageTransform() {
-    state.zoom = 1;
-    state.panX = 0;
-    state.panY = 0;
-    applyStageTransform();
   }
 
   /* ==================== Export, Canvas PNG & ZIP Packaging ==================== */
@@ -3123,15 +2706,6 @@ const MODULE_VER = "20261230-02";
     return `${cname}_${aname}_${grp}_${padIndex(idx)}${tag}.${ext}`;
   }
 
-  function showCreditToast(titleText, ch, creator) {
-    els.toastTitle.textContent = titleText;
-    els.toastSub.textContent = creator
-      ? `Sprites by ${creator.name} (${PLAT_LABELS[creator.platform] || creator.platform}) · via MoeTalk`
-      : "Curated via ggg555ttt/MoeTalk";
-    state.lastToastCredit = buildCreditSnippet(ch, creator);
-    els.creditToast.classList.remove("hidden");
-  }
-
   function closeDownloadConfirmModal() {
     pendingDownloadAction = null;
     if (els.downloadConfirmModal) els.downloadConfirmModal.classList.add("hidden");
@@ -3191,7 +2765,6 @@ const MODULE_VER = "20261230-02";
       triggerDownload(blob, filename);
       trackDownloadCount(1);
       celebrateDownload();
-      showCreditToast(`Saved ${filename}`, ch, creator);
     } catch (err) {
       alert(`Download failed: ${err.message}`);
     } finally {
@@ -3199,51 +2772,11 @@ const MODULE_VER = "20261230-02";
     }
   }
 
-  async function copyCurrentPng() {
-    const ch = getActiveChar();
-    const set = getActiveSet();
-    const idx = state.activeSpriteIdx;
-
-    if (!navigator.clipboard || typeof ClipboardItem === "undefined") {
-      alert(t("clipboardFail"));
-      return;
-    }
-    els.copyPngBtn.disabled = true;
-    try {
-      let copiedFmt = "PNG";
-      let written = false;
-      if (state.exportFormat === "webp" && canCopyWebp()) {
-        try {
-          const webpBlob = await getSpriteExportBlob(set.cfid, set.folder, idx, "webp");
-          await navigator.clipboard.write([new ClipboardItem({ "image/webp": webpBlob })]);
-          copiedFmt = "WebP";
-          written = true;
-        } catch {
-          written = false;
-        }
-      }
-      if (!written) {
-        const pngBlob = await getSpriteExportBlob(set.cfid, set.folder, idx, "png");
-        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
-        copiedFmt = "PNG";
-      }
-      els.copyPngBtn.querySelector("span").textContent = t("copied");
-      setTimeout(() => {
-        updateExportButtonLabels();
-      }, 1500);
-      showCreditToast(`Copied #${padIndex(idx)} ${copiedFmt} to clipboard`, ch, state.creatorById.get(set.cfid));
-    } catch {
-      alert(t("clipboardFail"));
-    } finally {
-      els.copyPngBtn.disabled = false;
-    }
-  }
-
-  async function buildZipBlob(items, progressCb, job = null) {
+  async function buildZipBlob(items, progressCb, job = null, exportFormat = state.exportFormat) {
     if (!items.length) return null;
+    const format = exportFormat;
     const fflate = await ensureFflate();
     if (!fflate || job?.cancelled) return null;
-    const format = state.exportFormat;
     const useStreaming = typeof fflate.Zip === "function" && typeof fflate.ZipPassThrough === "function";
     const zipChunks = [];
     const filesObj = useStreaming ? null : {};
@@ -3338,12 +2871,15 @@ const MODULE_VER = "20261230-02";
   function syncSetZipControlUI() {
     if (!els.downloadSetZipBtn || !els.downloadSetZipLabel) return;
     if (activeSetZipJob) {
-      const { done, total, paused } = activeSetZipJob;
+      const { done, total, paused, label } = activeSetZipJob;
       els.downloadSetZipBtn.classList.add("is-zip-running");
       els.downloadSetZipBtn.classList.toggle("is-zip-paused", paused);
       els.downloadSetZipLabel.textContent = paused
-        ? `▶ ${t("zipPausedLabel")} ${done}/${total}`
+        ? `▶ ${done}/${total}`
         : `⏸ ${done}/${total}`;
+      const jobHint = label ? `${label} · ${done}/${total}` : `${done}/${total}`;
+      els.downloadSetZipBtn.title = jobHint;
+      els.downloadSetZipBtn.setAttribute("aria-label", jobHint);
       if (els.cancelSetZipBtn) {
         els.cancelSetZipBtn.classList.remove("hidden");
         els.cancelSetZipBtn.title = t("zipCancelTitle");
@@ -3351,6 +2887,8 @@ const MODULE_VER = "20261230-02";
       }
     } else {
       els.downloadSetZipBtn.classList.remove("is-zip-running", "is-zip-paused");
+      els.downloadSetZipBtn.removeAttribute("title");
+      els.downloadSetZipBtn.removeAttribute("aria-label");
       if (els.cancelSetZipBtn) els.cancelSetZipBtn.classList.add("hidden");
       els.downloadSetZipLabel.textContent = t("downloadSetZip");
     }
@@ -3366,13 +2904,12 @@ const MODULE_VER = "20261230-02";
     syncSetZipControlUI();
   }
 
-  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator, job = null) {
-    const zipBlob = await buildZipBlob(items, progressCb, job);
+  async function packAndDownloadZip(items, zipFilename, progressCb, primaryCh, primaryCreator, job = null, exportFormat = state.exportFormat) {
+    const zipBlob = await buildZipBlob(items, progressCb, job, exportFormat);
     if (!zipBlob || job?.cancelled) return false;
     triggerDownload(zipBlob, zipFilename);
     trackDownloadCount(items.length);
     celebrateDownload();
-    showCreditToast(`Exported ${zipFilename} (${items.length} files)`, primaryCh, primaryCreator);
     return true;
   }
 
@@ -3392,16 +2929,17 @@ const MODULE_VER = "20261230-02";
     const ch = getActiveChar();
     const set = getActiveSet();
     const cr = state.creatorById.get(set.cfid);
+    const exportFormat = state.exportFormat;
     const items = [];
     for (const i of getSetIndices(set)) {
       items.push({ cid: ch.cid, set, index: i });
     }
-    const zipName = `${sanitizeFilename(ch.names.en || `CharID_${ch.cid}`)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${state.exportFormat.toUpperCase()}.zip`;
+    const zipName = `${sanitizeFilename(ch.names.en || `CharID_${ch.cid}`)}_${sanitizeFilename(cr ? cr.name : set.cfid)}_${sanitizeFilename(localizeGroup(set.group))}_${exportFormat.toUpperCase()}.zip`;
     if (isInAppWebView()) {
       openSaveSheetModal(null, {
         isInApp: true,
         zipWarning: true,
-        zipContext: { items, zipFilename: zipName, primaryCh: ch, primaryCreator: cr, cachedBlob: null },
+        zipContext: { items, zipFilename: zipName, primaryCh: ch, primaryCreator: cr, cachedBlob: null, exportFormat },
       });
       return;
     }
@@ -3411,6 +2949,7 @@ const MODULE_VER = "20261230-02";
       cancelled: false,
       done: 0,
       total: items.length,
+      label: `${getCharName(ch)} · ${localizeGroup(set.group)}`,
       waitIfPaused() {
         if (!this.paused || this.cancelled) return Promise.resolve();
         return new Promise((resolve) => resolvers.push(resolve));
@@ -3432,7 +2971,8 @@ const MODULE_VER = "20261230-02";
         },
         ch,
         cr,
-        job
+        job,
+        exportFormat
       );
     } catch (err) {
       if (!job.cancelled) alert(`ZIP export failed: ${err.message}`);
@@ -3456,12 +2996,13 @@ const MODULE_VER = "20261230-02";
     const first = items[0];
     const ch = state.charByCid.get(first.cid);
     const cr = state.creatorById.get(first.set.cfid);
-    const zipName = `Kivotos_Selected_${items.length}_${state.exportFormat.toUpperCase()}.zip`;
+    const exportFormat = state.exportFormat;
+    const zipName = `Kivotos_Selected_${items.length}_${exportFormat.toUpperCase()}.zip`;
     if (isInAppWebView()) {
       openSaveSheetModal(null, {
         isInApp: true,
         zipWarning: true,
-        zipContext: { items, zipFilename: zipName, primaryCh: ch, primaryCreator: cr, cachedBlob: null },
+        zipContext: { items, zipFilename: zipName, primaryCh: ch, primaryCreator: cr, cachedBlob: null, exportFormat },
       });
       return;
     }
@@ -3475,7 +3016,9 @@ const MODULE_VER = "20261230-02";
           els.basketZipLabel.textContent = `${done}/${total}`;
         },
         ch,
-        cr
+        cr,
+        null,
+        exportFormat
       );
     } catch (err) {
       alert(`ZIP export failed: ${err.message}`);
@@ -3547,7 +3090,6 @@ const MODULE_VER = "20261230-02";
 
       trackDownloadCount(prepared.length);
       celebrateDownload();
-      showCreditToast(`Saved ${items.length} ${format.toUpperCase()} files`, firstCh, firstCr);
     } catch (err) {
       alert(`Batch download failed: ${err.message}`);
     } finally {
@@ -3582,14 +3124,11 @@ const MODULE_VER = "20261230-02";
     const ch = getActiveChar();
     const set = getActiveSet();
     if (ch && set) {
-      const activeKey = basketKey(ch.cid, set.cfid, set.folder, state.activeSpriteIdx);
-      const inBasket = state.basket.has(activeKey);
-      els.selectCurrentBtn.classList.toggle("selected", inBasket);
-      els.selectCurrentBtn.querySelector("span").textContent = inBasket ? t("selectedSprite") : t("selectSprite");
-
       els.thumbGrid.querySelectorAll(".thumb-check").forEach((btn) => {
         const idx = Number(btn.dataset.check);
-        btn.classList.toggle("checked", state.basket.has(basketKey(ch.cid, set.cfid, set.folder, idx)));
+        const isChk = state.basket.has(basketKey(ch.cid, set.cfid, set.folder, idx));
+        btn.classList.toggle("checked", isChk);
+        btn.setAttribute("aria-pressed", String(isChk));
       });
     }
     updateSelectAllButton();
@@ -3602,7 +3141,14 @@ const MODULE_VER = "20261230-02";
     const allChecked = state.visibleItems.every((it) =>
       state.basket.has(basketKey(ch.cid, set.cfid, set.folder, it.index))
     );
-    els.selectVisibleBtn.textContent = allChecked ? t("deselectAllVisible") : t("selectAllVisible");
+    const rawLabel = allChecked ? t("deselectAllVisible") : t("selectAllVisible");
+    const cleanLabel = rawLabel.replace(/^[☑☐]\s*/, "");
+    const span = els.selectVisibleBtn.querySelector(".action-sel-label");
+    if (span) span.textContent = cleanLabel;
+    else els.selectVisibleBtn.textContent = cleanLabel;
+    els.selectVisibleBtn.title = cleanLabel;
+    els.selectVisibleBtn.setAttribute("aria-label", cleanLabel);
+    els.selectVisibleBtn.classList.toggle("is-all-selected", allChecked);
   }
 
   /* ==================== Credits & 3-Layer Disclaimer Modal (Lazy) ==================== */
@@ -3624,19 +3170,6 @@ const MODULE_VER = "20261230-02";
 
   /* ==================== Changelog & Cumulative Download Counter ==================== */
   const LOCAL_DOWNLOADS_KEY = "kea_local_downloads_v1";
-
-  function syncSpotlightCollapseBtn() {
-    const btn = els.toggleSpotlightBtn;
-    if (!btn) return;
-    const labelEl = btn.querySelector(".collapse-label");
-    const labelText = state.spotlightCollapsed ? t("expandBtn") : t("collapseBtn");
-    if (labelEl) labelEl.textContent = labelText;
-    else btn.textContent = labelText;
-    btn.classList.toggle("is-collapsed", state.spotlightCollapsed);
-    btn.setAttribute("aria-expanded", String(!state.spotlightCollapsed));
-    const section = btn.closest(".spotlight-section");
-    if (section) section.classList.toggle("is-collapsed", state.spotlightCollapsed);
-  }
 
   function applyChangelogPill() {
     const btn = els.openChangelogBtn;
@@ -3884,8 +3417,6 @@ const MODULE_VER = "20261230-02";
     if (!rel) return;
     if (state.likeFetchTimer) clearTimeout(state.likeFetchTimer);
     if (state.spriteLikesCache.has(rel)) return;
-    // When autoplay is actively cycling sprites, skip network fetches
-    if (state.autoPlayTimer) return;
     state.likeFetchTimer = setTimeout(() => {
       state.likeFetchTimer = 0;
       fetchSpriteLikes(rel);
@@ -4081,7 +3612,6 @@ const MODULE_VER = "20261230-02";
         startParticles({
           canvas,
           isPageScrolling: () => state.isPageScrolling,
-          isDraggingStage: () => state.isDraggingStage,
           isAnyOverlayModalOpen,
           onScrollIdle: (cb) => scrollIdleCallbacks.push(cb),
           modalNodes: [
@@ -4211,12 +3741,6 @@ const MODULE_VER = "20261230-02";
       }
     });
 
-    els.toggleSpotlightBtn.addEventListener("click", () => {
-      state.spotlightCollapsed = !state.spotlightCollapsed;
-      els.creatorStrip.classList.toggle("collapsed", state.spotlightCollapsed);
-      syncSpotlightCollapseBtn();
-    });
-
     const clearCreatorFilter = () => {
       state.activeCreatorFilter = null;
       syncActiveCreatorCards();
@@ -4304,36 +3828,19 @@ const MODULE_VER = "20261230-02";
         cid === state.selectedCid &&
         (!state.activeCreatorFilter || state.activeCreatorFilter === state.activeCreatorTab);
       if (keepInitial && window.innerWidth <= 1024) {
-        els.inspectorPane.classList.add("sheet-open");
-        els.inspectorBackdrop.classList.add("open");
-        document.body.style.overflow = "hidden";
-        runInspectorGuideSequence(300);
+        openMobileInspectorSheet(cid);
         return;
       }
       selectCharacter(cid, true);
     });
-
-    if (els.creatorHintBubble) {
-      els.creatorHintBubble.addEventListener("click", (e) => {
-        e.stopPropagation();
-        dismissCreatorBubble();
-      });
-    }
-    if (els.creatorTabsWrap) {
-      els.creatorTabsWrap.addEventListener("pointerdown", dismissCreatorBubble, { once: true });
-    }
 
     els.inspCreatorTabs.addEventListener("click", (e) => {
       if (e.target.closest("a")) return;
       if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
-      dismissCreatorBubble();
-      stopAutoPlay();
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
-      state.activeMoodFilter = "ALL";
-      clearLabelFilterState();
       renderInspector();
     });
 
@@ -4343,70 +3850,24 @@ const MODULE_VER = "20261230-02";
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
       e.preventDefault();
-      stopAutoPlay();
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
-      state.activeMoodFilter = "ALL";
-      clearLabelFilterState();
       renderInspector();
     });
-
-    if (els.setsHintBubble) {
-      els.setsHintBubble.addEventListener("click", (e) => {
-        e.stopPropagation();
-        dismissSetsBubble();
-      });
-    }
-    if (els.setPillsWrap) {
-      els.setPillsWrap.addEventListener("pointerdown", dismissSetsBubble, { once: true });
-    }
-    els.downloadSetZipBtn.addEventListener("click", dismissSetsBubble, { once: true });
 
     els.inspSetPills.addEventListener("click", (e) => {
       const pill = e.target.closest(".set-pill");
       if (!pill) return;
-      dismissSetsBubble();
-      stopAutoPlay();
       state.activeSetIdx = Number(pill.dataset.setIdx);
-      state.activeMoodFilter = "ALL";
-      clearLabelFilterState();
       const set = getActiveSet();
       state.activeSpriteIdx = getSetIndices(set)[0] ?? 0;
       if (activeSetZipJob) syncSetZipControlUI();
       else els.downloadSetZipLabel.textContent = t("downloadSetZip");
       document.querySelectorAll(".set-pill").forEach((p, idx) => p.classList.toggle("active", idx === state.activeSetIdx));
       hydrateActiveSetLabels(set);
-      renderMoodChips(set);
       rebuildVisibleItems(set);
       updateStageSprite(state.activeSpriteIdx, false, true);
       renderVirtualGrid(true);
-    });
-
-    els.emotionChips.addEventListener("click", (e) => {
-      const chip = e.target.closest(".emotion-chip");
-      if (!chip) return;
-      stopAutoPlay();
-      state.activeMoodFilter = chip.dataset.mood;
-      document.querySelectorAll(".emotion-chip").forEach((c) => c.classList.toggle("active", c === chip));
-      rebuildVisibleItems(getActiveSet());
-      updateStageSprite(state.activeSpriteIdx, false, true);
-      renderVirtualGrid(true);
-    });
-
-    const applyLabelFilter = () => {
-      stopAutoPlay();
-      rebuildVisibleItems(getActiveSet());
-      if (state.visibleItems.length) updateStageSprite(state.activeSpriteIdx, false, false);
-      renderVirtualGrid(true);
-    };
-    els.labelFilterInput.addEventListener("input", () => {
-      state.labelFilter = els.labelFilterInput.value;
-      clearTimeout(labelFilterDebounce);
-      if (!state.labelFilter) {
-        applyLabelFilter();
-        return;
-      }
-      labelFilterDebounce = setTimeout(applyLabelFilter, 55);
     });
 
     els.selectVisibleBtn.addEventListener("click", () => {
@@ -4421,15 +3882,6 @@ const MODULE_VER = "20261230-02";
         else state.basket.set(k, { cid: ch.cid, set, index: it.index });
       }
       syncBasketUI();
-    });
-
-    document.querySelectorAll(".bg-swatch").forEach((sw) => {
-      sw.addEventListener("click", () => {
-        document.querySelectorAll(".bg-swatch").forEach((b) => b.classList.remove("active"));
-        sw.classList.add("active");
-        state.stageBg = sw.dataset.bg;
-        els.stageViewport.className = `stage-viewport bg-${state.stageBg}`;
-      });
     });
 
     els.stageImg.addEventListener("load", () => {
@@ -4472,99 +3924,6 @@ const MODULE_VER = "20261230-02";
       updateStageSprite(state.visibleItems[next].index, true, pop);
     };
 
-    els.autoplayBtn.addEventListener("click", () => {
-      if (state.autoPlayTimer) {
-        stopAutoPlay();
-      } else {
-        els.autoplayBtn.classList.add("playing");
-        els.autoplayBtn.textContent = t("autoPause");
-        state.autoPlayTimer = setInterval(() => stepSprite(1, false), 420);
-      }
-    });
-
-    els.zoomInBtn.addEventListener("click", () => {
-      state.zoom = Math.min(3, +(state.zoom + 0.25).toFixed(2));
-      applyStageTransform();
-    });
-    els.zoomOutBtn.addEventListener("click", () => {
-      state.zoom = Math.max(0.75, +(state.zoom - 0.25).toFixed(2));
-      applyStageTransform();
-    });
-    els.zoomResetBtn.addEventListener("click", resetStageTransform);
-
-    els.stageViewport.addEventListener(
-      "wheel",
-      (e) => {
-        e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.15 : -0.15;
-        state.zoom = Math.min(3, Math.max(0.75, +(state.zoom + delta).toFixed(2)));
-        applyStageTransform();
-      },
-      { passive: false }
-    );
-
-    let dragging = false;
-    let activePointerId = null;
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let panRaf = 0;
-    els.stageViewport.addEventListener("pointerdown", (e) => {
-      if (e.target.closest(".stage-arrow")) return;
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      if (dragging && activePointerId !== null && activePointerId !== e.pointerId) return;
-      dragging = true;
-      activePointerId = e.pointerId;
-      dragStartX = e.clientX - state.panX;
-      dragStartY = e.clientY - state.panY;
-      try {
-        els.stageViewport.setPointerCapture?.(e.pointerId);
-      } catch {}
-    });
-    els.stageViewport.addEventListener("pointermove", (e) => {
-      if (!dragging || e.pointerId !== activePointerId) return;
-      state.panX = e.clientX - dragStartX;
-      state.panY = e.clientY - dragStartY;
-      if (!panRaf) {
-        panRaf = requestAnimationFrame(() => {
-          panRaf = 0;
-          applyStageTransform();
-        });
-      }
-    });
-    els.stageViewport.addEventListener(
-      "touchmove",
-      (e) => {
-        if (dragging && e.cancelable) e.preventDefault();
-      },
-      { passive: false }
-    );
-    const endPan = (e) => {
-      if (!dragging) return;
-      if (e && e.pointerId !== undefined && activePointerId !== null && e.pointerId !== activePointerId) return;
-      const pid = activePointerId;
-      dragging = false;
-      activePointerId = null;
-      if (pid !== null) {
-        try {
-          if (els.stageViewport.hasPointerCapture?.(pid)) {
-            els.stageViewport.releasePointerCapture(pid);
-          }
-        } catch {}
-      }
-    };
-    els.stageViewport.addEventListener("pointerup", endPan);
-    els.stageViewport.addEventListener("pointercancel", endPan);
-    els.stageViewport.addEventListener("lostpointercapture", endPan);
-
-    els.prevSpriteBtn.addEventListener("click", () => {
-      stopAutoPlay();
-      stepSprite(-1, true);
-    });
-    els.nextSpriteBtn.addEventListener("click", () => {
-      stopAutoPlay();
-      stepSprite(1, true);
-    });
-
     let scrollTicking = false;
     els.thumbViewport.addEventListener(
       "scroll",
@@ -4582,10 +3941,13 @@ const MODULE_VER = "20261230-02";
 
     let gridResizeRaf = 0;
     new ResizeObserver(() => {
-      if (state.isDraggingStage || gridResizeRaf) return;
+      if (gridResizeRaf) return;
       gridResizeRaf = requestAnimationFrame(() => {
         gridResizeRaf = 0;
-        if (!state.isDraggingStage) renderVirtualGrid(false);
+        refreshVirtualPaddingCache();
+        if (els.thumbViewport.clientWidth > 0) {
+          renderVirtualGrid(false);
+        }
       });
     }).observe(els.thumbViewport);
 
@@ -4599,15 +3961,10 @@ const MODULE_VER = "20261230-02";
       }
       const cell = e.target.closest(".thumb-cell");
       if (!cell) return;
-      stopAutoPlay();
       updateStageSprite(Number(cell.dataset.idx), false, true);
     });
 
-    els.selectCurrentBtn.addEventListener("click", () =>
-      toggleBasketItem(getActiveChar(), getActiveSet(), state.activeSpriteIdx)
-    );
     els.downloadSingleBtn.addEventListener("click", downloadCurrentSprite);
-    els.copyPngBtn.addEventListener("click", copyCurrentPng);
     els.downloadSetZipBtn.addEventListener("click", downloadActiveSetZip);
     if (els.cancelSetZipBtn) els.cancelSetZipBtn.addEventListener("click", cancelActiveSetZip);
     els.basketDirectBtn.addEventListener("click", downloadBasketDirect);
@@ -4625,15 +3982,6 @@ const MODULE_VER = "20261230-02";
       span.textContent = t("copied");
       setTimeout(() => (span.textContent = t("copyCreditShort")), 1400);
     });
-
-    els.toastCopyCreditBtn.addEventListener("click", async () => {
-      if (!state.lastToastCredit) return;
-      await copyTextSafely(state.lastToastCredit);
-      const span = els.toastCopyCreditBtn.querySelector("span");
-      span.textContent = t("copied");
-      setTimeout(() => (span.textContent = t("copyCreditToast")), 1400);
-    });
-    els.toastCloseBtn.addEventListener("click", () => els.creditToast.classList.add("hidden"));
 
     if (els.closeSaveSheetBtn) {
       els.closeSaveSheetBtn.addEventListener("click", closeSaveSheetModal);
@@ -4668,9 +4016,14 @@ const MODULE_VER = "20261230-02";
           if (els.saveTryDownloadBtn) els.saveTryDownloadBtn.disabled = true;
           try {
             if (!activeZipContext.cachedBlob) {
-              activeZipContext.cachedBlob = await buildZipBlob(activeZipContext.items, (done, total) => {
-                if (shareSpan) shareSpan.textContent = `${t("packingZipBtn")} ${done}/${total}`;
-              });
+              activeZipContext.cachedBlob = await buildZipBlob(
+                activeZipContext.items,
+                (done, total) => {
+                  if (shareSpan) shareSpan.textContent = `${t("packingZipBtn")} ${done}/${total}`;
+                },
+                null,
+                activeZipContext.exportFormat || state.exportFormat
+              );
             }
             if (shareSpan) shareSpan.textContent = t("tryZipShareBtn");
             const zipFile = new File([activeZipContext.cachedBlob], activeZipContext.zipFilename, {
@@ -4679,11 +4032,6 @@ const MODULE_VER = "20261230-02";
             await navigator.share({ files: [zipFile], title: activeZipContext.zipFilename });
             closeSaveSheetModal();
             celebrateDownload();
-            showCreditToast(
-              `Shared ${activeZipContext.zipFilename} (${activeZipContext.items.length} files)`,
-              activeZipContext.primaryCh,
-              activeZipContext.primaryCreator
-            );
           } catch (err) {
             if (shareSpan) shareSpan.textContent = t("tryZipShareBtn");
             if (err && err.name === "AbortError") return;
@@ -4710,9 +4058,6 @@ const MODULE_VER = "20261230-02";
           await navigator.share({ files, title });
           closeSaveSheetModal();
           celebrateDownload();
-          const first = entries[0];
-          const label = entries.length === 1 ? `Saved ${first.filename}` : `Shared ${entries.length} files`;
-          showCreditToast(label, first.ch, first.creator);
         } catch (err) {
           if (err && err.name === "AbortError") return;
           const reason = err && (err.message || err.name) ? ` (${err.name || "Error"}: ${err.message || "Blocked"})` : "";
@@ -4732,9 +4077,14 @@ const MODULE_VER = "20261230-02";
           if (trySpan) trySpan.textContent = t("packingZipBtn");
           try {
             if (!activeZipContext.cachedBlob) {
-              activeZipContext.cachedBlob = await buildZipBlob(activeZipContext.items, (done, total) => {
-                if (trySpan) trySpan.textContent = `${t("packingZipBtn")} ${done}/${total}`;
-              });
+              activeZipContext.cachedBlob = await buildZipBlob(
+                activeZipContext.items,
+                (done, total) => {
+                  if (trySpan) trySpan.textContent = `${t("packingZipBtn")} ${done}/${total}`;
+                },
+                null,
+                activeZipContext.exportFormat || state.exportFormat
+              );
             }
             if (trySpan) trySpan.textContent = t("inappTryingBtn");
             triggerDownload(activeZipContext.cachedBlob, activeZipContext.zipFilename);
@@ -4815,8 +4165,77 @@ const MODULE_VER = "20261230-02";
       });
     }
 
-    els.closeSheetBtn.addEventListener("click", closeMobileSheet);
-    els.inspectorBackdrop.addEventListener("click", closeMobileSheet);
+    els.closeSheetBtn.addEventListener("click", () => closeMobileSheet());
+    if (els.sheetBackBtn) {
+      els.sheetBackBtn.addEventListener("click", () => closeMobileSheet());
+    }
+    els.inspectorBackdrop.addEventListener("click", () => closeMobileSheet());
+
+    const closeTopmostOverlayModal = () => {
+      if (els.downloadConfirmModal && !els.downloadConfirmModal.classList.contains("hidden")) {
+        closeDownloadConfirmModal();
+        return true;
+      }
+      if (els.saveSheetModal && !els.saveSheetModal.classList.contains("hidden")) {
+        closeSaveSheetModal();
+        return true;
+      }
+      if (els.cdnModal && !els.cdnModal.classList.contains("hidden")) {
+        closeCdnModal();
+        return true;
+      }
+      if (els.changelogModal && !els.changelogModal.classList.contains("hidden")) {
+        closeChangelogModal();
+        return true;
+      }
+      if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) {
+        closeDownloadsPopover();
+        return true;
+      }
+      if (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) {
+        closeNetStatusPopover();
+        return true;
+      }
+      if (els.creditsModal && !els.creditsModal.classList.contains("hidden")) {
+        els.creditsModal.classList.add("hidden");
+        return true;
+      }
+      return false;
+    };
+
+    window.addEventListener("popstate", () => {
+      if (pendingSheetHistoryBacks > 0) {
+        pendingSheetHistoryBacks -= 1;
+        return;
+      }
+      const sheetOpen = Boolean(els.inspectorPane && els.inspectorPane.classList.contains("sheet-open"));
+      if (sheetOpen && closeTopmostOverlayModal()) {
+        if (typeof history !== "undefined" && history.pushState) {
+          try {
+            mobileSheetHistoryToken += 1;
+            history.pushState({ kivotosSheet: true, cid: state.selectedCid, token: mobileSheetHistoryToken }, "");
+            mobileSheetHistoryPushed = true;
+          } catch {
+            mobileSheetHistoryPushed = false;
+          }
+        }
+        return;
+      }
+      if (sheetOpen) {
+        closeMobileSheet({ fromPopstate: true });
+      } else {
+        mobileSheetHistoryPushed = false;
+      }
+    });
+
+    const mobileSheetMq = window.matchMedia("(max-width: 1024px)");
+    const onSheetBreakpointChange = (e) => {
+      if (!e.matches && els.inspectorPane && els.inspectorPane.classList.contains("sheet-open")) {
+        closeMobileSheet();
+      }
+    };
+    if (mobileSheetMq.addEventListener) mobileSheetMq.addEventListener("change", onSheetBreakpointChange);
+    else if (mobileSheetMq.addListener) mobileSheetMq.addListener(onSheetBreakpointChange);
 
     let touchStartY = 0;
     els.sheetHandle.addEventListener(
@@ -4986,16 +4405,10 @@ const MODULE_VER = "20261230-02";
         els.searchInput.focus();
       } else if (e.key === "ArrowLeft") {
         e.preventDefault();
-        stopAutoPlay();
         stepSprite(-1, true);
       } else if (e.key === "ArrowRight") {
         e.preventDefault();
-        stopAutoPlay();
         stepSprite(1, true);
-      } else if (e.key.toLowerCase() === "c") {
-        const selectedText = window.getSelection ? window.getSelection().toString().trim() : "";
-        if (selectedText) return;
-        copyCurrentPng();
       } else if (e.key.toLowerCase() === "d") {
         downloadCurrentSprite();
       }
@@ -5041,7 +4454,6 @@ const MODULE_VER = "20261230-02";
       footerCreditsBtn: $("footer-credits-btn"),
       upstreamAvatar: $("upstream-avatar"),
       creatorStrip: $("creator-strip"),
-      toggleSpotlightBtn: $("toggle-spotlight-btn"),
       spotlightCopyUrlBtn: $("spotlight-copy-url-btn"),
       searchInput: $("search-input"),
       searchClearBtn: $("search-clear-btn"),
@@ -5059,6 +4471,7 @@ const MODULE_VER = "20261230-02";
       inspectorBackdrop: $("inspector-backdrop"),
       inspectorPane: $("inspector-pane"),
       sheetHandle: $("sheet-handle"),
+      sheetBackBtn: $("sheet-back-btn"),
       closeSheetBtn: $("close-sheet-btn"),
       inspAvatar: $("insp-avatar"),
       inspName: $("insp-name"),
@@ -5066,45 +4479,22 @@ const MODULE_VER = "20261230-02";
       inspSchoolClub: $("insp-school-club"),
       inspTotalCount: $("insp-total-count"),
       copyStudentCreditBtn: $("copy-student-credit-btn"),
-      creatorControlBox: $("creator-control-box"),
-      creatorHintBubble: $("creator-hint-bubble"),
-      creatorTabsWrap: $("creator-tabs-wrap"),
       inspCreatorTabs: $("insp-creator-tabs"),
       setGroupLabel: $("set-group-label"),
-      setsControlBox: $("sets-control-box"),
-      setsHintBubble: $("sets-hint-bubble"),
-      setPillsWrap: $("set-pills-wrap"),
       inspSetPills: $("insp-set-pills"),
       downloadSetZipBtn: $("download-set-zip-btn"),
       downloadSetZipLabel: $("download-set-zip-label"),
       cancelSetZipBtn: $("cancel-set-zip-btn"),
-      stageFoldShell: $("stage-fold-shell"),
-      stageCard: $("stage-card"),
-      thumbSplitterBar: $("thumb-splitter-bar"),
-      splitterHintBubble: $("splitter-hint-bubble"),
-      toggleStageFoldBtn: $("toggle-stage-fold-btn"),
-      splitterDragLabel: $("splitter-drag-label"),
-      splitterMiniBadge: $("splitter-mini-badge"),
-      autoplayBtn: $("autoplay-btn"),
-      zoomInBtn: $("zoom-in-btn"),
-      zoomOutBtn: $("zoom-out-btn"),
-      zoomResetBtn: $("zoom-reset-btn"),
-      zoomReadout: $("zoom-readout"),
+      deckFmtSeg: $("deck-fmt-seg"),
       stageViewport: $("stage-viewport"),
       stageImg: $("stage-img"),
       stageSpinner: $("stage-spinner"),
-      prevSpriteBtn: $("prev-sprite-btn"),
-      nextSpriteBtn: $("next-sprite-btn"),
       activeSpriteIdx: $("active-sprite-idx"),
       activeSpriteLabel: $("active-sprite-label"),
       spriteLikeBtn: $("sprite-like-btn"),
       spriteLikeCount: $("sprite-like-count"),
-      selectCurrentBtn: $("select-current-btn"),
-      copyPngBtn: $("copy-png-btn"),
       downloadSingleBtn: $("download-single-btn"),
       downloadSingleLabel: $("download-single-label"),
-      emotionChips: $("emotion-chips"),
-      labelFilterInput: $("label-filter-input"),
       selectVisibleBtn: $("select-visible-btn"),
       thumbViewport: $("thumb-viewport"),
       thumbSpacer: $("thumb-spacer"),
@@ -5116,12 +4506,7 @@ const MODULE_VER = "20261230-02";
       basketDirectLabel: $("basket-direct-label"),
       basketZipBtn: $("basket-zip-btn"),
       basketZipLabel: $("basket-zip-label"),
-      creditToast: $("credit-toast"),
       mobileInappTip: $("mobile-inapp-tip"),
-      toastTitle: $("toast-title"),
-      toastSub: $("toast-sub"),
-      toastCopyCreditBtn: $("toast-copy-credit-btn"),
-      toastCloseBtn: $("toast-close-btn"),
       saveSheetModal: $("save-sheet-modal"),
       closeSaveSheetBtn: $("close-save-sheet-btn"),
       saveSheetEyebrow: $("save-sheet-eyebrow"),
@@ -5185,7 +4570,6 @@ const MODULE_VER = "20261230-02";
 
     bindEvents();
     syncMobileInAppTip();
-    initStageSplitter();
     initHScrollAffordances();
     applyI18n();
     if (typeof ResizeObserver === "function") {
@@ -5201,8 +4585,8 @@ const MODULE_VER = "20261230-02";
     renderSchools();
     renderRoster();
     if (state.catalog.characters.length) {
-      const defaultCid = state.charByCid.has(175) ? 175 : state.catalog.characters[0].cid;
-      selectCharacter(defaultCid, false, { creatorTab: "CFID_1", setIdx: 0, spriteIdx: 35 });
+      const defaultCid = state.charByCid.has(76) ? 76 : state.catalog.characters[0].cid;
+      selectCharacter(defaultCid, false, { creatorTab: "CFID_6", setIdx: 0, spriteIdx: 177 });
     }
     refreshAllScrollAffordances();
     triggerLangAttention();
