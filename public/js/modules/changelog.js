@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2026-12-30",
+    title: {
+      zh_cn: "筛选闪烁与移动端拖动修复",
+      zh_tw: "篩選閃爍與行動端拖動修復",
+      en: "Filter Flicker & Mobile Drag Fixes",
+      jp: "フィルタ点滅・モバイルドラッグ修正",
+      kr: "필터 깜빡임 및 모바일 드래그 수정",
+      id: "Perbaikan Kedip Filter & Geser Mobile",
+    },
+    items: {
+      zh_cn: [
+        "修复手机端筛选时顶栏闪烁及预览图难以拖动的问题，并修复电脑端筛选时的界面轻闪与荣誉墙重载。",
+      ],
+      zh_tw: [
+        "修復手機端篩選時頂欄閃爍及預覽圖難以拖動的問題，並修復電腦端篩選時的介面輕閃與榮譽牆重載。",
+      ],
+      en: [
+        "Fixed mobile top-bar flicker during filtering and sticky stage image dragging, as well as desktop screen flash and honor-wall reloads when filtering.",
+      ],
+      jp: [
+        "モバイルでのフィルタ切替時のヘッダー点滅とプレビュー画像のドラッグ不良、および PC での画面点滅と制作者一覧の再読み込みを修正しました。",
+      ],
+      kr: [
+        "모바일 필터 전환 시 상단 바 깜빡임과 미리보기 이미지 드래그 끊김, PC 필터링 시 화면 깜빡임 및 제작자 명예의 전당 재로딩 문제를 수정했습니다.",
+      ],
+      id: [
+        "Memperbaiki kedipan bilah atas saat memfilter dan kendala menggeser pratinjau di ponsel, serta kilatan layar dan muat ulang sorotan kreator di desktop.",
+      ],
+    },
+  },
+  {
     date: "2026-12-28",
     title: {
       zh_cn: "时与爱丽丝新增 688 张差分",

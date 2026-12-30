@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261228-05";
+} from "./modules/i18n.js?v=20261230-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261228-05";
+} from "./modules/telemetry.js?v=20261230-01";
 
-const MODULE_VER = "20261228-05";
+const MODULE_VER = "20261230-01";
 
 (() => {
   "use strict";
@@ -1305,6 +1305,21 @@ const MODULE_VER = "20261228-05";
     updateActiveCreatorChip();
   }
 
+  function syncActiveCreatorCards() {
+    const cards = els.creatorStrip ? els.creatorStrip.querySelectorAll(".creator-card") : null;
+    if (!cards || !cards.length) {
+      renderCreators();
+      return;
+    }
+    const target = state.activeCreatorFilter;
+    cards.forEach((card) => {
+      const isActive = Boolean(target && card.dataset.cfid === target);
+      card.classList.toggle("active", isActive);
+      card.setAttribute("aria-pressed", String(isActive));
+    });
+    updateActiveCreatorChip();
+  }
+
   function initCreatorMarquee() {
     const strip = els.creatorStrip;
     const mobileMq = window.matchMedia("(max-width: 640px)");
@@ -1826,58 +1841,41 @@ const MODULE_VER = "20261228-05";
     }
   }
 
-  function renderRoster(withTransition = false) {
+  function renderRoster() {
     const filtered = getFilteredCharacters();
     updateRosterCountBadge(filtered.length, state.catalog.characters.length);
     els.rosterEmpty.classList.toggle("hidden", filtered.length > 0);
     const creatorFilter = state.activeCreatorFilter;
 
-    const draw = () => {
-      els.rosterGrid.innerHTML = filtered
-        .map((ch, idx) => {
-          const school = state.schoolById.get(ch.schoolId);
-          const count = creatorFilter
-            ? ((ch._creatorCounts && ch._creatorCounts[creatorFilter]) || 0)
-            : ch.totalSprites;
-          const mainName = getCharName(ch);
-          const subName = state.lang === "en" || state.lang === "id" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
-          const active = ch.cid === state.selectedCid ? "active" : "";
-          const imgAttrs = idx < 12 ? (idx < 6 ? 'fetchpriority="high"' : "") : 'loading="lazy"';
-          return `
-          <article class="char-card ${active}" data-cid="${ch.cid}" tabindex="0">
-            <div class="char-avatar-box">
-              <img src="${ch.avatar}" alt="${mainName}" width="160" height="160" ${imgAttrs} decoding="async" draggable="false" />
-              ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" width="20" height="20" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
-              <div class="char-count-pill"><span>${count.toLocaleString()}</span></div>
+    els.rosterGrid.innerHTML = filtered
+      .map((ch, idx) => {
+        const school = state.schoolById.get(ch.schoolId);
+        const count = creatorFilter
+          ? ((ch._creatorCounts && ch._creatorCounts[creatorFilter]) || 0)
+          : ch.totalSprites;
+        const mainName = getCharName(ch);
+        const subName = state.lang === "en" || state.lang === "id" ? `${ch.names.jp} · ${ch.names.zh_cn}` : ch.names.en;
+        const active = ch.cid === state.selectedCid ? "active" : "";
+        const imgAttrs = idx < 12 ? (idx < 6 ? 'fetchpriority="high"' : "") : 'loading="lazy"';
+        return `
+        <article class="char-card ${active}" data-cid="${ch.cid}" tabindex="0">
+          <div class="char-avatar-box">
+            <img src="${ch.avatar}" alt="${mainName}" width="160" height="160" ${imgAttrs} decoding="async" draggable="false" />
+            ${school ? `<div class="char-school-dot"><img src="${school.icon}" alt="" width="20" height="20" loading="lazy" decoding="async" draggable="false" /></div>` : ""}
+            <div class="char-count-pill"><span>${count.toLocaleString()}</span></div>
+          </div>
+          <div class="char-meta">
+            <div class="char-meta-top">
+              <div class="char-name-main" title="${mainName}">${mainName}</div>
+              <span class="char-meta-ticks" aria-hidden="true"><i></i><i></i></span>
             </div>
-            <div class="char-meta">
-              <div class="char-meta-top">
-                <div class="char-name-main" title="${mainName}">${mainName}</div>
-                <span class="char-meta-ticks" aria-hidden="true"><i></i><i></i></span>
-              </div>
-              <div class="char-meta-sub-band">
-                <div class="char-name-sub" title="${subName}">${subName}</div>
-              </div>
+            <div class="char-meta-sub-band">
+              <div class="char-name-sub" title="${subName}">${subName}</div>
             </div>
-          </article>`;
-        })
-        .join("");
-    };
-
-    if (
-      withTransition &&
-      typeof document.startViewTransition === "function" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      try {
-        const vt = document.startViewTransition(draw);
-        if (vt && vt.finished) vt.finished.catch(() => {});
-      } catch {
-        draw();
-      }
-    } else {
-      draw();
-    }
+          </div>
+        </article>`;
+      })
+      .join("");
   }
 
   /* ==================== 3D Tilt & Spotlight Pointer Effects ==================== */
@@ -4120,7 +4118,7 @@ const MODULE_VER = "20261228-05";
       applyI18n();
       renderCreators();
       renderSchools();
-      renderRoster(false);
+      renderRoster();
       renderInspector();
     });
 
@@ -4192,7 +4190,7 @@ const MODULE_VER = "20261228-05";
       btn.classList.add("active");
       state.sortBy = btn.dataset.sort;
       els.sortSeg.dataset.active = state.sortBy;
-      renderRoster(true);
+      renderRoster();
     });
 
     if (els.rosterCountBadge) {
@@ -4221,8 +4219,8 @@ const MODULE_VER = "20261228-05";
 
     const clearCreatorFilter = () => {
       state.activeCreatorFilter = null;
-      renderCreators();
-      renderRoster(true);
+      syncActiveCreatorCards();
+      renderRoster();
     };
 
     els.creatorStrip.addEventListener("click", (e) => {
@@ -4231,8 +4229,8 @@ const MODULE_VER = "20261228-05";
       if (!card) return;
       const cfid = card.dataset.cfid;
       state.activeCreatorFilter = state.activeCreatorFilter === cfid ? null : cfid;
-      renderCreators();
-      renderRoster(true);
+      syncActiveCreatorCards();
+      renderRoster();
       const filtered = getFilteredCharacters();
       if (filtered.length && !filtered.some((c) => c.cid === state.selectedCid)) {
         selectCharacter(filtered[0].cid, false);
@@ -4254,10 +4252,16 @@ const MODULE_VER = "20261228-05";
         const wrapRect = wrap.getBoundingClientRect();
         const edgePad = 36;
         if (pillRect.left < wrapRect.left + edgePad || pillRect.right > wrapRect.right - edgePad) {
-          pill.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+          const pillCenterDelta =
+            pillRect.left + pillRect.width * 0.5 - (wrapRect.left + wrapRect.width * 0.5);
+          const maxScroll = Math.max(0, els.schoolPills.scrollWidth - els.schoolPills.clientWidth);
+          const targetLeft = Math.max(0, Math.min(maxScroll, els.schoolPills.scrollLeft + pillCenterDelta));
+          if (Math.abs(targetLeft - els.schoolPills.scrollLeft) >= 1) {
+            els.schoolPills.scrollTo({ left: targetLeft, behavior: "smooth" });
+          }
         }
       }
-      renderRoster(true);
+      renderRoster();
     });
 
     let searchDebounce = 0;
@@ -4266,10 +4270,10 @@ const MODULE_VER = "20261228-05";
       syncSearchClearBtn();
       clearTimeout(searchDebounce);
       if (!state.searchQuery) {
-        renderRoster(false);
+        renderRoster();
         return;
       }
-      searchDebounce = setTimeout(() => renderRoster(false), 65);
+      searchDebounce = setTimeout(() => renderRoster(), 65);
     });
 
     els.searchClearBtn.addEventListener("click", () => {
@@ -4277,7 +4281,7 @@ const MODULE_VER = "20261228-05";
       els.searchInput.value = "";
       state.searchQuery = "";
       syncSearchClearBtn();
-      renderRoster(false);
+      renderRoster();
       els.searchInput.focus();
     });
 
@@ -4287,9 +4291,9 @@ const MODULE_VER = "20261228-05";
       state.activeCreatorFilter = null;
       els.searchInput.value = "";
       syncSearchClearBtn();
-      renderCreators();
-      renderSchools();
-      renderRoster(true);
+      syncActiveCreatorCards();
+      if (!syncActiveSchoolPill()) renderSchools();
+      renderRoster();
     });
 
     els.rosterGrid.addEventListener("click", (e) => {
@@ -4500,18 +4504,24 @@ const MODULE_VER = "20261228-05";
     );
 
     let dragging = false;
+    let activePointerId = null;
     let dragStartX = 0;
     let dragStartY = 0;
     let panRaf = 0;
     els.stageViewport.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".stage-arrow")) return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      if (dragging && activePointerId !== null && activePointerId !== e.pointerId) return;
       dragging = true;
+      activePointerId = e.pointerId;
       dragStartX = e.clientX - state.panX;
       dragStartY = e.clientY - state.panY;
-      els.stageViewport.setPointerCapture(e.pointerId);
+      try {
+        els.stageViewport.setPointerCapture?.(e.pointerId);
+      } catch {}
     });
     els.stageViewport.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
+      if (!dragging || e.pointerId !== activePointerId) return;
       state.panX = e.clientX - dragStartX;
       state.panY = e.clientY - dragStartY;
       if (!panRaf) {
@@ -4521,11 +4531,30 @@ const MODULE_VER = "20261228-05";
         });
       }
     });
-    const endPan = () => {
+    els.stageViewport.addEventListener(
+      "touchmove",
+      (e) => {
+        if (dragging && e.cancelable) e.preventDefault();
+      },
+      { passive: false }
+    );
+    const endPan = (e) => {
+      if (!dragging) return;
+      if (e && e.pointerId !== undefined && activePointerId !== null && e.pointerId !== activePointerId) return;
+      const pid = activePointerId;
       dragging = false;
+      activePointerId = null;
+      if (pid !== null) {
+        try {
+          if (els.stageViewport.hasPointerCapture?.(pid)) {
+            els.stageViewport.releasePointerCapture(pid);
+          }
+        } catch {}
+      }
     };
     els.stageViewport.addEventListener("pointerup", endPan);
     els.stageViewport.addEventListener("pointercancel", endPan);
+    els.stageViewport.addEventListener("lostpointercapture", endPan);
 
     els.prevSpriteBtn.addEventListener("click", () => {
       stopAutoPlay();
@@ -5170,7 +5199,7 @@ const MODULE_VER = "20261228-05";
     }
     renderCreators();
     renderSchools();
-    renderRoster(false);
+    renderRoster();
     if (state.catalog.characters.length) {
       const defaultCid = state.charByCid.has(175) ? 175 : state.catalog.characters[0].cid;
       selectCharacter(defaultCid, false, { creatorTab: "CFID_1", setIdx: 0, spriteIdx: 35 });

@@ -960,9 +960,9 @@ export const PLAT_ICON_SVGS = {
 };
 
 export const LATEST_CHANGELOG_META = {
-  iso: "2026-12-28",
-  label: "12.28",
-  hasNewSprites: true,
+  iso: "2026-12-30",
+  label: "12.30",
+  hasNewSprites: false,
 };
 
 export function mapCountryToLang(countryCode) {

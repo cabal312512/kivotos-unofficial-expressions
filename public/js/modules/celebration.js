@@ -4,6 +4,8 @@ let popperNoiseBuf = null;
 let rareAudioBuffer = null;
 let rareAudioLoading = false;
 let confettiRaf = 0;
+const cardConfettiRafs = new WeakMap();
+const CONFETTI_COLORS = ["#00AEEF", "#3AD1FF", "#128AFA", "#FFD166", "#FF6B9D", "#FFFFFF", "#34D399"];
 
 export function preloadRareAudio(audioCtx) {
   if (rareAudioBuffer || rareAudioLoading || !audioCtx) return;
@@ -104,7 +106,7 @@ export function launchConfetti() {
     ctx.clearRect(0, 0, targetW, targetH);
   }
 
-  const colors = ["#00AEEF", "#3AD1FF", "#128AFA", "#FFD166", "#FF6B9D", "#FFFFFF", "#34D399"];
+  const colors = CONFETTI_COLORS;
   const buckets = colors.map(() => []);
   const total = vw < 640 ? 36 : vw <= 1024 ? 50 : 88;
   const fadeLine = vh * 0.88;
@@ -242,6 +244,177 @@ export function launchConfetti() {
     }
   }
   confettiRaf = requestAnimationFrame(step);
+}
+
+export function launchCardConfetti(canvas, originX, originY, opts = {}) {
+  if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const prevRaf = cardConfettiRafs.get(canvas);
+  if (prevRaf) {
+    cancelAnimationFrame(prevRaf);
+    cardConfettiRafs.delete(canvas);
+  }
+
+  const cw = Math.max(1, Math.round(opts.width || canvas.clientWidth || 360));
+  const ch = Math.max(1, Math.round(opts.height || canvas.clientHeight || 90));
+  const dpr = window.innerWidth <= 1024 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+  const targetW = Math.floor(cw * dpr);
+  const targetH = Math.floor(ch * dpr);
+
+  canvas.style.display = "block";
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
+
+  if (canvas.width !== targetW || canvas.height !== targetH) {
+    canvas.width = targetW;
+    canvas.height = targetH;
+  } else {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, targetW, targetH);
+  }
+
+  const colors = CONFETTI_COLORS;
+  const buckets = colors.map(() => []);
+  const total = opts.count || (window.innerWidth < 640 ? 32 : 48);
+  const innerRadius = typeof opts.innerRadius === "number" ? opts.innerRadius : 18;
+
+  for (let i = 0; i < total; i++) {
+    // Full 360° burst centered on the avatar, with slightly extra particles fanning right across the card
+    const isRightFan = i % 3 === 0;
+    const angle = isRightFan
+      ? (Math.random() - 0.5) * Math.PI * 0.92
+      : (i / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+    const speed = (isRightFan ? 4.4 : 2.9) + Math.random() * (isRightFan ? 6.6 : 4.2);
+    const startR = innerRadius + Math.random() * 6;
+    const colorIdx = i % colors.length;
+    buckets[colorIdx].push({
+      x: originX + Math.cos(angle) * startR,
+      y: originY + Math.sin(angle) * startR,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 0.9,
+      w: 4.4 + Math.random() * 3.8,
+      h: 2.9 + Math.random() * 2.8,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.3,
+      tilt: Math.random() * Math.PI,
+      vtilt: 0.1 + Math.random() * 0.14,
+      alpha: 1,
+      fadeRate: 0.014 + Math.random() * 0.01,
+      star: i % 4 === 0,
+    });
+  }
+
+  let lastTs = 0;
+  let prevDirtyX = 0;
+  let prevDirtyY = 0;
+  let prevDirtyW = 0;
+  let prevDirtyH = 0;
+
+  function step(ts) {
+    if (window.innerWidth <= 1024 && lastTs !== 0 && ts - lastTs < 20) {
+      cardConfettiRafs.set(canvas, requestAnimationFrame(step));
+      return;
+    }
+
+    let dtFactor = 1;
+    if (lastTs === 0) {
+      lastTs = ts;
+    } else {
+      dtFactor = Math.min(2.0, Math.max(0.35, (ts - lastTs) / 16.6667));
+      lastTs = ts;
+    }
+
+    if (prevDirtyW > 0 && prevDirtyH > 0) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(prevDirtyX, prevDirtyY, prevDirtyW, prevDirtyH);
+    }
+
+    const decay = Math.pow(0.952, dtFactor);
+    const grav = 0.13 * dtFactor;
+    const rotStep = dtFactor;
+    let alive = false;
+    let minX = targetW;
+    let minY = targetH;
+    let maxX = 0;
+    let maxY = 0;
+    let curAlpha = -1;
+
+    for (let b = 0; b < buckets.length; b++) {
+      const list = buckets[b];
+      if (!list.length) continue;
+      ctx.fillStyle = colors[b];
+
+      for (let i = 0; i < list.length; i++) {
+        const p = list[i];
+        if (p.alpha <= 0.02 || p.x < -16 || p.x > cw + 16 || p.y < -16 || p.y > ch + 20) continue;
+
+        p.vx *= decay;
+        p.vy = p.vy * decay + grav;
+        p.x += p.vx * rotStep;
+        p.y += p.vy * rotStep;
+        p.rot += p.vrot * rotStep;
+        p.tilt += p.vtilt * rotStep;
+        p.alpha -= p.fadeRate * rotStep;
+        if (p.alpha <= 0.02 || p.x < -16 || p.x > cw + 16 || p.y < -16 || p.y > ch + 20) continue;
+
+        alive = true;
+        const a = p.alpha >= 0.99 ? 1 : p.alpha < 0 ? 0 : p.alpha;
+        if (a !== curAlpha) {
+          ctx.globalAlpha = a;
+          curAlpha = a;
+        }
+
+        const cos = Math.cos(p.rot);
+        const sin = Math.sin(p.rot);
+        const sy = Math.cos(p.tilt);
+        const tx = p.x * dpr;
+        const ty = p.y * dpr;
+        ctx.setTransform(cos * dpr, sin * dpr, -sin * sy * dpr, cos * sy * dpr, tx, ty);
+
+        if (p.star) {
+          const hw = p.w * 0.58;
+          const hh = p.w * 0.78;
+          ctx.beginPath();
+          ctx.moveTo(0, -hh);
+          ctx.lineTo(hw, 0);
+          ctx.lineTo(0, hh);
+          ctx.lineTo(-hw, 0);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+        }
+
+        const pad = p.w * dpr + 4;
+        if (tx - pad < minX) minX = tx - pad;
+        if (ty - pad < minY) minY = ty - pad;
+        if (tx + pad > maxX) maxX = tx + pad;
+        if (ty + pad > maxY) maxY = ty + pad;
+      }
+    }
+
+    if (curAlpha !== 1) ctx.globalAlpha = 1;
+
+    const modalOpen = Boolean(document.querySelector(".modal-overlay:not(.hidden)"));
+    if (alive && !document.hidden && !modalOpen && canvas.isConnected) {
+      prevDirtyX = Math.max(0, Math.floor(minX));
+      prevDirtyY = Math.max(0, Math.floor(minY));
+      prevDirtyW = Math.min(targetW, Math.ceil(maxX)) - prevDirtyX;
+      prevDirtyH = Math.min(targetH, Math.ceil(maxY)) - prevDirtyY;
+      cardConfettiRafs.set(canvas, requestAnimationFrame(step));
+    } else {
+      cardConfettiRafs.delete(canvas);
+      prevDirtyW = 0;
+      prevDirtyH = 0;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, targetW, targetH);
+      canvas.width = 0;
+      canvas.height = 0;
+      canvas.style.display = "none";
+    }
+  }
+
+  cardConfettiRafs.set(canvas, requestAnimationFrame(step));
 }
 
 export function celebrateDownload(audioCtx) {
