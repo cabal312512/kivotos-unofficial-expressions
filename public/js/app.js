@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261230-05";
+} from "./modules/i18n.js?v=20261231-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261230-05";
+} from "./modules/telemetry.js?v=20261231-01";
 
-const MODULE_VER = "20261230-05";
+const MODULE_VER = "20261231-01";
 
 (() => {
   "use strict";
@@ -106,6 +106,11 @@ const MODULE_VER = "20261230-05";
   let creditsModPromise = null;
   let celebrationModCache = null;
   let celebrationModPromise = null;
+  let gachaModPromise = null;
+  let gachaCtrl = null;
+  let gachaVisible = false;
+  let gachaSyncRaf = 0;
+  let gachaHeadRo = null;
   const pngCanvasPool = [];
 
   function ensureCdnMeta() {
@@ -170,6 +175,63 @@ const MODULE_VER = "20261230-05";
         });
     }
     return celebrationModPromise;
+  }
+
+  function ensureMiniGacha() {
+    if (gachaCtrl || !els.inspGachaBox) return Promise.resolve(gachaCtrl);
+    if (!gachaModPromise) {
+      gachaModPromise = import(`./modules/gacha-mini.js?v=${MODULE_VER}`)
+        .then((m) => {
+          if (!gachaCtrl && els.inspGachaBox && typeof m.createMiniGacha === "function") {
+            gachaCtrl = m.createMiniGacha(els.inspGachaBox, {
+              lang: state.lang || "en",
+              getCelebrationMod: ensureCelebrationMod,
+            });
+          }
+          return gachaCtrl;
+        })
+        .catch(() => {
+          gachaModPromise = null;
+          return null;
+        });
+    }
+    return gachaModPromise;
+  }
+
+  function syncGachaVisibility() {
+    gachaSyncRaf = 0;
+    const headEl = els.inspectorHead;
+    const boxEl = els.inspGachaBox;
+    if (!headEl || !boxEl) return;
+    if (window.innerWidth <= 1024) {
+      if (gachaVisible || !boxEl.hidden) {
+        boxEl.hidden = true;
+        gachaVisible = false;
+      }
+      return;
+    }
+    const headW = headEl.clientWidth;
+    if (!headW) return;
+    const asideEl = headEl.querySelector(".insp-head-aside");
+    const asideW = asideEl ? asideEl.offsetWidth : 90;
+    const nameW = els.inspName ? els.inspName.scrollWidth : 0;
+    const clubW = els.inspSchoolClub ? els.inspSchoolClub.scrollWidth + 34 : 0;
+    // True un-truncated natural width of .insp-identity-card (invariant whether gacha box is visible or hidden)
+    const idNaturalW = Math.max(146, 78 + Math.max(nameW, clubW));
+    const freeGap = headW - idNaturalW - asideW - 24;
+    const shouldShow = gachaVisible ? freeGap >= 148 : freeGap >= 158;
+    if (shouldShow !== gachaVisible || boxEl.hidden === shouldShow) {
+      gachaVisible = shouldShow;
+      boxEl.hidden = !shouldShow;
+      if (shouldShow) {
+        ensureMiniGacha();
+      }
+    }
+  }
+
+  function scheduleSyncGachaVisibility() {
+    if (gachaSyncRaf) return;
+    gachaSyncRaf = requestAnimationFrame(syncGachaVisibility);
   }
 
   function isAnyOverlayModalOpen() {
@@ -1164,6 +1226,8 @@ const MODULE_VER = "20261230-05";
     updateCreatorNewsBanner();
     fitHeroHeading();
     fitHeroNcCapsule();
+    if (gachaCtrl) gachaCtrl.setLang(state.lang || "en");
+    scheduleSyncGachaVisibility();
   }
 
   function updateExportButtonLabels() {
@@ -2036,6 +2100,7 @@ const MODULE_VER = "20261230-05";
       els.inspSchoolClub.textContent = `${getSchoolName(school)} · ${ch.clubNames[state.lang] || ch.clubNames.en}`;
     }
     els.inspTotalCount.textContent = `${ch.totalSprites.toLocaleString()} ${t("spritesUnit")}`;
+    scheduleSyncGachaVisibility();
 
     els.inspCreatorTabs.innerHTML = ch.creatorIds
       .map((cfid) => {
@@ -3563,6 +3628,9 @@ const MODULE_VER = "20261230-05";
     const mod = changelogModCache || (await ensureChangelogMod().catch(() => null));
     if (!mod) return;
     els.changelogList.innerHTML = mod.renderChangelogEntriesHtml(langKey, escapeHtmlText, formatXBrandHtml);
+    if (typeof mod.bindChangelogInteractions === "function") {
+      mod.bindChangelogInteractions(els.changelogList, ensureCelebrationMod);
+    }
     lastChangelogRenderLang = langKey;
   }
 
@@ -4507,6 +4575,8 @@ const MODULE_VER = "20261230-05";
       resetAllFilters: $("reset-all-filters"),
       inspectorBackdrop: $("inspector-backdrop"),
       inspectorPane: $("inspector-pane"),
+      inspectorHead: $("inspector-head"),
+      inspGachaBox: $("insp-gacha-box"),
       sheetHandle: $("sheet-handle"),
       sheetBackBtn: $("sheet-back-btn"),
       closeSheetBtn: $("close-sheet-btn"),
@@ -4618,8 +4688,13 @@ const MODULE_VER = "20261230-05";
       if (heroBanner) heroFitRo.observe(heroBanner);
       if (heroMain) heroFitRo.observe(heroMain);
       if (heroBar) heroFitRo.observe(heroBar);
+      if (els.inspectorHead) {
+        gachaHeadRo = new ResizeObserver(scheduleSyncGachaVisibility);
+        gachaHeadRo.observe(els.inspectorHead);
+      }
     }
     window.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
+    window.addEventListener("resize", scheduleSyncGachaVisibility, { passive: true });
     window.addEventListener("orientationchange", scheduleFitHeroNcCapsule, { passive: true });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });

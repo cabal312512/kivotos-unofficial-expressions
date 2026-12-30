@@ -3,31 +3,38 @@
 export const CHANGELOG_ENTRIES = [
   {
     date: "2026-12-31",
+    birthday: true,
     title: {
-      zh_cn: "大幅改动外观",
-      zh_tw: "大幅改動外觀",
-      en: "Major Visual Redesign",
-      jp: "外観を大幅に刷新",
-      kr: "외관 대폭 개편",
-      id: "Perombakan Tampilan Besar",
+      zh_cn: "朽神老师生日快乐喵！🎉",
+      zh_tw: "朽神老师生日快乐喵！🎉",
+      en: "朽神老师生日快乐喵！🎉",
+      jp: "朽神老师生日快乐喵！🎉",
+      kr: "朽神老师生日快乐喵！🎉",
+      id: "朽神老师生日快乐喵！🎉",
     },
     items: {
       zh_cn: [
+        { text: "祝朽神生日快乐！感谢一直以来带来的精彩创作，愿新的一岁顺遂开心。", wish: true },
         "大幅改动外观。",
       ],
       zh_tw: [
+        { text: "祝朽神生日快樂！感謝一直以來帶來的精彩創作，願新的一歲順遂開心。", wish: true },
         "大幅改動外觀。",
       ],
       en: [
+        { text: "Happy Birthday to 朽神! Thank you for all the wonderful artwork, and wishing you a joyful year ahead.", wish: true },
         "Major redesign of the site's visual appearance.",
       ],
       jp: [
+        { text: "朽神さん、お誕生日おめでとうございます！素敵な一年になりますように。", wish: true },
         "サイトの外観を大幅に刷新しました。",
       ],
       kr: [
+        { text: "朽神님, 생일 축하합니다! 멋진 작품 감사드리며 행복한 한 해 되시길 바랍니다.", wish: true },
         "사이트 외관을 대폭 개편했습니다.",
       ],
       id: [
+        { text: "Selamat ulang tahun untuk 朽神! Terima kasih atas karya-karya luar biasa selama ini, semoga tahun ini penuh kebahagiaan.", wish: true },
         "Melakukan perombakan besar pada tampilan situs.",
       ],
     },
@@ -884,6 +891,212 @@ export function applyChangelogPillState(state, button) {
 }
 /* CHANGELOG_PURE_END */
 
+const BDAY_COPY = {
+  zh_cn: {
+    blowTip: "点击吹蜡烛许愿",
+    relightTip: "点击重新点亮蜡烛",
+    wishPop: "✨ 许愿成功",
+    relightPop: "✨ 重新点亮",
+    popBalloon: "戳气球",
+  },
+  zh_tw: {
+    blowTip: "點擊吹蠟燭許願",
+    relightTip: "點擊重新點亮蠟燭",
+    wishPop: "✨ 許願成功",
+    relightPop: "✨ 重新點亮",
+    popBalloon: "戳氣球",
+  },
+  en: {
+    blowTip: "Click to blow out the candle",
+    relightTip: "Click to relight the candle",
+    wishPop: "✨ Wish made!",
+    relightPop: "✨ Relit!",
+    popBalloon: "Pop balloon",
+  },
+  jp: {
+    blowTip: "クリックしてキャンドルを吹き消す",
+    relightTip: "クリックしてもう一度灯す",
+    wishPop: "✨ お願い完了",
+    relightPop: "✨ 点灯！",
+    popBalloon: "風船を割る",
+  },
+  kr: {
+    blowTip: "클릭해서 촛불 불기",
+    relightTip: "클릭해서 다시 켜기",
+    wishPop: "✨ 소원 성취",
+    relightPop: "✨ 다시 점화",
+    popBalloon: "풍선 터뜨리기",
+  },
+  id: {
+    blowTip: "Klik untuk tiup lilin",
+    relightTip: "Klik untuk nyalakan lagi",
+    wishPop: "✨ Harapan terkirim",
+    relightPop: "✨ Dinyalakan!",
+    popBalloon: "Letuskan balon",
+  },
+};
+
+const BDAY_CONFETTI_COLORS = ["#fb7185", "#fbbf24", "#38bdf8", "#a78bfa", "#34d399", "#f472b6", "#fde047"];
+
+function renderBirthdayArtworkHtml(resolvedLang, escapeHtmlText) {
+  const copy = BDAY_COPY[resolvedLang] || BDAY_COPY.en;
+  const blowLabel = escapeHtmlText(copy.blowTip);
+  const relightLabel = escapeHtmlText(copy.relightTip);
+  const wishPop = escapeHtmlText(copy.wishPop);
+  const relightPop = escapeHtmlText(copy.relightPop);
+  const popBalloon = escapeHtmlText(copy.popBalloon);
+  return `
+    <svg class="cl-bday-garland" viewBox="0 0 500 24" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <!-- Connected Left + Right Double-Swag Bunting Cords Meeting at Top Center -->
+      <path d="M4 2 Q127 21 250 2.5 Q373 21 496 2" stroke="#eab308" stroke-opacity="0.62" stroke-width="1.25" stroke-linecap="round"/>
+      <!-- Left Swag (5 crisp pastel-vivid pennants) -->
+      <path d="M26 5.2 L44 7.7 L32.2 16.8 Z" fill="#fb7185"/>
+      <path d="M68 9.7 L88 11.1 L76.6 20.8 Z" fill="#fbbf24"/>
+      <path d="M116 11.7 L138 11.7 L127 22.0 Z" fill="#38bdf8"/>
+      <path d="M166 11.1 L186 9.7 L177.4 20.8 Z" fill="#a78bfa"/>
+      <path d="M210 7.7 L228 5.2 L221.8 16.8 Z" fill="#34d399"/>
+      <!-- Right Swag (5 crisp pennants mirroring seamlessly from center knot) -->
+      <path d="M272 5.2 L290 7.7 L278.2 16.8 Z" fill="#fb923c"/>
+      <path d="M314 9.7 L334 11.1 L322.6 20.8 Z" fill="#f472b6"/>
+      <path d="M362 11.7 L384 11.7 L373 22.0 Z" fill="#fbbf24"/>
+      <path d="M412 11.1 L432 9.7 L423.4 20.8 Z" fill="#38bdf8"/>
+      <path d="M456 7.7 L474 5.2 L467.8 16.8 Z" fill="#fb7185"/>
+      <!-- Center junction gold pin -->
+      <circle cx="250" cy="2.8" r="2.2" fill="#f59e0b"/>
+      <circle cx="249.4" cy="2.2" r="0.7" fill="#fffbeb"/>
+    </svg>
+    <canvas class="cl-bday-confetti" aria-hidden="true"></canvas>
+    <div class="cl-bday-stage">
+      <svg class="cl-bday-spark is-s1" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 1 L9.7 6.3 L15 8 L9.7 9.7 L8 15 L6.3 9.7 L1 8 L6.3 6.3 Z" fill="#fbbf24"/>
+      </svg>
+      <svg class="cl-bday-spark is-s2" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M8 1.5 L9.5 6.5 L14.5 8 L9.5 9.5 L8 14.5 L6.5 9.5 L1.5 8 L6.5 6.5 Z" fill="#38bdf8"/>
+      </svg>
+      <button type="button" class="cl-bday-balloon-btn is-sky" data-balloon-color="sky" title="${popBalloon}" aria-label="${popBalloon}">
+        <svg class="cl-bday-balloon-svg" viewBox="0 0 28 46" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="clBalSky" cx="34%" cy="26%" r="72%">
+              <stop offset="0%" stop-color="#e0f2fe"/>
+              <stop offset="44%" stop-color="#38bdf8"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </radialGradient>
+          </defs>
+          <path d="M14 27.5 Q16.2 33.8 12.8 39.6 T14.4 45" stroke="#7dd3fc" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+          <path d="M14 2.2 C20.4 2.2 24.4 7.4 24.4 13.8 C24.4 19.6 19.5 25.4 14 26.4 C8.5 25.4 3.6 19.6 3.6 13.8 C3.6 7.4 7.6 2.2 14 2.2 Z" fill="url(#clBalSky)"/>
+          <path d="M11.9 25.8 L16.1 25.8 L14 28.4 Z" fill="#0284c7"/>
+          <ellipse cx="9.8" cy="9.2" rx="2.3" ry="4.2" transform="rotate(-22 9.8 9.2)" fill="#ffffff" opacity="0.62"/>
+          <circle cx="8.2" cy="14.8" r="1.05" fill="#ffffff" opacity="0.52"/>
+        </svg>
+        <svg class="cl-bday-pop-burst" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <g stroke="#38bdf8" stroke-width="2" stroke-linecap="round">
+            <line x1="16" y1="3" x2="16" y2="8"/>
+            <line x1="16" y1="24" x2="16" y2="29"/>
+            <line x1="3" y1="16" x2="8" y2="16"/>
+            <line x1="24" y1="16" x2="29" y2="16"/>
+            <line x1="6.8" y1="6.8" x2="10.4" y2="10.4"/>
+            <line x1="21.6" y1="21.6" x2="25.2" y2="25.2"/>
+            <line x1="25.2" y1="6.8" x2="21.6" y2="10.4"/>
+            <line x1="10.4" y1="21.6" x2="6.8" y2="25.2"/>
+          </g>
+        </svg>
+      </button>
+      <button type="button" class="cl-bday-balloon-btn is-rose" data-balloon-color="rose" title="${popBalloon}" aria-label="${popBalloon}">
+        <svg class="cl-bday-balloon-svg" viewBox="0 0 28 46" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="clBalRose" cx="34%" cy="26%" r="72%">
+              <stop offset="0%" stop-color="#ffe4e6"/>
+              <stop offset="44%" stop-color="#fb7185"/>
+              <stop offset="100%" stop-color="#e11d48"/>
+            </radialGradient>
+          </defs>
+          <path d="M14 27.5 Q11.8 33.8 15.2 39.6 T13.6 45" stroke="#fda4af" stroke-width="1.15" stroke-linecap="round" fill="none"/>
+          <path d="M14 2.2 C20.4 2.2 24.4 7.4 24.4 13.8 C24.4 19.6 19.5 25.4 14 26.4 C8.5 25.4 3.6 19.6 3.6 13.8 C3.6 7.4 7.6 2.2 14 2.2 Z" fill="url(#clBalRose)"/>
+          <path d="M11.9 25.8 L16.1 25.8 L14 28.4 Z" fill="#e11d48"/>
+          <ellipse cx="9.8" cy="9.2" rx="2.3" ry="4.2" transform="rotate(-22 9.8 9.2)" fill="#ffffff" opacity="0.62"/>
+          <circle cx="8.2" cy="14.8" r="1.05" fill="#ffffff" opacity="0.52"/>
+        </svg>
+        <svg class="cl-bday-pop-burst" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <g stroke="#fb7185" stroke-width="2" stroke-linecap="round">
+            <line x1="16" y1="3" x2="16" y2="8"/>
+            <line x1="16" y1="24" x2="16" y2="29"/>
+            <line x1="3" y1="16" x2="8" y2="16"/>
+            <line x1="24" y1="16" x2="29" y2="16"/>
+            <line x1="6.8" y1="6.8" x2="10.4" y2="10.4"/>
+            <line x1="21.6" y1="21.6" x2="25.2" y2="25.2"/>
+            <line x1="25.2" y1="6.8" x2="21.6" y2="10.4"/>
+            <line x1="10.4" y1="21.6" x2="6.8" y2="25.2"/>
+          </g>
+        </svg>
+      </button>
+      <button type="button" class="cl-bday-cake-btn is-lit" data-lit="1" data-blow-tip="${blowLabel}" data-relight-tip="${relightLabel}" data-wish-pop="${wishPop}" data-relight-pop="${relightPop}" title="${blowLabel}" aria-label="${blowLabel}" aria-pressed="false">
+        <span class="cl-bday-wish-pop" aria-hidden="true">${wishPop}</span>
+        <span class="cl-bday-flame" aria-hidden="true">
+          <svg viewBox="0 0 18 24" fill="none">
+            <path d="M9 1.5 C13.8 7.6 15.8 12.2 15.2 16.4 C14.6 20.1 12.1 22.4 9 22.4 C5.9 22.4 3.4 20.1 2.8 16.4 C2.2 12.2 4.2 7.6 9 1.5 Z" fill="#fb923c"/>
+            <path d="M9 6.6 C11.9 10.6 12.9 13.7 12.4 16.6 C12 19 10.7 20.4 9 20.4 C7.3 20.4 6 19 5.6 16.6 C5.1 13.7 6.1 10.6 9 6.6 Z" fill="#fef08a"/>
+            <ellipse cx="9" cy="17.2" rx="1.8" ry="2.4" fill="#ffffff" opacity="0.88"/>
+          </svg>
+        </span>
+        <span class="cl-bday-smoke" aria-hidden="true">
+          <svg viewBox="0 0 22 26" fill="none">
+            <path d="M11 24 C7.5 19 14.5 15 10.5 10 C8.2 7.2 11.2 4.2 13 2" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="15.2" cy="5.2" r="2.1" fill="#cbd5e1" opacity="0.72"/>
+          </svg>
+        </span>
+        <svg class="cl-bday-cake-svg" viewBox="0 0 84 82" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="clCakeSponge" x1="16" y1="42" x2="68" y2="72" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fff8dc"/>
+              <stop offset="58%" stop-color="#fde8be"/>
+              <stop offset="100%" stop-color="#f7cf92"/>
+            </linearGradient>
+            <linearGradient id="clCakeFrost" x1="14" y1="32" x2="70" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ff9ebb"/>
+              <stop offset="52%" stop-color="#fb7185"/>
+              <stop offset="100%" stop-color="#e11d48"/>
+            </linearGradient>
+            <linearGradient id="clCakeCandle" x1="38" y1="20" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f0f9ff"/>
+              <stop offset="100%" stop-color="#bae6fd"/>
+            </linearGradient>
+          </defs>
+          <!-- Soft saucer plate with delicate rim highlight -->
+          <ellipse cx="42" cy="73.8" rx="34.5" ry="5.6" fill="#fffaf3" stroke="#f0c190" stroke-width="1.25"/>
+          <path d="M15 74.8 Q42 78.8 69 74.8" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.9"/>
+          <ellipse cx="42" cy="71.6" rx="26.5" ry="3.3" fill="#e7a670" opacity="0.24"/>
+          <!-- Sponge cake body with gentle cylindrical highlight -->
+          <path d="M16 44 L68 44 L68 65.5 C68 69.8 56.4 72.5 42 72.5 C27.6 72.5 16 69.8 16 65.5 Z" fill="url(#clCakeSponge)" stroke="#e5b071" stroke-width="1.15"/>
+          <path d="M21 47 L26 47 L26 68.5 L21 67.4 Z" fill="#ffffff" opacity="0.34"/>
+          <!-- Strawberry cream middle ribbon -->
+          <path d="M16.6 56.5 Q42 61.5 67.4 56.5 L67.4 61.4 Q42 66.2 16.6 61.4 Z" fill="#fda4af" opacity="0.88"/>
+          <path d="M18 57.6 Q42 62.2 66 57.6" stroke="#fff1f2" stroke-width="0.9" stroke-linecap="round" opacity="0.72"/>
+          <!-- Glossy strawberry frosting top with smooth drips & speculars -->
+          <path d="M14.5 43.2 C14.5 36.2 26.8 32.5 42 32.5 C57.2 32.5 69.5 36.2 69.5 43.2 C69.5 46.8 66.2 49.4 63.2 48.2 C60.6 47.1 59.8 53.8 55.6 53.8 C51.6 53.8 51.2 47.2 47.6 47.2 C43.8 47.2 43.2 55.4 38.6 55.4 C34.2 55.4 33.8 47.6 29.8 47.6 C26 47.6 25.4 52.6 21.8 52.2 C18.4 51.8 14.5 47.8 14.5 43.2 Z" fill="url(#clCakeFrost)"/>
+          <ellipse cx="42" cy="38.8" rx="22.5" ry="4.4" fill="#ffe4ec" opacity="0.62"/>
+          <path d="M36.5 49.8 Q38.6 52.8 40.5 49.8" stroke="#ffe4ec" stroke-width="1.1" stroke-linecap="round" opacity="0.68"/>
+          <path d="M53.8 49.2 Q55.6 51.6 57.2 49.2" stroke="#ffe4ec" stroke-width="1.05" stroke-linecap="round" opacity="0.64"/>
+          <!-- Cute fresh strawberry & cream pearls on top -->
+          <path d="M24.2 38.5 C21.8 35.4 23.4 31.2 26.6 31.2 C29.8 31.2 31.2 35.4 28.8 38.5 C27.8 39.8 25.2 39.8 24.2 38.5 Z" fill="#f43f5e"/>
+          <circle cx="25.2" cy="35.1" r="0.6" fill="#fef08a"/>
+          <circle cx="27.6" cy="35.4" r="0.6" fill="#fef08a"/>
+          <circle cx="26.4" cy="37.2" r="0.6" fill="#fef08a"/>
+          <path d="M24.4 31.6 Q26.6 29.2 28.9 31.6 Q26.6 32.5 24.4 31.6 Z" fill="#34d399"/>
+          <circle cx="56.5" cy="37.2" r="2.9" fill="#fffdf7" stroke="#f9d2de" stroke-width="0.6"/>
+          <circle cx="62" cy="39.4" r="2.2" fill="#fffdf7" stroke="#f9d2de" stroke-width="0.6"/>
+          <!-- Warm candle-seat soft glow -->
+          <ellipse cx="42" cy="37.8" rx="6.2" ry="1.8" fill="#fef08a" opacity="0.52"/>
+          <!-- Candle with Kivotos sky stripes -->
+          <rect x="38.4" y="20.5" width="7.2" height="17.2" rx="2.3" fill="url(#clCakeCandle)" stroke="#38bdf8" stroke-width="1"/>
+          <path d="M38.9 25.6 L45.1 23.2 M38.9 30.8 L45.1 28.4 M38.9 35.4 L45.1 33.2" stroke="#0ea5e9" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M40.1 21.8 L40.1 36.2" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+          <!-- Candle wick -->
+          <path d="M42 16.6 L42 20.5" stroke="#5b1838" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>`;
+}
+
 export function renderChangelogEntriesHtml(lang, escapeHtmlText, formatXBrandHtml) {
   const resolvedLang = lang || "en";
   const latestIso = (pickNewestChangelogEntry(CHANGELOG_ENTRIES) || {}).date || "";
@@ -893,9 +1106,12 @@ export function renderChangelogEntriesHtml(lang, escapeHtmlText, formatXBrandHtm
     const parts = String(entry.date || "").split("-");
     const monthDay = parts.length === 3 ? `${parts[1]}.${parts[2]}` : entry.date;
     const latestCls = entry.date === latestIso ? " is-latest" : "";
+    const bdayCls = entry.birthday ? " is-birthday" : "";
     const latestTag = entry.date === latestIso ? '<span class="changelog-latest-tag">LATEST</span>' : "";
+    const bdayArtHtml = entry.birthday ? renderBirthdayArtworkHtml(resolvedLang, escapeHtmlText) : "";
     return `
-      <article class="changelog-entry${latestCls}">
+      <article class="changelog-entry${latestCls}${bdayCls}"${entry.birthday ? ' data-bday-entry="1"' : ""}>
+        ${bdayArtHtml}
         <div class="changelog-date" aria-hidden="true">
           <span class="cd-md">${escapeHtmlText(monthDay)}</span>
           <span class="cd-y">${escapeHtmlText(parts[0] || "")}</span>
@@ -908,10 +1124,104 @@ export function renderChangelogEntriesHtml(lang, escapeHtmlText, formatXBrandHtm
           <ul class="changelog-items">
             ${items.map((rawItem) => {
               const item = normalizeChangelogItem(rawItem);
-              return `<li${item.red ? ' class="is-new-sprites"' : ""}>${formatXBrandHtml(item.text)}</li>`;
+              const isWish = Boolean(rawItem && typeof rawItem === "object" && rawItem.wish);
+              const cls = item.red ? ' class="is-new-sprites"' : isWish ? ' class="is-bday-wish"' : "";
+              return `<li${cls}>${formatXBrandHtml(item.text)}</li>`;
             }).join("")}
           </ul>
         </div>
       </article>`;
   }).join("");
+}
+
+const boundChangelogLists = new WeakSet();
+
+export function bindChangelogInteractions(listEl, getCelebrationMod) {
+  if (!listEl || boundChangelogLists.has(listEl)) return;
+  boundChangelogLists.add(listEl);
+
+  const fireCardConfetti = (entry, originEl, opts) => {
+    if (!entry || typeof getCelebrationMod !== "function") return;
+    const canvas = entry.querySelector(".cl-bday-confetti");
+    if (!canvas) return;
+    const entryRect = entry.getBoundingClientRect();
+    const origRect = originEl.getBoundingClientRect();
+    if (!entryRect.width || !entryRect.height) return;
+    const originX = origRect.left - entryRect.left + origRect.width * 0.5;
+    const originY = origRect.top - entryRect.top + origRect.height * 0.35;
+    getCelebrationMod().then((mod) => {
+      if (!mod || typeof mod.launchCardConfetti !== "function" || !canvas.isConnected) return;
+      mod.launchCardConfetti(canvas, originX, originY, {
+        width: entryRect.width,
+        height: entryRect.height,
+        innerRadius: 6,
+        allowInModal: true,
+        ...opts,
+      });
+    });
+  };
+
+  listEl.addEventListener("click", (e) => {
+    const cakeBtn = e.target && e.target.closest ? e.target.closest(".cl-bday-cake-btn") : null;
+    if (cakeBtn) {
+      const entry = cakeBtn.closest(".changelog-entry.is-birthday");
+      const wasLit = cakeBtn.getAttribute("data-lit") !== "0";
+      const nextLit = !wasLit;
+      cakeBtn.setAttribute("data-lit", nextLit ? "1" : "0");
+      cakeBtn.classList.toggle("is-lit", nextLit);
+      cakeBtn.classList.toggle("is-blown", !nextLit);
+      cakeBtn.setAttribute("aria-pressed", nextLit ? "false" : "true");
+
+      const nextTip = nextLit ? cakeBtn.dataset.blowTip : cakeBtn.dataset.relightTip;
+      if (nextTip) {
+        cakeBtn.title = nextTip;
+        cakeBtn.setAttribute("aria-label", nextTip);
+      }
+
+      // Trigger spring bounce
+      cakeBtn.classList.remove("is-bounce", "is-smoking", "is-show-pop");
+      void cakeBtn.offsetWidth;
+      cakeBtn.classList.add("is-bounce");
+      const popEl = cakeBtn.querySelector(".cl-bday-wish-pop");
+      if (popEl) {
+        popEl.textContent = nextLit ? (cakeBtn.dataset.relightPop || "✨") : (cakeBtn.dataset.wishPop || "✨");
+      }
+      if (!nextLit) {
+        cakeBtn.classList.add("is-smoking", "is-show-pop");
+        fireCardConfetti(entry, cakeBtn, {
+          count: 42,
+          colors: BDAY_CONFETTI_COLORS,
+        });
+      } else {
+        cakeBtn.classList.add("is-show-pop");
+        fireCardConfetti(entry, cakeBtn, {
+          count: 18,
+          colors: ["#fbbf24", "#fde047", "#fb923c", "#fb7185", "#ffffff"],
+        });
+      }
+      return;
+    }
+
+    const balBtn = e.target && e.target.closest ? e.target.closest(".cl-bday-balloon-btn") : null;
+    if (balBtn && !balBtn.classList.contains("is-popped")) {
+      const entry = balBtn.closest(".changelog-entry.is-birthday");
+      balBtn.classList.remove("is-respawning");
+      balBtn.classList.add("is-popped");
+      const isSky = balBtn.dataset.balloonColor === "sky";
+      fireCardConfetti(entry, balBtn, {
+        count: 16,
+        colors: isSky
+          ? ["#38bdf8", "#7dd3fc", "#0ea5e9", "#fbbf24", "#ffffff"]
+          : ["#fb7185", "#fda4af", "#f43f5e", "#fbbf24", "#ffffff"],
+      });
+      window.setTimeout(() => {
+        if (!balBtn.isConnected) return;
+        balBtn.classList.remove("is-popped");
+        balBtn.classList.add("is-respawning");
+        window.setTimeout(() => {
+          if (balBtn.isConnected) balBtn.classList.remove("is-respawning");
+        }, 560);
+      }, 2100);
+    }
+  });
 }

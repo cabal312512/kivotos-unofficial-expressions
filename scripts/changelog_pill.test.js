@@ -111,6 +111,20 @@ check("html fallback date", html.includes('<span class="hero-mini-ver">12.31</sp
 check("changelog 2026-12-31, 2026-12-30, 2026-12-28, 2026-12-26, 2026-12-25, 2026-12-23, 2026-12-22, 2026-12-16, 2026-12-15, 2026-12-14, 2026-12-13, 2026-12-12, 2026-12-09, 2026-11-29, 2026-11-27, 2026-11-26, 2026-11-25 & 2026-11-24 present", src.includes('date: "2026-12-31"') && src.includes('date: "2026-12-30"') && src.includes('date: "2026-12-28"') && src.includes('date: "2026-12-26"') && src.includes('date: "2026-12-25"') && src.includes('date: "2026-12-23"') && src.includes('date: "2026-12-22"') && src.includes('date: "2026-12-16"') && src.includes('date: "2026-12-15"') && src.includes('date: "2026-12-14"') && src.includes('date: "2026-12-13"') && src.includes('date: "2026-12-12"') && src.includes('date: "2026-12-09"') && src.includes('date: "2026-11-29"') && src.includes('date: "2026-11-27"') && src.includes('date: "2026-11-26"') && src.includes('date: "2026-11-25"') && src.includes('date: "2026-11-24"'), true);
 check("html cache version", html.includes("app.js?v=2026") && html.includes("style.css?v=2026"), true);
 
+// ---- permanent Dec 31 birthday entry guards ----
+const bdayEntry = api.CHANGELOG_ENTRIES.find((e) => e.date === "2026-12-31");
+const langs = ["zh_cn", "zh_tw", "en", "jp", "kr", "id"];
+check("dec 31 birthday flag permanent", Boolean(bdayEntry && bdayEntry.birthday), true);
+check("dec 31 birthday title Chinese across all 6 langs", langs.every((l) => bdayEntry.title[l] === "朽神老师生日快乐喵！🎉"), true);
+check("dec 31 birthday wish keeps 朽神 in Chinese across all 6 langs", langs.every((l) => {
+  const wishItem = bdayEntry.items[l][0];
+  return wishItem && wishItem.wish === true && !wishItem.red && wishItem.text.includes("朽神");
+}), true);
+check("dec 31 birthday does not trigger red new-sprites alert", api.changelogEntryHasNewSprites(bdayEntry), false);
+const renderedEn = api.renderChangelogEntriesHtml("en", (s) => String(s), (s) => String(s));
+check("dec 31 birthday renders interactive cake, balloons & connected double-swag garland without crown", renderedEn.includes("is-birthday") && renderedEn.includes("cl-bday-cake-btn") && renderedEn.includes("cl-bday-balloon-btn") && renderedEn.includes("cl-bday-garland") && !renderedEn.includes("cl-bday-crown") && renderedEn.includes("Q127 21 250 2.5 Q373 21 496 2") && renderedEn.includes("朽神老师生日快乐喵！🎉"), true);
+check("css birthday card styles present without width: 2px or crown", css.includes(".changelog-entry.is-birthday {") && css.includes(".cl-bday-cake-btn") && css.includes("@keyframes clBdayFlameFlicker") && !css.includes(".cl-bday-crown"), true);
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
 }

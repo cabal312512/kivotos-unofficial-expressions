@@ -106,7 +106,7 @@ export function launchConfetti() {
     ctx.clearRect(0, 0, targetW, targetH);
   }
 
-  const colors = CONFETTI_COLORS;
+  const colors = Array.isArray(opts.colors) && opts.colors.length ? opts.colors : CONFETTI_COLORS;
   const buckets = colors.map(() => []);
   const total = vw < 640 ? 36 : vw <= 1024 ? 50 : 88;
   const fadeLine = vh * 0.88;
@@ -273,7 +273,7 @@ export function launchCardConfetti(canvas, originX, originY, opts = {}) {
     ctx.clearRect(0, 0, targetW, targetH);
   }
 
-  const colors = CONFETTI_COLORS;
+  const colors = Array.isArray(opts.colors) && opts.colors.length ? opts.colors : CONFETTI_COLORS;
   const buckets = colors.map(() => []);
   const total = opts.count || (window.innerWidth < 640 ? 32 : 48);
   const innerRadius = typeof opts.innerRadius === "number" ? opts.innerRadius : 18;
@@ -395,8 +395,13 @@ export function launchCardConfetti(canvas, originX, originY, opts = {}) {
 
     if (curAlpha !== 1) ctx.globalAlpha = 1;
 
-    const modalOpen = Boolean(document.querySelector(".modal-overlay:not(.hidden)"));
-    if (alive && !document.hidden && !modalOpen && canvas.isConnected) {
+    const hostModal = opts.allowInModal && typeof canvas.closest === "function"
+      ? canvas.closest(".modal-overlay")
+      : null;
+    const blockedByModal = opts.allowInModal
+      ? Boolean(hostModal && hostModal.classList.contains("hidden"))
+      : Boolean(document.querySelector(".modal-overlay:not(.hidden)"));
+    if (alive && !document.hidden && !blockedByModal && canvas.isConnected) {
       prevDirtyX = Math.max(0, Math.floor(minX));
       prevDirtyY = Math.max(0, Math.floor(minY));
       prevDirtyW = Math.min(targetW, Math.ceil(maxX)) - prevDirtyX;

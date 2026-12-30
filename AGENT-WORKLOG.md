@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261230-05` / `app.js?v=20261230-05` + 圣诞 `christmas-loader.js?v=20261230-05` + 12.31 生日 `rm-birthday.js?v=20261230-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-01` / `app.js?v=20261231-01` + 圣诞 `christmas-loader.js?v=20261231-01` + 12.31 生日 `rm-birthday.js?v=20261231-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 01:58 · 批次 92：12.31 永久生日纪念更新日志 + 桌面端迷你《蔚蓝档案》10 连模拟抽卡（版本 `20261231-01`）
+- 完成了什么：① 将 `2026-12-31` 更新日志独立爆改为永久生效的生日纪念卡片（`.changelog-entry.is-birthday`，6 语标题固定为「朽神老师生日快乐喵！🎉」、首条新增 6 语生日祝福且保留中文「朽神」）：顶部左右双弧衔接彩旗、玫瑰金渐变日期分隔线、可点击吹灭/重燃的矢量生日蛋糕（独立 GPU 摇曳烛火 + 青烟 + 许愿轻提示 + 卡片内礼花，复用 `celebration.js` 新增 `allowInModal`/`colors` 选项并在关窗自动释放）与可戳破后飘回的蓝/粉气球，关闭日志弹窗零渲染开销；② 新增桌面端懒加载迷你 10 连模拟抽卡模块 `public/js/modules/gacha-mini.js`（仅桌面 `>1024px` 且 `.inspector-head` 余宽充足时靠右浮现、「复制署名/张数」自动贴在其左侧，手机端零加载），采用与全站一致的清淡单层微圆角瓷白浮起卡片（`142×60px`），按官方标准概率（前 9 抽 3%/18.5%/78.5%，第 10 抽保底 3%/97%）完整还原 5 段流程：居中信封封面（无青辉石）→ 签字纸（随蓝/粉配色呼吸律动签字区 + 右上斜切跳过）→ 不可操作的 `2×5` 左倾竖向白纸档案自动过渡 → `2×5` 斜切竖卡结果页（深灰底栏金星 + 单枚蓝色斜切按钮）→ 轻透冷灰蓝奖励浮层（6 枚神名文字/招募券竖卡 + 底部居中蓝/黄双斜切按钮）。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/{changelog,celebration,gacha-mini}.js,js/seasonal/rm-birthday.js}`、`scripts/{changelog_pill,ui_sharp_panels}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 全部通过、10 万次十连概率校验吻合官方口径、`npm test` 9/9 套件 **577 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-01`），线上 `/` 与改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-30 23:34 · 批次 91：加固主标题单行自适应缩放（纯 CSS `cqi` + 真实渲染宽度测量 + 最小字号兜底，版本 `20261230-05`）
 - 完成了什么：修复真机与视口缩放时 `.hero-heading` 短暂/持续右溢问题：① `html` 补齐 `-webkit-text-size-adjust: 100%; text-size-adjust: 100%`，`.hero-grid` 改为 `minmax(0, ...)`、`.hero-main` 启用 `container-type: inline-size`，主标题改用 `clamp(0.76rem, 5.15cqi, 1.24rem)`（桌面 `5.1cqi`）在 JS 执行前即纯 CSS 贴合单行；② 新增 `.hero-heading-inner` 内联包裹层，`fitHeroHeading()` 改测真实 `getBoundingClientRect().width`（而非 `scrollWidth`），并补齐首屏 `init()` 抢先测量、常驻 `window.resize` / `visualViewport.resize` / `orientationchange` 与模块级 `ResizeObserver`（监听 `.hero-banner`/`.hero-main`/`.hero-status-bar`），若真机系统强制锁死最小字号则自动兜底等比 `scale()` 杜绝右溢。

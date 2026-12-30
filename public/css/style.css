@@ -5519,11 +5519,11 @@ input[type="search"]::-webkit-search-results-decoration {
   min-width: 0;
 }
 
-/* Row A: Transparent Split Row — Snug Sculpted Student ID Card (Left) + Detached Right-Aligned Controls (Right) */
+/* Row A: Transparent Split Row — Snug Sculpted Student ID Card (Left) + Detached Controls & Optional Mini Gacha (Right) */
 .inspector-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   padding: 0;
   min-width: 0;
@@ -5537,6 +5537,7 @@ input[type="search"]::-webkit-search-results-decoration {
   align-items: center;
   gap: 10px;
   flex: 0 1 auto;
+  margin-right: auto;
   width: fit-content;
   min-width: 0;
   max-width: 100%;
@@ -5754,6 +5755,796 @@ input[type="search"]::-webkit-search-results-decoration {
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.015em;
   line-height: 1;
+}
+
+/* ==================== Desktop Mini Blue Archive 10-Pull Gacha Simulator (Clean Elevated Porcelain Card + 5-Stage BA Flow) ==================== */
+.insp-gacha-box {
+  position: relative;
+  flex: 0 0 142px;
+  width: 142px;
+  height: 60px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(124, 188, 240, 0.46);
+  background: linear-gradient(162deg, rgba(255, 255, 255, 0.99) 0%, rgba(245, 251, 255, 0.95) 60%, rgba(234, 246, 255, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.99),
+    0 1px 2px rgba(15, 42, 86, 0.05),
+    0 7px 18px -10px rgba(14, 78, 152, 0.24);
+  overflow: hidden;
+  user-select: none;
+  contain: layout paint style;
+  animation: gachaSlotIn 0.2s ease-out;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.insp-gacha-box[hidden] {
+  display: none !important;
+}
+
+.insp-gacha-box:hover {
+  border-color: rgba(56, 189, 248, 0.64);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.99),
+    0 1px 2px rgba(15, 42, 86, 0.05),
+    0 8px 20px -9px rgba(14, 122, 216, 0.28);
+}
+
+.insp-gacha-box.has-r3-result {
+  border-color: rgba(192, 132, 252, 0.62);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.99),
+    0 7px 18px -9px rgba(168, 85, 247, 0.3);
+}
+
+.gacha-mini-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 8;
+  display: none;
+}
+
+.gacha-flash-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  opacity: 0;
+}
+
+.gacha-flash-veil.is-flash-blue {
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(186, 230, 253, 0.86) 55%, rgba(56, 189, 248, 0.32) 100%);
+  animation: gachaScreenFlash 0.34s ease-out forwards;
+}
+
+.gacha-flash-veil.is-flash-pink {
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, rgba(245, 208, 254, 0.9) 50%, rgba(244, 114, 182, 0.38) 100%);
+  animation: gachaScreenFlash 0.4s ease-out forwards;
+}
+
+.gacha-stage {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.insp-gacha-box[data-phase="idle"] .gacha-stage-idle {
+  display: flex;
+}
+
+.insp-gacha-box[data-phase="sign"] .gacha-stage-sign {
+  display: flex;
+}
+
+.insp-gacha-box[data-phase="dossiers"] .gacha-stage-dossiers {
+  display: flex;
+}
+
+.insp-gacha-box[data-phase="result"] .gacha-stage-result,
+.insp-gacha-box[data-phase="reward"] .gacha-stage-result {
+  display: flex;
+}
+
+/* ---------- Stage 0: Light, Airy Centered Envelope Cover (Zero Double Frames, No Pyroxene) ---------- */
+.gacha-stage-idle {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 44%, rgba(186, 230, 253, 0.3) 0%, transparent 72%),
+    linear-gradient(162deg, #ffffff 0%, #f4faff 58%, #e8f5ff 100%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gacha-cover-ornament {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gacha-cover-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.gacha-cover-env-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gacha-cover-env {
+  width: 34px;
+  height: 22px;
+  display: block;
+  transform: rotate(-2deg);
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gacha-stage-idle:hover .gacha-cover-env {
+  transform: translate3d(0, -1.5px, 0) rotate(0deg) scale(1.06);
+}
+
+.gacha-cover-spark {
+  position: absolute;
+  right: -7px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: transform 0.24s ease, opacity 0.24s ease;
+}
+
+.gacha-stage-idle:hover .gacha-cover-spark {
+  opacity: 1;
+  transform: translate3d(1px, -1px, 0) scale(1.18);
+}
+
+.gacha-cover-label {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  color: #255a92;
+  white-space: nowrap;
+}
+
+/* ---------- Stage 1: Faithful Sign Screen (Light Pastel Tone + Own-Color Pulsing Pad) ---------- */
+.gacha-stage-sign {
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  animation: gachaFadeIn 0.2s ease-out;
+}
+
+.gacha-stage-sign.is-blue {
+  background: linear-gradient(135deg, #bfe4ff 0%, #cdddfd 54%, #dbe0ff 100%);
+}
+
+.gacha-stage-sign.is-pink {
+  background: linear-gradient(135deg, #bce0ff 0%, #d4d3fe 52%, #f1d0fb 100%);
+}
+
+.gacha-sign-diamond {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 42px;
+  height: 42px;
+  margin-left: -21px;
+  margin-top: -21px;
+  transform: rotate(45deg);
+  pointer-events: none;
+  animation: gachaDiamondIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.gacha-stage-sign.is-blue .gacha-sign-diamond {
+  border: 3.2px solid rgba(56, 189, 248, 0.58);
+}
+
+.gacha-stage-sign.is-pink .gacha-sign-diamond {
+  border: 3.2px solid rgba(244, 114, 182, 0.64);
+}
+
+.gacha-sign-streaks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gacha-sign-paper {
+  position: relative;
+  z-index: 2;
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  box-shadow: 0 3px 9px rgba(30, 58, 138, 0.13);
+  cursor: crosshair;
+  touch-action: none;
+  animation: gachaPaperSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.gacha-sign-paper::before,
+.gacha-sign-paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2.5px;
+  background: rgba(212, 238, 255, 0.48);
+  pointer-events: none;
+}
+
+.gacha-sign-paper::before { left: 0; }
+.gacha-sign-paper::after { right: 0; }
+
+.gacha-paper-stamp {
+  position: absolute;
+  top: 3.5px;
+  right: 4.5px;
+  width: 14px;
+  height: 3.5px;
+  background: #29cef9;
+  pointer-events: none;
+}
+
+.gacha-paper-halo {
+  position: absolute;
+  left: 50%;
+  top: 4.5px;
+  width: 23px;
+  height: 23px;
+  margin-left: -11.5px;
+  pointer-events: none;
+}
+
+.gacha-sign-pad {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 3px;
+  height: 17.5px;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gacha-stage-sign.is-blue .gacha-sign-pad {
+  background: repeating-linear-gradient(-30deg, #ffffff 0 3px, #e3f4ff 3px 6px);
+  border-color: rgba(56, 189, 248, 0.52);
+}
+
+.gacha-stage-sign.is-pink .gacha-sign-pad {
+  background: repeating-linear-gradient(-30deg, #ffffff 0 3px, #fde7f4 3px 6px);
+  border-color: rgba(244, 114, 182, 0.56);
+}
+
+.gacha-sign-pad::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: gachaPadPulse 1.5s ease-in-out infinite;
+}
+
+.gacha-stage-sign.is-blue .gacha-sign-pad::before {
+  background: radial-gradient(ellipse 84% 96% at 50% 50%, rgba(56, 189, 248, 0.4) 0%, rgba(125, 211, 252, 0.14) 70%, rgba(56, 189, 248, 0.24) 100%);
+}
+
+.gacha-stage-sign.is-pink .gacha-sign-pad::before {
+  background: radial-gradient(ellipse 84% 96% at 50% 50%, rgba(244, 114, 182, 0.42) 0%, rgba(249, 168, 212, 0.16) 70%, rgba(244, 114, 182, 0.26) 100%);
+}
+
+.gacha-stage-sign.is-signing .gacha-sign-pad::before {
+  opacity: 0;
+  animation: none;
+}
+
+.gacha-sign-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gacha-stage-sign.is-blue .gacha-sign-ink { stroke: #0284c7; }
+.gacha-stage-sign.is-blue .gacha-sign-glow { stroke: #7dd3fc; }
+.gacha-stage-sign.is-pink .gacha-sign-ink { stroke: #db2777; }
+.gacha-stage-sign.is-pink .gacha-sign-glow { stroke: #f9a8d4; }
+
+.gacha-stage-sign.is-auto-signed .gacha-sign-ink,
+.gacha-stage-sign.is-auto-signed .gacha-sign-glow {
+  transition: stroke-dashoffset 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gacha-sign-star {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: -1px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  pointer-events: none;
+}
+
+.gacha-skip-btn {
+  position: absolute;
+  top: 3.5px;
+  right: 4px;
+  z-index: 4;
+  width: 16px;
+  height: 9px;
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.38);
+  background: rgba(255, 255, 255, 0.95);
+  transform: skewX(-12deg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+
+.gacha-skip-btn:hover {
+  transform: skewX(-12deg) scale(1.08);
+  background: #ffffff;
+}
+
+.gacha-skip-btn svg {
+  width: 8.5px;
+  height: 6px;
+  transform: skewX(12deg);
+  display: block;
+}
+
+/* ---------- Stage 2: Uninteractive 10 Tilted Portrait Dossiers ---------- */
+.gacha-stage-dossiers {
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f9fcff 0%, #ffffff 54%, #f6f4ff 100%);
+  pointer-events: none;
+  cursor: default;
+  overflow: hidden;
+}
+
+.gacha-dos-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gacha-dos-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 15px);
+  grid-template-rows: repeat(2, 20.5px);
+  gap: 4px 5.5px;
+  align-items: center;
+  justify-items: center;
+}
+
+.gacha-dossier {
+  position: relative;
+  width: 15px;
+  height: 20.5px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 1.5px 4px rgba(15, 42, 86, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+  backface-visibility: hidden;
+  animation: gachaDossierDeal 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--gi, 0) * 26ms) backwards;
+}
+
+.gacha-dossier.is-r3 {
+  border-color: rgba(192, 132, 252, 0.72);
+  box-shadow:
+    0 0 6px rgba(217, 70, 239, 0.32),
+    0 1.5px 4px rgba(168, 85, 247, 0.2);
+}
+
+.gacha-dossier-clip {
+  position: absolute;
+  top: 0.5px;
+  left: 0.8px;
+  width: 3.6px;
+  height: 5.2px;
+  display: block;
+}
+
+.gacha-dossier-win {
+  width: 10.5px;
+  height: 11.8px;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gacha-dossier.is-r1 .gacha-dossier-win {
+  background: linear-gradient(155deg, #b0eeff 0%, #7adfff 100%);
+}
+
+.gacha-dossier.is-r2 .gacha-dossier-win {
+  background: linear-gradient(155deg, #fff6a8 0%, #fde359 100%);
+}
+
+.gacha-dossier.is-r3 .gacha-dossier-win {
+  background: linear-gradient(135deg, #f5d0fe 0%, #f9a8d4 38%, #a5f3fc 72%, #fef08a 100%);
+}
+
+.gacha-dossier-halo {
+  width: 9.2px;
+  height: 10.2px;
+  display: block;
+}
+
+.gacha-dossier-foot {
+  width: 5.5px;
+  height: 0.85px;
+  margin-top: 1.4px;
+  background: rgba(100, 116, 139, 0.4);
+}
+
+/* ---------- Stage 3: 2x5 Slanted Portrait Results + ONLY ONE Centered Blue Button ---------- */
+.gacha-stage-result {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.5px 0 2.5px;
+  background: linear-gradient(180deg, #dcf2ff 0%, #edf8ff 62%, #e2f4ff 100%);
+  overflow: hidden;
+}
+
+.gacha-res-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gacha-res-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, 15px);
+  grid-template-rows: repeat(2, 19px);
+  gap: 2.5px 5.5px;
+}
+
+.gacha-res-card {
+  position: relative;
+  width: 15px;
+  height: 19px;
+  display: flex;
+  flex-direction: column;
+  transform: skewX(-8deg);
+  backface-visibility: hidden;
+  background: #ffffff;
+  overflow: hidden;
+  animation: gachaResReveal 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--gi, 0) * 26ms) backwards;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.insp-gacha-box[data-phase="result"] .gacha-res-card:hover {
+  transform: skewX(-8deg) translateY(-1.2px) scale(1.12);
+  z-index: 3;
+}
+
+.gacha-res-card.is-r1 {
+  border: 1px solid rgba(147, 197, 253, 0.85);
+  box-shadow: 0 1px 2.5px rgba(30, 64, 175, 0.09);
+}
+
+.gacha-res-card.is-r2 {
+  border: 1px solid #facc15;
+  box-shadow: 0 0 4.5px rgba(250, 204, 21, 0.62);
+}
+
+.gacha-res-card.is-r3 {
+  border: 1px solid #d946ef;
+  box-shadow:
+    0 0 6px rgba(217, 70, 239, 0.62),
+    0 0 2px rgba(244, 114, 182, 0.52);
+}
+
+.gacha-res-card.is-r3::after {
+  content: "";
+  position: absolute;
+  inset: -4px -16px;
+  background: linear-gradient(112deg, transparent 34%, rgba(255, 255, 255, 0.85) 50%, transparent 66%);
+  transform: translateX(-115%);
+  animation: gachaPrismSweep 0.66s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gi, 0) * 26ms + 150ms) forwards;
+  pointer-events: none;
+}
+
+.gacha-res-art {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.gacha-res-card.is-r1 .gacha-res-art {
+  background: linear-gradient(180deg, #f5fbff 0%, #e4f4ff 100%);
+}
+
+.gacha-res-card.is-r2 .gacha-res-art {
+  background: linear-gradient(180deg, #fffef3 0%, #fef4cc 100%);
+}
+
+.gacha-res-card.is-r3 .gacha-res-art {
+  background: linear-gradient(155deg, #fdf4ff 0%, #f5d0fe 55%, #fbcfe8 100%);
+}
+
+.gacha-res-bust {
+  width: 12px;
+  height: 12.5px;
+  transform: skewX(8deg);
+  display: block;
+}
+
+.gacha-res-bar {
+  flex: 0 0 5px;
+  height: 5px;
+  background: #526478;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gacha-res-stars {
+  height: 4px;
+  width: auto;
+  max-width: 11.8px;
+  transform: skewX(8deg);
+  display: block;
+}
+
+.gacha-res-single-act {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.16s ease;
+}
+
+.insp-gacha-box[data-phase="reward"] .gacha-res-single-act {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Stage 4: Light Cool Translucent Reward Overlay + 6 Crisp Cards + 2 Centered Buttons ---------- */
+.gacha-reward-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5.5px 0 4px;
+  background: linear-gradient(180deg, rgba(44, 80, 122, 0.44) 0%, rgba(36, 68, 106, 0.54) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.insp-gacha-box[data-phase="reward"] .gacha-reward-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gacha-rew-band {
+  width: 100%;
+  padding: 3px 6px;
+  border-top: 1px solid rgba(206, 236, 255, 0.88);
+  border-bottom: 1px solid rgba(206, 236, 255, 0.88);
+  background: linear-gradient(180deg, rgba(48, 86, 132, 0.42) 0%, rgba(36, 70, 112, 0.52) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gacha-rew-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+}
+
+.gacha-rew-card {
+  width: 17px;
+  height: 24px;
+  background: #ffffff;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 1.2px 1.6px;
+  box-shadow: 0 1.5px 4px rgba(15, 36, 68, 0.18);
+  animation: gachaRewCardIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--ri, 0) * 26ms) backwards;
+}
+
+.gacha-rew-top {
+  width: 10px;
+  height: 1px;
+  background: rgba(120, 142, 168, 0.36);
+}
+
+.gacha-rew-hex {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+
+.gacha-rew-ticket {
+  width: 13.5px;
+  height: 11px;
+  display: block;
+}
+
+.gacha-rew-bar {
+  width: 12.5px;
+  height: 2.4px;
+  background: #516377;
+  border-radius: 0.8px;
+}
+
+.gacha-rew-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.gacha-act-btn {
+  width: 30px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  transform: skewX(-12deg);
+  backface-visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gacha-act-btn.is-sole {
+  width: 34px;
+}
+
+.gacha-act-btn:hover {
+  transform: skewX(-12deg) translateY(-0.7px) scale(1.06);
+}
+
+.gacha-act-btn:active {
+  transform: skewX(-12deg) scale(0.95);
+}
+
+.gacha-act-btn.is-ok {
+  background: linear-gradient(180deg, #82e4ff 0%, #52c9fb 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 1.5px 4px -1px rgba(14, 165, 233, 0.4);
+}
+
+.gacha-act-btn.is-repull {
+  background: linear-gradient(180deg, #fff67e 0%, #fde240 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 1.5px 4px -1px rgba(202, 138, 4, 0.4);
+}
+
+.gacha-act-btn svg {
+  width: 7.5px;
+  height: 7.5px;
+  transform: skewX(12deg);
+  display: block;
+}
+
+@keyframes gachaSlotIn {
+  from { opacity: 0; transform: translate3d(5px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes gachaFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gachaScreenFlash {
+  0% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+@keyframes gachaDiamondIn {
+  0% { opacity: 0; transform: rotate(45deg) scale(0.55); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); }
+}
+
+@keyframes gachaPaperSlide {
+  0% { opacity: 0; transform: translate3d(0, 9px, 0) scale(0.92); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes gachaPadPulse {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes gachaDossierDeal {
+  0% { opacity: 0; transform: translate3d(8px, -10px, 0) rotate(-18deg) scale(0.68); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-10deg) scale(1); }
+}
+
+@keyframes gachaResReveal {
+  0% { opacity: 0; transform: skewX(-8deg) translate3d(0, 5px, 0) scale(0.72); }
+  100% { opacity: 1; transform: skewX(-8deg) translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes gachaRewCardIn {
+  0% { opacity: 0; transform: translate3d(5px, 0, 0) scale(0.88); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes gachaPrismSweep {
+  0% { transform: translateX(-115%); }
+  100% { transform: translateX(130%); }
+}
+
+@media (max-width: 1024px) {
+  .insp-gacha-box {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insp-gacha-box,
+  .gacha-sign-diamond,
+  .gacha-sign-paper,
+  .gacha-sign-pad::before,
+  .gacha-dossier,
+  .gacha-res-card,
+  .gacha-res-card.is-r3::after,
+  .gacha-rew-card,
+  .gacha-flash-veil {
+    animation: none !important;
+  }
 }
 
 .mini-school-badge {
@@ -7250,6 +8041,7 @@ body:has(> .modal-overlay:not(.hidden)) .creator-vip-gold::after,
 body:has(> .modal-overlay:not(.hidden)) .creator-news-cta::before,
 body:has(> .modal-overlay:not(.hidden)) .creator-news-badge::after,
 body:has(> .modal-overlay:not(.hidden)) .thumb-img-wrap,
+body:has(> .modal-overlay:not(.hidden)) .gacha-sign-pad::before,
 body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   animation-play-state: paused !important;
 }
@@ -9125,6 +9917,519 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
 
   .changelog-entry-title {
     font-size: 0.8rem;
+  }
+}
+
+/* ==================== Permanent Dec 31 Birthday Changelog Entry ==================== */
+.changelog-entry.is-birthday {
+  margin: 8px 12px 6px;
+  padding: 25px 14px 14px;
+  border-bottom: 0;
+  isolation: isolate;
+  content-visibility: visible;
+  background: linear-gradient(135deg, #f9a8d4 0%, #fb7185 32%, #fbbf24 68%, #f472b6 100%);
+  clip-path: polygon(
+    7px 0,
+    calc(100% - 7px) 0,
+    100% 7px,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    7px 100%,
+    0 calc(100% - 7px),
+    0 7px
+  );
+}
+
+.changelog-entry.is-birthday::before {
+  content: "";
+  position: absolute;
+  inset: 1.4px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 56% 78% at 88% 44%, rgba(254, 240, 138, 0.36) 0%, rgba(254, 240, 138, 0) 70%),
+    radial-gradient(ellipse 46% 68% at 14% 90%, rgba(251, 207, 232, 0.3) 0%, rgba(251, 207, 232, 0) 72%),
+    linear-gradient(135deg, #fffdf9 0%, #fff7f3 56%, #fff1f5 100%);
+  clip-path: polygon(
+    6.2px 0,
+    calc(100% - 6.2px) 0,
+    100% 6.2px,
+    100% calc(100% - 6.2px),
+    calc(100% - 6.2px) 100%,
+    6.2px 100%,
+    0 calc(100% - 6.2px),
+    0 6.2px
+  );
+}
+
+.changelog-entry.is-birthday .changelog-date {
+  z-index: 2;
+  border-right: 0;
+}
+
+.changelog-entry.is-birthday .changelog-date::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  right: 0;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(244, 114, 182, 0.14) 0%, rgba(244, 114, 182, 0.42) 50%, rgba(251, 191, 36, 0.24) 100%);
+  pointer-events: none;
+}
+
+.changelog-entry.is-birthday .cd-md {
+  color: #e11d48;
+  letter-spacing: -0.025em;
+}
+
+.changelog-entry.is-birthday .cd-y {
+  color: #b45309;
+  opacity: 0.78;
+}
+
+.changelog-entry.is-birthday .changelog-body {
+  position: relative;
+  z-index: 2;
+  padding-right: 102px;
+}
+
+.changelog-entry.is-birthday .changelog-entry-title {
+  color: #6b1438;
+  letter-spacing: -0.01em;
+}
+
+.changelog-entry.is-birthday .changelog-latest-tag {
+  color: #b45309;
+  background: linear-gradient(180deg, #fffdf7 0%, #fff4e3 100%);
+  border-color: rgba(245, 158, 11, 0.46);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.changelog-entry.is-birthday .changelog-items {
+  color: #644c54;
+}
+
+.changelog-entry.is-birthday .changelog-items li::before {
+  background: #f5b951;
+}
+
+.changelog-entry.is-birthday .changelog-items li.is-bday-wish {
+  color: #9f1239;
+  font-weight: 700;
+}
+
+.changelog-entry.is-birthday .changelog-items li.is-bday-wish::before {
+  left: -1px;
+  top: 0.42em;
+  width: 8px;
+  height: 8px;
+  transform: none;
+  clip-path: polygon(50% 0%, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0% 50%, 36% 36%);
+  background: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);
+}
+
+/* Connected Left + Right Double-Swag Bunting Garland (clean static vector; gentle hover lift) */
+.cl-bday-garland {
+  position: absolute;
+  top: 1px;
+  left: 7px;
+  width: calc(100% - 14px);
+  height: 22px;
+  pointer-events: none;
+  z-index: 2;
+  transform-origin: 50% 0%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.changelog-entry.is-birthday:hover .cl-bday-garland {
+  transform: translate3d(0, 1px, 0) scaleY(1.04);
+}
+
+/* Scoped interactive confetti canvas (0x0 hidden when idle) */
+.cl-bday-confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+}
+
+/* Right-side interactive birthday stage */
+.cl-bday-stage {
+  position: absolute;
+  right: 10px;
+  bottom: 7px;
+  width: 96px;
+  height: 92px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cl-bday-spark {
+  position: absolute;
+  pointer-events: none;
+  animation: clBdaySparkle 3.2s ease-in-out infinite;
+}
+
+.cl-bday-spark.is-s1 {
+  width: 11px;
+  height: 11px;
+  left: 1px;
+  bottom: 24px;
+}
+
+.cl-bday-spark.is-s2 {
+  width: 9px;
+  height: 9px;
+  right: 25px;
+  top: 1px;
+  animation-delay: -1.6s;
+}
+
+/* Floating interactive balloons */
+.cl-bday-balloon-btn {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+  animation: clBdayBalloonFloat 3.6s ease-in-out infinite;
+}
+
+.cl-bday-balloon-btn.is-sky {
+  width: 22px;
+  height: 36px;
+  left: 4px;
+  top: 8px;
+  z-index: 2;
+}
+
+.cl-bday-balloon-btn.is-rose {
+  width: 20px;
+  height: 33px;
+  right: 0;
+  top: 4px;
+  z-index: 2;
+  animation-delay: -1.7s;
+}
+
+.cl-bday-balloon-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.cl-bday-balloon-btn:hover .cl-bday-balloon-svg {
+  transform: scale(1.12) translateY(-2px);
+}
+
+.cl-bday-pop-burst {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cl-bday-balloon-btn.is-popped {
+  animation-play-state: paused;
+  pointer-events: none;
+}
+
+.cl-bday-balloon-btn.is-popped .cl-bday-balloon-svg {
+  transform: scale(0.15);
+  opacity: 0;
+}
+
+.cl-bday-balloon-btn.is-popped .cl-bday-pop-burst {
+  animation: clBdayPopRing 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cl-bday-balloon-btn.is-respawning .cl-bday-balloon-svg {
+  animation: clBdayBalloonRespawn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Hero interactive birthday cake */
+.cl-bday-cake-btn {
+  position: absolute;
+  right: 11px;
+  bottom: 0;
+  width: 68px;
+  aspect-ratio: 84 / 82;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 3;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cl-bday-cake-btn:hover {
+  transform: translate3d(0, -2px, 0) scale(1.05);
+}
+
+.cl-bday-cake-btn:focus-visible,
+.cl-bday-balloon-btn:focus-visible {
+  outline: 1.5px solid #f43f5e;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.cl-bday-cake-btn.is-bounce {
+  animation: clBdayCakeBounce 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cl-bday-cake-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Separate GPU-composited flickering flame */
+.cl-bday-flame {
+  position: absolute;
+  left: 50%;
+  bottom: 76.5%;
+  width: 21%;
+  height: 28%;
+  margin-left: -10.5%;
+  pointer-events: none;
+  transform-origin: 50% 88%;
+  transition: transform 0.22s ease, opacity 0.2s ease;
+}
+
+.cl-bday-flame::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 224, 71, 0.62) 0%, rgba(251, 146, 60, 0.24) 48%, rgba(251, 146, 60, 0) 74%);
+  animation: clBdayHaloPulse 1.8s ease-in-out infinite;
+}
+
+.cl-bday-flame svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cl-bday-cake-btn.is-lit .cl-bday-flame {
+  opacity: 1;
+  animation: clBdayFlameFlicker 1.45s ease-in-out infinite;
+}
+
+.cl-bday-cake-btn.is-blown .cl-bday-flame {
+  opacity: 0;
+  transform: scale(0.1);
+  animation: none;
+}
+
+.cl-bday-cake-btn.is-blown .cl-bday-flame::before {
+  animation: none;
+}
+
+/* One-shot smoke curl on candle blow-out */
+.cl-bday-smoke {
+  position: absolute;
+  left: 50%;
+  bottom: 78%;
+  width: 26%;
+  height: 32%;
+  margin-left: -13%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cl-bday-smoke svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cl-bday-cake-btn.is-smoking .cl-bday-smoke {
+  animation: clBdaySmokeRise 1.1s ease-out forwards;
+}
+
+/* Brief wish whisper pill */
+.cl-bday-wish-pop {
+  position: absolute;
+  right: -2px;
+  bottom: 96%;
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #9f1239;
+  background: rgba(255, 251, 245, 0.96);
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  box-shadow: 0 3px 10px rgba(244, 63, 94, 0.14);
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.86);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.cl-bday-cake-btn.is-show-pop .cl-bday-wish-pop {
+  animation: clBdayWishPop 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes clBdayFlameFlicker {
+  0%, 100% { transform: scaleX(1) scaleY(1) rotate(-2deg); }
+  30% { transform: scaleX(0.93) scaleY(1.09) rotate(2.4deg); }
+  62% { transform: scaleX(1.05) scaleY(0.95) rotate(-1.5deg); }
+}
+
+@keyframes clBdayHaloPulse {
+  0%, 100% { opacity: 0.68; transform: scale(0.94); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes clBdayBalloonFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -3.5px, 0); }
+}
+
+@keyframes clBdaySparkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes clBdayCakeBounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.91, 1.08); }
+  65% { transform: scale(1.06, 0.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes clBdaySmokeRise {
+  0% { opacity: 0; transform: translate3d(0, 2px, 0) scale(0.65); }
+  22% { opacity: 0.88; transform: translate3d(-1px, -5px, 0) scale(0.95); }
+  100% { opacity: 0; transform: translate3d(3px, -18px, 0) scale(1.18); }
+}
+
+@keyframes clBdayWishPop {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.84); }
+  18% { opacity: 1; transform: translate3d(0, -3px, 0) scale(1); }
+  76% { opacity: 1; transform: translate3d(0, -8px, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.96); }
+}
+
+@keyframes clBdayPopRing {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.45); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4); }
+}
+
+@keyframes clBdayBalloonRespawn {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.5); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@media (max-width: 679px) {
+  .changelog-entry.is-birthday {
+    margin: 7px 9px 5px;
+    padding: 21px 10px 11px;
+  }
+
+  .cl-bday-garland {
+    left: 6px;
+    width: calc(100% - 12px);
+    height: 17px;
+  }
+
+  .changelog-entry.is-birthday .changelog-body {
+    padding-right: 0;
+  }
+
+  .changelog-entry.is-birthday .changelog-items {
+    padding-right: 78px;
+    min-height: 60px;
+  }
+
+  .cl-bday-stage {
+    width: 74px;
+    height: 70px;
+    right: 7px;
+    bottom: 6px;
+  }
+
+  .cl-bday-cake-btn {
+    width: 54px;
+    right: 7px;
+  }
+
+  .cl-bday-balloon-btn.is-sky {
+    width: 17px;
+    height: 28px;
+    left: 2px;
+    top: 4px;
+  }
+
+  .cl-bday-balloon-btn.is-rose {
+    width: 16px;
+    height: 26px;
+    right: -1px;
+    top: 2px;
+  }
+
+  .cl-bday-spark.is-s1 {
+    width: 9px;
+    height: 9px;
+    bottom: 18px;
+  }
+
+  .cl-bday-spark.is-s2 {
+    width: 7.5px;
+    height: 7.5px;
+    right: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .changelog-entry.is-birthday .changelog-items {
+    padding-right: 68px;
+  }
+
+  .cl-bday-stage {
+    width: 64px;
+    height: 62px;
+    right: 5px;
+    bottom: 5px;
+  }
+
+  .cl-bday-cake-btn {
+    width: 48px;
+    right: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-bday-flame,
+  .cl-bday-flame::before,
+  .cl-bday-balloon-btn,
+  .cl-bday-spark {
+    animation: none !important;
+  }
+
+  .cl-bday-garland,
+  .cl-bday-cake-btn,
+  .cl-bday-balloon-svg {
+    transition: none !important;
   }
 }
 
