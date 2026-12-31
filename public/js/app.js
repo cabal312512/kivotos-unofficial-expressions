@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261231-01";
+} from "./modules/i18n.js?v=20261231-02";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261231-01";
+} from "./modules/telemetry.js?v=20261231-02";
 
-const MODULE_VER = "20261231-01";
+const MODULE_VER = "20261231-02";
 
 (() => {
   "use strict";
@@ -186,6 +186,7 @@ const MODULE_VER = "20261231-01";
             gachaCtrl = m.createMiniGacha(els.inspGachaBox, {
               lang: state.lang || "en",
               getCelebrationMod: ensureCelebrationMod,
+              getActiveSpriteUrl: () => (els.stageImg && (els.stageImg.currentSrc || els.stageImg.getAttribute("src"))) || "",
             });
           }
           return gachaCtrl;
@@ -207,6 +208,7 @@ const MODULE_VER = "20261231-01";
       if (gachaVisible || !boxEl.hidden) {
         boxEl.hidden = true;
         gachaVisible = false;
+        if (gachaCtrl && typeof gachaCtrl.hidePreview === "function") gachaCtrl.hidePreview();
       }
       return;
     }
@@ -225,6 +227,8 @@ const MODULE_VER = "20261231-01";
       boxEl.hidden = !shouldShow;
       if (shouldShow) {
         ensureMiniGacha();
+      } else if (gachaCtrl && typeof gachaCtrl.hidePreview === "function") {
+        gachaCtrl.hidePreview();
       }
     }
   }

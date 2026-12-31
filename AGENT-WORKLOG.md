@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-01` / `app.js?v=20261231-01` + 圣诞 `christmas-loader.js?v=20261231-01` + 12.31 生日 `rm-birthday.js?v=20261231-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-02` / `app.js?v=20261231-02` + 圣诞 `christmas-loader.js?v=20261231-02` + 12.31 生日 `rm-birthday.js?v=20261231-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 13:02 · 批次 93：抽卡结果页 3★ 紫卡悬停精巧差分小图浮框 + 中间三联公告卡去斜线与绿卡动态右→左流光（手机绿卡保持原斜线，版本 `20261231-02`）
+- 完成了什么：① 为迷你 10 连结果页的 3★ 紫色卡片新增悬停精巧方框浮层（`.gacha-r3-popover`，`68×68px` 无文字，珠光紫粉细边 + 对角星芒 + 指向小尖角 + 一次性斜向扫光），实时复用 `#stage-img` 展示当前角色当前分组当前选中的表情差分（零额外请求），离焦/切态/滚动/缩放自动隐藏；② 清除中间三联卡中左蓝卡（`MEMO // 01`）、右蓝卡（`MEMO // 02`）与桌面端绿卡的全部背景斜线及斜线色块，桌面端绿卡改为右侧向左侧渐变变浅的柔和翠绿流光（`.creator-news-banner::after` 配合 `8.5s` 纯 GPU `transform`/`opacity` 涌动，弹窗打开与减弱动效自动暂停），同时手机端（`<=679px`）绿卡保持原有单斜线外观不变。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/gacha-mini.js,js/seasonal/rm-birthday.js}`、`scripts/{creator_x_banner,ui_sharp_panels}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **577 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-02`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 01:58 · 批次 92：12.31 永久生日纪念更新日志 + 桌面端迷你《蔚蓝档案》10 连模拟抽卡（版本 `20261231-01`）
 - 完成了什么：① 将 `2026-12-31` 更新日志独立爆改为永久生效的生日纪念卡片（`.changelog-entry.is-birthday`，6 语标题固定为「朽神老师生日快乐喵！🎉」、首条新增 6 语生日祝福且保留中文「朽神」）：顶部左右双弧衔接彩旗、玫瑰金渐变日期分隔线、可点击吹灭/重燃的矢量生日蛋糕（独立 GPU 摇曳烛火 + 青烟 + 许愿轻提示 + 卡片内礼花，复用 `celebration.js` 新增 `allowInModal`/`colors` 选项并在关窗自动释放）与可戳破后飘回的蓝/粉气球，关闭日志弹窗零渲染开销；② 新增桌面端懒加载迷你 10 连模拟抽卡模块 `public/js/modules/gacha-mini.js`（仅桌面 `>1024px` 且 `.inspector-head` 余宽充足时靠右浮现、「复制署名/张数」自动贴在其左侧，手机端零加载），采用与全站一致的清淡单层微圆角瓷白浮起卡片（`142×60px`），按官方标准概率（前 9 抽 3%/18.5%/78.5%，第 10 抽保底 3%/97%）完整还原 5 段流程：居中信封封面（无青辉石）→ 签字纸（随蓝/粉配色呼吸律动签字区 + 右上斜切跳过）→ 不可操作的 `2×5` 左倾竖向白纸档案自动过渡 → `2×5` 斜切竖卡结果页（深灰底栏金星 + 单枚蓝色斜切按钮）→ 轻透冷灰蓝奖励浮层（6 枚神名文字/招募券竖卡 + 底部居中蓝/黄双斜切按钮）。

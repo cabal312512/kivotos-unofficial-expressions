@@ -125,10 +125,14 @@ export function createMiniGacha(containerEl, opts = {}) {
 
   let lang = opts.lang || "en";
   const getCelebrationMod = typeof opts.getCelebrationMod === "function" ? opts.getCelebrationMod : null;
+  const getActiveSpriteUrl = typeof opts.getActiveSpriteUrl === "function" ? opts.getActiveSpriteUrl : null;
 
   let phase = "idle"; // idle | sign | dossiers | result | reward
   let timers = [];
   let pendingPull = null;
+  let hoverPopEl = null;
+  let hoverPopImg = null;
+  let activeHoverCard = null;
 
   // Signature pointer state
   let isDrawing = false;
@@ -305,10 +309,81 @@ export function createMiniGacha(containerEl, opts = {}) {
   }
 
   function setPhase(nextPhase) {
+    if (nextPhase !== "result") hideHoverPreview();
     phase = nextPhase;
     containerEl.dataset.phase = nextPhase;
     if (rewardOverlay) {
       rewardOverlay.setAttribute("aria-hidden", nextPhase === "reward" ? "false" : "true");
+    }
+  }
+
+  function ensureHoverPopover() {
+    if (hoverPopEl && hoverPopEl.isConnected) return hoverPopEl;
+    const pop = document.createElement("div");
+    pop.className = "gacha-r3-popover";
+    pop.hidden = true;
+    pop.setAttribute("aria-hidden", "true");
+    pop.innerHTML = `
+      <span class="gacha-r3-pop-frame">
+        <span class="gacha-r3-pop-win">
+          <img class="gacha-r3-pop-img" src="" alt="" decoding="async" draggable="false" />
+        </span>
+      </span>
+      <svg class="gacha-r3-pop-spark is-tr" viewBox="0 0 12 12" fill="none">
+        <path d="M6 0.6 L7.3 4.7 L11.4 6 L7.3 7.3 L6 11.4 L4.7 7.3 L0.6 6 L4.7 4.7 Z" fill="#d946ef"/>
+        <path d="M6 2.8 L6.7 5.3 L9.2 6 L6.7 6.7 L6 9.2 L5.3 6.7 L2.8 6 L5.3 5.3 Z" fill="#ffffff"/>
+      </svg>
+      <svg class="gacha-r3-pop-spark is-bl" viewBox="0 0 10 10" fill="none">
+        <path d="M5 0.8 L6 4 L9.2 5 L6 6 L5 9.2 L4 6 L0.8 5 L4 4 Z" fill="#38bdf8"/>
+      </svg>
+      <span class="gacha-r3-pop-caret"></span>
+    `;
+    document.body.appendChild(pop);
+    hoverPopEl = pop;
+    hoverPopImg = pop.querySelector(".gacha-r3-pop-img");
+    return pop;
+  }
+
+  function hideHoverPreview() {
+    activeHoverCard = null;
+    if (hoverPopEl) {
+      hoverPopEl.hidden = true;
+      hoverPopEl.classList.remove("is-open", "is-below");
+    }
+  }
+
+  function showHoverPreview(cardEl) {
+    if (phase !== "result" || !cardEl || !getActiveSpriteUrl) return;
+    const src = getActiveSpriteUrl();
+    if (!src) return;
+    const pop = ensureHoverPopover();
+    if (hoverPopImg && hoverPopImg.getAttribute("src") !== src) {
+      hoverPopImg.src = src;
+    }
+    const r = cardEl.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const popSize = 68;
+    const gap = 9;
+    const cx = r.left + r.width * 0.5;
+    const left = Math.max(8, Math.min(window.innerWidth - popSize - 8, Math.round(cx - popSize * 0.5)));
+    let top = Math.round(r.top - popSize - gap);
+    let below = false;
+    if (top < 8) {
+      top = Math.round(r.bottom + gap);
+      below = true;
+    }
+    const caretX = Math.max(12, Math.min(popSize - 12, Math.round(cx - left)));
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+    pop.style.setProperty("--caret-x", `${caretX}px`);
+    pop.classList.toggle("is-below", below);
+    const wasSame = activeHoverCard === cardEl && !pop.hidden;
+    activeHoverCard = cardEl;
+    pop.hidden = false;
+    if (!wasSame) {
+      pop.classList.remove("is-open");
+      void pop.offsetWidth;
+      pop.classList.add("is-open");
     }
   }
 
@@ -519,6 +594,32 @@ export function createMiniGacha(containerEl, opts = {}) {
     }
   });
 
+  resGrid.addEventListener("pointerover", (e) => {
+    if (phase !== "result" || e.pointerType === "touch") return;
+    const card = e.target && e.target.closest ? e.target.closest(".gacha-res-card.is-r3") : null;
+    if (card) {
+      showHoverPreview(card);
+    } else if (activeHoverCard) {
+      hideHoverPreview();
+    }
+  });
+
+  resGrid.addEventListener("pointerout", (e) => {
+    if (!activeHoverCard) return;
+    const nextCard = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(".gacha-res-card.is-r3") : null;
+    if (!nextCard || !resGrid.contains(nextCard)) {
+      hideHoverPreview();
+    }
+  });
+
+  containerEl.addEventListener("pointerleave", hideHoverPreview);
+
+  const onViewportChange = () => {
+    if (activeHoverCard) hideHoverPreview();
+  };
+  window.addEventListener("scroll", onViewportChange, { passive: true });
+  window.addEventListener("resize", onViewportChange, { passive: true });
+
   syncCoverText();
   setPhase("idle");
 
@@ -528,8 +629,13 @@ export function createMiniGacha(containerEl, opts = {}) {
       lang = nextLang;
       syncCoverText();
     },
+    hidePreview: hideHoverPreview,
     destroy() {
       clearTimers();
+      hideHoverPreview();
+      window.removeEventListener("scroll", onViewportChange);
+      window.removeEventListener("resize", onViewportChange);
+      if (hoverPopEl && hoverPopEl.parentNode) hoverPopEl.parentNode.removeChild(hoverPopEl);
     },
   };
 }
