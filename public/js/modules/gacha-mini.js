@@ -21,35 +21,65 @@ const COVER_COPY = {
 
 const PURPLE_CONFETTI = ["#e879f9", "#c084fc", "#f472b6", "#38bdf8", "#fde047", "#ffffff"];
 
-/* 12 handcrafted petite single-stroke signatures for viewBox="0 0 92 34" (centered, silky continuous paths) */
-export const AUTO_SIGNATURES = [
-  // 1. Elegant cursive "Sensei" flourish
-  "M14 25 C12 14, 24 6, 30 11 C34 14, 20 23, 28 24 C34 25, 39 14, 43 17 C46 19, 43 24, 49 23 C55 22, 59 13, 63 16 C66 18, 63 23, 70 21 C75 19, 79 14, 82 12",
-  // 2. Schale Halo gliding into ribbon flick
-  "M20 15.5 C20 9.5, 42 7.5, 48 13.5 C53 18.5, 32 23.5, 22 18.5 C15 14.5, 29 11.5, 44 17.5 C55 21.5, 61 27.5, 74 14.5",
-  // 3. Cute handwritten 5-point star + tail
-  "M25 25 Q29 16 34 7 Q37 16 41 25 Q31 18 21 13 Q33 12 45 13 Q37 18 32 24 C44 26, 61 23, 77 13",
-  // 4. Continuous petite heart + airy exit swoosh
-  "M16 21 C25 21, 33 18, 39 13 C43 7, 52 9, 50 16 C48 21, 42 25, 39 27 C36 25, 30 21, 29 16 C28 9, 36 7, 40 14 C46 21, 61 24, 77 14",
-  // 5. Playful cat-ear silhouette doodle
-  "M17 23 C22 19, 25 14, 28 9 C31 13, 34 15, 38 15 C42 15, 44 13, 47 9 C50 14, 52 21, 46 25 C39 28, 28 26, 34 22 C43 17, 59 24, 77 15",
-  // 6. Flowing twin-loop infinity ribbon
-  "M15 21 C21 8, 35 8, 43 17 C51 26, 65 26, 67 17 C69 8, 55 8, 47 17 C41 24, 30 26, 26 21 C23 17, 32 14, 48 18 C61 21, 71 19, 78 13",
-  // 7. Executive Schale approval check-slash + underline
-  "M17 15 C22 18, 27 23, 31 26 C38 17, 50 9, 64 7 C57 14, 48 21, 46 24 C54 22, 65 18, 77 16",
-  // 8. Calligraphic "S" monogram + confident underline
-  "M51 9 C43 6, 30 7, 28 12 C26 17, 47 16, 46 22 C45 27, 29 28, 22 23 C18 20, 26 17, 40 20 C54 23, 65 21, 73 15",
-  // 9. Rhythmic musical swirl autograph
-  "M20 25 C28 24, 32 18, 30 13 C28 8, 22 10, 23 15 C24 20, 34 22, 41 14 C47 7, 53 8, 51 15 C49 22, 44 26, 52 24 C61 22, 69 16, 77 12",
-  // 10. Airy paper-plane loop-de-loop trail
-  "M14 23 C24 22, 36 17, 41 11 C45 7, 38 6, 35 11 C32 16, 40 23, 52 20 C62 17, 70 12, 79 9",
-  // 11. Twin-crest cursive crown monogram
-  "M15 24 C19 15, 25 8, 29 10 C32 12, 31 22, 36 22 C41 22, 44 9, 49 10 C53 11, 51 22, 57 22 C63 22, 70 17, 78 13",
-  // 12. Delicate 3-petal clover loop + stem ribbon
-  "M18 22 C26 21, 34 18, 38 15 C34 9, 42 6, 44 12 C46 16, 40 16, 44 14 C51 10, 56 16, 49 19 C44 21, 41 17, 44 20 C48 25, 42 28, 38 24 C35 20, 44 19, 55 21 C65 23, 72 20, 79 14",
+/* 10 realistic artistic cursive fountain-pen signatures (viewBox="0 0 92 34"; multi-subpath for true pen lifts) */
+export const ARTISTIC_SIGNATURES = [
+  // 1. Sensei — classic slanted italic S + tight cursive body + executive underline & i-dot
+  "M25 6.5 C16 5.5, 12 10.5, 16 14.5 C21 18.5, 25 22, 19 26 C14 28.5, 9 25.5, 12 22 C16 18, 24 19, 28 16.5 C31 14.5, 28 13, 26 16.5 C24.5 19.5, 27 22, 31 20 C34 18.5, 35 15, 37 15.5 C38 16, 36.5 21, 38.5 21 C41 21, 43 15.5, 45 16 C46.5 16.5, 45 21, 48.5 20.5 C52 20, 54 15.5, 56 16.5 C57.5 17.5, 55.5 21, 59 20.5 C63 20, 66 15.5, 68 16.5 C69.5 17.5, 68 20.5, 73 19.5 C78 18.5, 82 15.5, 85 13 M23 27 C40 24.5, 59 23.5, 78 23.5 M68 12.2 L69.2 11.4",
+  // 2. Arona — soaring italic A with looped crossbar + airy cursive script + low accent sweep
+  "M11 26.5 C16 18.5, 21 10.5, 26 5.5 C27 11.5, 26.5 19, 26 25 C22 21, 14 18.5, 16 16.5 C19 14.5, 28 15, 35 16.5 C38 17, 39 14.5, 41 15.5 C42 16, 40.5 21.5, 43 21 C46 20.5, 49 16, 47 15.5 C45 15, 44 21, 48 21 C51 21, 53 16, 55 16 C56.5 16, 55.5 21, 58 21 C61 21, 63 16, 65.5 16.5 C67 17, 65 21.5, 68.5 21 C73 20.5, 78 16.5, 84 12 M34 26.5 C48 24.5, 63 24.5, 76 26",
+  // 3. Schale — aristocratic S + dual tall leaning ascender loops (h/l) + trailing slash
+  "M23 6.5 C15 6.5, 12 11, 16.5 15 C21 19, 23 23, 17 26 C12 28, 9 25, 12.5 22 C17 18.5, 23 19.5, 26 17 C29 14.5, 26.5 21.5, 30.5 21 C34 20.5, 38 10, 41 6 C43 4.5, 40 12, 36.5 21.5 C39 17.5, 42 16, 43.5 17.5 C44.5 18.5, 43 21.5, 46.5 21 C50 20.5, 52 16, 50.5 16 C48.5 16, 48 21.5, 52 21 C56 20.5, 60 9.5, 63 6 C65 4.5, 62 12, 58.5 21.5 C61 21.5, 65 18, 67.5 16 C69 14.5, 66 15, 65.5 18.5 C65 22, 73 21.5, 84 15.5 M27 27.5 C44 25.5, 61 25, 77 25.8",
+  // 4. Rin — chic editorial R monogram + brisk cursive ligatures + rising diagonal tail & dot
+  "M17 26 C20 18.5, 23 11.5, 26 6 C35 4.5, 41 8.5, 38 13.5 C35 17.5, 25 18.5, 21.5 17.5 C26 19.5, 31 23, 35 24.5 C39 22, 42 17, 44 16.5 C45 16.5, 43.5 21.5, 46.5 21 C49.5 20.5, 52 16, 54 16.5 C55.5 17, 54 21.5, 57 21 C60 20.5, 63 15.5, 65.5 16.5 C67 17, 65.5 21.5, 70 20.5 C75 19.5, 80 15, 85 10.5 M44.5 12.2 L45.7 11.5 M24 27.5 C42 26, 60 23.5, 78 20.5",
+  // 5. Kivotos — bold two-stroke italic K + fluid cursive + sweeping calligraphic t-crossbar
+  "M21 6 C18.5 13, 15.5 20, 13 26.5 M29 7 C24.5 11.5, 20 15.5, 16.5 18 C21 19.5, 25 22.5, 28.5 24 C32 22, 34 17, 36 17 C37 17, 36 21.5, 38.5 21 C41 20.5, 42.5 17, 44 17 C45 17, 45.5 21.5, 48 21 C50.5 20.5, 52.5 16.5, 51 16.5 C49.5 16.5, 49.5 21.5, 53 21 C57 20.5, 60 11, 62.5 6.5 C61 13, 58.5 20, 60 22 C62 23, 66 17.5, 68 17.5 C69.5 17.5, 68 21.5, 71.5 21 C75 20.5, 80 17, 84.5 14 M54 11.8 C62 10.8, 71 10.2, 79 10.2 M36.5 13.2 L37.7 12.6",
+  // 6. Hina — poised twin-pillar italic H + dramatic sweeping cross-bridge & delicate tail
+  "M20 6 C17.5 13, 14.5 20, 12 26 M32 6 C29.5 13, 26.5 20, 24 26 M11 17.5 C19 15.5, 28 14, 36 15.5 C39 16, 38 21, 41 20.5 C44 20, 46 16, 48 16.5 C49.5 17, 48 21, 51 20.5 C54 20, 56 16, 58.5 16.5 C60 17, 58.5 21.5, 62 21 C66 20.5, 69 16.5, 67.5 16.5 C65.5 16.5, 65 21.5, 69 21 C74 20.5, 79 16.5, 84 12.5 M40.5 12 L41.7 11.4",
+  // 7. Yuuka — crisp dipping Y with deep descender loop + rapid rhythmic cursive & tall k
+  "M14 9 C16 14, 18.5 17, 21.5 15.5 C24.5 14, 27 9.5, 29 6.5 C26 14, 22 22.5, 18 28.5 C14.5 29.5, 12 26.5, 16 23 C20 19.5, 27 18.5, 31 17 C32.5 16.5, 31 21.5, 34 21 C37 20.5, 38.5 16.5, 40 16.5 C41 16.5, 40 21.5, 43 21 C46 20.5, 48 16.5, 49.5 16.5 C50.5 16.5, 49.5 21.5, 53 21 C57 20.5, 60.5 9.5, 63 6 C64.5 5, 61.5 13, 58 21.5 C61 18.5, 64 16.5, 65.5 17.5 C64 19, 62.5 21, 66 21.5 C70 22, 73 17, 71.5 17 C70 17, 70 21.5, 74 21 C78 20.5, 82 18, 85 15.5 M29 27.5 C46 26, 63 25.5, 78 26.2",
+  // 8. Mika — romantic multi-crest calligraphic M + whisper-light ligatures + airy end curl
+  "M10 25 C13.5 17.5, 17 10, 20.5 8 C22 13, 20.5 20, 21.5 23.5 C24.5 17.5, 28 11, 31.5 9 C33 13.5, 32 20, 33.5 23.5 C36.5 18.5, 39.5 13, 42 13 C43.5 13, 42.5 23, 45.5 22.5 C48.5 22, 50.5 18, 52 18 C53 18, 52 23, 55 22.5 C58.5 22, 62 12, 64.5 8 C63 14, 60.5 21, 60 23.5 C63 20, 66 18.5, 67.5 20 C69 21.5, 68 23, 71.5 22.5 C76 22, 82 17.5, 84 13 C85 10.5, 81 10, 79 13 C77.5 15.5, 80.5 18, 84 17.5 M52.5 14 L53.7 13.4 M26 28 C44 26.2, 62 25.8, 76 26.5",
+  // 9. Plana — sculpted minimalist P + tall l loop + continuous reverse-sweeping baseline flourish
+  "M16.5 26 C19 18.5, 22 11.5, 25 6 C34.5 4.5, 40.5 8.5, 37.5 14 C34.5 18, 25 18.5, 21.5 17.5 C26.5 20, 32 21.5, 36.5 19.5 C40.5 16.5, 43.8 9.5, 46 6 C47.5 4.5, 44.5 13, 41.5 21.5 C44.5 21.5, 48.5 16.5, 50.5 16.5 C52 16.5, 50 21.5, 53.5 21 C57 20.5, 59 16, 61 16.5 C62.5 17, 61 21.5, 64.5 21 C68 20.5, 71 16.5, 72.5 16.5 C74 16.5, 72.5 21.5, 76.5 20.5 C82 19, 85 22, 81 25 C73 28.5, 46 28.5, 24 27.5",
+  // 10. Brush — East Asian cursive-calligraphy inspired expressive illustrator autograph
+  "M14 11.5 C21 10, 29 8.8, 36 8.5 C29 14, 22 19, 17 23 C25 19, 34 14.5, 42 10.5 C39 16.5, 36 22.5, 34 27 C39 22, 46 15, 51 12.5 C53 11.5, 50 21, 53 21.5 C56.5 22, 60 14, 62.5 14.5 C64 15, 62.5 21, 66 20.5 C71 19.5, 78 16, 85 11.5 M45 27 C57 25.5, 70 24.5, 81 25.2",
 ];
 
+/* 10 exquisite minimalist line-art doodles (viewBox="0 0 92 34"; clean multi-stroke sketching) */
+export const DOODLE_SIGNATURES = [
+  // 11. Schale Halo Emblem — tilted elliptical halo + crisp inner circle + precision crosshairs
+  "M34 8.2 C34 5.2, 58 4.2, 58 7.6 C58 10.6, 34 11.6, 34 8.2 M46 12.5 C51.2 12.5, 55.2 16.3, 55.2 21.2 C55.2 26.1, 51.2 29.8, 46 29.8 C40.8 29.8, 36.8 26.1, 36.8 21.2 C36.8 16.3, 40.8 12.5, 46 12.5 M46 9.5 L46 31 M31.5 21.2 L60.5 21.2",
+  // 12. Smiling Kitty Face — pointed ears + happy ^ ^ eyes + ω mouth + clean cheek whiskers
+  "M32 14.5 L34.5 6.5 L41 11.5 C44 10.8, 48 10.8, 51 11.5 L57.5 6.5 L60 14.5 C62 18, 61.5 24, 57 27 C52 29.8, 40 29.8, 35 27 C30.5 24, 30 18, 32 14.5 M38.5 19.5 Q40.5 17 42.5 19.5 M49.5 19.5 Q51.5 17 53.5 19.5 M43.2 22.8 Q44.6 24.8 46 22.8 Q47.4 24.8 48.8 22.8 M24 18 L30.2 19.5 M24.2 24.5 L30.4 23 M61.8 19.5 L68 18 M61.6 23 L67.8 24.5",
+  // 13. Arona Ribbon Bow — symmetrical puffy ribbon loops + knot + flowing tails + side sparkles
+  "M44 14.5 C38 8, 25 8.5, 25 16 C25 22.5, 37 22, 44 17.5 M48 14.5 C54 8, 67 8.5, 67 16 C67 22.5, 55 22, 48 17.5 M43.5 14.2 C45 12.8, 47 12.8, 48.5 14.2 C49.5 15.8, 49.5 17, 48.5 18.2 C47 19.2, 45 19.2, 43.5 18.2 C42.5 17, 42.5 15.8, 43.5 14.2 M44 18.5 C40 23, 36.5 26.5, 33 28.5 M48 18.5 C52 23, 55.5 26.5, 59 28.5 M18 8.5 L18 13.5 M15.5 11 L20.5 11 M74 8.5 L74 13.5 M71.5 11 L76.5 11",
+  // 14. Chubby Little Bird — upturned tail + plump body + tiny beak + head tufts + tucked wing & feet
+  "M34 21.5 L27 18.5 L32 24.5 C36 28.5, 48 29, 55 26 C60.5 23.5, 62 17, 58.5 12 C55 7.5, 46 6.5, 40 9.5 C34.5 12, 33 17, 34 21.5 M60 15.5 L66 17 L60 19 M47 7.4 Q48.5 4 51 6.8 M49.5 7.6 Q52 4.8 53.2 7.8 M41 19 C43.5 23, 50.5 22.5, 52.5 18.5 M53.5 13.5 L54.6 13.5 M43 28.2 L42 31 M50 28 L51 31",
+  // 15. Crescent Moon & 4-Point Star — slender crescent cradling a crisp star + twinkling stardust
+  "M44 6.5 C34 7.5, 29 14.5, 31 21.5 C33 28, 41 30.5, 48.5 27.5 C42 27.8, 37.2 23.8, 37 18 C36.8 12.2, 40.5 8.2, 44 6.5 M55 10 L56.6 14.6 L61.2 16.2 L56.6 17.8 L55 22.4 L53.4 17.8 L48.8 16.2 L53.4 14.6 Z M64 10 L65.2 10 M24 12 L25.2 12 M62 24.5 L63.2 24.5",
+  // 16. Long-Eared Bunny — expressive tall ears + round cheeks + cute eyes, smile & fluffy tail puff
+  "M38.5 15.5 C36 9.5, 36.5 5, 39.5 5.5 C42 6, 42.5 10.5, 42.5 14.5 C45 14, 47 14, 49.5 14.5 C49.5 10.5, 50 6, 52.5 5.5 C55.5 5, 56 9.5, 53.5 15.5 C58 17.5, 59.5 23.5, 55.5 27 C51 30, 41 30, 36.5 27 C32.5 23.5, 34 17.5, 38.5 15.5 M41.5 20.5 L42.5 20.5 M49.5 20.5 L50.5 20.5 M44.5 23.5 Q46 25 47.5 23.5 M60.5 25 C62.8 24.5, 63 27.5, 60.5 27.5",
+  // 17. 5-Petal Sakura Blossom — exact 72° symmetrical notched petals + center dot + drifting petal
+  "M45.1 14.6 C42.4 11.3, 41.7 6.9, 44.4 6.2 L46.0 8.4 L47.6 6.2 C50.3 6.9, 49.6 11.3, 46.9 14.6 M48.4 15.7 C50.8 12.1, 54.7 10.2, 56.2 12.5 L54.7 14.7 L57.2 15.5 C57.4 18.3, 53.0 19.0, 49.0 17.5 M48.4 19.3 C52.6 20.4, 55.7 23.5, 53.9 25.7 L51.3 24.9 L51.4 27.6 C48.8 28.6, 46.8 24.7, 46.9 20.4 M45.1 20.4 C45.2 24.7, 43.2 28.6, 40.6 27.6 L40.7 24.9 L38.1 25.7 C36.3 23.5, 39.4 20.4, 43.6 19.3 M43.0 17.5 C39.0 19.0, 34.6 18.3, 34.8 15.5 L37.3 14.7 L35.8 12.5 C37.3 10.2, 41.2 12.1, 43.6 15.7 M45.4 17.5 L46.6 17.5 M64.5 11.5 C66.8 9.2, 69.5 10.2, 68.2 12.8 C67 14.5, 64.5 13.5, 64.5 11.5",
+  // 18. Origami Paper Plane — looping flight trail flowing into a razor-crisp folded paper plane
+  "M14 25 C22 25.5, 31 23, 35 18 C38.5 13.5, 33 10.5, 30.5 14.5 C28.5 18, 34 22.5, 43 20.5 C47.5 19.5, 51.5 17.5, 54.5 16 M55 15.5 L77 8.5 L68 24 L61.5 18.5 L55 15.5 M77 8.5 L61.5 18.5 L62 24 L65.5 21.5",
+  // 19. Steaming Cafe Teacup — rounded cup + C-handle + saucer line + twin wavy rising steam wisps
+  "M34 16 L56 16 C56 23, 52.5 27.5, 45 27.5 C37.5 27.5, 34 23, 34 16 M56 18 C61.2 17.5, 61.5 24, 55.2 24 M29.5 29 L60.5 29 M40.5 13 C38 11, 43 9, 40.5 6.5 M49.5 13 C47 11, 52 9, 49.5 6.5",
+  // 20. Mini Royal Crown & Sparkles — symmetrical 3-peak crown + curved band + jewel tips + side stars
+  "M32 25.5 L30 12.5 L39 18.5 L46 8.5 L53 18.5 L62 12.5 L60 25.5 C52 27.5, 40 27.5, 32 25.5 M33 22.5 C41 24, 51 24, 59 22.5 M46 5.5 L46.1 5.5 M29.5 9.5 L29.6 9.5 M62.5 9.5 L62.6 9.5 M20.5 14.5 L20.5 19.5 M18 17 L23 17 M71.5 14.5 L71.5 19.5 M69 17 L74 17",
+];
+
+export const AUTO_SIGNATURES = [...ARTISTIC_SIGNATURES, ...DOODLE_SIGNATURES];
+
 /* GACHA_PURE_START */
+export function splitSignatureSubpaths(d) {
+  return String(d || "")
+    .trim()
+    .split(/(?=[Mm])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 export function pickRandomSignature(lastIdx = -1, rng = Math.random) {
   const n = AUTO_SIGNATURES.length;
   if (n <= 1) return { idx: 0, d: AUTO_SIGNATURES[0] || "" };
@@ -270,8 +300,8 @@ export function createMiniGacha(containerEl, opts = {}) {
         </svg>
         <div class="gacha-sign-pad">
           <svg class="gacha-sign-svg" viewBox="0 0 92 34" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path class="gacha-sign-glow" d="" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
-            <path class="gacha-sign-ink" d="" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="gacha-sign-glow-layer"></g>
+            <g class="gacha-sign-ink-layer"></g>
           </svg>
           <svg class="gacha-sign-star" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M6 0.8 L7.1 4.9 L11.2 6 L7.1 7.1 L6 11.2 L4.9 7.1 L0.8 6 L4.9 4.9 Z" fill="#fef08a"/>
@@ -322,11 +352,22 @@ export function createMiniGacha(containerEl, opts = {}) {
         </button>
       </div>
 
-      <!-- Stage 4: Light Cool Translucent Reward Overlay + Golden Dots + 6 Portrait Cards + 2 Centered Buttons -->
+      <!-- Stage 4: Light Cool Translucent Reward Overlay + Crisp Golden Dots + 6 Portrait Cards + 2 Centered Buttons -->
       <div class="gacha-reward-overlay" aria-hidden="true">
-        <div class="gacha-rew-dots" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i class="is-bang"></i>
-        </div>
+        <svg class="gacha-rew-dots" width="26" height="6" viewBox="0 0 26 6" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="gachaRewGold" x1="0" y1="1.5" x2="0" y2="4.6" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fffbd0"/>
+              <stop offset="52%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#f59e0b"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="13" cy="3" rx="12" ry="2.6" fill="#fde047" opacity="0.22"/>
+          <circle cx="4" cy="3" r="1.45" fill="url(#gachaRewGold)"/>
+          <circle cx="10" cy="3" r="1.45" fill="url(#gachaRewGold)"/>
+          <circle cx="16" cy="3" r="1.45" fill="url(#gachaRewGold)"/>
+          <circle cx="22" cy="3" r="1.45" fill="url(#gachaRewGold)"/>
+        </svg>
         <div class="gacha-rew-band">
           <div class="gacha-rew-strip"></div>
         </div>
@@ -355,8 +396,11 @@ export function createMiniGacha(containerEl, opts = {}) {
   const signPaper = containerEl.querySelector(".gacha-sign-paper");
   const signPad = containerEl.querySelector(".gacha-sign-pad");
   const signSvg = containerEl.querySelector(".gacha-sign-svg");
-  const signInkPath = containerEl.querySelector(".gacha-sign-ink");
-  const signGlowPath = containerEl.querySelector(".gacha-sign-glow");
+  const signGlowLayer = containerEl.querySelector(".gacha-sign-glow-layer");
+  const signInkLayer = containerEl.querySelector(".gacha-sign-ink-layer");
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  let manualGlowPath = null;
+  let manualInkPath = null;
   const dosGrid = containerEl.querySelector(".gacha-dos-grid");
   const resGrid = containerEl.querySelector(".gacha-res-grid");
   const rewardOverlay = containerEl.querySelector(".gacha-reward-overlay");
@@ -454,6 +498,16 @@ export function createMiniGacha(containerEl, opts = {}) {
     flashVeil.classList.add(isPink ? "is-flash-pink" : "is-flash-blue");
   }
 
+  function createSignPathEl(cls, strokeWidth, opacity) {
+    const p = document.createElementNS(SVG_NS, "path");
+    p.setAttribute("class", cls);
+    p.setAttribute("stroke-width", strokeWidth);
+    p.setAttribute("stroke-linecap", "round");
+    p.setAttribute("stroke-linejoin", "round");
+    if (opacity !== undefined) p.setAttribute("opacity", opacity);
+    return p;
+  }
+
   function resetSignCanvas() {
     isDrawing = false;
     activePointerId = null;
@@ -461,13 +515,12 @@ export function createMiniGacha(containerEl, opts = {}) {
     strokeDist = 0;
     signCommitted = false;
     signStage.classList.remove("is-signing", "is-auto-signed");
-    if (signSvg) signSvg.style.removeProperty("--sig-dur");
-    signInkPath.setAttribute("d", "");
-    signGlowPath.setAttribute("d", "");
-    signInkPath.style.strokeDasharray = "";
-    signInkPath.style.strokeDashoffset = "";
-    signGlowPath.style.strokeDasharray = "";
-    signGlowPath.style.strokeDashoffset = "";
+    if (signGlowLayer) signGlowLayer.textContent = "";
+    if (signInkLayer) signInkLayer.textContent = "";
+    manualGlowPath = createSignPathEl("gacha-sign-glow", "3.9", "0.34");
+    manualInkPath = createSignPathEl("gacha-sign-ink", "1.75");
+    if (signGlowLayer) signGlowLayer.appendChild(manualGlowPath);
+    if (signInkLayer) signInkLayer.appendChild(manualInkPath);
   }
 
   function firePurpleBurst() {
@@ -553,24 +606,69 @@ export function createMiniGacha(containerEl, opts = {}) {
     signCommitted = true;
     const { idx, d } = pickRandomSignature(lastAutoSigIdx);
     lastAutoSigIdx = idx;
-    signInkPath.setAttribute("d", d);
-    signGlowPath.setAttribute("d", d);
-    const len = typeof signInkPath.getTotalLength === "function" ? Math.ceil(signInkPath.getTotalLength()) + 2 : 140;
+    const subpaths = splitSignatureSubpaths(d);
+    if (signGlowLayer) signGlowLayer.textContent = "";
+    if (signInkLayer) signInkLayer.textContent = "";
+    manualGlowPath = null;
+    manualInkPath = null;
+
+    const pairs = [];
+    let sumLen = 0;
+    for (let i = 0; i < subpaths.length; i++) {
+      const glowEl = createSignPathEl("gacha-sign-glow", "3.9", "0.34");
+      const inkEl = createSignPathEl("gacha-sign-ink", "1.75");
+      glowEl.setAttribute("d", subpaths[i]);
+      inkEl.setAttribute("d", subpaths[i]);
+      if (signGlowLayer) signGlowLayer.appendChild(glowEl);
+      if (signInkLayer) signInkLayer.appendChild(inkEl);
+      const rawLen = typeof inkEl.getTotalLength === "function" ? inkEl.getTotalLength() : 40;
+      const len = Math.max(1, rawLen);
+      sumLen += len;
+      pairs.push({ glowEl, inkEl, len });
+    }
+
     const reduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const durMs = reduced ? 120 : Math.round(Math.max(360, Math.min(520, len * 3.1)));
-    if (signSvg) signSvg.style.setProperty("--sig-dur", `${durMs}ms`);
-    signInkPath.style.strokeDasharray = String(len);
-    signInkPath.style.strokeDashoffset = String(len);
-    signGlowPath.style.strokeDasharray = String(len);
-    signGlowPath.style.strokeDashoffset = String(len);
+    if (reduced) {
+      signStage.classList.add("is-signing");
+      later(() => {
+        if (phase === "sign") enterDossiers();
+      }, 220);
+      return;
+    }
+
+    // Sequentially animate every subpath like a real pen sketching & lifting cleanly between strokes
+    const totalDrawMs = Math.round(Math.max(420, Math.min(580, sumLen * 2.55)));
+    const liftGap = pairs.length > 1 ? Math.min(18, Math.floor(72 / (pairs.length - 1))) : 0;
+    let cursorMs = 0;
+
+    for (let i = 0; i < pairs.length; i++) {
+      const { glowEl, inkEl, len } = pairs[i];
+      const dashLen = Math.ceil(len) + 4;
+      const dashVal = `${dashLen} ${dashLen}`;
+      const segDur = Math.max(26, Math.round((len / Math.max(1, sumLen)) * totalDrawMs));
+      const delayStr = `${cursorMs}ms`;
+      const durStr = `${segDur}ms`;
+      cursorMs += segDur + (i < pairs.length - 1 ? liftGap : 0);
+
+      for (const el of [glowEl, inkEl]) {
+        el.style.strokeDasharray = dashVal;
+        el.style.strokeDashoffset = String(dashLen);
+        el.style.setProperty("--seg-dur", durStr);
+        el.style.setProperty("--seg-delay", delayStr);
+      }
+    }
+
     signStage.classList.add("is-signing");
-    void signInkPath.getBoundingClientRect();
+    if (signSvg) void signSvg.getBoundingClientRect();
     signStage.classList.add("is-auto-signed");
-    signInkPath.style.strokeDashoffset = "0";
-    signGlowPath.style.strokeDashoffset = "0";
+    for (let i = 0; i < pairs.length; i++) {
+      pairs[i].glowEl.style.strokeDashoffset = "0";
+      pairs[i].inkEl.style.strokeDashoffset = "0";
+    }
+
     later(() => {
       if (phase === "sign") enterDossiers();
-    }, durMs + (reduced ? 60 : 140));
+    }, cursorMs + 160);
   }
 
   function toSvgPoint(clientX, clientY) {
@@ -581,13 +679,13 @@ export function createMiniGacha(containerEl, opts = {}) {
   }
 
   function updateManualPath() {
-    if (!strokePts.length) return;
+    if (!strokePts.length || !manualInkPath || !manualGlowPath) return;
     let d = `M${strokePts[0][0]} ${strokePts[0][1]}`;
     for (let i = 1; i < strokePts.length; i++) {
       d += ` L${strokePts[i][0]} ${strokePts[i][1]}`;
     }
-    signInkPath.setAttribute("d", d);
-    signGlowPath.setAttribute("d", d);
+    manualInkPath.setAttribute("d", d);
+    manualGlowPath.setAttribute("d", d);
   }
 
   // Event bindings

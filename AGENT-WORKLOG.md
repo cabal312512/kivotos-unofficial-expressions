@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-07` / `app.js?v=20261231-07` + 圣诞 `christmas-loader.js?v=20261231-07` + 12.31 生日 `rm-birthday.js?v=20261231-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-08` / `app.js?v=20261231-08` + 圣诞 `christmas-loader.js?v=20261231-08` + 12.31 生日 `rm-birthday.js?v=20261231-08`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 23:59 · 批次 99：迷你抽卡 10 款仿真艺术连笔签名 + 10 款精致简笔画逐笔丝滑落笔 + 奖励页顶部金点精修（版本 `20261231-08`）
+- 完成了什么：① 重写 `public/js/modules/gacha-mini.js` 点击自动签名库为 20 款高水准矢量路径——10 款仿真艺术连笔钢笔签名（`ARTISTIC_SIGNATURES`：`Sensei`/`Arona`/`Schale`/`Rin`/`Kivotos`/`Hina`/`Yuuka`/`Mika`/`Plana`/行草风，具备斜体大写起笔、紧致连笔小字与抬笔下划线/点缀）+ 10 款精致简笔画（`DOODLE_SIGNATURES`：沙勒光环、笑眼小猫、蝴蝶结、翘尾小胖鸟、弯月星芒、长耳小兔、72° 对称五瓣樱花、折纸飞机航迹、热气咖啡杯、三峰迷你皇冠）；② 新增 `splitSignatureSubpaths()` 将多笔画拆分为按长度比例接续的纯 CSS `stroke-dashoffset` 过渡（零 JS `rAF` 循环、收细至 `1.75`/`3.9` 钢笔细锋），呈现真实的抬笔—换笔—依次落笔手感；③ 将奖励页顶部因斜切子像素变形的 `<i>` 方块替换为整数像素对齐的 `26×6` 矢量 4 枚匀称柔辉金点（`.gacha-rew-dots` SVG），消除锯齿与大小不一问题。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/gacha-mini.js,js/seasonal/rm-birthday.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **580 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-08`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 23:45 · 批次 98：迷你抽卡点击自动签名升级为 12 款精致随机花体/图案签名与丝滑运笔动效（版本 `20261231-07`）
 - 完成了什么：替换 `public/js/modules/gacha-mini.js` 原单调波浪线默认签名，新增 12 款手绘精调单笔矢量签名（`AUTO_SIGNATURES`：花体连笔、沙勒光环飘带、五角星尾迹、连笔爱心、猫耳涂鸦、无穷飘带、高管对勾、花体 S、音符旋涡、纸飞机回环、双峰皇冠、三叶草花环），通过 `pickRandomSignature()` 均匀随机抽取且连续两次不重复；收细笔触（`1.95` 主笔 + `4.4` 柔辉），按真实路径长度自适应平滑运笔时长（`360–520ms` 配合 `cubic-bezier(0.32, 0.04, 0.24, 1)` 与 `140ms` 落笔微停，减弱动态下优雅降速），补充 `scripts/ui_sharp_panels.test.js` 240 次随机不重复与全覆盖运行时单测。
