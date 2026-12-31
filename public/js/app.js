@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261231-03";
+} from "./modules/i18n.js?v=20261231-04";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261231-03";
+} from "./modules/telemetry.js?v=20261231-04";
 
-const MODULE_VER = "20261231-03";
+const MODULE_VER = "20261231-04";
 
 (() => {
   "use strict";
@@ -390,13 +390,19 @@ const MODULE_VER = "20261231-03";
   }
 
   function celebrateDownload() {
+    const run = (m) => {
+      if (!m) return;
+      try {
+        m.celebrateDownload(audioCtx);
+      } catch {
+        // Non-critical celebration VFX/SFX must never fail a completed download
+      }
+    };
     if (celebrationModCache) {
-      celebrationModCache.celebrateDownload(audioCtx);
+      run(celebrationModCache);
       return;
     }
-    ensureCelebrationMod().then((m) => {
-      if (m) m.celebrateDownload(audioCtx);
-    });
+    ensureCelebrationMod().then(run).catch(() => {});
   }
 
   /* ==================== Localization & Data Helpers ==================== */

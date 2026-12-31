@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-03` / `app.js?v=20261231-03` + 圣诞 `christmas-loader.js?v=20261231-03` + 12.31 生日 `rm-birthday.js?v=20261231-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-04` / `app.js?v=20261231-04` + 圣诞 `christmas-loader.js?v=20261231-04` + 12.31 生日 `rm-birthday.js?v=20261231-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 15:03 · 批次 95：修复下载成功后礼花消失并误报 `opts is not defined` 回归缺陷（版本 `20261231-04`）
+- 完成了什么：① 修复批次 92 全局替换误改 `public/js/modules/celebration.js` 中全屏下载礼花 `launchConfetti()` 引用未定义 `opts.colors` 的回归缺陷，还原为 `CONFETTI_COLORS` 并补齐 `if (!ctx) return;` 与 `launchCardConfetti()` 的 `opts = opts || {}` 兜底；② 在 `public/js/app.js` 中为 `celebrateDownload()` 包裹 `try/catch` 与 `.catch(() => {})` 异常隔离，杜绝装饰特效异常向上抛出误报已完成下载失败；③ 在 `scripts/ui_sharp_panels.test.js` 增加端到端 `celebrateDownload` / `launchConfetti` / `launchCardConfetti` 多帧运行时单测，并同步校验全站 111 个 `els` 绑定、109 个 i18n 键与全部 JS 模块语法。
+- 关键文件：`public/{index.html,js/app.js,js/modules/celebration.js,js/seasonal/rm-birthday.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：全部 JS `node --check` 通过、`npm test` 9/9 套件 **579 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-04`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 13:21 · 批次 94：绿卡双端统一去斜线 + 偏下左延嫩绿流光 + 修复流光盖住对话框层叠问题（版本 `20261231-03`）
 - 完成了什么：① 移除手机端（`<=679px`）`.creator-news-banner` 的单斜线背景与隐藏 `::after` 覆写，使桌面与手机双端统一采用无斜线缓动流光背景；② 调整 `.creator-news-banner` 底色与 `::after` 流光为更清亮新鲜的嫩绿色调（`#4ade80`/`#86efac`/`#bbf7d0` 系），并通过底右宽幅椭圆柔光让绿色在卡片偏下方自然向左多延伸；③ 修复 `display: contents` 使 `.creator-news-body`/`.creator-news-actions` 原 `z-index: 1` 失效导致 `::after` 盖在纯白对话框上的层叠缺陷：为 `.creator-news-banner` 增加 `isolation: isolate`、将 `::after` 压至最底层 `z-index: -1`，并为 `.creator-news-head`/`.creator-news-bubble`/`.creator-news-handle` 直接补齐 `position: relative; z-index: 1`。

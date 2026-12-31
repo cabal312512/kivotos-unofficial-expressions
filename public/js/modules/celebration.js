@@ -92,6 +92,7 @@ export function launchConfetti() {
 
   canvas.style.display = "block";
   const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   // Cap DPR cleanly on mobile (1x) and desktop (1.5x) to slash full-screen pixel fill cost
@@ -106,7 +107,7 @@ export function launchConfetti() {
     ctx.clearRect(0, 0, targetW, targetH);
   }
 
-  const colors = Array.isArray(opts.colors) && opts.colors.length ? opts.colors : CONFETTI_COLORS;
+  const colors = CONFETTI_COLORS;
   const buckets = colors.map(() => []);
   const total = vw < 640 ? 36 : vw <= 1024 ? 50 : 88;
   const fadeLine = vh * 0.88;
@@ -248,6 +249,7 @@ export function launchConfetti() {
 
 export function launchCardConfetti(canvas, originX, originY, opts = {}) {
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  opts = opts || {};
 
   const prevRaf = cardConfettiRafs.get(canvas);
   if (prevRaf) {
