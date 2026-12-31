@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-05` / `app.js?v=20261231-05` + 圣诞 `christmas-loader.js?v=20261231-05` + 12.31 生日 `rm-birthday.js?v=20261231-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-06` / `app.js?v=20261231-06` + 圣诞 `christmas-loader.js?v=20261231-06` + 12.31 生日 `rm-birthday.js?v=20261231-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 22:01 · 批次 97：检查器「复制署名/张数」去框靠上微沉为无框可点链接 + 彻底移除顶栏「拓展差分档案馆」副标胶囊（版本 `20261231-06`）
+- 完成了什么：① 去除 `.insp-head-aside` 内「复制署名」与「张数」两处外框/底色/阴影，改为靠上自然对齐左侧学生信息卡内部文字高度（桌面 `padding-top: 7px` / 手机 `6px` / 极窄屏 `5px`）；「复制署名」采用无框天蓝可点链接 + 青蓝图标 + 细虚线下划线（悬停实线右→左滑入、点击翠绿 `.is-copied` 反馈与不可见热区扩展），下方张数改为克制浅灰蓝纯文字；② 彻底移除顶部导航栏 `.brand-pill`（「拓展差分档案馆」/ `EXPRESSION ARCHIVE`）的 HTML、桌面与平板 CSS 规则及 6 语 `brandTag` i18n 键值。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/i18n.js,js/seasonal/rm-birthday.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **579 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-06`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 21:44 · 批次 96：迷你抽卡奖励页补回精简黄点标题与原图居中下沉比例 + 全 5 阶段背景精修（版本 `20261231-05`）
 - 完成了什么：① 迷你 10 连抽卡 Stage 4 奖励浮层顶部居中补回精简斜切金黄点阵（`.gacha-rew-dots`，4 枚小圆角金点 + 1 枚感叹微柱呼应「報酬獲得！」），并将中间 6 卡奖励带（`.gacha-rew-band`）微幅下沉至贴合原图比例（顶部标题区 ~23% / 中部卡片带 ~50% / 底部双按钮 ~27%）；② 打磨全部 5 个阶段的背景质感（零 `backdrop-filter`/零新增循环动画）：封面新增淡天蓝晶面斜切与极细光环弧、签字屏蓝/粉双态补足纸背柔光与多层次斜光线/星尘菱形、档案屏强化亮白斜光与四角青粉双轨速度线、结果页细化多面晶体三角光影、奖励浮层优化柔冷光晕与发光蓝白带缘。

@@ -533,22 +533,6 @@ body {
   filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
 }
 
-.brand-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3.5px 10px;
-  border-radius: 7px;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--azure-deep);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(226, 242, 255, 0.92) 100%);
-  border: 1px solid rgba(18, 138, 250, 0.22);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 2px 6px rgba(18, 138, 250, 0.12);
-}
-
 .nav-controls {
   display: flex;
   align-items: center;
@@ -5686,53 +5670,126 @@ input[type="search"]::-webkit-search-results-decoration {
   min-width: 0;
 }
 
-/* Detached Right-Aligned Petite Action & Count Stack Sitting Directly on Sky Canvas */
+/* Detached Frameless Upper-Aligned Action Link & Quiet Count Stack */
 .insp-head-aside {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: center;
-  gap: 4px;
+  justify-content: flex-start;
+  align-self: flex-start;
+  gap: 5px;
+  padding-top: 7px;
   flex-shrink: 0;
 }
 
-.insp-head-aside .insp-credit-btn {
-  height: 22px;
-  padding: 0 8.5px;
+.insp-head-aside .icon-pill-btn.insp-credit-btn {
+  position: relative;
+  height: auto;
+  padding: 0 0 2.5px;
   gap: 4px;
-  border-radius: 7.5px;
-  border: 1px solid rgba(114, 184, 240, 0.42);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(238, 248, 255, 0.9) 100%);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 2px 8px -4px rgba(14, 108, 198, 0.2);
-  font-size: 0.64rem;
+  border: 0;
+  border-bottom: 1px dashed rgba(14, 165, 233, 0.56);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #0284c7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  transition: color 0.16s ease, border-color 0.16s ease, transform 0.14s var(--spring);
 }
 
-.insp-head-aside .insp-credit-btn .icon-pill-svg {
-  width: 10.5px;
-  height: 10.5px;
+/* Invisible hit-area cushion keeps the frameless action effortless to click/tap */
+.insp-head-aside .icon-pill-btn.insp-credit-btn::before {
+  content: "";
+  position: absolute;
+  inset: -5px -6px;
+}
+
+/* Smooth solid azure underline glide on hover (zero box / zero pill) */
+.insp-head-aside .icon-pill-btn.insp-credit-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #38bdf8 0%, #0284c7 100%);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn:hover {
+  border: 0;
+  border-bottom: 1px dashed transparent;
+  background: transparent;
+  box-shadow: none;
+  color: #0369a1;
+  transform: none;
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn:hover::after {
+  transform: scaleX(1);
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn:active {
+  transform: translateY(0.5px) scale(0.97);
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn:focus-visible {
+  outline: 1.5px solid rgba(14, 165, 233, 0.72);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn .icon-pill-svg {
+  width: 11px;
+  height: 11px;
+  color: #00aeef;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease;
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn:hover .icon-pill-svg {
+  color: #0284c7;
+  transform: translateY(-0.5px) scale(1.06);
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn.is-copied {
+  color: #059669;
+  border-bottom-color: rgba(16, 185, 129, 0.65);
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn.is-copied .icon-pill-svg {
+  color: #10b981;
+}
+
+.insp-head-aside .icon-pill-btn.insp-credit-btn.is-copied::after {
+  background: linear-gradient(90deg, #34d399 0%, #059669 100%);
+  transform: scaleX(1);
 }
 
 .insp-count-badge {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  height: 18px;
-  padding: 0 7px;
-  border-radius: 6px;
-  border: 1px solid rgba(132, 190, 238, 0.38);
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    0 1px 4px -2px rgba(14, 92, 168, 0.14);
-  color: #1c62a0;
-  font-size: 0.6rem;
-  font-weight: 700;
+  justify-content: flex-end;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #5b7fa4;
+  font-size: 0.62rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.015em;
-  line-height: 1;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* ==================== Desktop Mini Blue Archive 10-Pull Gacha Simulator (Clean Elevated Porcelain Card + 5-Stage BA Flow) ==================== */
@@ -12096,29 +12153,31 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   .insp-head-aside {
-    gap: 3.5px;
-    justify-content: center;
+    gap: 4px;
+    justify-content: flex-start;
+    align-self: flex-start;
+    padding-top: 6px;
   }
 
-  .insp-head-aside .insp-credit-btn {
-    height: 20px;
-    padding: 0 6.5px;
-    font-size: 0.57rem;
+  .insp-head-aside .icon-pill-btn.insp-credit-btn {
+    height: auto;
+    padding: 0 0 2px;
+    font-size: 0.62rem;
     gap: 3px;
-    border-radius: 6.5px;
+    border-radius: 0;
   }
 
-  .insp-head-aside .insp-credit-btn .icon-pill-svg {
+  .insp-head-aside .icon-pill-btn.insp-credit-btn .icon-pill-svg {
     display: block;
-    width: 9.5px;
-    height: 9.5px;
+    width: 10px;
+    height: 10px;
   }
 
   .insp-count-badge {
-    height: 16px;
-    padding: 0 6px;
-    border-radius: 5.5px;
-    font-size: 0.54rem;
+    height: auto;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.57rem;
   }
 
   /* Card B (Mobile): Independent Horizontal Author & Set Card WITH Restored Desktop-Style Scroll Arrows */
@@ -12659,27 +12718,28 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   .insp-head-aside {
-    gap: 3px;
+    gap: 3.5px;
+    padding-top: 5px;
   }
 
-  .insp-head-aside .insp-credit-btn {
-    height: 19px;
-    padding: 0 5.5px;
+  .insp-head-aside .icon-pill-btn.insp-credit-btn {
+    height: auto;
+    padding: 0 0 2px;
     gap: 2.5px;
-    font-size: 0.54rem;
-    border-radius: 6px;
+    font-size: 0.58rem;
+    border-radius: 0;
   }
 
-  .insp-head-aside .insp-credit-btn .icon-pill-svg {
-    width: 8.5px;
-    height: 8.5px;
+  .insp-head-aside .icon-pill-btn.insp-credit-btn .icon-pill-svg {
+    width: 9px;
+    height: 9px;
   }
 
   .insp-count-badge {
-    height: 15px;
-    padding: 0 5px;
-    font-size: 0.51rem;
-    border-radius: 5px;
+    height: auto;
+    padding: 0;
+    font-size: 0.54rem;
+    border-radius: 0;
   }
 
   .action-pill,
@@ -13285,10 +13345,6 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
 
   .brand-title {
     font-size: 1.22rem;
-  }
-
-  .brand-pill {
-    display: none;
   }
 
   .nav-controls {

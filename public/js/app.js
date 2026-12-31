@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261231-05";
+} from "./modules/i18n.js?v=20261231-06";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261231-05";
+} from "./modules/telemetry.js?v=20261231-06";
 
-const MODULE_VER = "20261231-05";
+const MODULE_VER = "20261231-06";
 
 (() => {
   "use strict";
@@ -4089,13 +4089,20 @@ const MODULE_VER = "20261231-05";
       syncBasketUI();
     });
 
+    let copyCreditTimer = 0;
     els.copyStudentCreditBtn.addEventListener("click", async () => {
       const ch = getActiveChar();
       const cr = state.creatorById.get(state.activeCreatorTab);
       await copyTextSafely(buildCreditSnippet(ch, cr));
       const span = els.copyStudentCreditBtn.querySelector("span");
       span.textContent = t("copied");
-      setTimeout(() => (span.textContent = t("copyCreditShort")), 1400);
+      els.copyStudentCreditBtn.classList.add("is-copied");
+      if (copyCreditTimer) clearTimeout(copyCreditTimer);
+      copyCreditTimer = setTimeout(() => {
+        span.textContent = t("copyCreditShort");
+        els.copyStudentCreditBtn.classList.remove("is-copied");
+        copyCreditTimer = 0;
+      }, 1400);
     });
 
     if (els.closeSaveSheetBtn) {

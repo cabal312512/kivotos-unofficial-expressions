@@ -2,7 +2,6 @@
 
 export const I18N = {
   en: {
-    brandTag: "EXPRESSION ARCHIVE",
     creditsBtn: "Copyright & Disclaimer",
     heroTitle: "Blue Archive Unofficial Expression Archive",
     heroDesc:
@@ -147,7 +146,6 @@ export const I18N = {
     dlConfirmProceed: "Agree & Download",
   },
   jp: {
-    brandTag: "表情差分アーカイブ",
     creditsBtn: "著作権・免責事項",
     heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
     heroDesc:
@@ -292,7 +290,6 @@ export const I18N = {
     dlConfirmProceed: "同意してダウンロード",
   },
   kr: {
-    brandTag: "표정 아카이브",
     creditsBtn: "저작권 및 면책조항",
     heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
     heroDesc:
@@ -436,7 +433,6 @@ export const I18N = {
     dlConfirmProceed: "동의하고 다운로드",
   },
   zh_cn: {
-    brandTag: "拓展差分档案馆",
     creditsBtn: "版权与免责声明",
     heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
     heroDesc:
@@ -580,7 +576,6 @@ export const I18N = {
     dlConfirmProceed: "已知晓，继续下载",
   },
   zh_tw: {
-    brandTag: "擴展差分檔案館",
     creditsBtn: "版權與免責聲明",
     heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
     heroDesc:
@@ -724,7 +719,6 @@ export const I18N = {
     dlConfirmProceed: "已知悉，繼續下載",
   },
   id: {
-    brandTag: "ARSIP EKSPRESI",
     creditsBtn: "Hak Cipta & Penafian",
     heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
     heroDesc:
