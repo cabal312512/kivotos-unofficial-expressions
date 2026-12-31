@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-04` / `app.js?v=20261231-04` + 圣诞 `christmas-loader.js?v=20261231-04` + 12.31 生日 `rm-birthday.js?v=20261231-04`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-05` / `app.js?v=20261231-05` + 圣诞 `christmas-loader.js?v=20261231-05` + 12.31 生日 `rm-birthday.js?v=20261231-05`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 21:44 · 批次 96：迷你抽卡奖励页补回精简黄点标题与原图居中下沉比例 + 全 5 阶段背景精修（版本 `20261231-05`）
+- 完成了什么：① 迷你 10 连抽卡 Stage 4 奖励浮层顶部居中补回精简斜切金黄点阵（`.gacha-rew-dots`，4 枚小圆角金点 + 1 枚感叹微柱呼应「報酬獲得！」），并将中间 6 卡奖励带（`.gacha-rew-band`）微幅下沉至贴合原图比例（顶部标题区 ~23% / 中部卡片带 ~50% / 底部双按钮 ~27%）；② 打磨全部 5 个阶段的背景质感（零 `backdrop-filter`/零新增循环动画）：封面新增淡天蓝晶面斜切与极细光环弧、签字屏蓝/粉双态补足纸背柔光与多层次斜光线/星尘菱形、档案屏强化亮白斜光与四角青粉双轨速度线、结果页细化多面晶体三角光影、奖励浮层优化柔冷光晕与发光蓝白带缘。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/gacha-mini.js,js/seasonal/rm-birthday.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **579 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-05`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 15:03 · 批次 95：修复下载成功后礼花消失并误报 `opts is not defined` 回归缺陷（版本 `20261231-04`）
 - 完成了什么：① 修复批次 92 全局替换误改 `public/js/modules/celebration.js` 中全屏下载礼花 `launchConfetti()` 引用未定义 `opts.colors` 的回归缺陷，还原为 `CONFETTI_COLORS` 并补齐 `if (!ctx) return;` 与 `launchCardConfetti()` 的 `opts = opts || {}` 兜底；② 在 `public/js/app.js` 中为 `celebrateDownload()` 包裹 `try/catch` 与 `.catch(() => {})` 异常隔离，杜绝装饰特效异常向上抛出误报已完成下载失败；③ 在 `scripts/ui_sharp_panels.test.js` 增加端到端 `celebrateDownload` / `launchConfetti` / `launchCardConfetti` 多帧运行时单测，并同步校验全站 111 个 `els` 绑定、109 个 i18n 键与全部 JS 模块语法。

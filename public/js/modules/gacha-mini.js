@@ -164,10 +164,13 @@ export function createMiniGacha(containerEl, opts = {}) {
     <!-- Stage 0: Airy Porcelain Envelope Cover (Single Card, Light & Clean, No Pyroxene) -->
     <button type="button" class="gacha-stage gacha-stage-idle" data-stage="idle" aria-label="Start 10-Pull Recruitment">
       <svg class="gacha-cover-ornament" viewBox="0 0 140 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <line x1="16" y1="26" x2="43" y2="26" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="0.9"/>
-        <line x1="97" y1="26" x2="124" y2="26" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="0.9"/>
-        <circle cx="13" cy="26" r="1.15" fill="#7dd3fc" opacity="0.62"/>
-        <circle cx="127" cy="26" r="1.15" fill="#7dd3fc" opacity="0.62"/>
+        <polygon points="0,0 38,0 16,58 0,58" fill="#dcf2ff" opacity="0.34"/>
+        <polygon points="104,0 140,0 140,58 120,58" fill="#e0f2fe" opacity="0.3"/>
+        <circle cx="70" cy="25" r="21" stroke="#7dd3fc" stroke-opacity="0.24" stroke-width="0.75"/>
+        <line x1="16" y1="26" x2="43" y2="26" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="0.85"/>
+        <line x1="97" y1="26" x2="124" y2="26" stroke="#7dd3fc" stroke-opacity="0.45" stroke-width="0.85"/>
+        <rect x="11.5" y="24.5" width="2.5" height="2.5" transform="rotate(45 12.75 25.75)" fill="#7dd3fc" opacity="0.62"/>
+        <rect x="126" y="24.5" width="2.5" height="2.5" transform="rotate(45 127.25 25.75)" fill="#7dd3fc" opacity="0.62"/>
       </svg>
       <div class="gacha-cover-center">
         <div class="gacha-cover-env-wrap" aria-hidden="true">
@@ -207,10 +210,14 @@ export function createMiniGacha(containerEl, opts = {}) {
     <div class="gacha-stage gacha-stage-sign" data-stage="sign">
       <div class="gacha-sign-diamond" aria-hidden="true"></div>
       <svg class="gacha-sign-streaks" viewBox="0 0 140 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <line x1="8" y1="8" x2="26" y2="32" stroke="#ffffff" stroke-opacity="0.52" stroke-width="0.9"/>
-        <line x1="110" y1="42" x2="134" y2="20" stroke="#ffffff" stroke-opacity="0.52" stroke-width="0.9"/>
-        <rect x="118" y="15" width="3" height="3" transform="rotate(45 119.5 16.5)" fill="#ffffff" opacity="0.65"/>
-        <rect x="17" y="42" width="2.6" height="2.6" transform="rotate(45 18.3 43.3)" fill="#ffffff" opacity="0.58"/>
+        <line x1="6" y1="6" x2="28" y2="34" stroke="#ffffff" stroke-opacity="0.58" stroke-width="0.9"/>
+        <line x1="13" y1="4" x2="26" y2="20" stroke="#ffffff" stroke-opacity="0.34" stroke-width="0.65"/>
+        <line x1="108" y1="44" x2="136" y2="18" stroke="#ffffff" stroke-opacity="0.56" stroke-width="0.9"/>
+        <line x1="117" y1="46" x2="138" y2="27" stroke="#ffffff" stroke-opacity="0.32" stroke-width="0.65"/>
+        <rect x="119" y="13" width="3.1" height="3.1" transform="rotate(45 120.55 14.55)" fill="#ffffff" opacity="0.76"/>
+        <rect x="125.5" y="17.5" width="2.1" height="2.1" transform="rotate(45 126.55 18.55)" fill="#fce7f3" opacity="0.7"/>
+        <rect x="16" y="42" width="2.7" height="2.7" transform="rotate(45 17.35 43.35)" fill="#ffffff" opacity="0.66"/>
+        <rect x="128" y="41" width="2.2" height="2.2" transform="rotate(45 129.1 42.1)" fill="#e0f2fe" opacity="0.68"/>
       </svg>
       <div class="gacha-sign-paper" role="button" tabindex="0" aria-label="Sign recruitment application">
         <span class="gacha-paper-stamp" aria-hidden="true"></span>
@@ -241,11 +248,15 @@ export function createMiniGacha(containerEl, opts = {}) {
     <!-- Stage 2: Uninteractive 10 Tilted Portrait White Dossiers (Auto-advances cleanly) -->
     <div class="gacha-stage gacha-stage-dossiers" data-stage="dossiers" aria-hidden="true">
       <svg class="gacha-dos-lines" viewBox="0 0 140 58" preserveAspectRatio="none" fill="none">
-        <line x1="-2" y1="24" x2="24" y2="-2" stroke="#38bdf8" stroke-width="1.4" opacity="0.62"/>
-        <line x1="6" y1="11" x2="19" y2="-1" stroke="#f472b6" stroke-width="1.1" opacity="0.56"/>
-        <line x1="112" y1="60" x2="142" y2="28" stroke="#38bdf8" stroke-width="1.4" opacity="0.62"/>
-        <line x1="120" y1="60" x2="142" y2="37" stroke="#7dd3fc" stroke-width="1" opacity="0.55"/>
-        <circle cx="124" cy="44" r="1.15" fill="#fde047" opacity="0.86"/>
+        <polygon points="0,0 32,0 0,32" fill="#e0f2fe" opacity="0.46"/>
+        <polygon points="108,58 140,26 140,58" fill="#e0f2fe" opacity="0.46"/>
+        <line x1="-2" y1="25" x2="25" y2="-2" stroke="#38bdf8" stroke-width="1.35" opacity="0.68"/>
+        <line x1="5" y1="12" x2="19" y2="-2" stroke="#f472b6" stroke-width="1.05" opacity="0.58"/>
+        <line x1="110" y1="60" x2="142" y2="28" stroke="#38bdf8" stroke-width="1.35" opacity="0.68"/>
+        <line x1="118" y1="60" x2="142" y2="36" stroke="#7dd3fc" stroke-width="1" opacity="0.6"/>
+        <line x1="124" y1="60" x2="142" y2="42" stroke="#f472b6" stroke-width="0.8" opacity="0.42"/>
+        <circle cx="123" cy="43" r="1.2" fill="#fde047" opacity="0.9"/>
+        <circle cx="16" cy="15" r="0.95" fill="#38bdf8" opacity="0.65"/>
       </svg>
       <div class="gacha-dos-grid"></div>
     </div>
@@ -253,9 +264,14 @@ export function createMiniGacha(containerEl, opts = {}) {
     <!-- Stage 3: 2x5 Slanted Portrait Results + ONLY ONE Blue Button -->
     <div class="gacha-stage gacha-stage-result" data-stage="result">
       <svg class="gacha-res-bg" viewBox="0 0 140 58" preserveAspectRatio="none" fill="none" aria-hidden="true">
-        <polygon points="0,0 44,0 18,58 0,58" fill="#cdeaff" opacity="0.44"/>
-        <polygon points="96,0 140,0 140,58 114,58" fill="#d2ecff" opacity="0.42"/>
-        <polygon points="48,0 98,0 74,58 30,58" fill="#ffffff" opacity="0.34"/>
+        <polygon points="0,0 46,0 16,58 0,58" fill="#bae6fd" opacity="0.34"/>
+        <polygon points="18,0 64,0 38,58 4,58" fill="#ffffff" opacity="0.32"/>
+        <polygon points="74,0 124,0 92,58 50,58" fill="#ffffff" opacity="0.28"/>
+        <polygon points="98,0 140,0 140,58 112,58" fill="#bae6fd" opacity="0.34"/>
+        <polygon points="0,30 34,58 0,58" fill="#e0f2fe" opacity="0.45"/>
+        <polygon points="140,0 140,28 106,0" fill="#e0f2fe" opacity="0.45"/>
+        <rect x="10" y="13" width="2.2" height="2.2" transform="rotate(45 11.1 14.1)" fill="#ffffff" opacity="0.72"/>
+        <rect x="128" y="42" width="2.2" height="2.2" transform="rotate(45 129.1 43.1)" fill="#ffffff" opacity="0.72"/>
       </svg>
       <div class="gacha-res-grid" aria-live="polite"></div>
       <div class="gacha-res-single-act">
@@ -266,8 +282,11 @@ export function createMiniGacha(containerEl, opts = {}) {
         </button>
       </div>
 
-      <!-- Stage 4: Light Cool Translucent Reward Overlay + 6 Portrait Cards + 2 Centered Buttons -->
+      <!-- Stage 4: Light Cool Translucent Reward Overlay + Golden Dots + 6 Portrait Cards + 2 Centered Buttons -->
       <div class="gacha-reward-overlay" aria-hidden="true">
+        <div class="gacha-rew-dots" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i class="is-bang"></i>
+        </div>
         <div class="gacha-rew-band">
           <div class="gacha-rew-strip"></div>
         </div>
