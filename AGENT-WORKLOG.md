@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-06` / `app.js?v=20261231-06` + 圣诞 `christmas-loader.js?v=20261231-06` + 12.31 生日 `rm-birthday.js?v=20261231-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-07` / `app.js?v=20261231-07` + 圣诞 `christmas-loader.js?v=20261231-07` + 12.31 生日 `rm-birthday.js?v=20261231-07`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 23:45 · 批次 98：迷你抽卡点击自动签名升级为 12 款精致随机花体/图案签名与丝滑运笔动效（版本 `20261231-07`）
+- 完成了什么：替换 `public/js/modules/gacha-mini.js` 原单调波浪线默认签名，新增 12 款手绘精调单笔矢量签名（`AUTO_SIGNATURES`：花体连笔、沙勒光环飘带、五角星尾迹、连笔爱心、猫耳涂鸦、无穷飘带、高管对勾、花体 S、音符旋涡、纸飞机回环、双峰皇冠、三叶草花环），通过 `pickRandomSignature()` 均匀随机抽取且连续两次不重复；收细笔触（`1.95` 主笔 + `4.4` 柔辉），按真实路径长度自适应平滑运笔时长（`360–520ms` 配合 `cubic-bezier(0.32, 0.04, 0.24, 1)` 与 `140ms` 落笔微停，减弱动态下优雅降速），补充 `scripts/ui_sharp_panels.test.js` 240 次随机不重复与全覆盖运行时单测。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/gacha-mini.js,js/seasonal/rm-birthday.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **580 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-07`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 22:01 · 批次 97：检查器「复制署名/张数」去框靠上微沉为无框可点链接 + 彻底移除顶栏「拓展差分档案馆」副标胶囊（版本 `20261231-06`）
 - 完成了什么：① 去除 `.insp-head-aside` 内「复制署名」与「张数」两处外框/底色/阴影，改为靠上自然对齐左侧学生信息卡内部文字高度（桌面 `padding-top: 7px` / 手机 `6px` / 极窄屏 `5px`）；「复制署名」采用无框天蓝可点链接 + 青蓝图标 + 细虚线下划线（悬停实线右→左滑入、点击翠绿 `.is-copied` 反馈与不可见热区扩展），下方张数改为克制浅灰蓝纯文字；② 彻底移除顶部导航栏 `.brand-pill`（「拓展差分档案馆」/ `EXPRESSION ARCHIVE`）的 HTML、桌面与平板 CSS 规则及 6 语 `brandTag` i18n 键值。

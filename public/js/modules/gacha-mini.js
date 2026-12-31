@@ -21,7 +21,46 @@ const COVER_COPY = {
 
 const PURPLE_CONFETTI = ["#e879f9", "#c084fc", "#f472b6", "#38bdf8", "#fde047", "#ffffff"];
 
+/* 12 handcrafted petite single-stroke signatures for viewBox="0 0 92 34" (centered, silky continuous paths) */
+export const AUTO_SIGNATURES = [
+  // 1. Elegant cursive "Sensei" flourish
+  "M14 25 C12 14, 24 6, 30 11 C34 14, 20 23, 28 24 C34 25, 39 14, 43 17 C46 19, 43 24, 49 23 C55 22, 59 13, 63 16 C66 18, 63 23, 70 21 C75 19, 79 14, 82 12",
+  // 2. Schale Halo gliding into ribbon flick
+  "M20 15.5 C20 9.5, 42 7.5, 48 13.5 C53 18.5, 32 23.5, 22 18.5 C15 14.5, 29 11.5, 44 17.5 C55 21.5, 61 27.5, 74 14.5",
+  // 3. Cute handwritten 5-point star + tail
+  "M25 25 Q29 16 34 7 Q37 16 41 25 Q31 18 21 13 Q33 12 45 13 Q37 18 32 24 C44 26, 61 23, 77 13",
+  // 4. Continuous petite heart + airy exit swoosh
+  "M16 21 C25 21, 33 18, 39 13 C43 7, 52 9, 50 16 C48 21, 42 25, 39 27 C36 25, 30 21, 29 16 C28 9, 36 7, 40 14 C46 21, 61 24, 77 14",
+  // 5. Playful cat-ear silhouette doodle
+  "M17 23 C22 19, 25 14, 28 9 C31 13, 34 15, 38 15 C42 15, 44 13, 47 9 C50 14, 52 21, 46 25 C39 28, 28 26, 34 22 C43 17, 59 24, 77 15",
+  // 6. Flowing twin-loop infinity ribbon
+  "M15 21 C21 8, 35 8, 43 17 C51 26, 65 26, 67 17 C69 8, 55 8, 47 17 C41 24, 30 26, 26 21 C23 17, 32 14, 48 18 C61 21, 71 19, 78 13",
+  // 7. Executive Schale approval check-slash + underline
+  "M17 15 C22 18, 27 23, 31 26 C38 17, 50 9, 64 7 C57 14, 48 21, 46 24 C54 22, 65 18, 77 16",
+  // 8. Calligraphic "S" monogram + confident underline
+  "M51 9 C43 6, 30 7, 28 12 C26 17, 47 16, 46 22 C45 27, 29 28, 22 23 C18 20, 26 17, 40 20 C54 23, 65 21, 73 15",
+  // 9. Rhythmic musical swirl autograph
+  "M20 25 C28 24, 32 18, 30 13 C28 8, 22 10, 23 15 C24 20, 34 22, 41 14 C47 7, 53 8, 51 15 C49 22, 44 26, 52 24 C61 22, 69 16, 77 12",
+  // 10. Airy paper-plane loop-de-loop trail
+  "M14 23 C24 22, 36 17, 41 11 C45 7, 38 6, 35 11 C32 16, 40 23, 52 20 C62 17, 70 12, 79 9",
+  // 11. Twin-crest cursive crown monogram
+  "M15 24 C19 15, 25 8, 29 10 C32 12, 31 22, 36 22 C41 22, 44 9, 49 10 C53 11, 51 22, 57 22 C63 22, 70 17, 78 13",
+  // 12. Delicate 3-petal clover loop + stem ribbon
+  "M18 22 C26 21, 34 18, 38 15 C34 9, 42 6, 44 12 C46 16, 40 16, 44 14 C51 10, 56 16, 49 19 C44 21, 41 17, 44 20 C48 25, 42 28, 38 24 C35 20, 44 19, 55 21 C65 23, 72 20, 79 14",
+];
+
 /* GACHA_PURE_START */
+export function pickRandomSignature(lastIdx = -1, rng = Math.random) {
+  const n = AUTO_SIGNATURES.length;
+  if (n <= 1) return { idx: 0, d: AUTO_SIGNATURES[0] || "" };
+  let idx = Math.floor(rng() * n);
+  if (idx < 0 || idx >= n) idx = 0;
+  if (idx === lastIdx) {
+    idx = (idx + 1 + Math.floor(rng() * (n - 1))) % n;
+  }
+  return { idx, d: AUTO_SIGNATURES[idx] };
+}
+
 export function rollBlueArchiveTenPull(rng = Math.random) {
   const results = new Array(10);
   for (let i = 0; i < 9; i++) {
@@ -140,6 +179,7 @@ export function createMiniGacha(containerEl, opts = {}) {
   let strokePts = [];
   let strokeDist = 0;
   let signCommitted = false;
+  let lastAutoSigIdx = -1;
 
   function clearTimers() {
     while (timers.length) clearTimeout(timers.pop());
@@ -230,8 +270,8 @@ export function createMiniGacha(containerEl, opts = {}) {
         </svg>
         <div class="gacha-sign-pad">
           <svg class="gacha-sign-svg" viewBox="0 0 92 34" fill="none" preserveAspectRatio="none" aria-hidden="true">
-            <path class="gacha-sign-glow" d="" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.46"/>
-            <path class="gacha-sign-ink" d="" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="gacha-sign-glow" d="" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.42"/>
+            <path class="gacha-sign-ink" d="" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <svg class="gacha-sign-star" viewBox="0 0 12 12" fill="none" aria-hidden="true">
             <path d="M6 0.8 L7.1 4.9 L11.2 6 L7.1 7.1 L6 11.2 L4.9 7.1 L0.8 6 L4.9 4.9 Z" fill="#fef08a"/>
@@ -314,6 +354,7 @@ export function createMiniGacha(containerEl, opts = {}) {
   const signStage = containerEl.querySelector(".gacha-stage-sign");
   const signPaper = containerEl.querySelector(".gacha-sign-paper");
   const signPad = containerEl.querySelector(".gacha-sign-pad");
+  const signSvg = containerEl.querySelector(".gacha-sign-svg");
   const signInkPath = containerEl.querySelector(".gacha-sign-ink");
   const signGlowPath = containerEl.querySelector(".gacha-sign-glow");
   const dosGrid = containerEl.querySelector(".gacha-dos-grid");
@@ -420,6 +461,7 @@ export function createMiniGacha(containerEl, opts = {}) {
     strokeDist = 0;
     signCommitted = false;
     signStage.classList.remove("is-signing", "is-auto-signed");
+    if (signSvg) signSvg.style.removeProperty("--sig-dur");
     signInkPath.setAttribute("d", "");
     signGlowPath.setAttribute("d", "");
     signInkPath.style.strokeDasharray = "";
@@ -509,10 +551,14 @@ export function createMiniGacha(containerEl, opts = {}) {
   function commitAutoSign() {
     if (signCommitted || phase !== "sign") return;
     signCommitted = true;
-    const autoD = "M12 24 C24 8, 32 27, 46 15 C58 6, 66 25, 80 12";
-    signInkPath.setAttribute("d", autoD);
-    signGlowPath.setAttribute("d", autoD);
-    const len = typeof signInkPath.getTotalLength === "function" ? signInkPath.getTotalLength() : 120;
+    const { idx, d } = pickRandomSignature(lastAutoSigIdx);
+    lastAutoSigIdx = idx;
+    signInkPath.setAttribute("d", d);
+    signGlowPath.setAttribute("d", d);
+    const len = typeof signInkPath.getTotalLength === "function" ? Math.ceil(signInkPath.getTotalLength()) + 2 : 140;
+    const reduced = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const durMs = reduced ? 120 : Math.round(Math.max(360, Math.min(520, len * 3.1)));
+    if (signSvg) signSvg.style.setProperty("--sig-dur", `${durMs}ms`);
     signInkPath.style.strokeDasharray = String(len);
     signInkPath.style.strokeDashoffset = String(len);
     signGlowPath.style.strokeDasharray = String(len);
@@ -524,7 +570,7 @@ export function createMiniGacha(containerEl, opts = {}) {
     signGlowPath.style.strokeDashoffset = "0";
     later(() => {
       if (phase === "sign") enterDossiers();
-    }, 260);
+    }, durMs + (reduced ? 60 : 140));
   }
 
   function toSvgPoint(clientX, clientY) {
