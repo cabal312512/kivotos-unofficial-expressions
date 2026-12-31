@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-02` / `app.js?v=20261231-02` + 圣诞 `christmas-loader.js?v=20261231-02` + 12.31 生日 `rm-birthday.js?v=20261231-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20261231-03` / `app.js?v=20261231-03` + 圣诞 `christmas-loader.js?v=20261231-03` + 12.31 生日 `rm-birthday.js?v=20261231-03`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2026-12-31 13:21 · 批次 94：绿卡双端统一去斜线 + 偏下左延嫩绿流光 + 修复流光盖住对话框层叠问题（版本 `20261231-03`）
+- 完成了什么：① 移除手机端（`<=679px`）`.creator-news-banner` 的单斜线背景与隐藏 `::after` 覆写，使桌面与手机双端统一采用无斜线缓动流光背景；② 调整 `.creator-news-banner` 底色与 `::after` 流光为更清亮新鲜的嫩绿色调（`#4ade80`/`#86efac`/`#bbf7d0` 系），并通过底右宽幅椭圆柔光让绿色在卡片偏下方自然向左多延伸；③ 修复 `display: contents` 使 `.creator-news-body`/`.creator-news-actions` 原 `z-index: 1` 失效导致 `::after` 盖在纯白对话框上的层叠缺陷：为 `.creator-news-banner` 增加 `isolation: isolate`、将 `::after` 压至最底层 `z-index: -1`，并为 `.creator-news-head`/`.creator-news-bubble`/`.creator-news-handle` 直接补齐 `position: relative; z-index: 1`。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/seasonal/rm-birthday.js}`、`scripts/{creator_x_banner,ui_sharp_panels}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：`node --check` 与 `npm test` 9/9 套件 **577 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20261231-03`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 13:02 · 批次 93：抽卡结果页 3★ 紫卡悬停精巧差分小图浮框 + 中间三联公告卡去斜线与绿卡动态右→左流光（手机绿卡保持原斜线，版本 `20261231-02`）
 - 完成了什么：① 为迷你 10 连结果页的 3★ 紫色卡片新增悬停精巧方框浮层（`.gacha-r3-popover`，`68×68px` 无文字，珠光紫粉细边 + 对角星芒 + 指向小尖角 + 一次性斜向扫光），实时复用 `#stage-img` 展示当前角色当前分组当前选中的表情差分（零额外请求），离焦/切态/滚动/缩放自动隐藏；② 清除中间三联卡中左蓝卡（`MEMO // 01`）、右蓝卡（`MEMO // 02`）与桌面端绿卡的全部背景斜线及斜线色块，桌面端绿卡改为右侧向左侧渐变变浅的柔和翠绿流光（`.creator-news-banner::after` 配合 `8.5s` 纯 GPU `transform`/`opacity` 涌动，弹窗打开与减弱动效自动暂停），同时手机端（`<=679px`）绿卡保持原有单斜线外观不变。
