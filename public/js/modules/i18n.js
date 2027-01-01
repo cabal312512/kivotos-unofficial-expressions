@@ -6,7 +6,7 @@ export const I18N = {
     heroTitle: "Blue Archive Unofficial Expression Archive",
     heroStatSprites: "expressions",
     heroStatStudents: "students",
-    heroStatArtists: "community artists",
+    heroStatArtists: "artists",
     heroDesc:
       "Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased data.",
     heroNcTag: "NO COMMERCIAL",
@@ -452,7 +452,7 @@ export const I18N = {
     heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
     heroStatSprites: "张差分",
     heroStatStudents: "位学生",
-    heroStatArtists: "位社区画师",
+    heroStatArtists: "位画师",
     heroDesc:
       "全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录未实装数据。",
     heroNcTag: "禁止商用",
@@ -600,7 +600,7 @@ export const I18N = {
     heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
     heroStatSprites: "張差分",
     heroStatStudents: "位學生",
-    heroStatArtists: "位社群畫師",
+    heroStatArtists: "位畫師",
     heroDesc:
       "全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄未實裝資料。",
     heroNcTag: "禁止商用",
@@ -748,7 +748,7 @@ export const I18N = {
     heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
     heroStatSprites: "ekspresi",
     heroStatStudents: "murid",
-    heroStatArtists: "ilustrator komunitas",
+    heroStatArtists: "ilustrator",
     heroDesc:
       "Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya maupun data yang belum dirilis.",
     heroNcTag: "NON-KOMERSIAL",
