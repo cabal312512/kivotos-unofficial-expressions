@@ -1093,16 +1093,17 @@ body {
 .hero-heading {
   position: relative;
   z-index: 1;
-  margin: 0 0 11px;
-  padding: 0 0 10px;
+  margin: 0 0 10px;
+  padding: 0 0 9px;
   border-left: none;
-  font-size: clamp(0.85rem, 5.1cqi, 1.94rem);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.26;
+  font-size: clamp(0.88rem, 4.95cqi, 1.88rem);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.28;
   white-space: nowrap;
   max-width: 100%;
-  color: #102a54;
+  color: #1c447c;
+  -webkit-font-smoothing: antialiased;
 }
 
 .hero-heading-inner {
@@ -1133,10 +1134,10 @@ body {
   border-radius: 99px;
   background: linear-gradient(
     90deg,
-    rgba(14, 138, 240, 0.72) 0%,
-    rgba(14, 165, 233, 0.5) 26%,
-    rgba(56, 189, 248, 0.24) 60%,
-    rgba(125, 211, 252, 0.08) 84%,
+    rgba(14, 138, 240, 0.62) 0%,
+    rgba(14, 165, 233, 0.42) 28%,
+    rgba(56, 189, 248, 0.2) 60%,
+    rgba(125, 211, 252, 0.06) 84%,
     transparent 100%
   );
   pointer-events: none;
@@ -1144,33 +1145,66 @@ body {
 
 .hero-unofficial {
   display: inline;
+  font-weight: inherit;
   text-shadow: none;
-  color: #0b69d4;
-  background: linear-gradient(135deg, #0b5ec9 0%, #0e84e8 52%, #00a2e8 100%);
+  color: #0284c7;
+  background: linear-gradient(132deg, #0272c8 0%, #0ea5e9 56%, #29b6f6 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 1px 4px rgba(14, 132, 232, 0.16));
+}
+
+/* Scheme A: Airy frameless inline scale metrics strip + single concise statement */
+.hero-stats-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+  margin: 0 0 7px;
+}
+
+.hero-stat-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.hero-stat-val {
+  font-size: 1.03rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #0b63c5;
+}
+
+.hero-stat-unit {
+  font-size: 0.77rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #54729a;
+}
+
+.hero-stat-sep {
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  margin: 0 13px;
+  align-self: center;
+  background: linear-gradient(180deg, transparent 0%, rgba(14, 165, 233, 0.36) 28%, rgba(14, 165, 233, 0.36) 72%, transparent 100%);
+  flex-shrink: 0;
 }
 
 .hero-desc {
   position: relative;
   z-index: 1;
   margin: 0;
-  font-size: 0.91rem;
-  line-height: 1.72;
-  color: var(--ink-secondary);
-}
-
-.hero-num {
-  display: inline-block;
-  padding: 0 3px;
-  margin: 0 1px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-  color: var(--azure-deep);
-  border-bottom: 1.5px solid rgba(0, 174, 239, 0.48);
-  background: linear-gradient(180deg, transparent 58%, rgba(0, 174, 239, 0.12) 58%);
+  font-size: 0.835rem;
+  line-height: 1.62;
+  color: #4d678c;
 }
 
 .hero-status-bar {
@@ -1179,204 +1213,479 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 7px 7px;
-  margin-top: 11px;
+  margin-top: 12px;
 }
 
+/* Indivisible 3-capsule group: fits inline with no-commercial pill on wide screens, or wraps ALL 3 together onto row 2 (never orphans 1 pill alone) */
 .hero-meta-chips {
-  display: contents;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  width: max-content;
 }
 
-.hero-mini-chip.is-feedback {
-  position: relative;
-  overflow: visible;
-  isolation: isolate;
-  min-height: 25px;
-  height: auto;
+.hero-meta-chips.is-wrap-fallback {
+  flex-wrap: wrap;
+  width: auto;
   max-width: 100%;
-  padding: 3.5px 11px;
-  gap: 5px;
-  border: 1px solid rgba(18, 138, 250, 0.36);
-  background: linear-gradient(155deg, rgba(242, 249, 255, 0.96) 0%, rgba(214, 238, 255, 0.92) 100%);
-  box-shadow:
-    inset 0 1px 0 #ffffff,
-    0 3px 10px -4px rgba(18, 138, 250, 0.24);
-  color: #06427d;
-  font-size: 0.69rem;
-  font-weight: 700;
-  white-space: normal;
-  line-height: 1.38;
+  justify-content: flex-start;
 }
 
-.hero-mini-chip.is-feedback > * {
-  position: relative;
-  z-index: 2;
+.hero-meta-chips.is-tight {
+  gap: 4px;
 }
 
-/* Whole-capsule bright glossy white flash + outer halo (static shadow faded smoothly via GPU opacity) */
-.hero-mini-chip.is-feedback::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 1;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.78) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    inset 0 1px 2px #ffffff,
-    0 0 14px 3px rgba(255, 255, 255, 0.95),
-    0 0 24px 4px rgba(56, 189, 248, 0.48);
-  opacity: 0.08;
-  pointer-events: none;
-  animation: feedbackWholeWhiteFlash 2.6s ease-in-out infinite;
-  will-change: opacity;
+.hero-meta-chips.is-tight .hero-mini-chip {
+  height: 24px;
+  font-size: 0.625rem;
 }
 
-@keyframes feedbackWholeWhiteFlash {
-  0%, 100% { opacity: 0.08; }
-  48% { opacity: 0.95; }
+.hero-meta-chips.is-tight .hero-mini-chip.is-changelog,
+.hero-meta-chips.is-tight .hero-mini-chip.is-downloads {
+  padding: 0 3px;
+  gap: 3.5px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-mini-chip.is-feedback::before {
-    animation: none;
-  }
+.hero-meta-chips.is-tight .hero-mini-chip.is-feedback {
+  padding: 0 3px 0 7px;
 }
 
-.hero-mini-chip.is-feedback:hover {
-  border-color: rgba(18, 138, 250, 0.58);
-  color: #043263;
+.hero-meta-chips.is-tight .hero-cl-icon-wrap,
+.hero-meta-chips.is-tight .hero-dl-icon-wrap {
+  width: 15.5px;
+  height: 15.5px;
 }
 
-.hero-feedback-icon {
-  color: var(--azure);
-  flex-shrink: 0;
+.hero-meta-chips.is-tight .hero-cl-icon,
+.hero-meta-chips.is-tight .hero-dl-icon {
+  width: 9.5px;
+  height: 9.5px;
+}
+
+.hero-meta-chips.is-tight .hero-mini-ver,
+.hero-meta-chips.is-tight .hero-dl-num {
+  height: 15.5px;
+  padding: 0 5px;
+  font-size: 0.58rem;
+}
+
+.hero-meta-chips.is-tight .hero-fb-body {
+  gap: 4px;
+}
+
+.hero-meta-chips.is-tight .hero-fb-bird {
+  width: 12px;
+  height: 12px;
+}
+
+.hero-meta-chips.is-tight .hero-fb-sep {
+  height: 9px;
+  margin: 0 3px 0 5px;
+}
+
+.hero-meta-chips.is-tight .hero-fb-go-btn {
+  width: 18px;
+  height: 17px;
+}
+
+.hero-meta-chips.is-tight .hero-fb-go-icon {
+  width: 9.5px;
+  height: 9.5px;
 }
 
 .hero-mini-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 26px;
+  gap: 5.5px;
+  height: 28px;
   padding: 0 9.5px;
   border-radius: 999px;
-  border: 1px solid rgba(18, 138, 250, 0.22);
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(238, 247, 255, 0.9));
+  border: 1px solid rgba(18, 138, 250, 0.28);
+  background: linear-gradient(180deg, #ffffff 0%, #eaf5ff 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 3px 8px -4px rgba(13, 33, 72, 0.14);
+    inset 0 1px 0 #ffffff,
+    0 2px 7px -3px rgba(13, 33, 72, 0.16);
   font-family: inherit;
   font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: 0.01em;
   color: var(--ink-secondary);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.16s var(--spring), border-color 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+  transition: border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.3s ease, background 0.3s ease, transform 0.16s ease-out;
+}
+
+/* Solid concentric triad craft for Changelog, Cumulative Downloads & Bug Feedback capsules (zero hover-shift jitter) */
+.hero-mini-chip.is-changelog,
+.hero-mini-chip.is-downloads {
+  padding: 0 4px;
+  gap: 6px;
+}
+
+/* Lighter baby-sky Bug Feedback capsule: unframed glossy blue bird + floating hairline + borderless sky-mist action trigger */
+.hero-mini-chip.is-feedback {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 0 4px 0 9px;
+  gap: 0;
+  cursor: default;
+  user-select: none;
+  border-color: rgba(56, 189, 248, 0.54);
+  background: linear-gradient(180deg, #ffffff 0%, #effaff 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(56, 189, 248, 0.15),
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 3px 8px -3px rgba(56, 189, 248, 0.28);
+  color: #0369a1;
+}
+
+.hero-mini-chip.is-feedback > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle diagonal crystal sheen gliding smoothly across the light-sky capsule (GPU transform only) */
+.hero-mini-chip.is-feedback::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    108deg,
+    transparent 26%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(224, 248, 255, 0.36) 56%,
+    transparent 74%
+  );
+  transform: translate3d(-135%, 0, 0);
+  animation: fbCapsuleSheen 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Whole-capsule hover matches Changelog & Downloads 1-to-1 (rock-solid, zero translateY jitter) */
+.hero-mini-chip.is-feedback:hover {
+  border-color: rgba(56, 189, 248, 0.78);
+  background: linear-gradient(180deg, #ffffff 0%, #dff6ff 100%);
+  color: #025e91;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(56, 189, 248, 0.2),
+    0 0 0 2.5px rgba(56, 189, 248, 0.15),
+    0 4px 12px -4px rgba(56, 189, 248, 0.36);
+}
+
+.hero-fb-body {
+  display: inline-flex;
+  align-items: center;
+  gap: 5.5px;
+}
+
+/* Classic Twitter blue bird rendered via CSS SVG mask so the diagonal sheen animates 100% on the GPU compositor thread (zero SVG child main-thread repaint) */
+.hero-fb-bird {
+  --fb-bird-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M23.953 4.57a10 10 0 0 1-2.825.775 4.958 4.958 0 0 0 2.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 0 0-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 0 0-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 0 1-2.228-.616v.06a4.923 4.923 0 0 0 3.946 4.827 4.996 4.996 0 0 1-2.212.085 4.936 4.936 0 0 0 4.604 3.417 9.867 9.867 0 0 1-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 0 0 7.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0 0 24 4.59z'/%3E%3C/svg%3E");
+  position: relative;
+  display: inline-block;
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #4fd1ff 0%, #1da1f2 52%, #0284c7 100%);
+  -webkit-mask: var(--fb-bird-mask) center / contain no-repeat;
+  mask: var(--fb-bird-mask) center / contain no-repeat;
+}
+
+.hero-fb-bird::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: 0;
+  width: 10px;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.92) 46%,
+    rgba(224, 247, 255, 0.52) 64%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(-14px, 0, 0) skewX(-20deg);
+  animation: fbBirdSheen 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Delicate floating vertical fade hairline separating label from right action button */
+.hero-fb-sep {
+  display: inline-block;
+  width: 1px;
+  height: 11px;
+  margin: 0 4px 0 6.5px;
+  background: linear-gradient(180deg, transparent 0%, rgba(56, 189, 248, 0.46) 28%, rgba(56, 189, 248, 0.46) 72%, transparent 100%);
+  flex-shrink: 0;
+}
+
+/* Borderless frosted sky-mist action trigger with crisp solid filled paper-plane (no circle/oval ring, no D-cap slab) */
+.hero-fb-go-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 20px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #0ea5e9;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.26s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.26s ease, box-shadow 0.26s ease, transform 0.14s ease-out;
+}
+
+/* Gently expand tap target across the right cap of the pill without overlapping the text label */
+.hero-fb-go-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px -5px -4px -2.5px;
+}
+
+.hero-fb-go-icon {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  transform: translate(-0.4px, 0.3px);
+}
+
+.hero-fb-go-btn:hover {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+  color: #ffffff;
+  box-shadow: 0 2px 7px -1px rgba(14, 165, 233, 0.48);
+}
+
+.hero-fb-go-btn:active {
+  transform: scale(0.92);
+}
+
+.hero-fb-go-btn:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+@keyframes fbBirdSheen {
+  0%, 58% {
+    transform: translate3d(-14px, 0, 0) skewX(-20deg);
+  }
+  96%, 100% {
+    transform: translate3d(24px, 0, 0) skewX(-20deg);
+  }
+}
+
+@keyframes fbCapsuleSheen {
+  0%, 66% {
+    transform: translate3d(-135%, 0, 0);
+  }
+  98%, 100% {
+    transform: translate3d(140%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mini-chip.is-feedback::before,
+  .hero-fb-bird::after {
+    animation: none;
+    display: none;
+  }
+}
+
+.hero-mini-chip.is-changelog {
+  border-color: rgba(2, 132, 199, 0.44);
+  background: linear-gradient(180deg, #ffffff 0%, #e7f4ff 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(2, 132, 199, 0.13),
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 3px 8px -3px rgba(2, 132, 199, 0.26);
+  color: #0c4a6e;
+}
+
+.hero-mini-chip.is-changelog:hover {
+  border-color: rgba(2, 132, 199, 0.68);
+  background: linear-gradient(180deg, #ffffff 0%, #dcefff 100%);
+  color: #075985;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(2, 132, 199, 0.18),
+    0 0 0 2.5px rgba(14, 165, 233, 0.14),
+    0 4px 12px -4px rgba(2, 132, 199, 0.34);
 }
 
 .hero-mini-chip.is-downloads {
   cursor: pointer;
-  border-color: rgba(16, 185, 129, 0.36);
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(236, 253, 245, 0.94) 100%);
+  border-color: rgba(5, 150, 105, 0.44);
+  background: linear-gradient(180deg, #ffffff 0%, #e4faef 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 3px 9px -4px rgba(16, 185, 129, 0.28);
-  color: #065f46;
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(5, 150, 105, 0.13),
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 3px 8px -3px rgba(5, 150, 105, 0.26);
+  color: #064e3b;
 }
 
 .hero-mini-chip.is-downloads:hover,
 .hero-mini-chip.is-downloads[aria-expanded="true"] {
-  transform: translateY(-1px);
-  border-color: rgba(16, 185, 129, 0.62);
-  color: #047857;
+  border-color: rgba(5, 150, 105, 0.68);
+  background: linear-gradient(180deg, #ffffff 0%, #d7f7e7 100%);
+  color: #065f46;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 1px 0 #ffffff,
+    inset 0 -1.5px 0 rgba(5, 150, 105, 0.18),
     0 0 0 2.5px rgba(16, 185, 129, 0.14),
-    0 5px 12px -4px rgba(16, 185, 129, 0.36);
+    0 4px 12px -4px rgba(5, 150, 105, 0.34);
 }
 
-.hero-dl-icon {
-  color: #10b981;
+.hero-mini-chip.is-changelog:active,
+.hero-mini-chip.is-downloads:active {
+  transform: scale(0.985);
+}
+
+.hero-cl-icon-wrap,
+.hero-dl-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
   flex-shrink: 0;
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-.hero-dl-num {
-  padding: 0.5px 6px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.14);
-  border: 1px solid rgba(16, 185, 129, 0.22);
+.hero-cl-icon-wrap {
+  background: linear-gradient(180deg, #e5f5ff 0%, #cbe9ff 100%);
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  color: #0284c7;
+}
+
+.hero-dl-icon-wrap {
+  background: linear-gradient(180deg, #dcfce7 0%, #bef5d8 100%);
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  color: #059669;
+}
+
+.hero-cl-icon,
+.hero-dl-icon {
+  display: block;
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.hero-mini-chip.is-changelog:hover .hero-cl-icon-wrap {
+  background: linear-gradient(180deg, #d7f0ff 0%, #b7e2ff 100%);
+  border-color: rgba(2, 132, 199, 0.46);
+  color: #0369a1;
+}
+
+.hero-mini-chip.is-downloads:hover .hero-dl-icon-wrap,
+.hero-mini-chip.is-downloads[aria-expanded="true"] .hero-dl-icon-wrap {
+  background: linear-gradient(180deg, #ccf9e1 0%, #a9f0cb 100%);
+  border-color: rgba(5, 150, 105, 0.46);
   color: #047857;
-  font-size: 0.67rem;
+}
+
+.hero-mini-ver,
+.hero-dl-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.64rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1.3;
-}
-
-.hero-mini-chip:not(.is-downloads):hover {
-  transform: translateY(-1px);
-  border-color: rgba(18, 138, 250, 0.48);
-  color: var(--azure-deep);
-  box-shadow: 0 5px 12px -4px rgba(18, 138, 250, 0.26);
-}
-
-.hero-mini-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 0 2px rgba(0, 174, 239, 0.18);
-  flex-shrink: 0;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.86);
+  transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 .hero-mini-ver {
-  padding: 0.5px 5px;
-  border-radius: 999px;
-  background: rgba(18, 138, 250, 0.11);
-  color: var(--azure-deep);
-  font-size: 0.63rem;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  background: linear-gradient(180deg, #e0f3ff 0%, #c4e8ff 100%);
+  border: 1px solid rgba(2, 132, 199, 0.34);
+  color: #075985;
 }
 
-/* Changelog pill alert: calm breathing Schale blue LED matching the CDN route indicator.
+.hero-dl-num {
+  background: linear-gradient(180deg, #d7fae8 0%, #b7f2d4 100%);
+  border: 1px solid rgba(5, 150, 105, 0.34);
+  color: #065f46;
+}
+
+.hero-mini-chip.is-changelog:hover .hero-mini-ver {
+  background: linear-gradient(180deg, #d2edff 0%, #b3e0ff 100%);
+  border-color: rgba(2, 132, 199, 0.48);
+  color: #0c4a6e;
+}
+
+.hero-mini-chip.is-downloads:hover .hero-dl-num,
+.hero-mini-chip.is-downloads[aria-expanded="true"] .hero-dl-num {
+  background: linear-gradient(180deg, #c6f7df 0%, #a2ecc8 100%);
+  border-color: rgba(5, 150, 105, 0.48);
+  color: #064e3b;
+}
+
+.hero-mini-chip:not(.is-downloads):not(.is-changelog):not(.is-feedback):hover {
+  border-color: rgba(18, 138, 250, 0.52);
+  color: var(--azure-deep);
+  box-shadow: 0 4px 11px -4px rgba(18, 138, 250, 0.28);
+}
+
+/* Changelog pill alert: calm breathing Schale blue update icon matching the CDN route cadence.
    No capsule flash animation; animated properties stay opacity/transform only. */
-.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
+.hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon-wrap {
   isolation: isolate;
-  background: #0ea5e9;
-  background-image: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #38bdf8 42%, #0284c7 100%);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.65),
-    0 0 6px rgba(14, 165, 233, 0.72);
+}
+
+.hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon {
+  color: #0ea5e9;
   animation: changelogDotBlink 3.2s ease-in-out infinite;
   will-change: opacity, transform;
 }
 
-.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::before {
+.hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon-wrap::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -1.5px;
   border-radius: 50%;
-  border: 1.5px solid #38bdf8;
+  border: 1.4px solid #38bdf8;
   opacity: 0;
-  transform: scale(0.9);
+  transform: scale(0.92);
   pointer-events: none;
   animation: cdnLedPing 3.2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
   will-change: transform, opacity;
 }
 
-.hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::after {
+.hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon-wrap::after {
   content: "";
   position: absolute;
-  inset: -5px;
+  inset: -4px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.72) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.52) 0%, transparent 72%);
   opacity: 0;
-  transform: scale(0.8);
+  transform: scale(0.86);
   pointer-events: none;
   animation: cdnLedHalo 3.2s ease-in-out infinite;
   will-change: transform, opacity;
@@ -1384,44 +1693,26 @@ body {
 
 @keyframes changelogDotBlink {
   0%, 100% {
-    opacity: 0.84;
-    transform: scale(0.94);
+    opacity: 0.48;
+    transform: scale(0.96);
   }
   50% {
     opacity: 1;
-    transform: scale(1.16);
+    transform: scale(1.06);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot,
-  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::before,
-  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot::after {
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon,
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon-wrap::before,
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon-wrap::after {
     animation: none;
   }
 
-  .hero-mini-chip.is-changelog.has-new-sprites .hero-mini-dot {
-    opacity: 0.95;
+  .hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon {
+    opacity: 1;
     transform: none;
   }
-}
-
-.hero-mini-twitter {
-  display: inline-flex;
-  align-items: center;
-  color: #1d9bf0;
-  flex-shrink: 0;
-}
-
-.hero-author-handle {
-  color: var(--azure-deep);
-  font-weight: 800;
-}
-
-.hero-mini-ext {
-  color: var(--azure);
-  font-size: 0.68rem;
-  line-height: 1;
 }
 
 /* Crystalline Frosted Rose-Quartz Capsule with Nested Ruby-Gel Gem Pill */
@@ -6313,17 +6604,6 @@ input[type="search"]::-webkit-search-results-decoration {
   transition-timing-function: cubic-bezier(0.32, 0.04, 0.24, 1);
 }
 
-.gacha-sign-star {
-  position: absolute;
-  z-index: 3;
-  left: 50%;
-  bottom: -1px;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  pointer-events: none;
-}
-
 .gacha-skip-btn {
   position: absolute;
   top: 3.5px;
@@ -8426,9 +8706,10 @@ body:has(> .modal-overlay:not(.hidden)) .top-nav .cdn-led,
 body:has(> .modal-overlay:not(.hidden)) .top-nav .cdn-led::before,
 body:has(> .modal-overlay:not(.hidden)) .top-nav .cdn-led::after,
 body:has(> .modal-overlay:not(.hidden)) .hero-mini-chip.is-feedback::before,
-body:has(> .modal-overlay:not(.hidden)) .hero-mini-dot,
-body:has(> .modal-overlay:not(.hidden)) .hero-mini-dot::before,
-body:has(> .modal-overlay:not(.hidden)) .hero-mini-dot::after,
+body:has(> .modal-overlay:not(.hidden)) .hero-fb-bird::after,
+body:has(> .modal-overlay:not(.hidden)) .hero-cl-icon,
+body:has(> .modal-overlay:not(.hidden)) .hero-cl-icon-wrap::before,
+body:has(> .modal-overlay:not(.hidden)) .hero-cl-icon-wrap::after,
 body:has(> .modal-overlay:not(.hidden)) .creator-vip-gold::after,
 body:has(> .modal-overlay:not(.hidden)) .creator-news-cta::before,
 body:has(> .modal-overlay:not(.hidden)) .creator-news-badge::after,
@@ -10833,21 +11114,29 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 }
 
-/* ==================== Anchored Exact Cumulative Downloads Popover (Emerald Dual-Track HUD) ==================== */
+/* ==================== Anchored Exact Cumulative Downloads Popover (Redesigned Emerald Sprite-Stack Card) ==================== */
 .downloads-popover {
   position: fixed;
   z-index: 95;
-  width: 214px;
+  width: 212px;
   max-width: calc(100vw - 20px);
   display: flex;
   flex-direction: column;
   gap: 0;
-  filter: drop-shadow(0 10px 20px rgba(6, 78, 59, 0.18));
+  filter: drop-shadow(0 10px 20px rgba(6, 78, 59, 0.17));
   transform-origin: var(--caret-x, 48px) top;
-  animation: dlPopIn 0.18s var(--spring);
+  animation: dlPopIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.downloads-popover.is-above {
+/* Match specificity of .hud-popover.hud-theme-emerald(.is-above) so caret fill aligns seamlessly with both zones */
+.downloads-popover.hud-theme-emerald {
+  --hud-c: 7px;
+  --hud-c-lip: calc(var(--hud-c) - 0.586 * var(--hud-rim));
+  --hud-caret-bg: #ffffff;
+}
+
+.downloads-popover.hud-theme-emerald.is-above {
+  --hud-caret-bg: #ddf7ea;
   transform-origin: var(--caret-x, 48px) bottom;
 }
 
@@ -10859,98 +11148,161 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
 @keyframes dlPopIn {
   from {
     opacity: 0;
-    transform: translateY(-4px) scale(0.96);
+    transform: translateY(-4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .downloads-popover .hud-plate {
-  padding: 8px 10px 9px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: polygon(
+    var(--hud-c-lip) 0,
+    calc(100% - var(--hud-c-lip)) 0,
+    100% var(--hud-c-lip),
+    100% calc(100% - var(--hud-c-lip)),
+    calc(100% - var(--hud-c-lip)) 100%,
+    var(--hud-c-lip) 100%,
+    0 calc(100% - var(--hud-c-lip)),
+    0 var(--hud-c-lip)
+  );
+}
+
+/* Upper emerald telemetry hero stage (zero nested white-box clutter, sprite-stack visual motif on right) */
+.dl-pop-readout {
+  position: relative;
+  overflow: hidden;
+  padding: 8.5px 9.5px 9px 11px;
+  background:
+    radial-gradient(96px 68px at 100% 100%, rgba(110, 231, 183, 0.34) 0%, transparent 74%),
+    radial-gradient(72px 42px at 12% 0%, rgba(209, 250, 229, 0.5) 0%, transparent 72%),
+    linear-gradient(168deg, #ffffff 0%, #f1fdf7 100%);
+}
+
+.dl-pop-motif {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-48%);
+  width: 36px;
+  height: 32px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .dl-pop-head {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  padding-bottom: 6px;
-  margin-bottom: 7px;
-  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  gap: 5px;
+  padding-right: 38px;
 }
 
 .dl-pop-title-row {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4.5px;
   min-width: 0;
 }
 
-.dl-pop-led {
-  width: 5px;
-  height: 5px;
-  border-radius: 0;
-  transform: rotate(45deg);
-  background: #10b981;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+.dl-pop-stack-icon {
+  color: #059669;
   flex-shrink: 0;
+  display: block;
 }
 
 .dl-pop-head h2 {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
-  color: #065f46;
-}
-
-/* Clean rounded emerald digital counter well with crisp deeper 1px border */
-.dl-pop-readout {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  padding: 7px 10px;
-  margin-bottom: 7px;
-  border: 1px solid rgba(5, 150, 105, 0.36);
-  border-radius: 6px;
-  background: linear-gradient(160deg, #ffffff 0%, #e4fced 100%);
-  box-shadow: inset 0 1px 0 #ffffff;
+  letter-spacing: 0.02em;
+  color: #047857;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .dl-pop-num-line {
-  display: inline-flex;
+  position: relative;
+  z-index: 1;
+  display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 4.5px;
+  margin-top: 6px;
+  padding-right: 38px;
 }
 
 .dl-exact-num {
-  font-size: 1.16rem;
+  font-size: 1.2rem;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   line-height: 1;
-  color: #065f46;
+  color: #044634;
 }
 
 .dl-exact-unit {
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
   color: #059669;
+  flex-shrink: 0;
 }
 
 .dl-exact-sub {
   display: none !important;
 }
 
+/* Lower frosted mint scope drawer: PNG + WebP + ZIP micro-formula & concise note */
+.dl-pop-foot {
+  padding: 6.5px 10px 7.5px 11px;
+  background: linear-gradient(180deg, #ebfcf4 0%, #ddf7ea 100%);
+  border-top: 1px solid rgba(16, 185, 129, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.dl-pop-formats {
+  display: flex;
+  align-items: center;
+  gap: 3.5px;
+  margin-bottom: 4.5px;
+}
+
+.dl-fmt-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 15px;
+  padding: 0 5px;
+  border-radius: 3.5px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: inset 0 1px 0 #ffffff;
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #065f46;
+}
+
+.dl-fmt-sep {
+  font-size: 0.56rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #10b981;
+}
+
 .dl-pop-desc {
   margin: 0;
   padding: 0;
-  font-size: 0.61rem;
-  line-height: 1.46;
-  color: #3a6857;
+  font-size: 0.595rem;
+  line-height: 1.4;
+  color: #2b5c4b;
 }
 
 /* ==================== System Telemetry HUD ==================== */
@@ -11872,24 +12224,49 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   .hero-heading {
-    font-size: clamp(0.76rem, 5.15cqi, 1.24rem);
+    font-size: clamp(0.76rem, 5.1cqi, 1.24rem);
     padding: 0 0 8px;
     border-left: none;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
 
   .hero-heading::after {
     width: min(310px, 88%);
   }
 
+  .hero-stats-strip {
+    gap: 3px 0;
+    margin-bottom: 6px;
+  }
+
+  .hero-stat-item {
+    gap: 3.5px;
+  }
+
+  .hero-stat-val {
+    font-size: 0.93rem;
+  }
+
+  .hero-stat-unit {
+    font-size: 0.72rem;
+  }
+
+  .hero-stat-sep {
+    height: 10px;
+    margin: 0 9px;
+  }
+
   .hero-desc {
-    font-size: 0.84rem;
-    line-height: 1.66;
+    font-size: 0.79rem;
+    line-height: 1.58;
   }
 
   .hero-status-bar {
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     gap: 7px;
     margin-top: 10px;
   }
@@ -11917,31 +12294,83 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   }
 
   .hero-meta-chips {
-    display: inline-flex;
-    flex-wrap: wrap;
+    display: flex;
+    flex-wrap: nowrap;
     justify-content: center;
-    gap: 5.5px 6px;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    overflow: visible;
+  }
+
+  .hero-meta-chips.is-wrap-fallback {
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    gap: 5px 5.5px;
   }
 
   .hero-mini-chip {
     height: 25px;
-    padding: 0 8.5px;
+    padding: 0 8px;
     gap: 4.5px;
-    font-size: 0.67rem;
+    font-size: 0.65rem;
+  }
+
+  .hero-mini-chip.is-changelog,
+  .hero-mini-chip.is-downloads {
+    padding: 0 3.5px;
+    gap: 4.5px;
   }
 
   .hero-mini-chip.is-feedback {
-    height: auto;
-    min-height: 24px;
-    padding: 3.5px 10px;
-    font-size: 0.65rem;
-    text-align: center;
-    justify-content: center;
+    padding: 0 3.5px 0 8px;
+    gap: 0;
   }
 
+  .hero-cl-icon-wrap,
+  .hero-dl-icon-wrap {
+    width: 16.5px;
+    height: 16.5px;
+  }
+
+  .hero-cl-icon,
+  .hero-dl-icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .hero-fb-body {
+    gap: 4.5px;
+  }
+
+  .hero-fb-bird {
+    width: 12.5px;
+    height: 12.5px;
+  }
+
+  .hero-fb-sep {
+    height: 10px;
+    margin: 0 3.5px 0 5.5px;
+  }
+
+  .hero-fb-go-btn {
+    width: 19px;
+    height: 18px;
+  }
+
+  .hero-fb-go-icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .hero-mini-ver,
   .hero-dl-num {
-    font-size: 0.63rem;
-    padding: 0.5px 5.5px;
+    height: 16.5px;
+    font-size: 0.6rem;
+    padding: 0 5.5px;
   }
 
   .upstream-card {

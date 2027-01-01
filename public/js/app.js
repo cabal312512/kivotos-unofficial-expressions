@@ -8,23 +8,22 @@ import {
   detectBrowserLanguage,
   escapeHtmlText,
   formatHeroTitle,
-  formatHeroDescWithNums,
   formatNonCommercialHtml,
   computeCreatorSharePct,
   formatXBrandHtml,
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20270101-02";
+} from "./modules/i18n.js?v=20270101-09";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20270101-02";
+} from "./modules/telemetry.js?v=20270101-09";
 
-const MODULE_VER = "20270101-02";
+const MODULE_VER = "20270101-09";
 
 (() => {
   "use strict";
@@ -1275,12 +1274,74 @@ const MODULE_VER = "20270101-02";
     }
   }
 
+  function measureHeroChipsRowWidth(chips) {
+    const children = chips.children;
+    if (!children.length) return 0;
+    const cs = window.getComputedStyle(chips);
+    const gap = parseFloat(cs.columnGap || cs.gap) || 0;
+    let total = 0;
+    let count = 0;
+    for (let i = 0; i < children.length; i++) {
+      const w = children[i].offsetWidth;
+      if (w > 0) {
+        total += w;
+        count++;
+      }
+    }
+    return count > 1 ? total + gap * (count - 1) : total;
+  }
+
+  let lastHeroChipsFitKey = "";
+
+  function fitHeroMetaChips(force = false) {
+    const chips = document.querySelector(".hero-meta-chips");
+    const statusBar = document.querySelector(".hero-status-bar");
+    if (!chips || !statusBar) return;
+    const isMobile = window.innerWidth <= 679;
+    const banner = statusBar.closest(".hero-banner");
+    // On mobile, chips stay centered inside hero-banner and may gently borrow from its 15px side padding while keeping >=8px clear inside the glass border on both sides; never distort via CSS transform scale
+    const bannerSafe = banner ? Math.floor(banner.clientWidth - 16) : Math.floor(statusBar.clientWidth);
+    const barW = Math.floor(statusBar.clientWidth);
+    const avail = isMobile ? bannerSafe : barW;
+    if (avail <= 0) return;
+
+    const dlText = els.heroDownloadCount ? els.heroDownloadCount.textContent : "";
+    const fontStatus = document.fonts ? document.fonts.status : "";
+    const fitKey = `${avail}|${isMobile ? 1 : 0}|${state.lang}|${dlText}|${fontStatus}`;
+    if (!force && fitKey === lastHeroChipsFitKey) return;
+    lastHeroChipsFitKey = fitKey;
+
+    const prevTight = chips.classList.contains("is-tight");
+    const prevWrap = chips.classList.contains("is-wrap-fallback");
+
+    chips.classList.remove("is-tight", "is-wrap-fallback");
+    let needed = Math.ceil(measureHeroChipsRowWidth(chips));
+    if (needed > avail) {
+      // Step 1: natural tighter spacing/padding (still crisp 1:1 native typography, zero scaling distortion)
+      chips.classList.add("is-tight");
+      needed = Math.ceil(measureHeroChipsRowWidth(chips));
+      if (needed > avail) {
+        // Step 2: if still too wide for one comfortable row, wrap cleanly at full native size instead of squishing
+        chips.classList.remove("is-tight");
+        chips.classList.add("is-wrap-fallback");
+      }
+    }
+
+    const modeChanged =
+      prevTight !== chips.classList.contains("is-tight") ||
+      prevWrap !== chips.classList.contains("is-wrap-fallback");
+    if (modeChanged && els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) {
+      positionDownloadsPopover();
+    }
+  }
+
   function scheduleFitHeroNcCapsule() {
     if (heroNcFitRaf) return;
     heroNcFitRaf = requestAnimationFrame(() => {
       heroNcFitRaf = 0;
       fitHeroHeading();
       fitHeroNcCapsule();
+      fitHeroMetaChips();
     });
   }
 
@@ -1290,8 +1351,6 @@ const MODULE_VER = "20270101-02";
       const k = el.getAttribute("data-i18n");
       if (k === "heroTitle") {
         el.innerHTML = `<span class="hero-heading-inner">${formatHeroTitle(t(k))}</span>`;
-      } else if (k === "heroDesc") {
-        el.innerHTML = formatHeroDescWithNums(t(k));
       } else if (k === "heroNonCommercial") {
         el.innerHTML = formatNonCommercialHtml(t(k));
       } else if (k === "creatorNewsTitle" || k === "creatorNewsCta") {
@@ -1326,8 +1385,18 @@ const MODULE_VER = "20270101-02";
     refreshAllScrollAffordances();
     applyChangelogPill();
     updateCreatorNewsBanner();
+    if (els.heroFeedbackLink) {
+      els.heroFeedbackLink.setAttribute("aria-label", `${t("heroFeedbackText")} (@cabal312512_)`);
+    }
     fitHeroHeading();
     fitHeroNcCapsule();
+    fitHeroMetaChips(true);
+    if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) {
+      positionDownloadsPopover();
+    }
+    if (els.netStatusPopover && !els.netStatusPopover.classList.contains("hidden")) {
+      positionNetStatusPopover();
+    }
     if (gachaCtrl) gachaCtrl.setLang(state.lang || "en");
     if (els.inspGachaToggleBtn) {
       els.inspGachaToggleBtn.title = t("gachaToggleTitle");
@@ -3404,8 +3473,12 @@ const MODULE_VER = "20270101-02";
     const val = Math.max(0, Number(state.totalDownloads) || 0);
     const compact = formatCompactDownloadCount(val, state.lang || "en");
     const exactStr = val.toLocaleString();
+    let compactChanged = false;
     if (els.heroDownloadCount) {
-      els.heroDownloadCount.textContent = compact;
+      if (els.heroDownloadCount.textContent !== compact) {
+        els.heroDownloadCount.textContent = compact;
+        compactChanged = true;
+      }
     }
     if (els.heroDownloadsPill) {
       els.heroDownloadsPill.title = `${t("changelogTotalDownloads")}: ${exactStr}`;
@@ -3413,12 +3486,18 @@ const MODULE_VER = "20270101-02";
     if (els.downloadsExactNum) {
       els.downloadsExactNum.textContent = exactStr;
     }
+    if (compactChanged) {
+      fitHeroMetaChips();
+      if (els.downloadsPopover && !els.downloadsPopover.classList.contains("hidden")) {
+        positionDownloadsPopover();
+      }
+    }
   }
 
   function positionDownloadsPopover() {
     positionAnchoredPopover(els.downloadsPopover, els.heroDownloadsPill, {
-      fallbackWidth: 214,
-      fallbackHeight: 118,
+      fallbackWidth: 212,
+      fallbackHeight: 114,
       onOutOfView: closeDownloadsPopover,
     });
   }
@@ -4553,9 +4632,6 @@ const MODULE_VER = "20270101-02";
         toggleDownloadsPopover();
       });
     }
-    if (els.closeDownloadsModalBtn) {
-      els.closeDownloadsModalBtn.addEventListener("click", closeDownloadsPopover);
-    }
     if (els.netStatusBtn) {
       els.netStatusBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -4660,8 +4736,8 @@ const MODULE_VER = "20270101-02";
       heroDesc: $("hero-desc"),
       heroDownloadsPill: $("hero-downloads-pill"),
       heroDownloadCount: $("hero-download-count"),
+      heroFeedbackLink: $("hero-feedback-link"),
       downloadsPopover: $("downloads-popover"),
-      closeDownloadsModalBtn: $("close-downloads-modal-btn"),
       downloadsExactNum: $("downloads-exact-num"),
         netStatusBtn: $("net-status-btn"),
       netStatusPopover: $("net-status-popover"),
@@ -4774,6 +4850,7 @@ const MODULE_VER = "20270101-02";
     initPageScrollGuard();
     detectVisitorLanguage();
     fitHeroHeading();
+    fitHeroMetaChips();
 
     const catalogData = await fetch("data/catalog.json").then((r) => r.json());
 
@@ -4834,7 +4911,11 @@ const MODULE_VER = "20270101-02";
       window.visualViewport.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
     }
     if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(scheduleFitHeroNcCapsule).catch(() => {});
+      document.fonts.ready.then(() => {
+        fitHeroHeading();
+        fitHeroNcCapsule();
+        fitHeroMetaChips(true);
+      }).catch(() => {});
     }
     renderCreators();
     renderSchools();

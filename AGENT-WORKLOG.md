@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20270101-02` / `app.js?v=20270101-02` + 圣诞 `christmas-loader.js?v=20270101-02` + 12.31 生日 `rm-birthday.js?v=20270101-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20270101-09` / `app.js?v=20270101-09` + 圣诞 `christmas-loader.js?v=20270101-09` + 12.31 生日 `rm-birthday.js?v=20270101-09`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2027-01-01 23:35 · 批次 102：Hero 标题与精简规模条重排、三枚状态胶囊统一精修（含「反馈Bug」蓝鸟光泽胶囊）、累计下载张数浮层重构与性能/边界审计（版本 `20270101-09`）
+- 完成了什么：① 移除迷你抽卡签字区中下方黄色小星星（`.gacha-sign-star`）；② 优化 Hero 标题区：主标题收轻为 `600` 字重 + 清亮蔚蓝墨色（`#1c447c`），采用无框横向规模条（`69,986 | 145 | 11`，6 语对齐）配单句精简说明；③ 全面统一三枚 Hero 状态胶囊（更新日志、累计下载、反馈Bug）：更新日志蓝点换为精巧角点日志图标（新图提醒时图标呼吸发光）、累计下载与更新日志统一瓷白双层同心工艺且彻底消除悬停 `translateY` 抖动，替换原长反馈链接为浅天蓝「反馈Bug」非链接容器胶囊（左侧无圈经典旧推特蓝鸟采用纯 CSS SVG mask 裁切 + GPU 合成层流光、中部淡出竖线、右侧无框浅天蓝雾面实心纸飞机按钮点击才跳转 `@cabal312512_`，并略扩右侧点击热区）；三枚胶囊纳入不可拆分 `.hero-meta-chips` 分组，不孤立折行，移动端无变形自然排布（`fitHeroMetaChips()` 记忆化缓存防重排与 ResizeObserver 重入）；④ 重构 `#downloads-popover` 为双分区翠绿立绘叠卡遥测卡（去右上关闭叉、6 语口径由「次数」更正为「张数」、右侧立绘叠卡纹样 + 底部 `PNG + WebP + ZIP` 微标），修复 `--hud-caret-bg` 选择器权重覆盖、拓宽至 `212px` 保障线上 `508,011` 至千万级全语种零重叠零截断、切语/异步拉数自动重定位并清理冗余死代码。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/{gacha-mini,i18n}.js,js/seasonal/rm-birthday.js}`、`scripts/{changelog_pill,ui_sharp_panels}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：全部 15 个 JS 文件 `node --check` 通过、`npm test` 9/9 套件 **582 passed, 0 failed**；内置浏览器覆盖桌面/平板/手机及 6 语实测零报错零裁切；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20270101-09`），线上 `/` 与全部改动静态文件 HTTP 200 且 SHA-256 逐字节一致。
 
 ## 2027-01-01 21:20 · 批次 101：迷你抽卡默认签名弯月星星替换为阿罗娜小鲸鱼 + 新增 2027-01-01 更新日志（版本 `20270101-02`）
 - 完成了什么：① 将 `public/js/modules/gacha-mini.js` 中第 15 号简笔画自动签名由弯月与星芒替换为「阿罗娜小鲸鱼」矢量涂鸦（圆润微笑鲸身、分叉尾鳍、收拢腹鳍与双弧喷水，20 款签名保持 10 连笔 + 10 简笔画结构及连续 10 次不重复窗口）；② 在 `public/js/modules/changelog.js` 顶部新增 `2027-01-01` 更新日志（「更新一下」及 6 语对应文案，保留下方 `2026-12-31` 永久生日装饰卡片完好），同步更新 `i18n.js` `LATEST_CHANGELOG_META` 与 `index.html` 回退日期为 `01.01`，并升级静态资源缓存版本至 `v=20270101-02`。

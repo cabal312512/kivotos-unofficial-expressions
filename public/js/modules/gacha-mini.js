@@ -319,9 +319,6 @@ export function createMiniGacha(containerEl, opts = {}) {
             <g class="gacha-sign-glow-layer"></g>
             <g class="gacha-sign-ink-layer"></g>
           </svg>
-          <svg class="gacha-sign-star" viewBox="0 0 12 12" fill="none" aria-hidden="true">
-            <path d="M6 0.8 L7.1 4.9 L11.2 6 L7.1 7.1 L6 11.2 L4.9 7.1 L0.8 6 L4.9 4.9 Z" fill="#fef08a"/>
-          </svg>
         </div>
       </div>
       <button type="button" class="gacha-skip-btn" data-action="skip" aria-label="Skip">

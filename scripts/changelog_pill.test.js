@@ -95,6 +95,7 @@ check("toggle class wired", src.includes('classList.toggle("has-new-sprites"'), 
 
 check("css pill flash removed", !css.includes("changelogPillFlash") && !css.includes(".has-new-sprites::after"), true);
 check("css dot breathes calmly (3.2s matching CDN LED)", css.includes("changelogDotBlink 3.2s") && css.includes("cdnLedPing 3.2s") && css.includes("cdnLedHalo 3.2s"), true);
+check("changelog pill uses crisp update icon instead of plain dot", html.includes('class="hero-cl-icon"') && !html.includes('class="hero-mini-dot"') && css.includes(".hero-mini-chip.is-changelog.has-new-sprites .hero-cl-icon {") && !css.includes(".hero-mini-dot"), true);
 check("css dot is blue", css.includes("background: #0ea5e9"), true);
 const dotBlinkBlock = (css.match(/@keyframes changelogDotBlink \{[\s\S]*?\n\}/) || [""])[0];
 const modalDotBlock = (css.match(/\.changelog-entry\.is-latest \.changelog-items li\.is-new-sprites::before \{[\s\S]*?\n\}/) || [""])[0];

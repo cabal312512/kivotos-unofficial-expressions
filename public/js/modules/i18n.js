@@ -4,19 +4,22 @@ export const I18N = {
   en: {
     creditsBtn: "Copyright & Disclaimer",
     heroTitle: "Blue Archive Unofficial Expression Archive",
+    heroStatSprites: "expressions",
+    heroStatStudents: "students",
+    heroStatArtists: "community artists",
     heroDesc:
-      "Indexing 69,986 fan-crafted character expressions across 145 students by 11 Chinese community artists. Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased game data. Convert WebP to lossless PNG in-browser, step diffs smoothly, and credit creators effortlessly.",
+      "Every sprite is drawn from scratch or fan-edited from existing illustrations—containing essentially no raw official assets identical in appearance and no unreleased data.",
     heroNcTag: "NO COMMERCIAL",
     heroNonCommercial: "Non-profit fan archive · Free for fan works only, no resale",
     changelogBtn: "Changelog",
     heroDownloadsLabel: "Downloads",
-    heroFeedbackText: "Got suggestions or spotted a bug? Feel free to reach out on X anytime!",
+    heroFeedbackText: "Report Bug",
     changelogTitle: "Changelog",
-    changelogTotalDownloads: "Total Downloads",
-    downloadsModalTitle: "Cumulative Exports",
-    downloadsUnitLabel: "exports",
+    changelogTotalDownloads: "Sprites Exported",
+    downloadsModalTitle: "Sprites Exported",
+    downloadsUnitLabel: "sprites",
     downloadsModalDesc:
-      "Tracks single PNG/WebP downloads alongside sprites bundled inside batch saves and ZIP packs across all visitors.",
+      "Includes single PNG/WebP exports plus all sprites inside batch & ZIP packs.",
     telemetryTitle: "System Telemetry",
     telemetryFncTitle: "API Functions",
     telemetryDbTitle: "Cloud D1",
@@ -150,19 +153,22 @@ export const I18N = {
   jp: {
     creditsBtn: "著作権・免責事項",
     heroTitle: "ブルーアーカイブ 非公式拡張表情アーカイブ",
+    heroStatSprites: "差分",
+    heroStatStudents: "生徒",
+    heroStatArtists: "制作者",
     heroDesc:
-      "中華圏の有志クリエイター11名による145生徒・全69,986点の非公式表情差分を収録。すべて制作者による完全新規描き下ろしや元イラストを基にした二次創作改変であり、見た目が完全に一致するゲーム公式の原版素材は基本的に含まず、未実装データも一切収録していません。ブラウザ上でPNG変換・ワンクリック権利表記コピーが可能です。",
+      "すべて有志制作者による新規描き下ろしまたは二次創作改変で、見た目が完全に一致する公式原版素材は基本的に含まず、未実装データも一切収録していません。",
     heroNcTag: "商用厳禁",
     heroNonCommercial: "非営利ファンアーカイブ · 無料の二次創作専用・転売不可",
     changelogBtn: "更新履歴",
     heroDownloadsLabel: "累計DL",
-    heroFeedbackText: "ご要望やバグを見つけた際は、いつでもX(Twitter)でお気軽にお声がけください！",
+    heroFeedbackText: "不具合報告",
     changelogTitle: "更新履歴",
-    changelogTotalDownloads: "累計ダウンロード数",
-    downloadsModalTitle: "累計エクスポート数",
-    downloadsUnitLabel: "回",
+    changelogTotalDownloads: "累計エクスポート枚数",
+    downloadsModalTitle: "累計エクスポート枚数",
+    downloadsUnitLabel: "枚",
     downloadsModalDesc:
-      "全ユーザーの単体PNG/WebP保存および一括保存・ZIP書き出しに含まれた差分の累計総数です。",
+      "単体PNG/WebP保存および一括・ZIP内の全差分を含みます。",
     telemetryTitle: "システム状態",
     telemetryFncTitle: "動的 API",
     telemetryDbTitle: "クラウド D1",
@@ -296,19 +302,22 @@ export const I18N = {
   kr: {
     creditsBtn: "저작권 및 면책조항",
     heroTitle: "블루 아카이브 비공식 확장 표정 아카이브",
+    heroStatSprites: "차분",
+    heroStatStudents: "학생",
+    heroStatArtists: "크리에이터",
     heroDesc:
-      "11명의 크리에이터가 제작한 145명 학생의 69,986개 비공식 표정 차분을 정리했습니다. 모든 자료는 작가가 직접 새로 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스는 기본적으로 포함하지 않으며 미구현 데이터는 일절 수록하지 않습니다. 브라우저에서 무손실 PNG 변환 및 출처 복사를 원클릭으로 지원합니다.",
+      "모든 차분은 작가가 직접 그리거나 기존 일러스트를 바탕으로 2차 개변한 작품이며, 외형이 완전히 일치하는 공식 원본 리소스와 미구현 데이터는 기본적으로 포함하지 않습니다.",
     heroNcTag: "상업 금지",
     heroNonCommercial: "비영리 팬 아카이브 · 무료 2차 창작 전용, 재판매 금지",
     changelogBtn: "업데이트 로그",
     heroDownloadsLabel: "누적 다운",
-    heroFeedbackText: "건의사항이나 버그를 발견하시면 언제든 X(트위터)로 편하게 알려주세요!",
+    heroFeedbackText: "버그 제보",
     changelogTitle: "업데이트 로그",
-    changelogTotalDownloads: "누적 다운로드",
-    downloadsModalTitle: "누적 다운로드 수",
-    downloadsUnitLabel: "회",
+    changelogTotalDownloads: "누적 다운로드 장수",
+    downloadsModalTitle: "누적 다운로드 장수",
+    downloadsUnitLabel: "장",
     downloadsModalDesc:
-      "모든 방문자의 단일 PNG/WebP 저장 및 일괄·ZIP 내보내기에 포함된 차분 총횟수를 합산합니다.",
+      "단일 PNG/WebP 저장 및 일괄·ZIP 내 모든 차분을 합산합니다.",
     telemetryTitle: "시스템 상태",
     telemetryFncTitle: "동적 API",
     telemetryDbTitle: "클라우드 D1",
@@ -441,19 +450,22 @@ export const I18N = {
   zh_cn: {
     creditsBtn: "版权与免责声明",
     heroTitle: "蔚蓝档案 非官方拓展表情差分海外归档站",
+    heroStatSprites: "张差分",
+    heroStatStudents: "位学生",
+    heroStatArtists: "位社区画师",
     heroDesc:
-      "收录来自 11 位中文社区画师/作者的 145 位学生、共 69,986 张非官方拓展差分立绘。全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录任何未实装的官方数据。支持多语搜索、点击预览对比、浏览器端无损转 PNG 及一键复制英文署名。",
+      "全库均为社区作者独立绘制或基于原立绘二创改绘，基本上不含外观完全一致的官方原版素材，亦不收录未实装数据。",
     heroNcTag: "禁止商用",
     heroNonCommercial: "非营利同人归档 · 仅供免费二创使用，严禁转售牟利",
     changelogBtn: "更新日志",
     heroDownloadsLabel: "累计下载",
-    heroFeedbackText: "如果有建议或发现 Bug，欢迎随时来推特向我反馈哦～",
+    heroFeedbackText: "反馈Bug",
     changelogTitle: "更新日志",
-    changelogTotalDownloads: "累计下载次数",
-    downloadsModalTitle: "累计下载次数",
-    downloadsUnitLabel: "次",
+    changelogTotalDownloads: "累计下载张数",
+    downloadsModalTitle: "累计下载张数",
+    downloadsUnitLabel: "张",
     downloadsModalDesc:
-      "统计全站所有单张 PNG/WebP 导出以及批量下载、ZIP 打包中包含的立绘总张数。",
+      "含单张 PNG/WebP 导出，以及批量保存与 ZIP 打包内全部立绘。",
     telemetryTitle: "系统链路",
     telemetryFncTitle: "动态 API",
     telemetryDbTitle: "云端 D1",
@@ -586,19 +598,22 @@ export const I18N = {
   zh_tw: {
     creditsBtn: "版權與免責聲明",
     heroTitle: "蔚藍檔案 非官方擴展表情差分歸檔站",
+    heroStatSprites: "張差分",
+    heroStatStudents: "位學生",
+    heroStatArtists: "位社群畫師",
     heroDesc:
-      "收錄 11 位社群作者繪製的 145 位學生、共 69,986 張非官方擴展差分。全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄任何未實裝的官方資料。支援多語檢索、點擊切換預覽、瀏覽器無損轉 PNG 與一鍵複製英文署名。",
+      "全庫均為社群作者獨立繪製或基於原立繪二創改繪，基本上不含外觀完全一致的官方原版素材，亦不收錄未實裝資料。",
     heroNcTag: "禁止商用",
     heroNonCommercial: "非營利同人歸檔 · 僅供免費二創使用，嚴禁轉售牟利",
     changelogBtn: "更新日誌",
     heroDownloadsLabel: "累計下載",
-    heroFeedbackText: "如果有建議或發現 Bug，歡迎隨時來推特向我反饋哦～",
+    heroFeedbackText: "回饋Bug",
     changelogTitle: "更新日誌",
-    changelogTotalDownloads: "累計下載次數",
-    downloadsModalTitle: "累計下載次數",
-    downloadsUnitLabel: "次",
+    changelogTotalDownloads: "累計下載張數",
+    downloadsModalTitle: "累計下載張數",
+    downloadsUnitLabel: "張",
     downloadsModalDesc:
-      "統計全站所有單張 PNG/WebP 匯出以及批次下載、ZIP 打包中包含的立繪總張數。",
+      "含單張 PNG/WebP 匯出，以及批次下載與 ZIP 打包內全部立繪。",
     telemetryTitle: "系統鏈路",
     telemetryFncTitle: "動態 API",
     telemetryDbTitle: "雲端 D1",
@@ -731,19 +746,22 @@ export const I18N = {
   id: {
     creditsBtn: "Hak Cipta & Penafian",
     heroTitle: "Arsip Ekspresi Tidak Resmi Blue Archive",
+    heroStatSprites: "ekspresi",
+    heroStatStudents: "murid",
+    heroStatArtists: "ilustrator komunitas",
     heroDesc:
-      "Menghimpun 69,986 ekspresi karakter buatan penggemar untuk 145 murid karya 11 ilustrator komunitas Tiongkok. Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan dari ilustrasi yang ada—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya dan tidak menyertakan data game yang belum dirilis. Mendukung pencarian multibahasa, konversi WebP ke PNG lossless langsung di browser, serta salin kredit kreator sekali klik.",
+      "Seluruh gambar digambar dari nol secara mandiri atau diedit sebagai karya fan—pada dasarnya tidak memuat aset resmi yang tampilannya identik sepenuhnya maupun data yang belum dirilis.",
     heroNcTag: "NON-KOMERSIAL",
     heroNonCommercial: "Arsip penggemar non-profit · Gratis untuk karya fan, dilarang dijual kembali",
     changelogBtn: "Log Pembaruan",
     heroDownloadsLabel: "Total Unduhan",
-    heroFeedbackText: "Punya saran atau menemukan bug? Hubungi saya di X kapan saja!",
+    heroFeedbackText: "Lapor Bug",
     changelogTitle: "Log Pembaruan",
-    changelogTotalDownloads: "Total Unduhan",
-    downloadsModalTitle: "Total Ekspor Kumulatif",
-    downloadsUnitLabel: "ekspor",
+    changelogTotalDownloads: "Total Gambar Diunduh",
+    downloadsModalTitle: "Total Gambar Diunduh",
+    downloadsUnitLabel: "gambar",
     downloadsModalDesc:
-      "Mencatat total unduhan PNG/WebP satuan serta gambar di dalam unduhan massal dan paket ZIP dari seluruh pengunjung.",
+      "Mencakup unduhan PNG/WebP satuan serta semua gambar dalam batch & ZIP.",
     telemetryTitle: "Telemetri Sistem",
     telemetryFncTitle: "Fungsi API",
     telemetryDbTitle: "Cloud D1",
@@ -965,14 +983,6 @@ export function formatHeroTitle(rawText) {
   return escaped.replace(
     /(非官方|非公式|Unofficial|비공식|Tidak Resmi)/g,
     '<span class="hero-unofficial">$1</span>'
-  );
-}
-
-export function formatHeroDescWithNums(rawText) {
-  const escaped = escapeHtmlText(rawText);
-  return escaped.replace(
-    /(^|[^\w,])(69,986|145|11|6|5)(?=[^\w]|$)/g,
-    '$1<span class="hero-num">$2</span>'
   );
 }
 
