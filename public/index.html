@@ -38,9 +38,9 @@
   <link rel="preconnect" href="https://ba-api.somethingnicehere.com" crossorigin />
   <link rel="preload" href="assets/fonts/Blueaka.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/catalog.json" as="fetch" crossorigin />
-  <link rel="modulepreload" href="js/modules/i18n.js?v=20270102-01" />
-  <link rel="modulepreload" href="js/modules/telemetry.js?v=20270102-01" />
-  <link rel="stylesheet" href="css/style.css?v=20270102-01" />
+  <link rel="modulepreload" href="js/modules/i18n.js?v=20270102-06" />
+  <link rel="modulepreload" href="js/modules/telemetry.js?v=20270102-06" />
+  <link rel="stylesheet" href="css/style.css?v=20270102-06" />
 </head>
 <body>
   <!-- Background Layer -->
@@ -407,11 +407,11 @@
           </button>
 
           <div class="h-scroll-wrap school-scroll-wrap" id="school-pills-wrap">
-            <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll schools left">‹</button>
+            <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll schools left"><svg class="h-scroll-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.3 2.5 3.8 6l3.5 3.5"/></svg></button>
             <div class="school-pills-grid h-scroll-track" id="school-pills" role="tablist" aria-label="Schools">
               <!-- Populated by app.js -->
             </div>
-            <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll schools right">›</button>
+            <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll schools right"><svg class="h-scroll-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.7 2.5 8.2 6l-3.5 3.5"/></svg></button>
           </div>
         </div>
 
@@ -517,19 +517,19 @@
                   <span class="row-prefix-label" data-i18n="artistLabel">Artist</span>
                   <span class="ctrl-inline-sep" aria-hidden="true"></span>
                   <div class="h-scroll-wrap ctrl-scroll-wrap" id="creator-tabs-wrap">
-                    <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll artists left">‹</button>
+                    <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll artists left"><svg class="h-scroll-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.3 2.5 3.8 6l3.5 3.5"/></svg></button>
                     <div class="creator-tabs h-scroll-track" id="insp-creator-tabs" role="tablist"></div>
-                    <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll artists right">›</button>
+                    <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll artists right"><svg class="h-scroll-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.7 2.5 8.2 6l-3.5 3.5"/></svg></button>
                   </div>
                 </div>
 
                 <div class="control-group-box sets-control-box" id="sets-control-box">
-                  <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Sets</span>
+                  <span class="row-prefix-label" id="set-group-label" data-i18n="setsLabel">Type</span>
                   <span class="ctrl-inline-sep" aria-hidden="true"></span>
                   <div class="h-scroll-wrap ctrl-scroll-wrap" id="set-pills-wrap">
-                    <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll sets left">‹</button>
+                    <button type="button" class="h-scroll-arrow h-scroll-left" aria-label="Scroll sets left"><svg class="h-scroll-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.3 2.5 3.8 6l3.5 3.5"/></svg></button>
                     <div class="set-pills h-scroll-track" id="insp-set-pills"></div>
-                    <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll sets right">›</button>
+                    <button type="button" class="h-scroll-arrow h-scroll-right" aria-label="Scroll sets right"><svg class="h-scroll-chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.7 2.5 8.2 6l-3.5 3.5"/></svg></button>
                   </div>
                 </div>
               </div>
@@ -941,11 +941,11 @@
       </div>
     </div>
   </div>
-  <script type="module" src="js/app.js?v=20270102-01"></script>
+  <script type="module" src="js/app.js?v=20270102-06"></script>
   <!-- Isolated seasonal effect module (date-gated loader: 0 overhead outside Dec 15-28) -->
-  <script src="js/seasonal/christmas-loader.js?v=20270102-01" defer></script>
+  <script src="js/seasonal/christmas-loader.js?v=20270102-06" defer></script>
   <!-- Isolated Dec 31 RMorXS birthday mini-hat & hover confetti (0 overhead outside Dec 31) -->
-  <script src="js/seasonal/rm-birthday.js?v=20270102-01" defer></script>
+  <script src="js/seasonal/rm-birthday.js?v=20270102-06" defer></script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "3263f348da7e4feb8adb7c02e9e31fa5"}'></script>
   <!-- End Cloudflare Web Analytics -->

@@ -14,16 +14,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20270102-01";
+} from "./modules/i18n.js?v=20270102-06";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20270102-01";
+} from "./modules/telemetry.js?v=20270102-06";
 
-const MODULE_VER = "20270102-01";
+const MODULE_VER = "20270102-06";
 
 (() => {
   "use strict";
@@ -1799,12 +1799,18 @@ const MODULE_VER = "20270102-01";
       if (leftBtn) {
         leftBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (track.id === "insp-creator-tabs" || track.id === "insp-set-pills") {
+            markMobileCtrlInteracted(track.id === "insp-creator-tabs" ? "artist" : "sets");
+          }
           track.scrollBy({ left: -Math.max(150, Math.round(track.clientWidth * 0.65)), behavior: "smooth" });
         });
       }
       if (rightBtn) {
         rightBtn.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (track.id === "insp-creator-tabs" || track.id === "insp-set-pills") {
+            markMobileCtrlInteracted(track.id === "insp-creator-tabs" ? "artist" : "sets");
+          }
           track.scrollBy({ left: Math.max(150, Math.round(track.clientWidth * 0.65)), behavior: "smooth" });
         });
       }
@@ -2187,6 +2193,190 @@ const MODULE_VER = "20270102-01";
     );
   }
 
+  /* ==================== Mobile Artist & Type Sequenced Onboarding (Artist A -> Type A -> Type B) ==================== */
+  const mobileCtrlGuideState = {
+    peekArtistDone: false,
+    peekSetsDone: false,
+    shimmerSetsDone: false,
+  };
+  let mobileCtrlGuideToken = 0;
+  let mobileCtrlGuideTimers = [];
+  let mobileCtrlGuideCleanups = [];
+
+  function clearMobileCtrlShimmerClasses() {
+    if (!els.inspSetPills) return;
+    els.inspSetPills.querySelectorAll(".is-hint-shimmer").forEach((el) => {
+      el.classList.remove("is-hint-shimmer");
+      el.style.removeProperty("--hint-delay");
+    });
+  }
+
+  function cancelMobileCtrlGuide() {
+    mobileCtrlGuideToken += 1;
+    while (mobileCtrlGuideTimers.length) clearTimeout(mobileCtrlGuideTimers.pop());
+    while (mobileCtrlGuideCleanups.length) {
+      const fn = mobileCtrlGuideCleanups.pop();
+      try {
+        fn();
+      } catch {}
+    }
+    [els.inspCreatorTabs, els.inspSetPills].forEach((track) => {
+      if (!track) return;
+      track.classList.remove("is-peeking");
+      track.style.removeProperty("--peek-x");
+      const wrap = track.closest(".h-scroll-wrap");
+      if (wrap) wrap.classList.remove("is-peek-active");
+    });
+    clearMobileCtrlShimmerClasses();
+  }
+
+  function markMobileCtrlInteracted(which) {
+    if (which === "artist") {
+      mobileCtrlGuideState.peekArtistDone = true;
+    } else if (which === "sets") {
+      mobileCtrlGuideState.peekSetsDone = true;
+      mobileCtrlGuideState.shimmerSetsDone = true;
+    }
+    cancelMobileCtrlGuide();
+  }
+
+  function runTrackPeekBounce(track, delayMs, token, onDone) {
+    const startTimer = setTimeout(() => {
+      if (token !== mobileCtrlGuideToken) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 12 || track.scrollLeft > 4) {
+        onDone();
+        return;
+      }
+      const wrap = track.closest(".h-scroll-wrap");
+      const peekDist = Math.min(maxScroll, Math.max(28, Math.min(44, Math.round(track.clientWidth * 0.2))));
+      track.style.setProperty("--peek-x", `-${peekDist}px`);
+      track.classList.remove("is-peeking");
+      if (wrap) wrap.classList.remove("is-peek-active");
+      void track.offsetWidth;
+      track.classList.add("is-peeking");
+      if (wrap) wrap.classList.add("is-peek-active");
+
+      const doneTimer = setTimeout(() => {
+        if (token !== mobileCtrlGuideToken) return;
+        track.classList.remove("is-peeking");
+        track.style.removeProperty("--peek-x");
+        if (wrap) wrap.classList.remove("is-peek-active");
+        onDone();
+      }, 1010);
+      mobileCtrlGuideTimers.push(doneTimer);
+    }, delayMs);
+    mobileCtrlGuideTimers.push(startTimer);
+  }
+
+  function triggerMobileSetShimmer(setsTrack, token) {
+    if (token !== mobileCtrlGuideToken || !setsTrack) return;
+    const targets = Array.from(setsTrack.querySelectorAll(".set-pill:not(.active)")).slice(0, 4);
+    if (!targets.length) return;
+    mobileCtrlGuideState.shimmerSetsDone = true;
+    let maxDelay = 0;
+    targets.forEach((el, i) => {
+      const delay = i * 70;
+      if (delay > maxDelay) maxDelay = delay;
+      el.style.setProperty("--hint-delay", `${delay}ms`);
+      el.classList.remove("is-hint-shimmer");
+      void el.offsetWidth;
+      el.classList.add("is-hint-shimmer");
+    });
+    const cleanupTimer = setTimeout(() => {
+      if (token !== mobileCtrlGuideToken) return;
+      targets.forEach((el) => {
+        el.classList.remove("is-hint-shimmer");
+        el.style.removeProperty("--hint-delay");
+      });
+    }, maxDelay + 760);
+    mobileCtrlGuideTimers.push(cleanupTimer);
+  }
+
+  function scheduleMobileCtrlGuide() {
+    cancelMobileCtrlGuide();
+    if (window.innerWidth > 1024) return;
+    if (!els.inspectorPane || !els.inspectorPane.classList.contains("sheet-open")) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const artistTrack = els.inspCreatorTabs;
+    const setsTrack = els.inspSetPills;
+    if (!artistTrack || !setsTrack) return;
+
+    if (
+      mobileCtrlGuideState.peekArtistDone &&
+      mobileCtrlGuideState.peekSetsDone &&
+      mobileCtrlGuideState.shimmerSetsDone
+    ) {
+      return;
+    }
+
+    const token = mobileCtrlGuideToken;
+    const startTimer = setTimeout(() => {
+      if (token !== mobileCtrlGuideToken) return;
+      if (!els.inspectorPane || !els.inspectorPane.classList.contains("sheet-open")) return;
+
+      const artistOverflow = artistTrack.scrollWidth - artistTrack.clientWidth > 12 && artistTrack.scrollLeft <= 4;
+      const setsOverflow = setsTrack.scrollWidth - setsTrack.clientWidth > 12 && setsTrack.scrollLeft <= 4;
+      const setsHasAlt = setsTrack.querySelectorAll(".set-pill:not(.active)").length > 0;
+
+      const needPeekArtist = !mobileCtrlGuideState.peekArtistDone && artistOverflow;
+      const needPeekSets = !mobileCtrlGuideState.peekSetsDone && setsOverflow;
+      const needShimmerSets = !mobileCtrlGuideState.shimmerSetsDone && setsHasAlt;
+
+      if (!needPeekArtist && !needPeekSets && !needShimmerSets) return;
+
+      // Cancel immediately and never fight the user if they touch or scroll either rail
+      const bindAbort = (track, which) => {
+        const onUserTouch = () => markMobileCtrlInteracted(which);
+        track.addEventListener("touchstart", onUserTouch, { passive: true, once: true });
+        track.addEventListener("pointerdown", onUserTouch, { passive: true, once: true });
+        track.addEventListener("wheel", onUserTouch, { passive: true, once: true });
+        mobileCtrlGuideCleanups.push(() => {
+          track.removeEventListener("touchstart", onUserTouch);
+          track.removeEventListener("pointerdown", onUserTouch);
+          track.removeEventListener("wheel", onUserTouch);
+        });
+      };
+      bindAbort(artistTrack, "artist");
+      bindAbort(setsTrack, "sets");
+
+      // Streamlined 3-step sequence: Artist A -> Type A -> Type B
+      const stepSetB = () => {
+        if (token !== mobileCtrlGuideToken || !needShimmerSets) return;
+        triggerMobileSetShimmer(setsTrack, token);
+      };
+
+      const stepSetA = () => {
+        if (token !== mobileCtrlGuideToken) return;
+        if (needPeekSets) {
+          mobileCtrlGuideState.peekSetsDone = true;
+          runTrackPeekBounce(setsTrack, 0, token, () => {
+            if (token !== mobileCtrlGuideToken || !needShimmerSets) return;
+            const beatTimer = setTimeout(stepSetB, 60);
+            mobileCtrlGuideTimers.push(beatTimer);
+          });
+        } else {
+          stepSetB();
+        }
+      };
+
+      if (needPeekArtist) {
+        mobileCtrlGuideState.peekArtistDone = true;
+        runTrackPeekBounce(artistTrack, 0, token, () => {
+          if (token !== mobileCtrlGuideToken) return;
+          if (needPeekSets || needShimmerSets) {
+            const handoffTimer = setTimeout(stepSetA, 70);
+            mobileCtrlGuideTimers.push(handoffTimer);
+          }
+        });
+      } else {
+        stepSetA();
+      }
+    }, 380);
+    mobileCtrlGuideTimers.push(startTimer);
+  }
+
   /* ==================== Inspector & Virtual Thumbnail Grid ==================== */
   let mobileSheetHistoryPushed = false;
   let mobileSheetHistoryToken = 0;
@@ -2205,6 +2395,9 @@ const MODULE_VER = "20270102-01";
     if (els.thumbGrid && els.thumbGrid.childElementCount === 0 && state.visibleItems.length > 0) {
       renderVirtualGrid(true);
     }
+    if (!wasOpen) {
+      scheduleMobileCtrlGuide();
+    }
     if (!wasOpen && !mobileSheetHistoryPushed && typeof history !== "undefined" && history.pushState) {
       try {
         mobileSheetHistoryToken += 1;
@@ -2219,8 +2412,9 @@ const MODULE_VER = "20270102-01";
   function selectCharacter(cid, openMobileSheet = false, opts = null) {
     const ch = state.charByCid.get(cid);
     if (!ch) return;
-    if (state.selectedCid !== cid && gachaSwapped) {
-      setGachaSwapped(false);
+    if (state.selectedCid !== cid) {
+      cancelMobileCtrlGuide();
+      if (gachaSwapped) setGachaSwapped(false);
     }
     state.selectedCid = cid;
 
@@ -2254,6 +2448,7 @@ const MODULE_VER = "20270102-01";
   function closeMobileSheet(opts = null) {
     const fromPopstate = Boolean(opts && opts.fromPopstate);
     const wasOpen = els.inspectorPane.classList.contains("sheet-open");
+    cancelMobileCtrlGuide();
     if (gachaSwapped) setGachaSwapped(false, { immediate: true });
     els.inspectorPane.classList.remove("sheet-open");
     els.inspectorBackdrop.classList.remove("open");
@@ -2272,6 +2467,7 @@ const MODULE_VER = "20270102-01";
   }
 
   function renderInspector() {
+    cancelMobileCtrlGuide();
     const ch = getActiveChar();
     if (!ch) return;
     const school = state.schoolById.get(ch.schoolId);
@@ -2309,7 +2505,7 @@ const MODULE_VER = "20270102-01";
     els.inspSetPills.innerHTML = sets
       .map((s, idx) => {
         const active = idx === state.activeSetIdx ? "active" : "";
-        return `<button type="button" class="set-pill ${active}" data-set-idx="${idx}"><span>${localizeGroup(s.group)}</span><span class="set-pill-count">${s.count}</span></button>`;
+        return `<button type="button" class="set-pill ${active}" data-set-idx="${idx}" data-set-group="${escapeHtmlText(s.group)}"><span class="set-pill-idx">${idx + 1}</span><span class="set-pill-count">${s.count}</span></button>`;
       })
       .join("");
 
@@ -3235,7 +3431,7 @@ const MODULE_VER = "20270102-01";
       cancelled: false,
       done: 0,
       total: items.length,
-      label: `${getCharName(ch)} · ${localizeGroup(set.group)}`,
+      label: `${getCharName(ch)} · ${state.activeSetIdx + 1}`,
       waitIfPaused() {
         if (!this.paused || this.cancelled) return Promise.resolve();
         return new Promise((resolve) => resolvers.push(resolve));
@@ -4138,6 +4334,7 @@ const MODULE_VER = "20270102-01";
       if (window.getSelection && window.getSelection().toString().trim().length > 0) return;
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
+      markMobileCtrlInteracted("artist");
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
       renderInspector();
@@ -4149,6 +4346,7 @@ const MODULE_VER = "20270102-01";
       const tab = e.target.closest(".creator-tab");
       if (!tab) return;
       e.preventDefault();
+      markMobileCtrlInteracted("artist");
       state.activeCreatorTab = tab.dataset.cfid;
       state.activeSetIdx = 0;
       renderInspector();
@@ -4157,6 +4355,7 @@ const MODULE_VER = "20270102-01";
     els.inspSetPills.addEventListener("click", (e) => {
       const pill = e.target.closest(".set-pill");
       if (!pill) return;
+      markMobileCtrlInteracted("sets");
       state.activeSetIdx = Number(pill.dataset.setIdx);
       const set = getActiveSet();
       state.activeSpriteIdx = getSetIndices(set)[0] ?? 0;

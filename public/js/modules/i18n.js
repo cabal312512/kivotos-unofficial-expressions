@@ -44,7 +44,7 @@ export const I18N = {
     spotlightCreditNotice:
       "When using these images for more formal public submissions (such as MoeTalk / MomoTalk skits, fan videos, or illustrated posts), please credit the corresponding artist in the description, credits, or pinned comment.",
     scrollCue: "Swipe / ‹ ›",
-    setsLabel: "Expression Sets",
+    setsLabel: "Type",
     searchPlaceholder: "Search...",
     sortShortSprites: "Most Sprites",
     sortShortName: "Name A–Z",
@@ -193,7 +193,7 @@ export const I18N = {
     spotlightCreditNotice:
       "これらの画像をより本格的な公開投稿に利用する際（MoeTalk / MomoTalk 劇場・二次創作動画・記事など）は、概要欄・クレジット・固定コメント等で該当制作者名を明記してください。",
     scrollCue: "左右スクロール ‹ ›",
-    setsLabel: "表情セット",
+    setsLabel: "分類",
     searchPlaceholder: "検索...",
     sortShortSprites: "枚数順",
     sortShortName: "名前順 A–Z",
@@ -341,7 +341,7 @@ export const I18N = {
     spotlightCreditNotice:
       "이 이미지를 보다 본격적인 공개 투고에 사용할 때(MoeTalk / MomoTalk 극장, 팬 영상, 게시글 등)는 설명란, 엔딩 크레딧 또는 고정 댓글에 해당 원작자를 표기해 주세요.",
     scrollCue: "좌우 스크롤 ‹ ›",
-    setsLabel: "표정 세트",
+    setsLabel: "분류",
     searchPlaceholder: "검색...",
     sortShortSprites: "이미지순",
     sortShortName: "이름순 A–Z",
@@ -489,7 +489,7 @@ export const I18N = {
     spotlightCreditNotice:
       "若将这些图片用于较正式的公开投稿（如 MoeTalk / MomoTalk 剧场、二创视频或图文等），请在简介、片尾致谢或评论区置顶中注明对应的原作者来源。",
     scrollCue: "可左右滑动 ‹ ›",
-    setsLabel: "分组",
+    setsLabel: "分类",
     searchPlaceholder: "搜索...",
     sortShortSprites: "差分最多",
     sortShortName: "名称 A–Z",
@@ -637,7 +637,7 @@ export const I18N = {
     spotlightCreditNotice:
       "若將這些圖片用於較正式的公開投稿（如 MoeTalk / MomoTalk 劇場、二創影片或圖文等），請在簡介、片尾致謝或留言區置頂中註明對應的原作者來源。",
     scrollCue: "可左右滑動 ‹ ›",
-    setsLabel: "分組",
+    setsLabel: "分類",
     searchPlaceholder: "搜尋...",
     sortShortSprites: "差分最多",
     sortShortName: "名稱 A–Z",
@@ -785,7 +785,7 @@ export const I18N = {
     spotlightCreditNotice:
       "Saat menggunakan gambar ini untuk unggahan publik yang lebih formal (seperti drama MoeTalk / MomoTalk, video fan, atau artikel bergambar), mohon cantumkan kredit kreator aslinya di deskripsi, kredit akhir, atau komentar tersemat.",
     scrollCue: "Geser / ‹ ›",
-    setsLabel: "Set Ekspresi",
+    setsLabel: "Tipe",
     searchPlaceholder: "Cari...",
     sortShortSprites: "Terbanyak",
     sortShortName: "Nama A–Z",

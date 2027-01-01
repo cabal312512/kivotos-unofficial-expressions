@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20270102-01` / `app.js?v=20270102-01` + 圣诞 `christmas-loader.js?v=20270102-01` + 12.31 生日 `rm-birthday.js?v=20270102-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20270102-06` / `app.js?v=20270102-06` + 圣诞 `christmas-loader.js?v=20270102-06` + 12.31 生日 `rm-birthday.js?v=20270102-06`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2027-01-02 03:48 · 批次 104：检查器分类栏 6 语去 `Expression` 改「类」与纯 `1/2/3` 序号展示、全站横滑箭头高级感精修 + 手机端 GPU 丝滑三段引导（作者 A → 分类 A → 分类 B，版本 `20270102-06`）
+- 完成了什么：① 检查器分类前缀 6 语全面移除 `Expression`/`表情`/`표정`/`Ekspresi` 并改用「类」称呼（`分类`/`分類`/`Type`/`分類`/`분류`/`Tipe`），释放手机端横向空间；② 分类胶囊去掉「默认 / Set 346 / 组247」等编号，改为纯序号 `.set-pill-idx`（`1`/`2`/`3`…）搭配保留的 `.set-pill-count` 数量角标，底层 `catalog.json` 元数据、`data-set-group` 与导出文件名完整保留（运行中 ZIP 提示同步为 `角色 · 1/2/3`）；③ 精修全站 6 枚 `.h-scroll-arrow` 横滑按钮：在保留原通透柔雾青蓝光晕与尺寸的基础上，换用光学居中 `1.85` 纤细矢量箭头并修复 `.school-scroll-wrap .h-scroll-arrow` 同权重覆盖 `:hover` 阴影导致的顶部白缝错位问题（悬停为 `border-box` 同心青蓝发光球）；④ 新增手机端零气泡三段顺滑引导（**作者 A → 分类 A → 分类 B**，单次会话按需各触发一次，触碰/点击/切角/关抽屉即时取消并遵循减弱动态）：方案 A 采用纯 GPU 合成层 `@keyframes ctrlPeekGlide`（`translate3d` 亚像素满帧滑移，彻底杜绝 `scrollLeft` 整像素步进与 `has-left` 引发的 `padding-left` 重排反推），方案 B 为分类未选中胶囊一次性天蓝晶光波纹。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/i18n.js,js/seasonal/rm-birthday.js}`、`scripts/ui_sharp_panels.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：全部 15 个 JS 文件 `node --check` 通过、`npm test` 9/9 套件 **582 passed, 0 failed**；内置浏览器桌面悬停箭头同心柔晕与手机 `390×844` 三段衔接（`611ms` 作者 A → `1683ms` 分类 A → `2794ms` 分类 B → `3735ms` 清零）实测全过；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20270102-06`），线上 `/` 与全部改动静态文件 HTTP 200 且 SHA-256 逐字节一致。
 
 ## 2027-01-02 00:28 · 批次 103：Hero 规模数字条单行防折行省略号处理 + 精简「画师」标签 + 手机端四胶囊上下间距收紧（版本 `20270102-01`）
 - 完成了什么：① 将 `.hero-stats-strip` 改为单行块级省略号容器（`display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis`），内部 `.hero-stat-item` 改为 `inline` 消除原子换行，超窄屏溢出时自然截断为省略号不折行；② 去掉数字规模条画师单位中的「社区/community/社群/komunitas」（`zh_cn` 改为「位画师」、`zh_tw`「位畫師」、`en`「artists」、`id`「ilustrator」），使 `360px` 及以上主流手机 6 语均可完整单行展示；③ 手机端（`<=679px`）收紧四枚胶囊与上下区域的间距：`.hero-grid` 网格间隙由 `22px` 收至 `13px`，`.hero-status-bar` `margin-top` 由 `10px` 收至 `7px`、`gap` 收至 `6.5px`，`.hero-noncommercial-note` 顶距由 `12px` 收至 `10px`（保持 `NO COMMERCIAL` 红徽章与上方说明无重叠）。
