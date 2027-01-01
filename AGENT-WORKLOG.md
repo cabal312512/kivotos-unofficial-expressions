@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20270101-01` / `app.js?v=20270101-01` + 圣诞 `christmas-loader.js?v=20270101-01` + 12.31 生日 `rm-birthday.js?v=20270101-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20270101-02` / `app.js?v=20270101-02` + 圣诞 `christmas-loader.js?v=20270101-02` + 12.31 生日 `rm-birthday.js?v=20270101-02`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2027-01-01 21:20 · 批次 101：迷你抽卡默认签名弯月星星替换为阿罗娜小鲸鱼 + 新增 2027-01-01 更新日志（版本 `20270101-02`）
+- 完成了什么：① 将 `public/js/modules/gacha-mini.js` 中第 15 号简笔画自动签名由弯月与星芒替换为「阿罗娜小鲸鱼」矢量涂鸦（圆润微笑鲸身、分叉尾鳍、收拢腹鳍与双弧喷水，20 款签名保持 10 连笔 + 10 简笔画结构及连续 10 次不重复窗口）；② 在 `public/js/modules/changelog.js` 顶部新增 `2027-01-01` 更新日志（「更新一下」及 6 语对应文案，保留下方 `2026-12-31` 永久生日装饰卡片完好），同步更新 `i18n.js` `LATEST_CHANGELOG_META` 与 `index.html` 回退日期为 `01.01`，并升级静态资源缓存版本至 `v=20270101-02`。
+- 关键文件：`public/{index.html,js/app.js,js/modules/{gacha-mini,changelog,i18n}.js,js/seasonal/rm-birthday.js}`、`scripts/{changelog_pill,ui_sharp_panels}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：全部 15 个 JS 文件 `node --check` 通过、`npm test` 9/9 套件 **580 passed, 0 failed**；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20270101-02`），线上 `/` 与全部改动静态文件 HTTP 200 且 SHA-256 逐字节一致。
 
 ## 2027-01-01 17:26 · 批次 100：迷你抽卡全设备真实余宽自适应 + 紧凑态直角「招募」切换槽位过渡 + 默认签名连续 10 次不重复（版本 `20270101-01`）
 - 完成了什么：① 移除 `syncGachaVisibility()` 中 `window.innerWidth > 1024` 硬门槛，改为在桌面、平板、折叠屏、手机全设备上按真实排版宽度计算剩余空间 `freeSpace`：空间够放 `142px` 抽卡框（如 `540px` Surface Duo、`712px` Galaxy Tab、`912/960px` Surface Pro 与宽屏桌面）自动右侧内联显示且隐藏切换按钮，仅在抽屉实际可见时才懒加载 `gacha-mini.js`；② 空间不足时在 `.insp-head-aside` 复制署名与张数下方显示零圆角、无角饰、轻哑光浅天蓝按下态的「招募」小按钮（6 语同步），点击后左侧角色信息卡与迷你抽卡框平滑同槽交叉滑入/滑出切换（再次点击复原，拉宽窗口自动无损归位，切角/关抽屉自动复原，极窄屏自动 `--gacha-fit-scale` 防挤碰，收起/关抽屉自动暂停签字区动画，补齐触屏签字防滚与点击 3★ 紫卡弹小图预览）；③ `gacha-mini.js` 的 `pickRandomSignature()` 升级为 `AUTO_SIGNATURE_NO_REPEAT = 10` 滑动 9 次去重窗口，确保 20 款默认签名任意连续 10 次不重复；④ 同步将 3 份旧单测中的 `?v=2026` 硬编码升级为跨年正则 `/\?v=20\d{6}-\d{2}/`。

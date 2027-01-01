@@ -2,6 +2,37 @@
 
 export const CHANGELOG_ENTRIES = [
   {
+    date: "2027-01-01",
+    title: {
+      zh_cn: "更新一下",
+      zh_tw: "更新一下",
+      en: "Quick Update",
+      jp: "ちょっとした更新",
+      kr: "소소한 업데이트",
+      id: "Pembaruan Singkat",
+    },
+    items: {
+      zh_cn: [
+        "更新一下。",
+      ],
+      zh_tw: [
+        "更新一下。",
+      ],
+      en: [
+        "A quick update.",
+      ],
+      jp: [
+        "ちょっとした更新を行いました。",
+      ],
+      kr: [
+        "소소한 업데이트를 진행했습니다.",
+      ],
+      id: [
+        "Melakukan pembaruan singkat.",
+      ],
+    },
+  },
+  {
     date: "2026-12-31",
     birthday: true,
     title: {

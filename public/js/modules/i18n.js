@@ -918,8 +918,8 @@ export const PLAT_ICON_SVGS = {
 };
 
 export const LATEST_CHANGELOG_META = {
-  iso: "2026-12-31",
-  label: "12.31",
+  iso: "2027-01-01",
+  label: "01.01",
   hasNewSprites: false,
 };
 
