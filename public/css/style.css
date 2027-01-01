@@ -5792,10 +5792,195 @@ input[type="search"]::-webkit-search-results-decoration {
   white-space: nowrap;
 }
 
+/* Crisp Zero-Radius Schale Micro-Button (Appears ONLY when Inline Gacha Lacks Space) */
+.insp-gacha-toggle-btn {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  height: 18px;
+  padding: 0 7px 0 6px;
+  margin-top: 1px;
+  margin-right: 2px;
+  border-radius: 0 !important;
+  border: 1px solid rgba(14, 165, 233, 0.5);
+  background: linear-gradient(180deg, #ffffff 0%, #f1f8ff 100%);
+  box-shadow: 2px 2px 0 0 rgba(14, 165, 233, 0.2);
+  color: #0b65a8;
+  font-family: inherit;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.16s ease,
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.insp-gacha-toggle-btn[hidden] {
+  display: none !important;
+}
+
+/* Invisible touch cushion so petite sharp button is effortless to tap on phones */
+.insp-gacha-toggle-btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px -5px;
+}
+
+.insp-gacha-toggle-ico {
+  display: block;
+  width: 9.5px;
+  height: 7.5px;
+  flex-shrink: 0;
+  color: #00aeef;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.16s ease;
+}
+
+.insp-gacha-toggle-ico.is-back {
+  display: none;
+}
+
+.insp-gacha-toggle-btn:hover {
+  transform: translate(-0.5px, -0.5px);
+  border-color: #0ea5e9;
+  background: linear-gradient(180deg, #ffffff 0%, #e4f4ff 100%);
+  box-shadow: 2.5px 2.5px 0 0 rgba(14, 165, 233, 0.28);
+  color: #0369a1;
+}
+
+.insp-gacha-toggle-btn:hover .insp-gacha-toggle-ico {
+  transform: translateY(-0.5px);
+}
+
+.insp-gacha-toggle-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 rgba(14, 165, 233, 0.22);
+}
+
+.insp-gacha-toggle-btn:focus-visible {
+  outline: 1.5px solid rgba(14, 165, 233, 0.78);
+  outline-offset: 2px;
+}
+
+/* Airy matte sky-porcelain latched state (zero glossy plastic deep blue) */
+.insp-gacha-toggle-btn.is-active {
+  transform: translate(1px, 1px);
+  border-color: #28b5f4;
+  background: linear-gradient(180deg, #e5f5ff 0%, #d4eeff 100%);
+  box-shadow: 1px 1px 0 0 rgba(14, 165, 233, 0.28);
+  color: #0369a1;
+}
+
+.insp-gacha-toggle-btn.is-active .insp-gacha-toggle-ico {
+  color: #0284c7;
+}
+
+.insp-gacha-toggle-btn.is-active .insp-gacha-toggle-ico.is-env {
+  display: none;
+}
+
+.insp-gacha-toggle-btn.is-active .insp-gacha-toggle-ico.is-back {
+  display: block;
+}
+
+.insp-gacha-toggle-btn.is-active:hover {
+  transform: translate(0.5px, 0.5px);
+  background: linear-gradient(180deg, #dcf1ff 0%, #c8e9ff 100%);
+  border-color: #0ea5e9;
+  color: #075985;
+  box-shadow: 1.5px 1.5px 0 0 rgba(14, 165, 233, 0.32);
+}
+
+/* Compact Mode Slot-Swap Transition: Smooth Cross-Slide Between Student ID Card & Mini Gacha */
+.inspector-head.is-gacha-compact {
+  position: relative;
+  min-height: 60px;
+}
+
+.inspector-head.is-gacha-compact .insp-head-aside {
+  position: relative;
+  z-index: 4;
+  padding-top: 2px;
+  gap: 3px;
+}
+
+.inspector-head.is-gacha-compact .insp-credit-btn::before {
+  inset: -4px -6px -2px;
+}
+
+.inspector-head.is-gacha-compact .insp-identity-card {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: left center;
+  transition:
+    opacity 0.22s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.inspector-head.is-gacha-compact.is-gacha-swapped .insp-identity-card {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(-12px, 0, 0) scale(0.95);
+  transition:
+    opacity 0.18s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.24s;
+}
+
+.inspector-head.is-gacha-compact .insp-gacha-box {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  z-index: 3;
+  animation: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: translate3d(12px, -50%, 0) scale(calc(0.94 * var(--gacha-fit-scale, 1)));
+  transition:
+    opacity 0.18s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.24s,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.inspector-head.is-gacha-compact.is-gacha-swapped .insp-gacha-box {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, -50%, 0) scale(var(--gacha-fit-scale, 1));
+  transition:
+    opacity 0.24s ease 0.03s,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
 /* ==================== Desktop Mini Blue Archive 10-Pull Gacha Simulator (Clean Elevated Porcelain Card + 5-Stage BA Flow) ==================== */
 .insp-gacha-box {
   position: relative;
   flex: 0 0 142px;
+  align-self: center;
   width: 142px;
   height: 60px;
   padding: 0;
@@ -5967,6 +6152,7 @@ input[type="search"]::-webkit-search-results-decoration {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  touch-action: none;
   animation: gachaFadeIn 0.2s ease-out;
 }
 
@@ -6603,14 +6789,10 @@ input[type="search"]::-webkit-search-results-decoration {
   100% { transform: translateX(130%); }
 }
 
-@media (max-width: 1024px) {
-  .insp-gacha-box {
-    display: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .insp-gacha-box,
+  .inspector-head.is-gacha-compact .insp-identity-card,
+  .inspector-head.is-gacha-compact .insp-gacha-box,
   .gacha-sign-diamond,
   .gacha-sign-paper,
   .gacha-sign-pad::before,
@@ -6622,6 +6804,7 @@ input[type="search"]::-webkit-search-results-decoration {
   .gacha-r3-popover.is-open,
   .gacha-r3-popover.is-open .gacha-r3-pop-win::after {
     animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -8252,8 +8435,15 @@ body:has(> .modal-overlay:not(.hidden)) .creator-news-badge::after,
 body:has(> .modal-overlay:not(.hidden)) .creator-news-banner::after,
 body:has(> .modal-overlay:not(.hidden)) .thumb-img-wrap,
 body:has(> .modal-overlay:not(.hidden)) .gacha-sign-pad::before,
+#inspector-head.is-gacha-compact:not(.is-gacha-swapped) .gacha-sign-pad::before,
 body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   animation-play-state: paused !important;
+}
+
+@media (max-width: 1024px) {
+  .inspector-pane:not(.sheet-open) .gacha-sign-pad::before {
+    animation-play-state: paused !important;
+  }
 }
 
 @keyframes hudBackdropIn {
@@ -12143,6 +12333,23 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
     padding-top: 6px;
   }
 
+  .inspector-head.is-gacha-compact .insp-head-aside {
+    gap: 2.5px;
+    padding-top: 1px;
+  }
+
+  .insp-gacha-toggle-btn {
+    height: 17px;
+    padding: 0 6px 0 5.5px;
+    gap: 3px;
+    font-size: 0.56rem;
+  }
+
+  .insp-gacha-toggle-ico {
+    width: 9px;
+    height: 7px;
+  }
+
   .insp-head-aside .icon-pill-btn.insp-credit-btn {
     height: auto;
     padding: 0 0 2px;
@@ -12704,6 +12911,27 @@ body:has(> .modal-overlay:not(.hidden)) .hud-dot {
   .insp-head-aside {
     gap: 3.5px;
     padding-top: 5px;
+  }
+
+  .inspector-head.is-gacha-compact {
+    min-height: 58px;
+  }
+
+  .inspector-head.is-gacha-compact .insp-head-aside {
+    gap: 2px;
+    padding-top: 1px;
+  }
+
+  .insp-gacha-toggle-btn {
+    height: 16px;
+    padding: 0 5.5px 0 5px;
+    gap: 2.5px;
+    font-size: 0.53rem;
+  }
+
+  .insp-gacha-toggle-ico {
+    width: 8.5px;
+    height: 6.5px;
   }
 
   .insp-head-aside .icon-pill-btn.insp-credit-btn {

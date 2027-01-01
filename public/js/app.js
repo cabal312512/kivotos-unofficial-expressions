@@ -15,16 +15,16 @@ import {
   platformLabelHtml,
   platformBadgeHtml,
   formatCompactDownloadCount,
-} from "./modules/i18n.js?v=20261231-08";
+} from "./modules/i18n.js?v=20270101-01";
 import {
   TELEMETRY_TTL_MS,
   TELEMETRY_RTT_OK_MS,
   TELEMETRY_RTT_WARN_MS,
   computeTelemetryLights,
   positionAnchoredPopover,
-} from "./modules/telemetry.js?v=20261231-08";
+} from "./modules/telemetry.js?v=20270101-01";
 
-const MODULE_VER = "20261231-08";
+const MODULE_VER = "20270101-01";
 
 (() => {
   "use strict";
@@ -109,6 +109,8 @@ const MODULE_VER = "20261231-08";
   let gachaModPromise = null;
   let gachaCtrl = null;
   let gachaVisible = false;
+  let gachaCompact = false;
+  let gachaSwapped = false;
   let gachaSyncRaf = 0;
   let gachaHeadRo = null;
   const pngCanvasPool = [];
@@ -199,36 +201,126 @@ const MODULE_VER = "20261231-08";
     return gachaModPromise;
   }
 
-  function syncGachaVisibility() {
-    gachaSyncRaf = 0;
+  function updateGachaCompactFit() {
     const headEl = els.inspectorHead;
     const boxEl = els.inspGachaBox;
     if (!headEl || !boxEl) return;
-    if (window.innerWidth <= 1024) {
-      if (gachaVisible || !boxEl.hidden) {
-        boxEl.hidden = true;
-        gachaVisible = false;
-        if (gachaCtrl && typeof gachaCtrl.hidePreview === "function") gachaCtrl.hidePreview();
-      }
+    if (!gachaCompact) {
+      boxEl.style.removeProperty("--gacha-fit-scale");
       return;
     }
     const headW = headEl.clientWidth;
     if (!headW) return;
     const asideEl = headEl.querySelector(".insp-head-aside");
-    const asideW = asideEl ? asideEl.offsetWidth : 90;
+    const asideW = asideEl ? asideEl.offsetWidth : 68;
+    const availW = headW - asideW - 8;
+    let fitScale = availW < 142 ? Math.max(0.76, Math.min(1, availW / 142)) : 1;
+    if (window.innerWidth <= 390) fitScale = Math.min(fitScale, 0.95);
+    boxEl.style.setProperty("--gacha-fit-scale", fitScale < 0.995 ? fitScale.toFixed(3) : "1");
+  }
+
+  function setGachaSwapped(nextSwapped, opts = null) {
+    const headEl = els.inspectorHead;
+    const boxEl = els.inspGachaBox;
+    const toggleBtn = els.inspGachaToggleBtn;
+    if (!headEl || !boxEl) return;
+    const target = Boolean(nextSwapped) && gachaCompact;
+    const idCard = headEl.querySelector(".insp-identity-card");
+
+    if (target) {
+      const wasHidden = boxEl.hidden;
+      if (wasHidden) boxEl.hidden = false;
+      updateGachaCompactFit();
+      ensureMiniGacha();
+      if (wasHidden && !(opts && opts.immediate)) {
+        // Flush initial off-state layout so first-ever open still plays the smooth cross-slide
+        void boxEl.offsetWidth;
+      }
+    } else if (gachaCtrl && typeof gachaCtrl.hidePreview === "function") {
+      gachaCtrl.hidePreview();
+    }
+
+    gachaSwapped = target;
+    headEl.classList.toggle("is-gacha-swapped", target);
+    if (idCard) {
+      if (target) idCard.setAttribute("aria-hidden", "true");
+      else idCard.removeAttribute("aria-hidden");
+    }
+    if (toggleBtn) {
+      toggleBtn.classList.toggle("is-active", target);
+      toggleBtn.setAttribute("aria-pressed", target ? "true" : "false");
+    }
+  }
+
+  function syncGachaVisibility() {
+    gachaSyncRaf = 0;
+    const headEl = els.inspectorHead;
+    const boxEl = els.inspGachaBox;
+    const toggleBtn = els.inspGachaToggleBtn;
+    if (!headEl || !boxEl) return;
+
+    const headW = headEl.clientWidth;
+    if (!headW) return;
+
+    const idCard = headEl.querySelector(".insp-identity-card");
+    const avatarEl = headEl.querySelector(".insp-avatar-frame");
+    const clubLine = headEl.querySelector(".insp-club-line");
+    const asideEl = headEl.querySelector(".insp-head-aside");
+
+    const headCs = getComputedStyle(headEl);
+    const headGap = parseFloat(headCs.columnGap || headCs.gap) || 8;
+    const cardCs = idCard ? getComputedStyle(idCard) : null;
+    const cardChrome = cardCs
+      ? (parseFloat(cardCs.paddingLeft) || 0)
+        + (parseFloat(cardCs.paddingRight) || 0)
+        + (parseFloat(cardCs.columnGap || cardCs.gap) || 0)
+        + (avatarEl ? avatarEl.offsetWidth : 44)
+        + 2
+      : 72;
+    const clubCs = clubLine ? getComputedStyle(clubLine) : null;
+    const badgeEl = clubLine ? clubLine.querySelector(".mini-school-badge") : null;
+    const clubChrome = clubCs
+      ? (parseFloat(clubCs.paddingLeft) || 0)
+        + (parseFloat(clubCs.paddingRight) || 0)
+        + (parseFloat(clubCs.columnGap || clubCs.gap) || 4)
+        + (badgeEl ? badgeEl.offsetWidth : 15)
+        + 2
+      : 26;
     const nameW = els.inspName ? els.inspName.scrollWidth : 0;
-    const clubW = els.inspSchoolClub ? els.inspSchoolClub.scrollWidth + 34 : 0;
-    // True un-truncated natural width of .insp-identity-card (invariant whether gacha box is visible or hidden)
-    const idNaturalW = Math.max(146, 78 + Math.max(nameW, clubW));
-    const freeGap = headW - idNaturalW - asideW - 24;
-    const shouldShow = gachaVisible ? freeGap >= 148 : freeGap >= 158;
-    if (shouldShow !== gachaVisible || boxEl.hidden === shouldShow) {
-      gachaVisible = shouldShow;
-      boxEl.hidden = !shouldShow;
-      if (shouldShow) {
-        ensureMiniGacha();
-      } else if (gachaCtrl && typeof gachaCtrl.hidePreview === "function") {
-        gachaCtrl.hidePreview();
+    const clubW = els.inspSchoolClub ? els.inspSchoolClub.scrollWidth + clubChrome : 0;
+    // True un-truncated natural width of .insp-identity-card across desktop, tablet & phone
+    const idNaturalW = Math.max(120, Math.ceil(cardChrome + Math.max(nameW, clubW)));
+    const asideW = asideEl ? asideEl.offsetWidth : 68;
+    const freeSpace = headW - idNaturalW - asideW - headGap * 2;
+    const shouldInline = gachaVisible ? freeSpace >= 136 : freeSpace >= 142;
+
+    const nextCompact = !shouldInline;
+    gachaVisible = shouldInline;
+    gachaCompact = nextCompact;
+    headEl.classList.toggle("is-gacha-compact", nextCompact);
+
+    const sheetVisible = window.innerWidth > 1024 || Boolean(els.inspectorPane && els.inspectorPane.classList.contains("sheet-open"));
+
+    if (shouldInline) {
+      if (gachaSwapped) setGachaSwapped(false, { immediate: true });
+      if (toggleBtn) {
+        toggleBtn.hidden = true;
+        toggleBtn.classList.remove("is-active");
+        toggleBtn.setAttribute("aria-pressed", "false");
+      }
+      boxEl.style.removeProperty("--gacha-fit-scale");
+      boxEl.hidden = false;
+      if (sheetVisible) ensureMiniGacha();
+    } else {
+      if (toggleBtn) toggleBtn.hidden = false;
+      if (gachaSwapped) {
+        boxEl.hidden = false;
+        updateGachaCompactFit();
+        if (sheetVisible) ensureMiniGacha();
+      } else {
+        // Keep gacha-mini lazy-unloaded on compact/mobile until first tap on Recruit button
+        if (!gachaCtrl) boxEl.hidden = true;
+        if (gachaCtrl && typeof gachaCtrl.hidePreview === "function") gachaCtrl.hidePreview();
       }
     }
   }
@@ -1237,6 +1329,10 @@ const MODULE_VER = "20261231-08";
     fitHeroHeading();
     fitHeroNcCapsule();
     if (gachaCtrl) gachaCtrl.setLang(state.lang || "en");
+    if (els.inspGachaToggleBtn) {
+      els.inspGachaToggleBtn.title = t("gachaToggleTitle");
+      els.inspGachaToggleBtn.setAttribute("aria-label", t("gachaToggleTitle"));
+    }
     scheduleSyncGachaVisibility();
   }
 
@@ -2032,6 +2128,11 @@ const MODULE_VER = "20261231-08";
     els.inspectorPane.classList.add("sheet-open");
     els.inspectorBackdrop.classList.add("open");
     document.body.style.overflow = "hidden";
+    if (gachaSyncRaf) {
+      cancelAnimationFrame(gachaSyncRaf);
+      gachaSyncRaf = 0;
+    }
+    syncGachaVisibility();
     if (els.thumbGrid && els.thumbGrid.childElementCount === 0 && state.visibleItems.length > 0) {
       renderVirtualGrid(true);
     }
@@ -2049,6 +2150,9 @@ const MODULE_VER = "20261231-08";
   function selectCharacter(cid, openMobileSheet = false, opts = null) {
     const ch = state.charByCid.get(cid);
     if (!ch) return;
+    if (state.selectedCid !== cid && gachaSwapped) {
+      setGachaSwapped(false);
+    }
     state.selectedCid = cid;
 
     if (opts && opts.creatorTab && ch.creatorIds.includes(opts.creatorTab)) {
@@ -2081,6 +2185,7 @@ const MODULE_VER = "20261231-08";
   function closeMobileSheet(opts = null) {
     const fromPopstate = Boolean(opts && opts.fromPopstate);
     const wasOpen = els.inspectorPane.classList.contains("sheet-open");
+    if (gachaSwapped) setGachaSwapped(false, { immediate: true });
     els.inspectorPane.classList.remove("sheet-open");
     els.inspectorBackdrop.classList.remove("open");
     document.body.style.overflow = "";
@@ -4105,6 +4210,16 @@ const MODULE_VER = "20261231-08";
       }, 1400);
     });
 
+    if (els.inspGachaToggleBtn) {
+      els.inspGachaToggleBtn.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "touch" && gachaCompact) ensureMiniGacha();
+      }, { passive: true });
+      els.inspGachaToggleBtn.addEventListener("click", () => {
+        if (!gachaCompact) return;
+        setGachaSwapped(!gachaSwapped);
+      });
+    }
+
     if (els.closeSaveSheetBtn) {
       els.closeSaveSheetBtn.addEventListener("click", closeSaveSheetModal);
     }
@@ -4594,6 +4709,7 @@ const MODULE_VER = "20261231-08";
       inspectorPane: $("inspector-pane"),
       inspectorHead: $("inspector-head"),
       inspGachaBox: $("insp-gacha-box"),
+      inspGachaToggleBtn: $("insp-gacha-toggle-btn"),
       sheetHandle: $("sheet-handle"),
       sheetBackBtn: $("sheet-back-btn"),
       closeSheetBtn: $("close-sheet-btn"),
@@ -4712,6 +4828,7 @@ const MODULE_VER = "20261231-08";
     }
     window.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });
     window.addEventListener("resize", scheduleSyncGachaVisibility, { passive: true });
+    window.addEventListener("orientationchange", scheduleSyncGachaVisibility, { passive: true });
     window.addEventListener("orientationchange", scheduleFitHeroNcCapsule, { passive: true });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", scheduleFitHeroNcCapsule, { passive: true });

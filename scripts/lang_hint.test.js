@@ -28,8 +28,8 @@ check("lang-hint-bubble removed from style.css", !css.includes("lang-hint-bubble
 check("langHintBubble & langHintAutoHideMs removed from app.js", !src.includes("langHintBubble") && !src.includes("langHintAutoHideMs"), true);
 check("langHintAutoHideMs removed from i18n.js", !i18nSrc.includes("langHintAutoHideMs"), true);
 check("mobile lang cluster still flashes once", /@media \(max-width:\s*767px\)[\s\S]*?\.lang-cluster\.lang-flash::after\s*\{[\s\S]*?hudGlowPulse 0\.65s ease-in-out 0s 1;/.test(css), true);
-check("app cache version", html.includes("app.js?v=2026"), true);
-check("css cache version", html.includes("style.css?v=2026"), true);
+check("app cache version", /app\.js\?v=20\d{6}-\d{2}/.test(html), true);
+check("css cache version", /style\.css\?v=20\d{6}-\d{2}/.test(html), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

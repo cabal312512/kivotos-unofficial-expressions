@@ -80,14 +80,30 @@ export function splitSignatureSubpaths(d) {
     .filter(Boolean);
 }
 
-export function pickRandomSignature(lastIdx = -1, rng = Math.random) {
+export const AUTO_SIGNATURE_NO_REPEAT = 10;
+
+export function pickRandomSignature(recent = [], rng = Math.random) {
   const n = AUTO_SIGNATURES.length;
   if (n <= 1) return { idx: 0, d: AUTO_SIGNATURES[0] || "" };
-  let idx = Math.floor(rng() * n);
-  if (idx < 0 || idx >= n) idx = 0;
-  if (idx === lastIdx) {
-    idx = (idx + 1 + Math.floor(rng() * (n - 1))) % n;
+  const maxBlocked = Math.min(AUTO_SIGNATURE_NO_REPEAT - 1, n - 1);
+  const blocked = new Set();
+  if (typeof recent === "number") {
+    if (recent >= 0 && recent < n) blocked.add(recent);
+  } else if (recent && typeof recent[Symbol.iterator] === "function") {
+    const arr = Array.from(recent);
+    for (let i = Math.max(0, arr.length - maxBlocked); i < arr.length; i++) {
+      const v = arr[i];
+      if (typeof v === "number" && v >= 0 && v < n) blocked.add(v);
+    }
   }
+  const pool = [];
+  for (let i = 0; i < n; i++) {
+    if (!blocked.has(i)) pool.push(i);
+  }
+  const pickFrom = pool.length ? pool : [0];
+  let pos = Math.floor(rng() * pickFrom.length);
+  if (pos < 0 || pos >= pickFrom.length) pos = 0;
+  const idx = pickFrom[pos];
   return { idx, d: AUTO_SIGNATURES[idx] };
 }
 
@@ -209,7 +225,7 @@ export function createMiniGacha(containerEl, opts = {}) {
   let strokePts = [];
   let strokeDist = 0;
   let signCommitted = false;
-  let lastAutoSigIdx = -1;
+  const recentAutoSigIndices = [];
 
   function clearTimers() {
     while (timers.length) clearTimeout(timers.pop());
@@ -604,8 +620,11 @@ export function createMiniGacha(containerEl, opts = {}) {
   function commitAutoSign() {
     if (signCommitted || phase !== "sign") return;
     signCommitted = true;
-    const { idx, d } = pickRandomSignature(lastAutoSigIdx);
-    lastAutoSigIdx = idx;
+    const { idx, d } = pickRandomSignature(recentAutoSigIndices);
+    recentAutoSigIndices.push(idx);
+    if (recentAutoSigIndices.length >= AUTO_SIGNATURE_NO_REPEAT) {
+      recentAutoSigIndices.shift();
+    }
     const subpaths = splitSignatureSubpaths(d);
     if (signGlowLayer) signGlowLayer.textContent = "";
     if (signInkLayer) signInkLayer.textContent = "";
@@ -775,6 +794,25 @@ export function createMiniGacha(containerEl, opts = {}) {
     }
   });
 
+  // Mobile/touch support: tapping a 3★ card toggles the petite sprite preview popover
+  resGrid.addEventListener("click", (e) => {
+    if (phase !== "result") return;
+    const card = e.target && e.target.closest ? e.target.closest(".gacha-res-card.is-r3") : null;
+    if (!card) return;
+    if (activeHoverCard === card && hoverPopEl && !hoverPopEl.hidden) {
+      hideHoverPreview();
+    } else {
+      showHoverPreview(card);
+    }
+  });
+
+  const onDocPointerDown = (e) => {
+    if (!activeHoverCard || !hoverPopEl || hoverPopEl.hidden) return;
+    if (e.target && e.target.closest && e.target.closest(".gacha-res-card.is-r3")) return;
+    hideHoverPreview();
+  };
+  document.addEventListener("pointerdown", onDocPointerDown, { passive: true });
+
   containerEl.addEventListener("pointerleave", hideHoverPreview);
 
   const onViewportChange = () => {
@@ -796,6 +834,7 @@ export function createMiniGacha(containerEl, opts = {}) {
     destroy() {
       clearTimers();
       hideHoverPreview();
+      document.removeEventListener("pointerdown", onDocPointerDown);
       window.removeEventListener("scroll", onViewportChange);
       window.removeEventListener("resize", onViewportChange);
       if (hoverPopEl && hoverPopEl.parentNode) hoverPopEl.parentNode.removeChild(hoverPopEl);

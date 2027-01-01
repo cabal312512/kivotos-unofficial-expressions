@@ -84,7 +84,7 @@ check("build_catalog keeps X link", BUILD.includes('"platform": "x", "url": "htt
 check("README lists X link", README.includes(X_URL), true);
 
 // ---- cache version ----
-check("html cache version", HTML.includes("style.css?v=2026") && HTML.includes("app.js?v=2026"), true);
+check("html cache version", /style\.css\?v=20\d{6}-\d{2}/.test(HTML) && /app\.js\?v=20\d{6}-\d{2}/.test(HTML), true);
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

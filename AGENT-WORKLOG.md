@@ -8,11 +8,16 @@
 
 ## 当前快照
 
-- **线上版本**：核心 `style.css?v=20261231-08` / `app.js?v=20261231-08` + 圣诞 `christmas-loader.js?v=20261231-08` + 12.31 生日 `rm-birthday.js?v=20261231-08`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
+- **线上版本**：核心 `style.css?v=20270101-01` / `app.js?v=20270101-01` + 圣诞 `christmas-loader.js?v=20270101-01` + 12.31 生日 `rm-birthday.js?v=20270101-01`（Cloudflare Pages 纯静态生产环境）+ 独立 API Worker `kivotos-archive-api`（`ba-api.somethingnicehere.com`，Version `24d04eb3-2d17-4e95-bd42-81e28edc4a99`）
 - **最新远端提交**：本批次（`origin/main`）
 - **当前规模**：69,986 张差分 / 145 角色 / 361 组 / 11 作者 / 6 语
 
 ---
+
+## 2027-01-01 17:26 · 批次 100：迷你抽卡全设备真实余宽自适应 + 紧凑态直角「招募」切换槽位过渡 + 默认签名连续 10 次不重复（版本 `20270101-01`）
+- 完成了什么：① 移除 `syncGachaVisibility()` 中 `window.innerWidth > 1024` 硬门槛，改为在桌面、平板、折叠屏、手机全设备上按真实排版宽度计算剩余空间 `freeSpace`：空间够放 `142px` 抽卡框（如 `540px` Surface Duo、`712px` Galaxy Tab、`912/960px` Surface Pro 与宽屏桌面）自动右侧内联显示且隐藏切换按钮，仅在抽屉实际可见时才懒加载 `gacha-mini.js`；② 空间不足时在 `.insp-head-aside` 复制署名与张数下方显示零圆角、无角饰、轻哑光浅天蓝按下态的「招募」小按钮（6 语同步），点击后左侧角色信息卡与迷你抽卡框平滑同槽交叉滑入/滑出切换（再次点击复原，拉宽窗口自动无损归位，切角/关抽屉自动复原，极窄屏自动 `--gacha-fit-scale` 防挤碰，收起/关抽屉自动暂停签字区动画，补齐触屏签字防滚与点击 3★ 紫卡弹小图预览）；③ `gacha-mini.js` 的 `pickRandomSignature()` 升级为 `AUTO_SIGNATURE_NO_REPEAT = 10` 滑动 9 次去重窗口，确保 20 款默认签名任意连续 10 次不重复；④ 同步将 3 份旧单测中的 `?v=2026` 硬编码升级为跨年正则 `/\?v=20\d{6}-\d{2}/`。
+- 关键文件：`public/{index.html,css/style.css,js/app.js,js/modules/{gacha-mini,i18n}.js,js/seasonal/rm-birthday.js}`、`scripts/{ui_sharp_panels,changelog_pill,creator_x_banner,lang_hint}.test.js`、`AGENT-WORKLOG.md`。
+- 验证与线上情况：全目录 JS `node --check` 通过、`npm test` 9/9 套件 **580 passed, 0 failed**（含 1,000 次连续抽签任意 10 连窗口零重复单测）；已推送 `origin/main` 并部署 Cloudflare Pages（`v=20270101-01`），线上 `/` 与全部改动静态文件 SHA-256 逐字节一致。
 
 ## 2026-12-31 23:59 · 批次 99：迷你抽卡 10 款仿真艺术连笔签名 + 10 款精致简笔画逐笔丝滑落笔 + 奖励页顶部金点精修（版本 `20261231-08`）
 - 完成了什么：① 重写 `public/js/modules/gacha-mini.js` 点击自动签名库为 20 款高水准矢量路径——10 款仿真艺术连笔钢笔签名（`ARTISTIC_SIGNATURES`：`Sensei`/`Arona`/`Schale`/`Rin`/`Kivotos`/`Hina`/`Yuuka`/`Mika`/`Plana`/行草风，具备斜体大写起笔、紧致连笔小字与抬笔下划线/点缀）+ 10 款精致简笔画（`DOODLE_SIGNATURES`：沙勒光环、笑眼小猫、蝴蝶结、翘尾小胖鸟、弯月星芒、长耳小兔、72° 对称五瓣樱花、折纸飞机航迹、热气咖啡杯、三峰迷你皇冠）；② 新增 `splitSignatureSubpaths()` 将多笔画拆分为按长度比例接续的纯 CSS `stroke-dashoffset` 过渡（零 JS `rAF` 循环、收细至 `1.75`/`3.9` 钢笔细锋），呈现真实的抬笔—换笔—依次落笔手感；③ 将奖励页顶部因斜切子像素变形的 `<i>` 方块替换为整数像素对齐的 `26×6` 矢量 4 枚匀称柔辉金点（`.gacha-rew-dots` SVG），消除锯齿与大小不一问题。
